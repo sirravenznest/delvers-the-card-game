@@ -5,7 +5,9 @@ const CATALOG=[
  {id:'emberheart',name:'Emberheart',price:250,body:'#972f25',edge:'#ffcd73',ink:'#fff5da'},
  {id:'deep-anvil',name:'Deep Anvil',price:400,body:'#344966',edge:'#c7e6ff',ink:'#ffffff'},
  {id:'gloamwood',name:'Gloamwood',price:550,body:'#235444',edge:'#a9e3af',ink:'#f3ffdc'},
- {id:'starless',name:'Starless Court',price:800,body:'#493269',edge:'#dcc0ff',ink:'#fff1ff'}
+ {id:'starless',name:'Starless Court',price:800,body:'#493269',edge:'#dcc0ff',ink:'#fff1ff'},
+ {id:'gold-sun',name:'Shining Gold Sun',price:600,body:'#9c6518',edge:'#ffe28a',ink:'#fff8dc'},
+ {id:'silver-moon',name:'Glittering Silver Moon',price:700,body:'#435775',edge:'#eef6ff',ink:'#ffffff'}
 ];
 const byId=Object.fromEntries(CATALOG.map(d=>[d.id,d]));
 const valid=id=>Object.hasOwn(byId,id)?id:'classic';

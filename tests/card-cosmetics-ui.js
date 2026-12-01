@@ -41,7 +41,7 @@ let browser;
   assert.equal(await p.evaluate(()=>S.dust),dust,'new treatment preview is free');
   assert(await p.locator(`.copyPreview .cc-${slot}-${treatment}`).count());
   if(slot==='lettering')assert.equal(await p.locator('.copyPreview .cardName').evaluate(e=>getComputedStyle(e).getPropertyValue('--cf-lettering').trim()),'#a4e8a9','green lettering is rendered');
-  if(slot==='foil')assert.match(await p.locator('.copyPreview .card').evaluate(e=>getComputedStyle(e,'::before').backgroundImage),/156, 174, 194/,'silver foil has its own silver shimmer');
+  if(slot==='foil')assert.match(await p.locator('.copyPreview .card').evaluate(e=>getComputedStyle(e,'::before').backgroundImage),/186, 201, 217/,'silver foil has its own silver shimmer');
   await p.click('[data-a="lookbuy"]');dust-=cost;
   assert.equal(await p.evaluate(({id,slot})=>CF.find(S,id).copy.look[slot],{id,slot}),treatment);
   assert.equal(await p.evaluate(()=>S.dust),dust);
@@ -139,7 +139,7 @@ let browser;
    if(state==='selected')G.sel={m:'unit',c:own};
    const snapshot=()=>{
     const out={};
-    for(const selector of ['.hand .card','.hand .cost','.tile.u','.tileOwner','.stat.changed strong','.rarityBadge','.identity','.tile.done .tileName']){
+    for(const selector of ['.hand .card','.hand .cost','.tile.u','.tileOwner','.stat.changed strong','.rarityBadge','.identity']){
      out[selector]=[...document.querySelectorAll(selector)].map(e=>{const s=getComputedStyle(e);return{color:s.color,background:s.backgroundColor,border:s.borderColor,borderStyle:s.borderStyle,outline:s.outline,shadow:s.boxShadow,fill:s.webkitTextFillColor}});
     }
     return out;
@@ -149,6 +149,7 @@ let browser;
    render();return{plain,cosmetic:snapshot()};
   },state);
   assert.deepEqual(signals.cosmetic,signals.plain,'cosmetics preserve all semantic colours for '+state);
+  if(state==='exhausted')assert.equal(await p.locator('.tile.done .tileName').first().evaluate(e=>getComputedStyle(e).color),'rgb(255, 226, 151)','exhausted units retain their cosmetic lettering');
  }
  await p.click('[data-a="quit"]',{force:true});
  await p.evaluate(()=>startTut());

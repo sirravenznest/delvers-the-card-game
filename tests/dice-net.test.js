@@ -2,20 +2,30 @@ const assert=require('node:assert/strict');
 const C=require('../app/src/main/assets/cards.js');
 const N=require('../app/src/main/assets/net.js');
 const P=require('../app/src/main/assets/pvp.js');
+const SO=require('../app/src/main/assets/social.js');
 const {makeDb,clk}=require('./fakedb');
 const deck=C.STARTERS[0].list;
 const client=(db,uid,die='classic')=>N.create({db:'https://x',fetch:db.fetch,now:clk.now,auth:()=>({uid,tok:uid,name:uid}),die:()=>die});
 const tick=async(...clients)=>{for(const t of clients)await t.tick()};
 async function pair(){
- clk.t+=100000;const db=makeDb(),a=client(db,'uA','emberheart'),b=client(db,'uB','starless');
+ clk.t+=100000;const db=makeDb(),a=client(db,'uA','gold-sun'),b=client(db,'uB','silver-moon');
  await a.join(deck);await b.join(deck);
  for(let i=0;i<5&&(a.st!=='match'||b.st!=='match');i++)await tick(a,b);
  assert.equal(a.st,'match');assert.equal(b.st,'match');return{db,a,b};
 }
 (async()=>{
+ {
+  clk.t+=100000;const db=makeDb(),a=client(db,'uA','gold-sun'),b=client(db,'uB','silver-moon');
+  const social=uid=>SO.create({db:'https://x',fetch:db.fetch,auth:()=>({uid,tok:uid,name:uid})});
+  const sa=social('uA'),sb=social('uB');await sa.ensureProfile();const code=await sb.ensureProfile();
+  await sa.addByCode(code);await sb.refresh(clk.t);await sb.accept('uA');
+  await a.invite('uB','uB',deck);await b.acceptInvite('uA',deck);await tick(a,b);
+  assert.deepEqual(a.meta.dice,{uA:'gold-sun',uB:'silver-moon'});
+  assert.deepEqual(b.meta.dice,a.meta.dice,'friendly matches share both new dice');
+ }
  for(const simultaneous of [false,true]){
   const {db,a,b}=await pair();
-  assert.deepEqual(a.meta.dice,{uA:'emberheart',uB:'starless'});
+  assert.deepEqual(a.meta.dice,{uA:'gold-sun',uB:'silver-moon'});
   assert.deepEqual(a.G.opening,b.G.opening);
   assert(!a.act({a:'end'}).ok);
   const p=a.meta.p,e=a.meta.e;

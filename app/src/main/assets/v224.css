@@ -263,7 +263,7 @@ body.battle .tile .tileGear>span{flex:none;font:inherit}
 .battleNotice>b,.battleNotice>span{display:block;padding:2px 6px;border-radius:3px;background:#111625ed;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;text-align:center}
 .battleNotice>b{color:#bcecff;font-size:11px}
 .battleNotice.equipped>b{color:#ffe297}
-.rollFace{display:grid;place-items:center;width:68px;height:68px;color:#fff4c2;background:#283b58;border:3px solid #e8ca76;clip-path:polygon(50% 0,95% 26%,95% 74%,50% 100%,5% 74%,5% 26%);font:bold 30px Arial,sans-serif;animation:rollTumble .45s ease-out}
+.rollFace{display:grid;place-items:center;animation:rollTumble .45s ease-out}
 @keyframes rollTumble{from{transform:rotate(-180deg) scale(.5)}to{transform:rotate(0) scale(1)}}
 .playedCard{width:calc(var(--card-width)*var(--played-scale,1));position:relative}
 .playedCard>.card{position:absolute;top:0;left:0;transform:scale(var(--played-scale));transform-origin:top left;margin:0}
@@ -425,6 +425,8 @@ blockquote{margin:8px 0;padding:7px 12px;border-left:3px solid #e8b968;backgroun
 .dieBody{fill:var(--die-body);stroke:var(--die-edge);stroke-width:3;stroke-linejoin:round}
 .dieFacet{fill:none;stroke:var(--die-edge);stroke-width:1.6;opacity:.7}
 .dieShade{fill:#000;opacity:.2}
+.dieEmblem{fill:var(--die-edge);stroke:var(--die-edge);stroke-width:1.6;stroke-linecap:round;animation:dieGlitter 2s ease-in-out infinite}
+@keyframes dieGlitter{50%{opacity:.55}}
 .d20 strong{position:relative;margin-top:3px;color:var(--die-ink);font:800 21px/1 Arial,sans-serif}
 .diceItem{gap:10px}.diceItem .cosmeticCard{flex:1;min-width:0}.diceItem .btn{flex:none}
 #openingDice{border-top:1px solid #e8bd7044;margin-top:8px;padding-top:8px;text-align:center}
@@ -458,7 +460,7 @@ blockquote{margin:8px 0;padding:7px 12px;border-left:3px solid #e8b968;backgroun
 .d20Rolling strong{animation:d20Reveal .85s step-end both}
 @keyframes d20Tumble{0%{transform:translate(-14px,-8px) rotate(-150deg) scale(.8)}35%{transform:translate(12px,4px) rotate(110deg)}65%{transform:translate(-5px,-4px) rotate(-35deg)}85%{transform:translate(2px,0) rotate(8deg)}100%{transform:none}}
 @keyframes d20Reveal{0%{opacity:0}100%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.d20Rolling,.d20Rolling strong{animation:none}}
+@media(prefers-reduced-motion:reduce){.d20Rolling,.d20Rolling strong,.dieEmblem{animation:none}}
 .storeSections .btn{font-size:12px;min-height:32px}.emoteShopStatus{margin:4px 0;color:#ffe1a0}
 .emoteShopStatus:empty{display:none}
 #emoteStore h2{font-size:18px;margin:0}
