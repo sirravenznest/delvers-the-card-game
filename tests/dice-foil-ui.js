@@ -9,11 +9,20 @@ let browser;
  await page.addInitScript(()=>{localStorage.delvers_mute='1';localStorage.delvers_consent='2026-11-09'});
  await page.goto(url);await page.locator('.titleActions .pri').click();await page.click('[data-a="tutskipmenu"]');
  await page.evaluate(()=>{S.gold=2000;sv();V.v='store';V.storeTab='dice';render()});
+ assert.equal(await page.locator('.diceItem .d20:not([data-die="gold-sun"]):not([data-die="silver-moon"]) .dieSparkle').count(),0);
  for(const [id,balance] of [['gold-sun',1400],['silver-moon',700]]){
   await page.locator(`[data-a="diebuy"][data-k="${id}"]`).click();
   assert.equal(await page.evaluate(()=>S.gold),balance);
   assert.equal(await page.evaluate(()=>S.cosmetics.die),id);
-  assert.equal(await page.locator(`.diceItem .d20[data-die="${id}"] .dieEmblem`).count(),1);
+  const die=page.locator(`.diceItem .d20[data-die="${id}"]`);
+  assert.equal(await die.locator('.dieEmblem').count(),1);
+  assert.equal(await die.locator('.dieSparkle').count(),3);
+  assert.equal(await die.locator('.dieSparkle').first().evaluate(e=>getComputedStyle(e).animationName),'dieSparkle');
+  await die.evaluate(e=>e.querySelectorAll('.dieSparkle').forEach(s=>{s.style.animationPlayState='paused';s.style.animationDelay='-1.2s'}));
+  const sparkling=await die.screenshot();
+  await die.locator('.dieSparkles').evaluate(e=>e.style.visibility='hidden');
+  assert.notDeepEqual(sparkling,await die.screenshot(),'sparkles visibly change the die');
+  await die.locator('.dieSparkles').evaluate(e=>e.style.visibility='');
  }
  await page.reload();
  assert.deepEqual(await page.evaluate(()=>({owned:S.cosmetics.dice,equipped:S.cosmetics.die})),{owned:['gold-sun','silver-moon'],equipped:'silver-moon'});
@@ -37,6 +46,7 @@ let browser;
  await page.emulateMedia({reducedMotion:'reduce'});
  assert.equal(await page.locator('#battleNotices .rollFace').evaluate(e=>getComputedStyle(e).animationName),'none');
  assert.equal(await page.locator('#battleNotices .dieEmblem').evaluate(e=>getComputedStyle(e).animationName),'none');
+ assert.equal(await page.locator('#battleNotices .dieSparkle').first().evaluate(e=>getComputedStyle(e).animationName),'none');
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.addStyleTag({content:'.foilProbe::before{animation:none!important;background-position:var(--probe-phase) 0!important}.foilOff::before{opacity:0!important}'});
  for(const [width,height] of [[568,320],[1024,600]]){

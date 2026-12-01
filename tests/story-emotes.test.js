@@ -5,20 +5,23 @@ const {makeDb,clk}=require('./fakedb');
 const html=fs.readFileSync(__dirname+'/../app/src/main/assets/index.html','utf8');
 const {OP,SK}=vm.runInNewContext(html.slice(html.indexOf('const OP='),html.indexOf('const CAMP='))+';({OP,SK})');
 const story=Story.build(OP,SK);
-assert.equal(story.length,60);assert.equal(new Set(story.map(s=>s.intro)).size,60);
-for(let i=0;i<60;i++){
+assert.equal(story.length,120);assert.equal(new Set(story.map(s=>s.intro)).size,120);
+for(let i=0;i<story.length;i++){
  assert(story[i].intro.length>100&&story[i].after.length>50&&story[i].line.length>20&&story[i].speaker);
  if(i%3!==2)assert(story[i+1].intro.startsWith(story[i].after),'discovery flows into the next fight');
  else assert.equal(story[i].line,OP[Math.floor(i/3)][11],'boss dialogue preserved');
 }
 assert.throws(()=>Story.build([],[]));
 assert(story[59].after.includes('Your legend is written'));
+assert(story[60].intro.includes('Long Dusk'));
+assert(story[71].after.includes('accord holds'));
+assert(story[119].after.includes('promise to meet again'));
 assert.equal(new Set(Emotes.list.map(e=>e.id)).size,Emotes.list.length);
-for(const e of Emotes.list){assert.equal(e.price,e.pixels?350:0);assert(e.text.length<70);assert.equal(!!Emotes.art(e),!!e.pixels)}
+for(const e of Emotes.list){if(e.pass)assert(e.pixels&&!e.price);else assert.equal(e.price,e.pixels?350:0);assert(e.text.length<70);assert.equal(!!Emotes.art(e),!!e.pixels)}
 assert.deepEqual(Emotes.defaults,Emotes.list.filter(e=>!e.pixels).map(e=>e.id));
 assert.deepEqual(Emotes.clean(null),Emotes.defaults,'all base text emotes are available by default');
 assert.deepEqual(Emotes.clean(['hello','bad','ember','ember']),[...Emotes.defaults,'ember'],'old saves gain all base text and retain purchased graphics');
-console.log('PASS 60 connected story scenes, original dialogue, default text and gold-only graphics');
+console.log('PASS 120 connected story scenes, original dialogue, default text and graphic emotes');
 
 (async()=>{
  clk.t=30_000_000;const db=makeDb(),d=C.STARTERS[0].list;
@@ -34,6 +37,8 @@ console.log('PASS 60 connected story scenes, original dialogue, default text and
  await b.sendEmote('goodgame');await a.tick();assert.equal(a.emote.id,'goodgame','can emote off-turn');
  clk.t+=Emotes.COOLDOWN_MS;await a.sendEmote('ember');await b.tick();
  assert.equal(b.emote.id,'ember');assert.equal(P.hash(a.G),before);
+ clk.t+=Emotes.COOLDOWN_MS;await a.sendEmote('wards-gate');await b.tick();
+ assert.equal(b.emote.id,'wards-gate');assert.equal(P.hash(a.G),before,'season emote transport does not change game state');
  const keys=Object.keys(db.get('matches/'+a.mid+'/log'));assert(keys.every(k=>k.startsWith('emote_')));
  const outsider=await db.fetch('https://test/matches/'+a.mid+'/log/emote_x.json?auth=x',{method:'PUT',body:JSON.stringify({u:'x',emote:'hello'})});
  assert.equal(outsider.status,401,'outsider cannot write emotes');

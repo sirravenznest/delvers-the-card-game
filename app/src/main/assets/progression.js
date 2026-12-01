@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-const XP_PER_TIER=100,TIERS=100,CURRENT='emberheart';
+const XP_PER_TIER=100,TIERS=100,CURRENT='broken-wards';
 const LEVEL_XP=100,MAX_LEVEL=1000,LEVEL_GOLD=10,MAX_PLAYER_XP=(MAX_LEVEL-1)*LEVEL_XP;
 const goals=(event,counts,title)=>counts.map(target=>({id:event+'-'+target,event,target,title:title(target)}));
 const STARTER=[
@@ -25,12 +25,21 @@ const special={
  80:{kind:'art',id:'Lich',name:'Dread Sovereign Lich art'},
  100:{kind:'art',id:'Red Dragon',name:'Dreadfire Red Dragon art'}
 };
-const REWARDS=Array.from({length:TIERS},(_,i)=>{
+const makeRewards=(special,packId,emotes)=>Array.from({length:TIERS},(_,i)=>{
  const tier=i+1;
- return {tier,...(special[tier]||(tier%10===0?{kind:'pack',id:tier===90?'t3':tier>=50?'t2':'std',amount:1}:tier%3===0?{kind:'dust',amount:25}:{kind:'gold',amount:100}))};
+ return {tier,...(special[tier]||(tier%10===0?{kind:'pack',id:tier===90?'t3':tier>=50?'t2':packId,amount:1}:tier%3===0?{kind:'dust',amount:25}:{kind:'gold',amount:100})),...(emotes[tier]?{emote:emotes[tier]}:{})};
 });
-// Keep previous entries when a new set introduces the next current pass.
-const PASSES=[{id:CURRENT,name:'Emberheart Oath',set:'The Emberheart',missions:MISSIONS,rewards:REWARDS}];
+const wardsSpecial={
+ 20:{kind:'back',id:'broken-wards',name:'Broken Wards sleeve'},
+ 40:{kind:'die',id:'riftlight',name:'Riftlight d20'},
+ 60:{kind:'avatar',id:'riftwarden',name:'Riftwarden portrait'},
+ 80:{kind:'art',id:'Vhalra, the Breachwyrm',style:'beyond',name:'Breachwyrm alternate art'},
+ 100:{kind:'art',id:'Sera, Warden of the Last Gate',style:'beyond',name:'Last Gate alternate art'}
+};
+const PASSES=[
+ {id:'emberheart',name:'Emberheart Oath',set:'The Emberheart',missions:MISSIONS,rewards:makeRewards(special,'std',{25:'oath-lantern',50:'oath-crown',75:'oath-dragon'})},
+ {id:CURRENT,name:'Beyond the Broken Wards',set:'Beyond the Broken Wards',missions:MISSIONS,rewards:makeRewards(wardsSpecial,'wards',{25:'wards-seal',50:'wards-sprout',75:'wards-gate'})}
+];
 const pass=id=>PASSES.find(p=>p.id===id);
 const count=(n,max=1000000)=>Number.isSafeInteger(n)&&n>=0?Math.min(n,max):0;
 const tier=p=>Math.min(TIERS,Math.floor(count(p?.xp)/XP_PER_TIER));
@@ -52,12 +61,19 @@ function clean(value){
   track.tiers=def.rewards.filter(r=>r.tier<=tier(track)&&Array.isArray(saved?.tiers)&&saved.tiers.includes(r.tier)).map(r=>r.tier);
   result.passes[def.id]=track;
  }
- for(const name of ['Red Dragon','Lich'])if(value?.art?.[name]&&ownsArt({progression:result},name))result.art[name]=true;
+ for(const def of PASSES)for(const reward of def.rewards)if(reward.kind==='art'&&value?.art?.[reward.id]&&ownsArt({progression:result},reward.id))result.art[reward.id]=true;
  return result;
 }
 const state=s=>s.progression||(s.progression=clean(null));
 function ownsArt(s,name){
  return PASSES.some(def=>def.rewards.some(r=>r.kind==='art'&&r.id===name&&s.progression?.passes?.[def.id]?.tiers.includes(r.tier)));
+}
+function ownsEmote(s,id){
+ return typeof id==='string'&&PASSES.some(def=>def.rewards.some(r=>r.emote===id&&s.progression?.passes?.[def.id]?.tiers.includes(r.tier)));
+}
+function artStyle(s,name){
+ for(const def of PASSES)for(const r of def.rewards)if(r.kind==='art'&&r.id===name&&s.progression?.passes?.[def.id]?.tiers.includes(r.tier))return r.style||'fearsome';
+ return null;
 }
 function record(s,event,n=1){
  if(!['fight','win','play','open','creature','spell','gear'].includes(event)||!Number.isSafeInteger(n)||n<1)throw new Error('Invalid progression event.');
@@ -123,6 +139,6 @@ function seasonReady(s){
 }
 const levelReady=s=>{const player=state(s).player;return player.claimed.length<playerLevel(player)-1};
 const ready=s=>starterReady(s)||seasonReady(s)||levelReady(s);
-const api={XP_PER_TIER,TIERS,CURRENT,LEVEL_XP,MAX_LEVEL,LEVEL_GOLD,STARTER,PASSES,pass,tier,playerLevel,clean,record,select,claimStarter,claimLevel,claimMission,claimTier,ownsArt,equipArt,starterReady,seasonReady,levelReady,ready};
+const api={XP_PER_TIER,TIERS,CURRENT,LEVEL_XP,MAX_LEVEL,LEVEL_GOLD,STARTER,PASSES,pass,tier,playerLevel,clean,record,select,claimStarter,claimLevel,claimMission,claimTier,ownsArt,ownsEmote,artStyle,equipArt,starterReady,seasonReady,levelReady,ready};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversProgression=api;
 })(typeof self!=='undefined'?self:globalThis);

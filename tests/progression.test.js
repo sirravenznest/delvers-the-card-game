@@ -6,7 +6,8 @@ const F=require('../app/src/main/assets/card-cosmetics.js');
 const D=require('../app/src/main/assets/dice.js');
 const B=require('../app/src/main/assets/card-backs.js');
 const PVP=require('../app/src/main/assets/pvp.js');
-const fresh=()=>({gold:150,dust:0,packs:{std:0,t2:0,t3:0},cosmetics:{avatars:[],...D.clean(null),...B.clean(null)},progression:P.clean(null)});
+const EM=require('../app/src/main/assets/emotes.js');
+const fresh=()=>({gold:150,dust:0,packs:{std:0,t2:0,t3:0,wards:0},cosmetics:{avatars:[],...D.clean(null),...B.clean(null)},progression:P.clean(null)});
 test('15 permanent starter missions award exactly 1500 gold, never repeat and survive normalization',()=>{
  const s=fresh();
  assert.equal(P.STARTER.length,15);
@@ -34,10 +35,10 @@ test('tier XP boundaries, mission XP, all 100 tier claims and reward ownership',
  P.record(s,'fight',10000);
  assert.equal(s.progression.passes[def.id].xp,10000);
  for(const reward of def.rewards.slice(1))P.claimTier(s,def.id,reward.tier);
- assert(s.gold>250&&s.dust>0&&s.packs.std>0&&s.packs.t2>0&&s.packs.t3>0);
- assert.deepEqual(s.cosmetics.avatars,['oathkeeper']);
- assert.deepEqual(s.cosmetics.backs,['ember-oath']);assert.deepEqual(s.cosmetics.dice,['ember-oath']);
- assert.equal(P.ownsArt(s,'Lich'),true);assert.equal(P.ownsArt(s,'Red Dragon'),true);
+ assert(s.gold>250&&s.dust>0&&s.packs.wards>0&&s.packs.t2>0&&s.packs.t3>0);
+ assert.deepEqual(s.cosmetics.avatars,['riftwarden']);
+ assert.deepEqual(s.cosmetics.backs,['broken-wards']);assert.deepEqual(s.cosmetics.dice,['riftlight']);
+ assert.equal(P.ownsArt(s,'Vhalra, the Breachwyrm'),true);assert.equal(P.ownsArt(s,'Sera, Warden of the Last Gate'),true);
  assert.equal(def.rewards.filter(r=>r.kind==='back').length,1);
  assert.equal(def.rewards.filter(r=>r.kind==='die').length,1);
  assert.equal(def.rewards.filter(r=>r.kind==='avatar').length,1);
@@ -94,31 +95,53 @@ test('player level migration and normalization preserve only earned unique claim
 });
 test('season cosmetics are locked until earned and cannot be purchased for zero gold',()=>{
  const s=fresh(),before=JSON.stringify(s);
- assert.throws(()=>D.equip(s,'ember-oath'),/Unlock/);
- assert.throws(()=>D.buy(s,'ember-oath'),/not available/);
- assert.throws(()=>B.equip(s,'ember-oath'),/Unlock/);
- assert.throws(()=>B.buy(s,'ember-oath'),/unavailable/);
- assert.throws(()=>P.equipArt(s,'Lich',true),/Unlock/);
+ assert.throws(()=>D.equip(s,'riftlight'),/Unlock/);
+ assert.throws(()=>D.buy(s,'riftlight'),/not available/);
+ assert.throws(()=>B.equip(s,'broken-wards'),/Unlock/);
+ assert.throws(()=>B.buy(s,'broken-wards'),/unavailable/);
+ assert.throws(()=>P.equipArt(s,'Vhalra, the Breachwyrm',true),/Unlock/);
  assert.equal(JSON.stringify(s),before);
  P.record(s,'fight',1000);
  P.claimTier(s,P.CURRENT,20);P.claimTier(s,P.CURRENT,40);
- D.equip(s,'ember-oath');B.equip(s,'ember-oath');
- assert.equal(D.clean(s.cosmetics).die,'ember-oath');
- assert.equal(B.clean(s.cosmetics).back,'ember-oath');
+ D.equip(s,'riftlight');B.equip(s,'broken-wards');
+ assert.equal(D.clean(s.cosmetics).die,'riftlight');
+ assert.equal(B.clean(s.cosmetics).back,'broken-wards');
+});
+test('season emotes are bonuses, earned through tier claims including existing saves',()=>{
+ const s=fresh();
+ for(const pass of P.PASSES){
+  const bonuses=pass.rewards.filter(r=>r.emote);
+  assert.deepEqual(bonuses.map(r=>r.tier),[25,50,75]);
+  for(const reward of bonuses){
+   assert(EM.byId[reward.emote]?.pass);
+   assert.equal(P.ownsEmote(s,reward.emote),false);
+  }
+  s.progression.passes[pass.id].xp=10000;
+  for(const reward of bonuses){
+   const before=JSON.stringify({gold:s.gold,dust:s.dust,packs:s.packs});
+   P.claimTier(s,pass.id,reward.tier);
+   assert(P.ownsEmote(s,reward.emote));
+   assert.notEqual(JSON.stringify({gold:s.gold,dust:s.dust,packs:s.packs}),before,'the original tier reward is still granted');
+   assert.throws(()=>P.claimTier(s,pass.id,reward.tier),/already/);
+  }
+ }
+ s.progression=P.clean(JSON.parse(JSON.stringify(s.progression)));
+ for(const pass of P.PASSES)for(const reward of pass.rewards.filter(r=>r.emote))assert(P.ownsEmote(s,reward.emote));
+ assert.equal(P.ownsEmote(s,'missing'),false);assert.equal(P.ownsEmote(s,undefined),false);
 });
 test('art selection is name-specific, cosmetic-only and transmitted in sanitized looks',()=>{
- const s=fresh();s.col=Object.fromEntries(C.ALL.map(c=>[c.name,1]));s.deck=['Lich','Red Dragon'];s.builds=[];
+ const s=fresh();s.col=Object.fromEntries(C.ALL.map(c=>[c.name,1]));s.deck=['Vhalra, the Breachwyrm','Sera, Warden of the Last Gate'];s.builds=[];
  F.normalize(s);P.record(s,'fight',1000);
- P.claimTier(s,P.CURRENT,80);P.equipArt(s,'Lich',true);
- assert.equal(F.styled(s,'Lich').look.art,'fearsome');
- assert.equal(F.styled(s,'Red Dragon').look.art,undefined);
- assert.deepEqual(F.cleanLook({art:'fearsome',frame:'gold',invalid:'x'}),{frame:'gold',art:'fearsome'});
+ P.claimTier(s,P.CURRENT,80);P.equipArt(s,'Vhalra, the Breachwyrm',true);
+ assert.equal(F.styled(s,'Vhalra, the Breachwyrm').look.art,'beyond');
+ assert.equal(F.styled(s,'Sera, Warden of the Last Gate').look.art,undefined);
+ assert.deepEqual(F.cleanLook({art:'beyond',frame:'gold',invalid:'x'}),{frame:'gold',art:'beyond'});
  assert.deepEqual(F.cleanLook({art:'unknown'}),{});
- const card=F.styled(s,'Lich');
- assert.equal(card.atk,C.BN.Lich.atk);assert.equal(card.cls,C.BN.Lich.cls);assert.equal(card.ct,C.BN.Lich.ct);
+ const card=F.styled(s,'Vhalra, the Breachwyrm');
+ assert.equal(card.atk,C.BN['Vhalra, the Breachwyrm'].atk);assert.equal(card.cls,C.BN['Vhalra, the Breachwyrm'].cls);assert.equal(card.ct,C.BN['Vhalra, the Breachwyrm'].ct);
  s.progression=P.clean(JSON.parse(JSON.stringify(s.progression)));
- assert.equal(F.styled(s,'Lich').look.art,'fearsome');
- P.equipArt(s,'Lich',false);assert.equal(F.styled(s,'Lich').look.art,undefined);
+ assert.equal(F.styled(s,'Vhalra, the Breachwyrm').look.art,'beyond');
+ P.equipArt(s,'Vhalra, the Breachwyrm',false);assert.equal(F.styled(s,'Vhalra, the Breachwyrm').look.art,undefined);
  const deck=C.STARTERS[0].list,plain=PVP.newMatch(81,deck,deck),dressed=PVP.newMatch(81,deck,deck,{looksP:deck.map(()=>({art:'fearsome',foil:'foil'}))});
  assert.equal(PVP.hash(plain),PVP.hash(dressed),'alternate art cannot change game state, RNG or replay hashes');
 });

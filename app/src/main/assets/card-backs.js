@@ -1,16 +1,20 @@
 (function(root){
 'use strict';
+const Catalog=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
 const CATALOG=[
  {id:'classic',name:'Delver',price:0},
  {id:'dragon',name:'Dragonfire',price:350},
  {id:'moon',name:'Moonlit Grove',price:450},
  {id:'anvil',name:'Deep Anvil',price:500},
- {id:'ember-oath',name:'Ember Oath',price:0,pass:true}
+ {id:'green-court',name:'Green Court',price:450},
+ {id:'ember-oath',name:'Ember Oath',price:0,pass:true},
+ {id:'broken-wards',name:'Broken Wards',price:0,pass:true}
 ];
+if(Catalog)Catalog.EVENTS.forEach(event=>CATALOG.push({id:'event-'+event.id,name:event.name+' sleeve',price:0,event:true}));
 const byId=Object.fromEntries(CATALOG.map(x=>[x.id,x]));
 const valid=id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(byId,id)?id:'classic';
 function clean(x){
- const backs=CATALOG.filter(c=>(c.price||c.pass)&&Array.isArray(x?.backs)&&x.backs.includes(c.id)).map(c=>c.id);
+ const backs=CATALOG.filter(c=>(c.price||c.pass||c.event)&&Array.isArray(x?.backs)&&x.backs.includes(c.id)).map(c=>c.id);
  const back=valid(x?.back);
  return{backs,back:back==='classic'||backs.includes(back)?back:'classic'};
 }

@@ -37,11 +37,12 @@ function substitute(deck, old, name, count = 1) {
 }
 
 test('130 unique cards; all 114 original mechanical definitions and starters unchanged', () => {
-  assert.equal(C.ALL.length, 130);
-  assert.equal(new Set(C.ALL.map(c => c.name)).size, 130);
-  const original = C.ALL.filter(c => ![...names,...finalNames].includes(c.name));
+  const first = C.ALL.filter(c => c.set === 'first');
+  assert.equal(first.length, 130);
+  assert.equal(new Set(C.ALL.map(c => c.name)).size, C.ALL.length);
+  const original = first.filter(c => ![...names,...finalNames].includes(c.name));
   assert.equal(original.length, 114);
-  assert.equal(hash(original.map(({txt,...rules})=>rules)), '56c7510513368a88e84ed62c688db2068d735d08855f5d35894d5c40810160d7');
+  assert.equal(hash(original.map(({txt,set,...rules})=>rules)), '56c7510513368a88e84ed62c688db2068d735d08855f5d35894d5c40810160d7');
   assert.equal(hash(C.STARTERS), 'c7157046c97998ce636d1999f6ad1ef96610bc349b8b4c3186a388e317432b2a');
   const added = names.map(n => C.BN[n]);
   assert.deepEqual(['c','s','i'].map(t => added.filter(c => c.t == t).length), [6,1,1]);

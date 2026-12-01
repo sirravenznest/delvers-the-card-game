@@ -18,10 +18,10 @@ function match(i,t,seed,player,deck){
  for(let n=0;n<400&&!g.over;n++)turn(g,g.turn);
  assert(g.over,'campaign simulation terminates');return g.over;
 }
-test('all 60 encounters and three tiers keep faction, curve and rarity constraints',()=>{
- assert.equal(D.THEMES.length,20);
+test('all 120 encounters and three tiers keep faction, curve and rarity constraints',()=>{
+ assert.equal(D.THEMES.length,40);
  for(const theme of D.THEMES)for(const name of [...theme.signature,...theme.spells,...theme.gear])assert(C.BN[name],name);
- for(let i=0;i<60;i++)for(let tier=1;tier<=3;tier++)for(let seed=1;seed<=15;seed++){
+ for(let i=0;i<120;i++)for(let tier=1;tier<=3;tier++)for(let seed=1;seed<=15;seed++){
   const rarity=cap(i,tier),deck=D.build(i,rarity,lcg(seed)),cards=deck.map(n=>C.BN[n]),theme=D.THEMES[Math.floor(i/3)];
   assert.equal(deck.length,30);
   assert(cards.every(c=>c.rar<=rarity),'preserve difficulty rarity caps');
@@ -34,6 +34,30 @@ test('all 60 encounters and three tiers keep faction, curve and rarity constrain
   assert(cards.filter(c=>c.t==='c'&&c.cost>=5).length<=4,'avoid top-heavy creature hands');
   assert.deepEqual(deck,D.build(i,rarity,lcg(seed)),'seeded generator is reproducible');
  }
+});
+test('Broken Wards encounters use their own set while preserving old faction profiles',()=>{
+ for(let i=60;i<120;i++)for(const tier of [1,2,3]){
+  const deck=D.build(i,cap(i,tier),lcg(100+i+tier));
+  assert(deck.some(n=>C.BN[n].set==='broken-wards'),`encounter ${i} tier ${tier}`);
+ }
+});
+test('alternative compositions retain thematic cards, rarity caps and reproducibility',()=>{
+ const composition={creatures:20,spells:7,gear:3};
+ for(let i=0;i<120;i++)for(let tier=1;tier<=3;tier++){
+  const rarity=cap(i,tier);
+  const deck=D.build(i,rarity,lcg(92),composition),cards=deck.map(name=>C.BN[name]),theme=D.THEMES[Math.floor(i/3)];
+  assert.deepEqual(deck,D.build(i,rarity,lcg(92),composition));
+  assert.equal(cards.length,30);
+  assert.equal(cards.filter(c=>c.t==='c').length,20);
+  assert.equal(cards.filter(c=>c.t==='s').length,7);
+  assert.equal(cards.filter(c=>c.t==='i').length,3);
+  assert(cards.every(c=>c.rar<=rarity));
+  assert(cards.filter(c=>c.t==='c').every(c=>theme.classes.includes(c.cls)||theme.signature.includes(c.name)));
+  assert(cards.filter(c=>c.t==='s').every(c=>theme.spells.includes(c.name)));
+  assert(cards.filter(c=>c.t==='i').every(c=>theme.gear.includes(c.name)));
+ }
+ for(const composition of [null,{}, {creatures:17,spells:10,gear:3},{creatures:20,spells:7,gear:2},{creatures:20,spells:7.5,gear:2.5}])
+  assert.throws(()=>D.build(0,0,lcg(1),composition),/composition/);
 });
 test('paired legacy/themed campaign difficulty samples across early/mid/late story and all tiers',()=>{
  const stages=[[0,2,5,8],[14,20,26,32],[38,44,50,59]];

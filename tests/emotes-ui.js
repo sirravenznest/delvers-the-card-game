@@ -32,7 +32,7 @@ async function run(){
   assert.equal(await p.locator('#storeContent [data-a="buy"]').count(),0,'pack controls are not duplicated in other categories');
   assert.equal(await p.locator('.emoteProduct,.sceneThumb').count(),0,'starter category has no unrelated cosmetics');
   await p.click('[data-a="storecategory"][data-k="cosmetics"]');
-  assert.equal(await p.locator('.sceneThumb').count(),12,'backgrounds remain available in their category');
+  assert.equal(await p.locator('.sceneThumb').count(),14,'all original and second-set backgrounds remain available in their category');
   await p.click('[data-a="storecategory"][data-k="emotes"]');
   assert.equal(await p.locator('.emoteProduct').count(),4,'only graphic emotes are sold');
   assert.equal(await p.locator('[data-a="emoteunlock"][data-k="thanks"]').count(),0,'base text has no purchase button');

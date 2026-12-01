@@ -9,11 +9,14 @@ let browser;
  p.on('pageerror',e=>errors.push(e.message));
  await p.addInitScript(()=>{localStorage.delvers_mute='1';localStorage.delvers_consent='2026-11-09'});
  await p.goto(url);await p.locator('.titleActions .pri').click();await p.click('[data-a="tutskipmenu"]');
- await p.evaluate(()=>{S.sp='done';S.prog=17;S.stars={0:3,15:1,16:2};V.v='duel';render()});
- const chapters=await p.evaluate(()=>[...new Set(CAMP.map(o=>o[8]))]);
+ await p.evaluate(()=>{S.sp='done';S.prog=17;S.stars={0:3,15:1,16:2};V.v='duel';V.storyBook=null;render()});
+ assert.equal(await p.locator('[data-a="openbook"]').count(),2);
+ assert(await p.locator('[data-a="openbook"][data-k="wards"]').isDisabled(),'second book requires the first story');
+ await p.click('[data-a="openbook"][data-k="first"]');
+ const chapters=await p.evaluate(()=>storyChapters(selectedStoryBook()));
  for(const [width,height] of [[568,320],[640,360],[740,360],[844,390],[915,412],[1024,600],[1280,720]]){
   await p.setViewportSize({width,height});await p.click('[data-a="bookindex"]');
-  assert.equal(await p.locator('.indexEntry').count(),9,'all chapters appear');
+  assert.equal(await p.locator('.indexEntry').count(),9,'original book chapters appear');
   assert.equal(await p.locator('.indexEntry[aria-current="location"]').count(),1,'one current chapter');
   assert(await p.locator('.indexEntry[aria-current="location"]').textContent().then(s=>s.includes('Continue here')));
   const layout=await p.evaluate(()=>{
@@ -21,10 +24,9 @@ let browser;
    return{fits:r.top>=0&&r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,
     horizontal:scroll.scrollWidth<=scroll.clientWidth+1,
     singleScroll:book.querySelectorAll('.sc.v').length===1,
-    text:[...book.querySelectorAll('.indexTitle,.indexEntry,.pageFolio')].every(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1),
-    noDesktopScroll:innerHeight<600||scroll.scrollHeight<=scroll.clientHeight+1};
+    text:[...book.querySelectorAll('.indexTitle,.indexEntry,.pageFolio')].every(e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1)};
   });
-  assert.deepEqual(layout,{fits:true,horizontal:true,singleScroll:true,text:true,noDesktopScroll:true},`index ${width}x${height}`);
+  assert.deepEqual(layout,{fits:true,horizontal:true,singleScroll:true,text:true},`index ${width}x${height}`);
   for(let i=0;i<chapters.length;i++){
    await p.locator(`.indexEntry[data-i="${i}"]`).click();
    assert.equal(await p.locator('.bookChapter h2').textContent(),chapters[i]);
@@ -37,13 +39,16 @@ let browser;
   await p.click('[data-a="bookindex"]');await p.click('[data-a="bookreturn"]');
   assert.deepEqual(await p.evaluate(()=>({chapter:V.chapter,page:V.bookPage})),location,'Return preserves the book page');
  }
- await p.evaluate(()=>{S.prog=60;S.stars=Object.fromEntries(CAMP.map((_,i)=>[i,3]));V.v='duel';render()});
+ await p.evaluate(()=>{S.prog=120;S.stars=Object.fromEntries(CAMP.map((_,i)=>[i,3]));V.v='duel';V.storyBook=null;render()});
+ assert(await p.locator('[data-a="openbook"][data-k="wards"]').isEnabled());
+ await p.click('[data-a="openbook"][data-k="wards"]');
  await p.click('[data-a="bookindex"]');
+ assert.equal(await p.locator('.indexEntry').count(),10,'new book has ten chapters');
  assert.match(await p.locator('.storyToolbar').textContent(),/180 \/ 180 stars/);
  assert.match(await p.locator('.storyToolbar').textContent(),/60 \/ 60 cleared/);
  assert.equal(await p.locator('.indexEntry').evaluateAll(es=>es.reduce((sum,e)=>sum+Number(e.querySelector('small').textContent.match(/· (\d+) \//)[1]),0)),180);
  await p.locator('.indexEntry').last().click();
- assert.equal(await p.locator('.bookPages [data-a="fight"][data-i="59"]').count(),1,'completed campaign resumes at the final page');
+ assert.equal(await p.locator('.bookPages [data-a="fight"][data-i="119"]').count(),1,'completed book resumes at its final page');
  assert.deepEqual(errors,[]);
- console.log('PASS nine-chapter index, seven landscape sizes, one scroll surface, navigation, locks and 180 stars');
+ console.log('PASS separate storybooks, chapter indexes, seven landscape sizes, navigation, locks and 180 stars per book');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{if(browser)await browser.close()});

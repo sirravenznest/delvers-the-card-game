@@ -1,5 +1,6 @@
 (function(root){
 'use strict';
+const Catalog=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
 const CATALOG=[
  {id:'classic',name:'Guild Ivory',price:0,body:'#dccfb0',edge:'#fff4d4',ink:'#211c28'},
  {id:'emberheart',name:'Emberheart',price:250,body:'#972f25',edge:'#ffcd73',ink:'#fff5da'},
@@ -8,12 +9,15 @@ const CATALOG=[
  {id:'starless',name:'Starless Court',price:800,body:'#493269',edge:'#dcc0ff',ink:'#fff1ff'},
  {id:'gold-sun',name:'Shining Gold Sun',price:600,body:'#9c6518',edge:'#ffe28a',ink:'#fff8dc'},
  {id:'silver-moon',name:'Glittering Silver Moon',price:700,body:'#435775',edge:'#eef6ff',ink:'#ffffff'},
- {id:'ember-oath',name:'Ember Oath',price:0,pass:true,body:'#602b22',edge:'#ffba63',ink:'#fff5dc'}
+ {id:'veilglass',name:'Veilglass',price:550,body:'#244b58',edge:'#97e1da',ink:'#e9fffa'},
+ {id:'ember-oath',name:'Ember Oath',price:0,pass:true,body:'#602b22',edge:'#ffba63',ink:'#fff5dc'},
+ {id:'riftlight',name:'Riftlight',price:0,pass:true,body:'#314b43',edge:'#b6e4ad',ink:'#f3ffd9'}
 ];
+if(Catalog)Catalog.EVENTS.forEach(event=>CATALOG.push({id:'event-'+event.id,name:event.name+' d20',price:0,event:true,body:'#8a6b34',edge:'#f6d98d',ink:'#fff9dc'}));
 const byId=Object.fromEntries(CATALOG.map(d=>[d.id,d]));
 const valid=id=>Object.hasOwn(byId,id)?id:'classic';
 function clean(value){
- const dice=CATALOG.filter(d=>(d.price||d.pass)&&Array.isArray(value?.dice)&&value.dice.includes(d.id)).map(d=>d.id);
+ const dice=CATALOG.filter(d=>(d.price||d.pass||d.event)&&Array.isArray(value?.dice)&&value.dice.includes(d.id)).map(d=>d.id);
  return{dice,die:valid(value?.die)==='classic'||dice.includes(value?.die)?valid(value?.die):'classic'};
 }
 function buy(save,id){

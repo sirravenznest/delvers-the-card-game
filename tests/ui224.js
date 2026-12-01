@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 const URL=process.env.DELVERS_URL||'http://127.0.0.1:8765/app/src/main/assets/index.html';
 const sizes=[[568,320],[640,360],[740,360],[844,390],[915,412],[1024,600],[1280,720]];
-const tabs=['hub','duel','ranked','cards','deck','store','packs','missions','friends','profile','lore','guide'];
+const tabs=['hub','duel','ranked','cards','deck','store','packs','missions','season','level','friends','profile','lore','guide'];
 let browser;
 async function pageFor(w,h){
  const context=await browser.newContext({viewport:{width:w,height:h},hasTouch:true});
@@ -39,7 +39,7 @@ async function run(){
  await intro.click('[data-a="tutstart"]');
  assert(await intro.evaluate(()=>G.tut&&G.lesson.step===0),'Learn to play starts the first guided lesson');
  await intro.click('[data-a="tutskip"]');
- assert.equal(await intro.locator('.hubTile').count(),11,'skipping the lesson enters the hub without an account');
+ assert.equal(await intro.locator('.hubTile').count(),13,'skipping the lesson enters the hub without an account');
  assert.equal(await intro.evaluate(()=>S.sp),'none','skip is saved for future launches');
  const returning=await intro.evaluate(()=>{S.gold=731;S.prog=4;sv();return S});
  await intro.evaluate(()=>{localStorage.setItem('delvers_mute','1');localStorage.setItem('delvers_mus','1');localStorage.setItem('delvers_title_seen','1')});
@@ -50,7 +50,7 @@ async function run(){
  assert(await intro.evaluate(()=>agreed()&&mute&&musOff&&MUS.mode===null),'consent and muted audio preferences survive launch');
  assert.equal(await intro.locator('[data-a="agree"]').count(),0,'returning players are not forced to repeat consent');
  await intro.click('[data-a="titlecontinue"]');
- assert.equal(await intro.locator('.hubTile').count(),11,'Continue immediately enters the hub without waiting for animation');
+ assert.equal(await intro.locator('.hubTile').count(),13,'Continue immediately enters the hub without waiting for animation');
  await intro.locator('.hubTile[data-v="deck"]').click();
  assert.equal(await intro.locator('.titleScreen').count(),0,'normal menu navigation does not replay the title');
  await intro.evaluate(()=>{S.sp='done';sv()});await intro.reload();await intro.click('[data-a="titlecontinue"]');
@@ -61,7 +61,7 @@ async function run(){
  for(const [w,h] of sizes){
   const {page:p,context,errors}=await pageFor(w,h);
   assert.equal(await p.evaluate(()=>V.saveMsg),'','new save has no false storage warning');
-  assert.equal(await p.locator('.hubTile').count(),11);
+  assert.equal(await p.locator('.hubTile').count(),13);
   assert.equal(await p.locator('.hubHeader').count(),1,'one combined hub header');
   assert.equal(await p.locator('[data-a="tutstart"]').count(),1,'no duplicate tutorial prompts');
   for(const tab of tabs){
@@ -126,7 +126,11 @@ async function run(){
     }
     await p.evaluate(builds=>{S.builds=builds;V.fo=false;V.bo=false;V.fs={};V.fd=false;render()},savedBuilds);
    }
-   if(tab=='duel')assert(await p.locator('.book').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}),'open book fits landscape');
+   if(tab=='duel'){
+    assert.equal(await p.locator('.storyBook').count(),2,'story library contains both books');
+    await p.click('[data-a="openbook"][data-k="first"]');
+    assert(await p.locator('.book').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}),'open book fits landscape');
+   }
   }
   await p.evaluate(()=>{V.v='cards';render()});
   const collectionCard=p.locator('.main .card').first(),name=await collectionCard.getAttribute('data-z');
@@ -144,7 +148,7 @@ async function run(){
   assert(await p.locator('.backgroundChoice .sceneThumb').first().evaluate(e=>getComputedStyle(e).backgroundImage.startsWith('url')),'Story scene profile preview uses current chapter art');
   await p.evaluate(()=>{V.v='store';render()});
   await p.click('[data-a="storecategory"][data-k="cosmetics"]');
-  assert.equal(await p.locator('.sceneThumb').count(),12);
+  assert.equal(await p.locator('.sceneThumb').count(),14);
   assert(await p.evaluate(()=>[...document.querySelectorAll('.sceneThumb')].every(e=>getComputedStyle(e).backgroundImage.startsWith('url'))),'store preview source');
   await p.evaluate(()=>{V.v='packs';V.rates=true;render()});
   assert.equal(await p.locator('table.rates').count(),3);
@@ -166,7 +170,7 @@ async function run(){
    }
    V.pk=null;document.getElementById('app').innerHTML=original;return bad;
   });
-  assert.deepEqual(clipping,[],`${w}x${h}: all 130 cards visible`);
+  assert.deepEqual(clipping,[],`${w}x${h}: all 260 cards visible`);
   await p.evaluate(()=>{V.v='duel';newGame(0,1,true);V.intro=null;G.p.hand=['Squire','Archmage','Goblin Skulker','Dagger'].map(n=>mk(BN[n]));render()});
   const turnBanner=await p.locator('.turn').evaluate(e=>{
    const r=e.getBoundingClientRect(),board=document.querySelector('.board').getBoundingClientRect(),rail=document.querySelector('.battleRail').getBoundingClientRect();
@@ -209,7 +213,7 @@ async function run(){
     }
    }
    for(const e of document.querySelectorAll('.hand .card .stats,.hand .card .abilities')){
-    if(e.scrollHeight>e.clientHeight+1)bad.push('hand '+e.className);
+    if(e.scrollHeight>e.clientHeight+1)bad.push('hand '+e.className+': '+e.textContent+' ('+e.scrollHeight+'/'+e.clientHeight+')');
    }
    return bad;
   });
@@ -457,7 +461,7 @@ async function run(){
  assert((await p.locator('.storyIntro').innerText()).includes(await p.evaluate(()=>STORY[1].line)),'story intro has text dialogue');
  await p.click('[data-a="diceroll"]');await p.click('[data-a="battleintro"]',{force:true});
  await p.waitForFunction(()=>!G.busy&&G.turn==='p'||G.over);
- await p.evaluate(()=>{G=null;V.v='duel';V.brief=null;render()});
+ await p.evaluate(()=>{G=null;V.v='duel';V.storyBook='first';V.brief=null;render()});
  assert.equal(await p.locator('.bookChapter').count(),1);assert.equal(await p.locator('.bookPages').count(),1);
  assert.deepEqual(await p.locator('.chapterControls button').allTextContents(),['Previous','Next'],'chapter navigation uses labeled controls');
  assert.equal(await p.locator('.storyProgress').innerText(),`${await p.evaluate(()=>S.prog)} / 60 encounters cleared`);
@@ -476,8 +480,10 @@ async function run(){
   assert.equal(await p.evaluate(()=>S.gold),gold,'higher-tier retry does not repeat payout');
  }
  await p.evaluate(()=>{G=null;V.intro=null;S.prog=59;newGame(59,1);V.intro=null;G.over='p';render()});
- assert.equal(await p.locator('[data-a="nextstory"]').count(),0,'last story battle is an ending, not an invalid next battle');
- assert((await p.locator('#ov').innerText()).includes('Your legend is written'),'campaign ending shown');
+ assert.equal(await p.locator('[data-a="nextstory"]').count(),1,'completing the first book opens the second');
+ assert((await p.locator('#ov').innerText()).includes('Your legend is written'),'first-book ending shown');
+ await p.evaluate(()=>{G=null;V.intro=null;S.prog=119;newGame(119,1);V.intro=null;G.over='p';render()});
+ assert.equal(await p.locator('[data-a="nextstory"]').count(),0,'the final battle does not offer a nonexistent encounter');
  const legacy=await p.evaluate(()=>{
   const old={...S,gold:731,prog:17,ver:2,stars:{0:3,16:2},sp:'done',sd:['iron'],avatar:'phoenix',
    cosmetics:{avatars:['phoenix'],backgrounds:['ashen-road'],scene:'ashen-road'},packs:{std:3,t2:2,t3:1}};
@@ -486,10 +492,11 @@ async function run(){
  });
  await p.reload();
  const migrated=await p.evaluate(()=>({gold:S.gold,prog:S.prog,deck:S.deck,stars:S.stars,packs:S.packs,avatar:S.avatar,cosmetics:S.cosmetics,sd:S.sd,col:S.col}));
- for(const key of ['gold','prog','deck','stars','packs','avatar','sd'])assert.deepEqual(migrated[key],legacy[key],'old save retains '+key);
+ for(const key of ['gold','prog','deck','stars','avatar','sd'])assert.deepEqual(migrated[key],legacy[key],'old save retains '+key);
+ assert.deepEqual(migrated.packs,{...legacy.packs,wards:0},'old pack inventory gains an empty second-set slot');
  for(const key of ['avatars','backgrounds','scene'])assert.deepEqual(migrated.cosmetics[key],legacy.cosmetics[key],'old cosmetic ownership retained');
  for(const [name,n] of Object.entries(legacy.col))assert.equal(migrated.col[name],n,'old collection retained '+name);
- assert.equal(Object.keys(migrated.col).length,130);
+ assert.equal(Object.keys(migrated.col).length,260);
  await p.evaluate(()=>{localStorage.setItem('delvers_consent','2026-11-04')});await p.reload();
  assert(await p.evaluate(()=>!agreed()),'new ranked bot terms require renewed agreement');
  assert.equal(await p.evaluate(()=>S.gold),731,'consent renewal does not reset progress');

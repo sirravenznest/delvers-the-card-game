@@ -10,7 +10,7 @@ const deck = () => { const d = [], cnt = {}; for (const c of C.ALL.filter(c => c
 const auth = (uid, name) => () => ({ uid, tok: uid, name });
 const mkNet = (db, uid, name) => N.create({ db: 'https://x', fetch: db.fetch, now: clk.now, auth: auth(uid, name) });
 (async () => {
-  assert.strictEqual(N.PROTO, 11, 'season cosmetics and alternate art require a fresh online protocol');
+  assert.strictEqual(N.PROTO, 13, 'new shared card cosmetics require a fresh online protocol');
   // ranked: a v2.0 queue entry is never paired
   let db = makeDb(); const a = mkNet(db, 'uA', 'Ann'), d = deck();
   await db.fetch('https://x/queue/uOld.json?auth=uOld', { method: 'PUT', body: JSON.stringify({ n: 'Old', r: 1000, d, pv: 2, t: { '.sv': 'timestamp' }, j: { '.sv': 'timestamp' } }) });
@@ -33,6 +33,10 @@ const mkNet = (db, uid, name) => N.create({ db: 'https://x', fetch: db.fetch, no
   await a.tick(); assert.strictEqual(a.st, 'queue', 'clients without the new dice are not paired');
   await db.fetch('https://x/queue/uV10.json?auth=uV10', { method: 'PUT', body: JSON.stringify({ n: 'Before seasons', r: 1000, d, pv: 10, t: { '.sv': 'timestamp' }, j: { '.sv': 'timestamp' } }) });
   await a.tick(); assert.strictEqual(a.st, 'queue', 'clients without season appearances are not paired');
+  await db.fetch('https://x/queue/uV11.json?auth=uV11', { method: 'PUT', body: JSON.stringify({ n: 'Before second set', r: 1000, d, pv: 11, t: { '.sv': 'timestamp' }, j: { '.sv': 'timestamp' } }) });
+  await a.tick(); assert.strictEqual(a.st, 'queue', 'clients without second-set rules are not paired');
+  await db.fetch('https://x/queue/uV12.json?auth=uV12', { method: 'PUT', body: JSON.stringify({ n: 'Before new cosmetics', r: 1000, d, pv: 12, t: { '.sv': 'timestamp' }, j: { '.sv': 'timestamp' } }) });
+  await a.tick(); assert.strictEqual(a.st, 'queue', 'clients without purple and sparkle appearances are not paired');
   // A v2.0 client pairs with us and writes a match: we refuse it politely.
   await db.fetch('https://x/queue/uA/m.json?auth=uOld', { method: 'PUT', body: JSON.stringify('mOld') });
   await db.fetch('https://x/matches/mOld/meta.json?auth=uOld', { method: 'PUT', body: JSON.stringify({ p: 'uOld', e: 'uA', seed: 1, rk: 1, tl: 75, pv: 2, deckP: d, deckE: d, r: {}, names: {} }) });

@@ -54,9 +54,11 @@ const rng=require('./bot.js').lcg(224),N=200000;for(const t of [1,2,3]){const sl
  got.forEach((g,k)=>assert(Math.abs(g/(N*PACK_SIZE)*100-exp[k])<0.4,'tier '+t+' rarity '+k+': '+(g/(N*PACK_SIZE)*100)+' vs '+exp[k]))}
 console.log('ECONOMY TESTS PASSED','EV',[1,2,3].map(ev).map(x=>x.toFixed(1)).join('/'));
 
-// cosmetics use three price tiers
+// Battlefield backgrounds use three price tiers.
 const html=require('fs').readFileSync(__dirname+'/../app/src/main/assets/index.html','utf8');
-const prices=[...html.matchAll(/\{id:'[\w-]+',name:'[^']*',(?:glyph:'[^']*',bg:'#\w+',fg:'#\w+',)?price:(\d+)/g)].map(m=>+m[1]);
-assert.strictEqual(prices.length,16);
-prices.forEach(p=>assert([350,450,600].includes(p),'cosmetic price '+p));
+const backgrounds=html.match(/const BG_SKIN_DEFS=\[([\s\S]*?)\n\];/);
+assert(backgrounds,'background catalog exists');
+const prices=[...backgrounds[1].matchAll(/\{id:'[\w-]+',name:'[^']*',price:(\d+)/g)].map(m=>+m[1]);
+assert.strictEqual(prices.length,14);
+prices.forEach(p=>assert([350,450,600].includes(p),'background price '+p));
 console.log('COSMETIC PRICES OK');

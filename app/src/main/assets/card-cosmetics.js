@@ -2,17 +2,18 @@
 'use strict';
 const C=typeof require!=='undefined'?require('./cards.js'):root.DelversCards;
 const P=typeof require!=='undefined'?require('./progression.js'):root.DelversProgression;
-const DUST=[5,15,50,150],SLOTS=['frame','lettering','background','foil'];
-const colors=[['silver','Silver',25],['red','Red',25],['blue','Blue',25],['gold','Gold',75]];
+const DUST=[5,15,50,150],SLOTS=['frame','lettering','background','foil','sparkle'];
+const colors=[['silver','Silver',25],['red','Red',25],['blue','Blue',25],['gold','Gold',75],['purple','Purple',25]];
 const options=rows=>rows.map(([id,name,cost])=>({id,name,cost}));
 const CATALOG={
  frame:options([...colors,['green','Green',25]]),lettering:options([...colors,['green','Green',25]]),
  background:options([['holographic','Holographic',600],['gold-holographic','Gold holographic',1200]]),
- foil:options([['foil','Foil shine',300],['silver','Silver foil',300]])
+ foil:options([['foil','Foil shine',300],['silver','Silver foil',300]]),
+ sparkle:options([['sparkle','Sparkle',600]])
 };
 const PACK_CHANCE=[0,.0025,.0075,.015];
 const option=(slot,id)=>CATALOG[slot]?.find(x=>x.id===id);
-function cleanLook(x){const r={};for(const slot of SLOTS)if(option(slot,x?.[slot]))r[slot]=x[slot];if(x?.art==='fearsome')r.art=x.art;return r}
+function cleanLook(x){const r={};for(const slot of SLOTS)if(option(slot,x?.[slot]))r[slot]=x[slot];if(['fearsome','beyond'].includes(x?.art))r.art=x.art;return r}
 function cleanCopy(c,id){
  const unlocked={};for(const slot of SLOTS)unlocked[slot]=CATALOG[slot].filter(x=>Array.isArray(c?.unlocked?.[slot])&&c.unlocked[slot].includes(x.id)).map(x=>x.id);
  const earned={};for(const slot of SLOTS)earned[slot]=unlocked[slot].filter(x=>Array.isArray(c?.earned?.[slot])&&c.earned[slot].includes(x));
@@ -23,8 +24,8 @@ function cleanCopy(c,id){
 const cosmeticCopy=c=>SLOTS.some(slot=>c.unlocked[slot].length>0);
 const protectedCopy=c=>c.purchased;
 function normalize(s){
- if(s.cardCosmeticsVersion>1)throw new Error('This collection requires a newer app version.');
- s.cardCosmeticsVersion=1;
+ if(s.cardCosmeticsVersion>2)throw new Error('This collection requires a newer app version.');
+ s.cardCosmeticsVersion=s.cardCosmeticsVersion===2?2:1;
  s.dust=Number.isSafeInteger(s.dust)&&s.dust>=0?s.dust:0;
  s.nextCopy=Number.isSafeInteger(s.nextCopy)&&s.nextCopy>=1?s.nextCopy:1;
  const input=s.copies||{},copies={},ids=new Set();
@@ -42,6 +43,7 @@ function normalize(s){
   s.col[name]=count;copies[name]=list;
  }
  s.copies=copies;
+ if(Object.values(copies).some(list=>list.some(c=>c.unlocked.frame.includes('purple')||c.unlocked.lettering.includes('purple')||c.unlocked.sparkle.length)))s.cardCosmeticsVersion=2;
  s.deckCopies=resolve(s,s.deck,s.deckCopies);
  for(const b of s.builds||[])b.copyIds=resolve(s,b.deck,b.copyIds);
  const receipt=s.lastPack;
@@ -61,7 +63,7 @@ function add(s,name,count=1){
  const result=[];for(let i=0;i<count;i++){const c=cleanCopy(null,'c'+s.nextCopy++);s.copies[name].push(c);result.push(c.id)}
  s.col[name]+=count;return result;
 }
-function styled(s,name,id){const c=s.copies[name]?.find(c=>c.id===id),look=cleanLook(c?.look);if(s.progression?.art?.[name]&&P.ownsArt(s,name))look.art='fearsome';return{...C.BN[name],copyId:c?.id,look}}
+function styled(s,name,id){const c=s.copies[name]?.find(c=>c.id===id),look=cleanLook(c?.look),art=P.artStyle(s,name);if(s.progression?.art?.[name]&&art)look.art=art;return{...C.BN[name],copyId:c?.id,look}}
 function deckCards(s){return s.deck.map((name,i)=>styled(s,name,s.deckCopies[i]))}
 function select(s,position,id){
  const name=s.deck[position],copy=s.copies[name]?.find(c=>c.id===id);
@@ -76,6 +78,7 @@ function unlock(s,id,slot,treatment){
  if(c.unlocked[slot].includes(treatment))throw new Error('That treatment is already unlocked on this copy.');
  if(s.dust<item.cost)throw new Error('Not enough Arcane Dust.');
  s.dust-=item.cost;c.unlocked[slot].push(treatment);c.look[slot]=treatment;c.purchased=true;
+ if(treatment==='purple'||slot==='sparkle')s.cardCosmeticsVersion=2;
  return item;
 }
 function equip(s,id,slot,treatment){
@@ -134,6 +137,7 @@ function grantPack(s,id,tier,rng=Math.random){
  let roll=rng()*treatments.reduce((n,x)=>n+x.weight,0);
  const item=treatments.find(x=>(roll-=x.weight)<0)||treatments[treatments.length-1];
  if(!found.copy.unlocked[item.slot].includes(item.id)){found.copy.unlocked[item.slot].push(item.id);found.copy.earned[item.slot].push(item.id)}
+ if(item.id==='purple')s.cardCosmeticsVersion=2;
  found.copy.look[item.slot]=item.id;
  return item;
 }

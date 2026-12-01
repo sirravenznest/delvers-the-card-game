@@ -5,7 +5,7 @@ const N=require('../app/src/main/assets/net.js');
 const SO=require('../app/src/main/assets/social.js');
 const {makeDb,clk}=require('./fakedb');
 const deck=['Lich','Red Dragon',...C.STARTERS[0].list.slice(2)];
-const looks=deck.map((name,i)=>({frame:i%2?'blue':'gold',background:'gold-holographic',lettering:'silver',foil:'foil',...(['Lich','Red Dragon'].includes(name)?{art:'fearsome'}:{})}));
+const looks=deck.map((name,i)=>({frame:i%2?'purple':'gold',background:'gold-holographic',lettering:'purple',foil:'foil',sparkle:'sparkle',...(['Lich','Red Dragon'].includes(name)?{art:'fearsome'}:{})}));
 const client=(db,uid,cosmetics=[],back='classic')=>N.create({db:'https://x',fetch:db.fetch,now:clk.now,auth:()=>({uid,tok:uid,name:uid}),avatar:()=>uid==='uA'?'oathkeeper':'vanguard',die:()=>uid==='uA'?'ember-oath':'classic',cardLooks:()=>cosmetics,cardBack:()=>back});
 const signature=g=>['p','e'].map(side=>g[side].deck.concat(g[side].hand).map(c=>[c.name,c.look]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))));
 const tick=async(...clients)=>{clk.t+=1000;for(const t of clients)await t.tick()};
@@ -27,6 +27,8 @@ const tick=async(...clients)=>{clk.t+=1000;for(const t of clients)await t.tick()
   const myCards=a.G[a.seat].deck.concat(a.G[a.seat].hand);
   assert.deepEqual(myCards.filter(c=>c.look.art==='fearsome').map(c=>c.name).sort(),['Lich','Red Dragon']);
   assert.equal(myCards.filter(c=>c.look.foil==='foil').length,30);
+  assert.equal(myCards.filter(c=>c.look.lettering==='purple'&&c.look.sparkle==='sparkle').length,30);
+  assert.equal(myCards.filter(c=>c.look.frame==='purple').length,15);
   assert.equal(a.G[b.seat].deck.concat(a.G[b.seat].hand).filter(c=>c.look.foil).length,0);
   const resumed=client(db,'uA');
   await resumed.resume(a.mid);assert.deepEqual(signature(resumed.G),signature(a.G),'reconnect restores appearances');

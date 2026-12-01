@@ -19,10 +19,10 @@ let browser;
  assert.deepEqual(await p.locator('.copyControls fieldset legend').allTextContents(),['Frame','Lettering','Finishes']);
  const finishes=p.locator('.copyControls fieldset').filter({has:p.locator('legend', {hasText:'Finishes'})});
  assert.equal(await finishes.locator('.cosmeticChoices').count(),1,'foil and holographic options share one visual group');
- assert.equal(await finishes.locator('[data-a="lookpreview"]').count(),4,'all finishes share one section');
- assert.equal(await finishes.locator('[data-a="lookdefault"]').count(),1,'one default clears both finishes');
+ assert.equal(await finishes.locator('[data-a="lookpreview"]').count(),5,'all finishes share one section');
+ assert.equal(await finishes.locator('[data-a="lookdefault"]').count(),1,'one default clears all finishes');
  assert.equal(await finishes.locator('[data-a="lookdefault"]').innerText(),'No finishes');
- const treatments=[['frame','gold',75],['lettering','blue',25],['background','gold-holographic',1200],['foil','foil',300]];
+ const treatments=[['frame','gold',75],['lettering','blue',25],['background','gold-holographic',1200],['foil','foil',300],['sparkle','sparkle',600]];
  let dust=4000;
  for(const [slot,treatment,cost] of treatments){
   await p.click(`[data-a="lookpreview"][data-slot="${slot}"][data-k="${treatment}"]`);
@@ -38,7 +38,27 @@ let browser;
   dust-=cost;assert.equal(await p.evaluate(()=>S.dust),dust);
   assert.equal(await p.evaluate(({id,slot})=>CF.find(S,id).copy.look[slot],{id,slot}),treatment);
  }
- assert(await p.locator('.copyPreview .cc-background-gold-holographic.cc-foil-foil').count(),'holographic and foil can be combined');
+ assert(await p.locator('.copyPreview .cc-background-gold-holographic.cc-foil-foil.cc-sparkle-sparkle').count(),'holographic, foil and sparkle can be combined');
+ assert.equal(await p.locator('.copyPreview .cardSparkles i').count(),3,'sparkles render independently');
+ await p.click('[data-a="lookpreview"][data-slot="sparkle"][data-k="sparkle"]');
+ assert.equal(await p.locator('.copyPreview .cardSparkles').count(),0,'sparkle can be switched off independently');
+ assert(await p.locator('.copyPreview .cc-background-gold-holographic.cc-foil-foil').count(),'switching sparkle off preserves other finishes');
+ await p.click('[data-a="lookpreview"][data-slot="sparkle"][data-k="sparkle"]');
+ assert.equal(await p.evaluate(()=>S.dust),dust,'re-equipping sparkle is free');
+ await p.emulateMedia({reducedMotion:'reduce'});
+ assert(await p.locator('.copyPreview .cardSparkles i').first().evaluate(e=>getComputedStyle(e).animationName==='none'&&getComputedStyle(e).opacity!=='0'),'reduced motion keeps static sparkle');
+ const preview=p.locator('.copyPreview .card'),visible=await preview.screenshot();
+ await preview.locator('.cardSparkles').evaluate(e=>e.style.visibility='hidden');
+ const hidden=await preview.screenshot();
+ await preview.locator('.cardSparkles').evaluate(e=>e.style.visibility='');
+ const changed=await p.evaluate(async({visible,hidden})=>{
+  async function pixels(data){const image=new Image();image.src='data:image/png;base64,'+data;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);return ctx.getImageData(0,0,canvas.width,canvas.height).data}
+  const a=await pixels(visible),b=await pixels(hidden);let count=0;
+  for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>=24)count++;
+  return count;
+ },{visible:visible.toString('base64'),hidden:hidden.toString('base64')});
+ assert(changed>=10,'sparkle produces visible pixels even with reduced motion');
+ await p.emulateMedia({reducedMotion:'no-preference'});
  await p.click('[data-a="lookpreview"][data-slot="foil"][data-k="foil"]');
  assert.equal(await p.evaluate(id=>CF.find(S,id).copy.look.foil||null,id),null,'tapping an equipped finish removes just that finish');
  assert.equal(await p.evaluate(id=>CF.find(S,id).copy.look.background,id),'gold-holographic');
@@ -47,10 +67,11 @@ let browser;
  await p.click('[data-a="lookpreview"][data-slot="background"][data-k="gold-holographic"]');
  assert.equal(await p.evaluate(id=>CF.find(S,id).copy.look.background,id),'gold-holographic','returning to an equipped finish cancels a preview');
  await p.click('[data-a="lookdefault"][data-slot="finishes"]');
- assert.deepEqual(await p.evaluate(id=>{const look=CF.find(S,id).copy.look;return [look.background||null,look.foil||null]},id),[null,null]);
+ assert.deepEqual(await p.evaluate(id=>{const look=CF.find(S,id).copy.look;return [look.background||null,look.foil||null,look.sparkle||null]},id),[null,null,null]);
  assert.equal(await p.evaluate(()=>S.dust),dust,'clearing finishes is free');
  await p.click('[data-a="lookpreview"][data-slot="background"][data-k="gold-holographic"]');
  await p.click('[data-a="lookpreview"][data-slot="foil"][data-k="foil"]');
+ await p.click('[data-a="lookpreview"][data-slot="sparkle"][data-k="sparkle"]');
  for(const [slot,treatment,cost,old] of [['lettering','green',25,'blue'],['foil','silver',300,'foil']]){
   await p.click(`[data-a="lookpreview"][data-slot="${slot}"][data-k="${treatment}"]`);
   assert.equal(await p.evaluate(()=>S.dust),dust,'new treatment preview is free');
@@ -67,6 +88,14 @@ let browser;
  await p.click('[data-a="lookbuy"]');dust-=25;
  assert.equal(await p.evaluate(({id})=>CF.find(S,id).copy.look.frame,{id}),'green');
  await p.click('[data-a="lookpreview"][data-slot="frame"][data-k="gold"]');
+ for(const [slot,old] of [['frame','gold'],['lettering','blue']]){
+  await p.click(`[data-a="lookpreview"][data-slot="${slot}"][data-k="purple"]`);
+  assert(await p.locator(`.copyPreview .cc-${slot}-purple`).count(),`purple ${slot} previews`);
+  assert.equal(await p.locator('.copyPreview .card').evaluate((e,slot)=>getComputedStyle(e).getPropertyValue(slot==='frame'?'--cf-frame':'--cf-lettering').trim(),slot),slot==='frame'?'#d4a9ff':'#dcb9ff',`purple ${slot} has its own rendered colour`);
+  await p.click('[data-a="lookbuy"]');dust-=25;
+  assert.equal(await p.evaluate(({id,slot})=>CF.find(S,id).copy.look[slot],{id,slot}),'purple');
+  await p.click(`[data-a="lookpreview"][data-slot="${slot}"][data-k="${old}"]`);
+ }
  await p.click('[data-a="lookpreview"][data-slot="foil"][data-k="foil"]');
  assert.equal(await p.evaluate(()=>S.dust),dust,'switching off is free');
  assert(await p.evaluate(id=>CF.protectedCopy(CF.find(S,id).copy),id),'default appearance retains purchase protection');
@@ -94,11 +123,11 @@ let browser;
  const save=await p.evaluate(()=>({...S,ts:0}));
  await p.reload();await p.locator('.titleActions .pri').click();
  assert.deepEqual(await p.evaluate(()=>({...S,ts:0})),save,'reload preserves all per-copy ownership and deck selections');
- assert(await p.evaluate(id=>{const c=CF.find(S,id).copy;return c.unlocked.lettering.includes('green')&&c.unlocked.foil.includes('silver')},id),'new unlocks survive reload even when another treatment is selected');
+ assert(await p.evaluate(id=>{const c=CF.find(S,id).copy;return c.unlocked.lettering.includes('green')&&c.unlocked.foil.includes('silver')&&c.unlocked.frame.includes('purple')&&c.unlocked.lettering.includes('purple')&&c.unlocked.sparkle.includes('sparkle')},id),'new unlocks survive reload even when another treatment is selected');
  await p.evaluate(()=>{V.v='deck';render()});
- assert.equal(await p.locator(`[data-copy="${id}"].card.cc-frame-gold.cc-lettering-blue.cc-background-gold-holographic.cc-foil-foil`).count(),1,'collection/deck displays selected copy cosmetics');
+ assert.equal(await p.locator(`[data-copy="${id}"].card.cc-frame-gold.cc-lettering-blue.cc-background-gold-holographic.cc-foil-foil.cc-sparkle-sparkle`).count(),1,'collection/deck displays selected copy cosmetics');
  await p.locator(`[data-copy="${id}"].card`).dispatchEvent('contextmenu');
- assert.equal(await p.locator('#zm .card.cc-foil-foil.cc-background-gold-holographic').count(),1,'menu zoom retains exact look');
+ assert.equal(await p.locator('#zm .card.cc-foil-foil.cc-background-gold-holographic.cc-sparkle-sparkle .cardSparkles i').count(),3,'menu zoom retains exact look');
  await p.keyboard.press('Escape');await p.waitForTimeout(510);
 
  // Use real battle handlers after arranging a known card in hand.
@@ -110,7 +139,7 @@ let browser;
  const handIndex=await p.evaluate(id=>G.p.hand.findIndex(c=>c.copyId===id),id);
  assert(handIndex>=0);
  const dressed=p.locator(`.hand .card[data-i="${handIndex}"]`);
- assert(await dressed.evaluate(e=>e.classList.contains('cc-foil-foil')&&e.classList.contains('cc-background-gold-holographic')),'campaign hand shows cosmetics');
+ assert(await dressed.evaluate(e=>e.classList.contains('cc-foil-foil')&&e.classList.contains('cc-background-gold-holographic')&&e.classList.contains('cc-sparkle-sparkle')&&!!e.querySelector('.cardSparkles')),'campaign hand shows cosmetics');
  assert(await dressed.locator('.finishSurface').evaluate(e=>e.clientWidth>e.parentElement.clientWidth*.8),'battle finish is visible across the card, not a three-pixel strip');
  const shimmer=await p.evaluate(async()=>{
   const progress=()=>document.querySelector('.hand .finishSurface').getAnimations()[0].effect.getComputedTiming().progress;
@@ -139,10 +168,17 @@ let browser;
  }
  await p.setViewportSize({width:568,height:320});
  await dressed.click({force:true});await p.click('[data-a="cell"][data-i="16"]',{force:true});
- assert.equal(await p.locator('.tile.u.p.cc-frame-gold.cc-lettering-blue.cc-background-gold-holographic.cc-foil-foil').count(),1,'summoned campaign creature retains all treatments');
+ assert.equal(await p.locator('.tile.u.p.cc-frame-gold.cc-lettering-blue.cc-background-gold-holographic.cc-foil-foil.cc-sparkle-sparkle .cardSparkles i').count(),3,'summoned campaign creature retains all treatments');
+ assert(await p.locator('.tile.u.p').evaluate(tile=>{
+  const art=tile.querySelector('.unitArt').getBoundingClientRect();
+  return [...tile.querySelectorAll('.cardSparkles i')].every(star=>{
+   const r=star.getBoundingClientRect();
+   return r.left>=art.left-1&&r.right<=art.right+1&&r.top>=art.top-1&&r.bottom<=art.bottom+1;
+  });
+ }),'battle sparkles stay in the artwork column instead of covering names or stats');
  assert.equal(await p.locator('.tile.u.p .tileOwner').textContent(),'YOU','ownership remains distinct');
  await p.locator('.tile.u.p').dispatchEvent('contextmenu');
- assert.equal(await p.locator('#zm .card.cc-frame-gold.cc-foil-foil').count(),1,'live battle zoom retains cosmetics');
+ assert.equal(await p.locator('#zm .card.cc-frame-gold.cc-foil-foil.cc-sparkle-sparkle .cardSparkles i').count(),3,'live battle zoom retains cosmetics');
  await p.keyboard.press('Escape');await p.waitForTimeout(510);
  await p.evaluate(()=>{const u=G.b[16];u.mv=2;u.ready=true;render()});
  await p.click('[data-a="cell"][data-i="16"]',{force:true});await p.click('[data-a="cell"][data-i="12"]',{force:true});

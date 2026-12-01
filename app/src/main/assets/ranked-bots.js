@@ -34,6 +34,54 @@ const THEMES={
    ['Cutpurse','Goblin Skulker'],['Woodsman','Beastmaster'],['Cat Burglar','Assassin'],
    ['Hunter','Beastmaster'],['Harpy','Griffon'],['Giant Rat','Nim, Gatemarket Guide']
   ]
+ },
+ wardens:{
+  title:'Wardroad Defenders',starter:'iron',
+  base:[
+   ['Squire','Wardroad Sentinel'],['Squire','Ashen Wall Recruit'],['Town Guard','Breachwall Pikewarden'],
+   ['Pikeman','Breachwall Pikewarden'],['Long Sword','Wardroad Blade'],['Shield','Oakbound Buckler'],
+   ['Potion of Healing','Balm of the Road'],['Bless','Lantern Blessing']
+  ],
+  upgrades:[
+   ['Town Guard','Ruinshield Veteran'],['Pikeman','Gatehold Captain'],['Shield','Breachwatch Mail'],
+   ['Long Sword','Sealbreaker Axe'],['Ogre','Cairn Giant'],['Emberguard Knight','Sera, Warden of the Last Gate']
+  ]
+ },
+ wildcourt:{
+  title:'Wildward Chorus',starter:'shadow',
+  base:[
+   ['Goblin Skulker','Thorncircle Tender'],['Cutpurse','Hearthsong Wanderer'],['Hunter','Wildward Tracker'],
+   ['Woodsman','Breachland Pathfinder'],['Dire Wolf','Bramblehide Boar'],['Druid','Grovebind Druid'],
+   ['Magic Missile','Bramble Snare'],['Potion of Healing','Sap of Renewal']
+  ],
+  upgrades:[
+   ['Hunter','Hollowwood Beastfriend'],['Woodsman','Bellcourt Minstrel'],['Elven Ranger','Briar Court Envoy'],
+   ['Dire Wolf','Ridgehorn Stag'],['Harpy','Elder of the Green Court'],['Druid','Ilyra, Voice of the Grove']
+  ]
+ },
+ breachbeasts:{
+  title:'Breachland Beasts',starter:'shadow',
+  base:[
+   ['Goblin Skulker','Mirecoil Serpent'],['Cutpurse','Hollowfang Wolf'],['Giant Rat','Gloomwing Moth'],
+   ['Woodsman','Gloamreef Lurker'],['Dire Wolf','Bramblehide Boar'],['Harpy','Gravelmaw Burrower'],
+   ['Giant Spider','Mireback Crocodile'],['Poisoned Dagger','Mirefang Dagger']
+  ],
+  upgrades:[
+   ['Hunter','Thornpath Stalker'],['Elven Ranger','Veilwing Herald'],['Dire Wolf','Shardclaw Basilisk'],
+   ['Giant Spider','Cairnback Manticore'],['Owlbear','Blackfen Hydra'],['Harpy','Riftwing Drake']
+  ]
+ },
+ riftmages:{
+  title:'Riftlight Seekers',starter:'arcane',
+  base:[
+   ['Apprentice','Riftlight Researcher'],['Apprentice','Glyphbreak Apprentice'],['Acolyte','Covenant Healer'],
+   ['Illusionist','Lantern Archive Scholar'],['Evoker','Veilglass Enchanter'],['Magic Missile','Rift Spark'],
+   ['Burning Hands','Sealflare'],['Smite','Cairnlight Rebuke']
+  ],
+  upgrades:[
+   ['Illusionist','Sealkeeper Magus'],['Evoker','Mothfire Arcanist'],['Priest','Shrineway Protector'],
+   ['Lightning Bolt','Glass Lightning'],['Fire Elemental','Stormglass Elemental'],['Pseudodragon','Neris, Keeper of the Broken Seal']
+  ]
  }
 };
 const NAMES=[
@@ -55,8 +103,8 @@ function deckFor(tier,theme){
  const t=STEPS[level<0?0:level],k=THEMES[theme]||THEMES.iron;
  const starter=C.STARTERS.find(x=>x.id==k.starter);
  const d=starter.list.slice();
- for(let i=0;i<t.upgrades;i++){
-  const [from,to]=k.upgrades[i],at=d.indexOf(from);
+ for(const [from,to] of [...(k.base||[]),...k.upgrades.slice(0,t.upgrades)]){
+  const at=d.indexOf(from);
   if(at<0)throw new Error(`Missing ${from} in ${k.title} deck.`);
   d[at]=to;
  }
@@ -96,7 +144,11 @@ function score(G,s,a,skill){
  const o=s=='p'?'e':'p',X=G[s],en=G[o];
  if(a.a=='end')return -100;
  if(a.a=='summon'){
-  const c=X.hand[a.h];return 3+c.cost*(.35+skill*.2)+c.atk*.8+c.hp*.45+(c.kw?1:0);
+  const c=X.hand[a.h];
+  if(E.has(c,'scout')&&!X.deck.length&&X.hp<=2)return -100;
+  const rally=E.has(c,'rally')?G.b.filter((u,i)=>u&&u.o===s&&E.dist(a.pos,i)===1).length:0;
+  const scout=E.has(c,'scout')?(X.deck.length&&X.hand.length<=7?1.5:-1):0;
+  return 3+c.cost*(.35+skill*.2)+c.atk*.8+c.hp*.45+(c.kw?1:0)+rally+scout;
  }
  if(a.a=='cast'){
   const c=X.hand[a.h],t=a.t,unit=t&&t.i!=null?G.b[t.i]:null,hero=t&&t.i==null;

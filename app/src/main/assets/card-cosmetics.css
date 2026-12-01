@@ -6,7 +6,7 @@
 @media(max-height:420px){.tutorialMenus{max-height:88px;padding:5px}.tutorialMenus>div{max-height:70px}.tutorialMenus p{font-size:12px}}
 .card[class*="cc-"],.tile[class*="cc-"]{isolation:isolate}
 .card.rar2::after,.card.rar3::after{content:none}
-.cc-frame-silver{--cf-frame:#dce4ef}.cc-frame-red{--cf-frame:#ff8c90}.cc-frame-blue{--cf-frame:#91caff}.cc-frame-gold{--cf-frame:#ffe297}.cc-frame-green{--cf-frame:#a4e8a9}
+.cc-frame-silver{--cf-frame:#dce4ef}.cc-frame-red{--cf-frame:#ff8c90}.cc-frame-blue{--cf-frame:#91caff}.cc-frame-gold{--cf-frame:#ffe297}.cc-frame-green{--cf-frame:#a4e8a9}.cc-frame-purple{--cf-frame:#d4a9ff}
 .card[class*="cc-frame-"]::after,.tile[class*="cc-frame-"]::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid var(--cf-frame);border-top-color:color-mix(in srgb,var(--cf-frame) 55%,white);border-bottom-color:color-mix(in srgb,var(--cf-frame) 55%,#332a25);border-radius:3px;z-index:5;background:none;animation:none;transform:none;opacity:1}
 .card[class*="cc-background-"],.tile[class*="cc-background-"]{--cf-holo:repeating-linear-gradient(37deg,#ffffff06 0 1px,transparent 1px 7px),linear-gradient(125deg,#263d65,#603a64,#286d67,#6e582d,#263d65)}
 .card.cc-background-gold-holographic,.tile.cc-background-gold-holographic{--cf-holo:repeating-linear-gradient(37deg,#fff1b015 0 1px,transparent 1px 7px),linear-gradient(125deg,#60431d,#96723a,#535373,#99813b,#60431d)}
@@ -15,7 +15,7 @@
 .artFrame{display:block;position:relative;flex:none;line-height:0;overflow:hidden}
 body.battle .hand .card .artFrame{display:block;grid-area:art;min-width:0;min-height:0}
 body.battle .hand .card .finishSurface,body.battle .tile.u .finishSurface{inset:5px;width:auto;opacity:.5}
-.cc-lettering-silver{--cf-lettering:#e2ebff}.cc-lettering-red{--cf-lettering:#ffadb1}.cc-lettering-blue{--cf-lettering:#a4d8ff}.cc-lettering-gold{--cf-lettering:#ffe297}.cc-lettering-green{--cf-lettering:#a4e8a9}
+.cc-lettering-silver{--cf-lettering:#e2ebff}.cc-lettering-red{--cf-lettering:#ffadb1}.cc-lettering-blue{--cf-lettering:#a4d8ff}.cc-lettering-gold{--cf-lettering:#ffe297}.cc-lettering-green{--cf-lettering:#a4e8a9}.cc-lettering-purple{--cf-lettering:#dcb9ff}
 .card[class*="cc-lettering-"] .cardName,.card.zoom[class*="cc-lettering-"] .cardName,body.battle .hand .card[class*="cc-lettering-"] .cardName,body.battle .tile.u[class*="cc-lettering-"] .tileName{color:var(--cf-lettering);background:none;-webkit-text-fill-color:currentColor;text-shadow:0 1px 1px #000;filter:none}
 body.battle .tile.u .tileHeader{background:#111625}
 body.battle .tile.u[class*="cc-lettering-"] .tileName{filter:none}
@@ -24,8 +24,13 @@ body.battle .tile.u[class*="cc-background-"] .stat,body.battle .tile.u[class*="c
 .card[class*="cc-foil-"]::before,.tile[class*="cc-foil-"]::before{content:"";position:absolute;inset:2px;pointer-events:none;z-index:4;opacity:.38;background:repeating-linear-gradient(115deg,#8fdaff40 0 12%,#8fdaffb0 20%,#fff1c4e0 26%,#efb5ffb0 32%,#8fdaff40 42% 54%);background-size:180% 100%;animation:card-foil 7s ease-in-out infinite;animation-delay:var(--cf-foil-delay,0ms)}
 body.battle .tile.u[class*="cc-foil-"]::before{inset:1px;opacity:.55}
 .card.cc-foil-silver::before,.tile.cc-foil-silver::before{background-image:repeating-linear-gradient(115deg,#c1d0df40 0 12%,#bac9d9b0 20%,#ffffffff 26%,#d4deeab0 32%,#c1d0df40 42% 54%)}
+.cardSparkles{position:absolute;inset:2px;z-index:4;pointer-events:none}
+.cardSparkles i{position:absolute;width:8px;height:8px;background:#fff2cf;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:.7;animation:card-sparkle 4s ease-in-out infinite;animation-delay:var(--cf-sparkle-delay,0ms)}
+.cardSparkles i:nth-child(1){top:4%;right:5%}.cardSparkles i:nth-child(2){left:4%;top:48%;animation-delay:calc(var(--cf-sparkle-delay,0ms) - 1.3s)}.cardSparkles i:nth-child(3){bottom:5%;right:6%;animation-delay:calc(var(--cf-sparkle-delay,0ms) - 2.6s)}
+body.battle .tile.u .cardSparkles i{width:5px;height:5px}
 @keyframes card-holographic{50%{background-position:100% 100%}}
 @keyframes card-foil{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes card-sparkle{0%,100%{opacity:.2;transform:scale(.6)}45%{opacity:1;transform:scale(1.2)}}
 .copyButton{width:100%;margin-top:3px;padding:5px;font:12px Arial,sans-serif}
 .deckWorkspace .deckCopyAction{grid-column:1/-1;min-height:28px;padding:3px 6px;font-size:10px;text-align:left}
 .packExtras{padding:8px;border:1px solid #6a5638;border-radius:8px}
@@ -103,5 +108,5 @@ body.battle .tile.u[class*="cc-foil-"]::before{inset:1px;opacity:.55}
  .packReveal .pkCosmeticLabel{font-size:12px}.packReveal .pkFinish{font-size:11px}
 }
 @media(max-height:360px){#copyManager{padding:5px}.copyBody{gap:5px}.copyPreview .card.zoom{height:234px;min-height:234px}.copyControls p{margin:6px 0}}
-@media(prefers-reduced-motion:reduce){.card[class*="cc-"],.tile[class*="cc-"],.card[class*="cc-foil-"]::before,.tile[class*="cc-foil-"]::before,.finishSurface{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.card[class*="cc-"],.tile[class*="cc-"],.card[class*="cc-foil-"]::before,.tile[class*="cc-foil-"]::before,.finishSurface,.cardSparkles i{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.packAura{animation:none!important}.packReveal .pkface{animation:none!important}}

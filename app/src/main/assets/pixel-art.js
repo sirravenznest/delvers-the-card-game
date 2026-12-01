@@ -22,7 +22,33 @@ const figures={
  'Gloamwood Lookout':['hood','bow','leaves'],'Rustfang Runner':['hair','knife','goblin'],
  'Ashen Standard-Bearer':['helm','banner','mail'],'Lanternbound Adept':['point','lantern','runes'],
  'Emberheart Confessor':['veil','staff','flame'],'Vaultstep Infiltrator':['hood','key','mask'],
- 'Embertrail Archer':['cap','bow','flame']
+ 'Embertrail Archer':['cap','bow','flame'],
+ 'Wardroad Sentinel':['helm','spear','shield'],'Breachwall Pikewarden':['crest','pike','mail'],
+ 'Ruinshield Veteran':['helm','sword','shield'],'Gatehold Captain':['crest','banner','mail'],
+ 'Sera, Warden of the Last Gate':['crest','sword','sun'],'Vaultblade Sellsword':['hood','twins','purse'],
+ 'Mirehold Shieldbearer':['helm','spear','robe'],'Breachland Duelist':['hair','twins','sash'],
+ 'Ashen Wall Recruit':['cap','spear','mail'],'Wardline Commander':['crest','banner','shield'],
+ 'Riftlight Researcher':['hood','orb','stars'],'Glyphbreak Apprentice':['point','wand','runes'],
+ 'Sealkeeper Magus':['hood','staff','runes'],'Veilglass Enchanter':['hood','mirrors','veil'],
+ 'Mothfire Arcanist':['point','orb','flame'],'Neris, Keeper of the Broken Seal':['crown','staff','runes'],
+ 'Lantern Archive Scholar':['cap','book','lantern'],'Covenant Healer':['veil','candle','sun'],
+ 'Shrineway Protector':['helm','shield','sun'],'Vigil Bell Priest':['cap','bell','robe'],
+ 'Oathfire Exorcist':['hood','staff','flame'],'Ravel, the Bell Unbroken':['crown','bell','sun'],
+ 'Cairnroad Medic':['hood','herbs','robe'],'Breachway Cutthroat':['hood','knife','mask'],
+ 'Ruinway Guide':['cap','map','lantern'],'Cloister Shadow':['hood','twins','mask'],
+ 'Mireglass Smuggler':['hood','purse','sash'],'Vaultmark Saboteur':['hood','bomb','mask'],
+ 'Tamsin, Keeper of Keys':['hood','key','map'],'Wildward Tracker':['hood','bow','leaves'],
+ 'Thornpath Stalker':['hood','knife','leaves'],'Hollowwood Beastfriend':['hair','paw','leaves'],
+ 'Breachland Pathfinder':['cap','bow','map'],'Mara, the Far Lantern':['hood','bow','lantern'],
+ 'Thorncircle Tender':['antlers','leaves','herbs'],'Grovebind Druid':['antlers','staff','leaves'],
+ 'Oldroot Shaper':['antlers','staff','runes'],'Ilyra, Voice of the Grove':['crown','staff','leaves'],
+ 'Hearthsong Wanderer':['hair','flute','sash'],'Riftway Storysinger':['hood','flute','stars'],
+ 'Bellcourt Minstrel':['cap','flute','bell'],'Orin, the Unforgotten Verse':['crown','flute','runes'],
+ 'Briar Court Envoy':['crown','staff','leaves'],'Thorncrown Trickster':['antlers','orb','leaves'],
+ 'Elder of the Green Court':['crown','staff','leaves'],'Veilwing Herald':['hair','bow','wings'],
+ 'Gravebound Watcher':['hood','spear','runes'],'Cairn Lantern Wraith':['hood','lantern','veil'],
+ 'Hollow Oath Revenant':['helm','sword','runes'],'Cryptjaw Bonecaller':['hood','staff','tusks'],
+ 'Breachseal Automaton':['helm','spear','runes'],'Runeshell Guardian':['crest','shield','runes']
 };
 function sprite(c,transparent=false){
  const h=hash(c.name),p=palette,col=(root.DelversCards.CL[c.cls]||['',p.blue])[1];
@@ -36,6 +62,28 @@ function sprite(c,transparent=false){
   r(0,0,64,40,p.ink);r(0,28,64,12,p.dark);
   for(let i=0;i<9;i++)r((h+i*17)%64,(h+i*11)%24,1,1,p.light);
   r(18,36,29,2,p.stone);
+ }
+ if(c.look?.art==='beyond'&&c.name==='Vhalra, the Breachwyrm'){
+  path('M29 19 5 3l5 18-7 6 22 2Zm6 0L59 3l-5 18 7 6-22 2Z','#304d3e');
+  path('M29 18 13 9l8 13 7 5Zm6 0 16-9-8 13-7 5Z','#8eb07a');
+  path('M26 21l3-12 3 6 3-12 4 12 4-6 2 12-5 12-7 4-7-4Z','#8f5548');
+  path('M27 18l5-3 7 1 4 5-7 5-8-2Z','#c78f6c');
+  r(29,18,2,2,p.gold);r(36,18,2,2,p.gold);
+  path('M31 25l3-2 4 3-4 3Z',p.light);
+  path('M37 29l8 2 9-5 2 3-10 7-9-2Z','#8f5548');
+  path('M26 29l-6 5-7-2 5 6 11-2Z','#8f5548');
+  return a;
+ }
+ if(c.look?.art==='beyond'&&c.name==='Sera, Warden of the Last Gate'){
+  path('M23 18 13 4l13 7 6-9 5 10 14-7-10 15Z','#496d58');
+  path('M23 18h18l3 13-12 5-12-5Z','#c0a27d');
+  path('M24 22h5v3h-5Zm11 0h5v3h-5Z',p.dark);
+  path('M26 28h10l-5 4Z','#77504a');
+  path('M20 29 13 24l-2 10 10 2 7-6Zm24 0 7-5 2 10-10 2-7-6Z','#456a50');
+  path('M14 28l7 3-2 5-5-2Zm36 0-7 3 2 5 5-2Z','#b9dfa0');
+  path('M29 31h7v5h-7Z',p.gold);
+  path('M32 9l8 7-2 9h-5l-1-8-2 8h-5l-2-9Z','#d4e4b7');
+  return a;
  }
  if(c.look?.art==='fearsome'&&c.name==='Red Dragon'){
   path('M26 17 10 3l2 15-3 10 15-3-7-8 9 5Zm12 0L54 3l-2 15 3 10-15-3 7-8-9 5Z','#8d2f3c');
@@ -259,8 +307,27 @@ function sprite(c,transparent=false){
   }
  }
  function magic(){
-  const n=c.name;
-  if(n.startsWith('Potion')||n==='Mana Potion'){
+  const wards={
+   'Rift Spark':'Magic Missile','Sealflare':'Fireball','Glass Lightning':'Lightning Bolt',
+   'Wardfall Burst':'Meteor Swarm','Veil of Stillness':'Sleep','Read the Fracture':'Arcane Insight',
+   'Sever the Seal':'Disintegrate','Breachstorm':'Meteor Swarm','Lantern Blessing':'Bless',
+   'Balm of the Road':'Cure Light Wounds','Sanctuary Chorus':'Mass Cure Wounds',
+   'Cairnlight Rebuke':'Smite','Bell of Returning':'Mass Cure Wounds',
+   'Wardkeeper Benediction':'Bless','Sun Through the Breach':'Turn Undead',
+   'Bramble Snare':'Hold Person','Sap of Renewal':'Cure Serious Wounds',
+   'Groveheart Growth':'Bless','Rootbound Surge':'Fireball','Rain on the Ruins':'Mass Cure Wounds',
+   'Song of the Far Road':'Lantern Study','Courage in Chorus':'Bless',
+   'Ballad of Awakening':'Potion of Speed','Echo of the Bell':'Arcane Insight',
+   'Last Verse of Dawn':'Mass Cure Wounds','Flask of Mirefire':'Potion of Heroism',
+   'Tonic of the Watch':'Potion of Heroism','Vial of Swiftstep':'Potion of Speed',
+   'Bottled Riftlight':'Mana Potion','Mender’s Draught':'Potion of Healing'
+  };
+  const n=wards[c.name]||c.name;
+  if(c.name==='Bottled Riftlight'){
+   r(28,5,8,4,p.gold);r(29,9,6,6,p.light);
+   path('M28 14h8l8 9-4 12H24l-4-12Z','#438f82');
+   path('M32 17l-5 8h4l-2 7 9-10h-4l2-5Z',p.white);
+  }else if(n.startsWith('Potion')||n==='Mana Potion'){
    if(n==='Mana Potion'){
     r(28,5,8,4,p.gold);r(29,9,6,6,p.light);path('M29 14 19 24l4 10h18l4-10-10-10Z',p.blue);
     path('M25 25l7-7 7 7-7 7Z',p.white);r(24,22,2,3,p.light);
@@ -313,9 +380,28 @@ function sprite(c,transparent=false){
   }
  }
  function gear(){
-  const n=c.name;
+  const wards={
+   'Wardroad Blade':'Long Sword','Thornwood Spear':'Spear','Sealbreaker Axe':'Halberd',
+   'Riftglass Knife':'Assassin Knife','Mirefang Dagger':'Poisoned Dagger',
+   'Longwatch Bow':'Longbow','Cairnwarden Hammer':'War Hammer','Briarhook Staff':'Halberd',
+   'Duskfang Twinblades':'Twin Axes','Sword of the Broken Seal':'Vorpal Blade',
+   'Wardroad Cloak':'Leather Armor','Oakbound Buckler':'Buckler','Scale of the Marsh':'Dragonscale Mail',
+   'Breachwatch Mail':'Chain Mail','Thornmantle':'Spiked Mail','Lanternward Robe':'Warding Robes',
+   'Cairnplate':'Plate Armor','Runeshell Guard':'Shield','Shield of the Last Gate':'Tower Shield',
+   'Breachwyrm Scale':'Dragonscale Mail','Lantern of Farseeing':'Eye of Keenness',
+   'Rootbound Charm':'Amulet of Health','Wayfinder Boots':'Boots of Speed',
+   'Bellkeeper’s Token':'Deep Anvil Charm','Wildsong Flute':'Staff of Striking',
+   'Wispglass Amulet':'Amulet of Warding','Riftstrider Sandals':'Winged Boots',
+   'Thornheart Pendant':'Amulet of Health','Ring of Old Roots':'Ring of Regeneration',
+   'Seal of the Green Court':'Amulet of Warding'
+  };
+  const n=wards[c.name]||c.name;
   if(c.slot==='P'){
-   if(n==='Dagger'||n==='Poisoned Dagger'){
+   if(c.name==='Briarhook Staff'){
+    path('M29 12h4v23h-4Z','#83573d');
+    path('M31 14Q20 11 22 5l5-3-1 5 5 3 5-3-1-5 5 3q2 6-9 9Z',p.green);
+    path('M31 12 27 6l4 2 4-2Z',p.gold);
+   }else if(n==='Dagger'||n==='Poisoned Dagger'){
     path('M30 7l4 4 2 12-4 5-4-5 1-12Z',n==='Poisoned Dagger'?p.green:p.light);
     path('M25 25h14v3H25Z',p.gold);r(30,28,4,7,'#83573d');r(29,34,6,2,p.gold);
     if(n==='Poisoned Dagger'){path('M38 12l3 5-3 3-2-3Z',p.green);r(41,23,2,3,p.green)}
@@ -389,6 +475,11 @@ function sprite(c,transparent=false){
      if(spiked){for(let x=19;x<46;x+=6)path(`M${x} 15l2-8 3 8Z`,p.light);r(27,25,10,3,p.red)}
     }
    }
+  }else if(c.name==='Wildsong Flute'){
+   path('M16 28 42 7l4 4-26 21Z','#b88b4d');
+   path('M18 28 43 9l2 2-25 19Z',p.gold);
+   for(let i=0;i<4;i++)r(24+i*4,24-i*3,2,2,p.dark);
+   path('M15 13h3v7h-3zm3 0 4 2v3l-4-1zm26 9h3v7h-3zm3 0 4 2v3l-4-1Z',p.green);
   }else if(/Boots/.test(n)){r(21,14,8,19,p.gold);r(35,14,8,19,p.gold);r(17,28,12,6,col);r(35,28,12,6,col);if(n==='Winged Boots'){path('M21 19 12 9v13l9 5Zm22 0 9-10v13l-9 5Z',p.light)}else bolt(28,5,p.blue)}
   else if(n==='Ring of Protection'){
    path('M20 14l12-5 12 5v13l-12 9-12-9Zm5 3v8l7 6 7-6v-8l-7-3Z',p.gold);
@@ -450,6 +541,15 @@ function sprite(c,transparent=false){
   case 'Orb of Dragonkind': path('M21 20l6-8 9-3 7 6-4 4-5-3-5 3 5 3 7-2-2 8-9 4-8-4Z',p.red);path('M25 20l5-5 8-2-4 6 6 3-5 1-5-2Z',p.gold);break;
   case 'Deep Anvil Charm': path('M17 15h30l-3 7h-8v7h6v5H22v-5h6v-7h-8Z',p.stone);path('M20 16h24l-2 3H22Z',p.light);break;
  }
+  if(c.set==='broken-wards'){
+   for(let i=0;i<2;i++){
+    const x=9+((h>>>(i*7))%7)*6,y=2+((h>>>(i*11+4))%5)*6,k=[p.green,'#a9d894',p.gold,p.blue][(h>>>(i*5+17))%4],shape=(h>>>(i*9+23))%4;
+    if(shape===0)path(`M${x+2} ${y}l3 3-3 3-3-3Z`,k);
+    else if(shape===1)path(`M${x} ${y}h5v1h-2v4h-1v-4h-2Z`,k);
+    else if(shape===2)path(`M${x} ${y}h4v1h-3v2h2v1h-3Z`,k);
+    else path(`M${x+2} ${y}v2m-2 1h4m-3 1h2`,k);
+   }
+  }
  return a;
 }
 function art(c,cls='art'){const unit=cls==='unitSprite';return `<svg class="${cls}" viewBox="${unit?'8 0 48 38':'0 0 64 40'}" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${c.name.replace(/["&<>]/g,'')} fantasy illustration">${sprite(c,unit)}</svg>`}
@@ -493,9 +593,20 @@ function illustratedScene(seed,colors,details=''){
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">${s}</svg>`;
  return `url('data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g,'%27')}')`;
 }
+function storyForeground(c,stage){
+ const emblems=[
+  '<path d="M66 420v-95l18-16 18 16v95m-28-70h20m-11-30v75" fill="none" stroke="#d4bd86" stroke-width="5"/>',
+  '<path d="M70 430V300m0 8 55 15-55 18" fill="#b46e4c" stroke="#d4bd86" stroke-width="5"/>',
+  '<path d="M60 425V330q0-110 140-110t140 110v95M72 425V330q0-95 128-95t128 95v95" fill="none" stroke="#d4bd86" stroke-width="6"/>'
+ ];
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges"><ellipse cx="200" cy="340" rx="155" ry="130" fill="#080d12" opacity=".58"/><g opacity=".65">${emblems[stage]}</g><g transform="translate(40 240) scale(5)" opacity=".92">${sprite(c,true)}</g></svg>`;
+ return `url('data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g,'%27')}')`;
+}
 function portrait(id,bg='#334b91',fg='#a8d7ff'){
  const art={
   oathkeeper:'<path d="M7 49V36l10-7h14l10 7v13Z" fill="#8d3730"/><path d="M13 14l6-8h12l6 8v17l-7 8H19l-6-8Z" fill="#8795af"/><path d="M14 13l-4-8 10 5 5-8 4 8 10-5-4 10Z" fill="#f3ca69"/><path d="M16 20h18v7H16Z" fill="#242b40"/><path d="M18 22h5v2h-5Zm10 0h4v2h-4Z" fill="#ffba63"/><path d="M22 49l-4-9 5 2 2-9 5 8 4-3-3 11Z" fill="#f3ca69"/><path d="M24 49l2-7 3 7Z" fill="#f1eedb"/>',
+  riftwarden:'<path d="M6 50V37l11-8h15l11 9v12Z" fill="#31533e"/><path d="M14 16 21 6h12l7 12-4 17-10 8-11-8Z" fill="#c79b75"/><path d="M9 18 18 6l7 8 8-11 9 16-9-5-8 7-8-6Z" fill="#496d58"/><path d="M17 22h6v3h-6Zm11 0h6v3h-6Z" fill="#14231f"/><path d="M21 32h10l-5 4Z" fill="#5b3e39"/><path d="M9 40h12v3H9Zm22 0h12v3H31Z" fill="#b9dd91"/><path d="M24 12h6v6h-6Zm3 0v6m-3-3h6" stroke="#d7f0a2" stroke-width="1"/>',
+  'gate-seer':'<path d="M5 50V38l13-9h14l13 9v12Z" fill="#244951"/><path d="M9 22 15 8l11-5 12 5 5 14-7-3-3-7H19l-3 7Z" fill="#16383e"/><path d="M15 19h21v13l-10 9-11-9Z" fill="#c39373"/><path d="M17 24h6v3h-6Zm11 0h6v3h-6Z" fill="#122b30"/><path d="M22 33h8l-4 3Z" fill="#5e3b35"/><path d="M8 42l10-6 8 8 8-8 10 6" fill="none" stroke="#8bd6cc" stroke-width="2"/><path d="M26 7l4 4-4 4-4-4Z" fill="#a5e8dd"/>',
   anvilthane:'<path d="M5 49V37h38v12Z" fill="#6c4a35"/><path d="M9 17 14 7h20l6 10v10H9Z" fill="#a5a58b"/><path d="M13 21h23v13H13Z" fill="#d39a72"/><path d="M14 30h21l-2 12-9 7-9-7Z" fill="#e1c49b"/><path d="M16 23h5v3h-5Zm12 0h5v3h-5Zm-5 10h3v11h-3Z" fill="#372f31"/><path d="M8 16h33v4H8Zm13-8h6v10h-6Z" fill="#cfaa68"/><path d="M37 30h4v18h-4Zm-4-3h12v8H33Z" fill="#a8b7c8"/>',
   mosskeeper:'<path d="M12 49 15 16l8-8 12 8 3 33Z" fill="#806344"/><path d="m18 18-11-8 2-6 13 10 2-12h5l2 13L43 5l2 5-12 12Z" fill="#8f744c"/><path d="M5 10h13v7H5Zm24-3h14v8H29ZM12 3h12v6H12Z" fill="#529c74"/><path d="M18 25h5v3h-5Zm10 0h5v3h-5Z" fill="#d7efa4"/><path d="m20 35 5 3 6-4-2 7h-7Z" fill="#322f28"/><path d="m15 40-7 9h11l5-8 5 8h13l-8-10Z" fill="#3c6544"/>',
   tideoracle:'<path d="M7 49V37l12-7h14l10 9v10Z" fill="#326e87"/><path d="M15 14h20v19l-10 9-10-9Z" fill="#8bc3c6"/><path d="m12 30-4-13 9-12 7 3 8-5 9 10-3 23-5-8V15l-8 5-8-5v16Z" fill="#164c69"/><path d="M18 24h5v3h-5Zm10 0h5v3h-5Z" fill="#f1eedb"/><path d="M21 34h9v2h-9Z" fill="#46668b"/><path d="m17 11 7-9 7 9-7 5Z" fill="#b9e8df"/><path d="M5 41h9v3H5Zm29 3h10v3H34Z" fill="#a6e9e9"/>',
@@ -522,5 +633,5 @@ function portrait(id,bg='#334b91',fg='#a8d7ff'){
  const svg=`<svg viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="48" height="52" fill="${bg}"/><path d="M0 0h48v52H0Z" fill="url(#portraitBg)"/><defs><linearGradient id="portraitBg" x2="0" y2="1"><stop stop-color="${fg}" stop-opacity=".34"/><stop offset="1" stop-color="${bg}"/></linearGradient></defs><path d="M0 44 14 30h20l14 14v8H0Z" fill="#0b1018" opacity=".5"/>${silhouette}<path d="M2 2h44v48H2Z" fill="none" stroke="${fg}" stroke-opacity=".45" stroke-width="1"/></svg>`;
  return svg;
 }
-root.DelversArt={art,scene,hubScene,illustratedScene,portrait,palette};
+root.DelversArt={art,scene,hubScene,illustratedScene,storyForeground,portrait,palette};
 })(typeof self!=='undefined'?self:globalThis);
