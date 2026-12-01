@@ -18,7 +18,7 @@ let browser;
  for(const name of ['Dagger','Shield','Amulet of Health']){
   await p.click('.hand [data-a="hand"][data-i="0"]',{force:true});
   await p.click('[data-a="cell"][data-i="16"]',{force:true});
-  await p.waitForSelector('#battleNotices .card');
+  await p.waitForFunction(expected=>document.querySelector('#battleNotices .cardName')?.textContent===expected,name);
   assert.equal(await p.locator('#battleNotices .cardName').textContent(),name,'the actual equipped card is presented');
   assert.equal(await p.locator('#battleNotices .battleNotice>b').textContent(),'You equip');
   assert.equal(await p.locator('#battleNotices [role="dialog"],#battleNotices .btn').count(),0,'presentation has no modal or dismiss button');
@@ -84,10 +84,10 @@ let browser;
  }
  await p.waitForSelector('#battleNotices',{state:'detached'});
  assert.equal(await p.locator('#battleNotices').count(),0,'card presentation disappears automatically');
- await p.evaluate(()=>spellNotice({name:'Ashen Reprisal',kind:'chain',caster:'e',target:'Sister Cera, Last Candle'}));
+ await p.evaluate(()=>queueBattleNotice({k:'spell',name:'Ashen Reprisal',kind:'chain',caster:'e',target:'Sister Cera, Last Candle'}));
  assert(await p.locator('.battleNotice').evaluate(e=>e.getAnimations().every(a=>a.effect.getKeyframes().every(f=>!f.transform||f.transform==='none'))),'presentation fades without bouncing, scaling or sliding');
  await p.waitForTimeout(1100);
- await p.evaluate(()=>spellNotice({name:'Deep Anvil Charm',kind:'gear',caster:'p',target:'Emberheart Confessor'}));
+ await p.evaluate(()=>queueBattleNotice({k:'spell',name:'Deep Anvil Charm',kind:'gear',caster:'p',target:'Emberheart Confessor'}));
  await p.setViewportSize({width:568,height:320});
  await p.waitForTimeout(1000);
  assert.equal(await p.locator('#battleNotices .cardName').textContent(),'Deep Anvil Charm','latest rapid cast gets its own lifetime');

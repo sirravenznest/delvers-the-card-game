@@ -18,6 +18,7 @@ let browser;
  assert.equal(await p.locator('#copySelect').inputValue(),id);
  assert.deepEqual(await p.locator('.copyControls fieldset legend').allTextContents(),['Frame','Lettering','Finishes']);
  const finishes=p.locator('.copyControls fieldset').filter({has:p.locator('legend', {hasText:'Finishes'})});
+ assert.equal(await finishes.locator('.cosmeticChoices').count(),1,'foil and holographic options share one visual group');
  assert.equal(await finishes.locator('[data-a="lookpreview"]').count(),4,'all finishes share one section');
  const treatments=[['frame','gold',75],['lettering','blue',25],['background','gold-holographic',1200],['foil','foil',300]];
  let dust=4000;
@@ -46,6 +47,11 @@ let browser;
   assert.equal(await p.evaluate(()=>S.dust),dust);
   await p.click(`[data-a="lookpreview"][data-slot="${slot}"][data-k="${old}"]`);
  }
+ await p.click('[data-a="lookpreview"][data-slot="frame"][data-k="green"]');
+ assert(await p.locator('.copyPreview .cc-frame-green').count(),'green frame previews');
+ await p.click('[data-a="lookbuy"]');dust-=25;
+ assert.equal(await p.evaluate(({id})=>CF.find(S,id).copy.look.frame,{id}),'green');
+ await p.click('[data-a="lookpreview"][data-slot="frame"][data-k="gold"]');
  await p.click('[data-a="lookdefault"][data-slot="foil"]');
  assert.equal(await p.evaluate(()=>S.dust),dust,'switching off is free');
  assert(await p.evaluate(id=>CF.protectedCopy(CF.find(S,id).copy),id),'default appearance retains purchase protection');
@@ -83,7 +89,7 @@ let browser;
  await p.evaluate(id=>{
   newGame(0,1);V.intro=null;
   const i=G.p.deck.findIndex(c=>c.copyId===id);if(i>=0)G.p.hand.push(G.p.deck.splice(i,1)[0]);
-  G.p.mp=10;render();
+  G.turn='p';G.p.mp=10;render();
  },id);
  const handIndex=await p.evaluate(id=>G.p.hand.findIndex(c=>c.copyId===id),id);
  assert(handIndex>=0);

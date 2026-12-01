@@ -6,9 +6,10 @@ const B=typeof require!=='undefined'?require('./ranked-bots.js'):root.DelversRan
 const EM=typeof require!=='undefined'?require('./emotes.js'):root.DelversEmotes;
 const F=typeof require!=='undefined'?require('./card-cosmetics.js'):root.DelversCardCosmetics;
 const D=typeof require!=='undefined'?require('./dice.js'):root.DelversDice;
+const CB=typeof require!=='undefined'?require('./card-backs.js'):root.DelversCardBacks;
 const SV={'.sv':'timestamp'};
 // Bump when rules or the shared battle presentation contract changes.
-const PROTO=8,VERR='You and your opponent are on different versions of the app. Please update to the latest version.';
+const PROTO=9,VERR='You and your opponent are on different versions of the app. Please update to the latest version.';
 const TURN_MS=75000,FRIENDLY_MS=120000,GRACE_MS=20000,STALE_MS=45000,BEAT_MS=10000,BOT_WAIT_MS=20000;
 
 function create(o){
@@ -19,6 +20,7 @@ function create(o){
  const uid=()=>o.auth().uid;
  const deckLooks=deck=>{const looks=o.cardLooks?o.cardLooks():[];return deck.map((_,i)=>F.cleanLook(looks[i]))};
  const die=()=>D.valid(o.die?o.die():'classic');
+ const back=()=>CB.valid(o.cardBack?o.cardBack():'classic');
  async function rq(m,path,body,q){
   const a=o.auth(),u=`${o.db}/${path}.json?auth=${encodeURIComponent(a.tok)}${q?'&'+q:''}`;
   const r=await o.fetch(u,{method:m,body:body===undefined||m=='GET'||m=='DELETE'?undefined:JSON.stringify(body)});
@@ -57,7 +59,7 @@ function create(o){
   // A prior pending result already booked its loss. A new queue entry commits that loss.
   if(T.rec.from){await rq('PATCH','ratings/'+uid(),{from:null});T.rec.from=null}
   const a=o.auth(),t0=now();
-  await rq('PUT','queue/'+a.uid,{n:a.name||'Delver',av:o.avatar?o.avatar():'vanguard',die:die(),r:T.rec.r,w:T.rec.w,l:T.rec.l,d:deck,looks:deckLooks(deck),pv:PROTO,t:SV,j:SV});
+  await rq('PUT','queue/'+a.uid,{n:a.name||'Delver',av:o.avatar?o.avatar():'vanguard',die:die(),back:back(),r:T.rec.r,w:T.rec.w,l:T.rec.l,d:deck,looks:deckLooks(deck),pv:PROTO,t:SV,j:SV});
   const me=await rq('GET','queue/'+a.uid);
   T.queueGen++;T.off=me.t-t0;T.joinedAt=me.j;T.lastBeat=now();T.queueAge=0;T.botAvailable=false;
   T.deck=deck;T.st='queue';T.err='';T.finished=false;T.over=null;changed()};
@@ -92,7 +94,7 @@ function create(o){
   if(gen!==T.queueGen||T.st!='queue')return false;
   const seed=Math.floor(Math.random()*4294967296),meBottom=seed%2==0;
   const meta={p:meBottom?me:best.k,e:meBottom?best.k:me,seed,t0:SV,rk:1,tl:75,pv:PROTO,
-   manualRoll:true,dice:{[me]:D.valid(mine.die),[best.k]:D.valid(best.e.die)},
+   manualRoll:true,dice:{[me]:D.valid(mine.die),[best.k]:D.valid(best.e.die)},backs:{[me]:CB.valid(mine.back),[best.k]:CB.valid(best.e.back)},
    names:{[me]:mine.n||'Delver',[best.k]:best.e.n||'Delver'},avatars:{[me]:mine.av||'vanguard',[best.k]:best.e.av||'vanguard'},r:{[me]:mine.r,[best.k]:best.e.r},
    records:{[me]:{w:mine.w||0,l:mine.l||0},[best.k]:{w:best.e.w||0,l:best.e.l||0}},
    deckP:meBottom?mine.d:best.e.d,deckE:meBottom?best.e.d:mine.d,
@@ -119,7 +121,7 @@ function create(o){
   const seed=Math.floor(Math.random()*4294967296),bot=B.forRating(mine.r,seed),botId='bot_'+mid;
   const meBottom=seed%2==0,p=meBottom?me:botId,e=meBottom?botId:me;
   const meta={p,e,seed,t0:SV,rk:1,tl:75,pv:PROTO,
-   manualRoll:true,dice:{[me]:D.valid(mine.die),[botId]:'classic'},
+   manualRoll:true,dice:{[me]:D.valid(mine.die),[botId]:'classic'},backs:{[me]:CB.valid(mine.back),[botId]:'classic'},
    names:{[me]:mine.n||'Delver',[botId]:bot.name},avatars:{[me]:mine.av||'vanguard',[botId]:bot.avatar},
    r:{[me]:mine.r,[botId]:bot.r},
    records:{[me]:{w:mine.w||0,l:mine.l||0},[botId]:{w:0,l:0}},
@@ -353,7 +355,7 @@ function create(o){
   if(!P.validDeck(deck))throw new Error('Your deck needs 20-30 cards, max 3 copies each.');
   await T.getRating();
   const a=o.auth();
-  await rq('PUT',`invites/${fid}/${a.uid}`,{n:a.name||'Delver',av:o.avatar?o.avatar():'vanguard',die:die(),r:T.rec.r,w:T.rec.w,l:T.rec.l,d:deck,looks:deckLooks(deck),pv:PROTO,t:SV});
+  await rq('PUT',`invites/${fid}/${a.uid}`,{n:a.name||'Delver',av:o.avatar?o.avatar():'vanguard',die:die(),back:back(),r:T.rec.r,w:T.rec.w,l:T.rec.l,d:deck,looks:deckLooks(deck),pv:PROTO,t:SV});
   T.deck=deck;T.inviteTo={uid:fid,name:fname||'Friend'};T.inviteAt=now();T.st='invite';T.err='';T.finished=false;T.over=null;changed()};
  T.cancelInvite=async()=>{if(T.st!='invite')return;T.st='idle';const f=T.inviteTo;T.inviteTo=null;try{await rq('DELETE',`invites/${f.uid}/${uid()}`)}catch(e){}changed()};
  T.declineInvite=async from=>{await rq('DELETE',`invites/${uid()}/${from}`)};
@@ -365,7 +367,7 @@ function create(o){
   await T.getRating();
   const me=uid(),seed=Math.floor(Math.random()*4294967296),meBottom=seed%2==0;
   const meta={p:meBottom?me:from,e:meBottom?from:me,seed,t0:SV,rk:0,tl:120,pv:PROTO,names:{[me]:o.auth().name||'Delver',[from]:inv.n||'Friend'},avatars:{[me]:o.avatar?o.avatar():'vanguard',[from]:inv.av||'vanguard'},
-   manualRoll:true,dice:{[me]:die(),[from]:D.valid(inv.die)},
+   manualRoll:true,dice:{[me]:die(),[from]:D.valid(inv.die)},backs:{[me]:back(),[from]:CB.valid(inv.back)},
    r:{[me]:T.rec.r,[from]:inv.r||1000},records:{[me]:{w:T.rec.w,l:T.rec.l},[from]:{w:inv.w||0,l:inv.l||0}},
    deckP:meBottom?deck:inv.d,deckE:meBottom?inv.d:deck,
    looksP:meBottom?deckLooks(deck):inv.looks||[],looksE:meBottom?inv.looks||[]:deckLooks(deck)};

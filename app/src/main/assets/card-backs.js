@@ -1,0 +1,28 @@
+(function(root){
+'use strict';
+const CATALOG=[
+ {id:'classic',name:'Delver',price:0},
+ {id:'dragon',name:'Dragonfire',price:350},
+ {id:'moon',name:'Moonlit Grove',price:450},
+ {id:'anvil',name:'Deep Anvil',price:500}
+];
+const byId=Object.fromEntries(CATALOG.map(x=>[x.id,x]));
+const valid=id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(byId,id)?id:'classic';
+function clean(x){
+ const backs=CATALOG.filter(c=>c.price&&Array.isArray(x?.backs)&&x.backs.includes(c.id)).map(c=>c.id);
+ const back=valid(x?.back);
+ return{backs,back:back==='classic'||backs.includes(back)?back:'classic'};
+}
+function buy(s,id){
+ const item=Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;if(!item||!item.price)throw new Error('That card back is unavailable.');
+ if(s.cosmetics.backs.includes(id))throw new Error('That card back is already unlocked.');
+ if(s.gold<item.price)throw new Error('Not enough gold.');
+ s.gold-=item.price;s.cosmetics.backs.push(id);s.cosmetics.back=id;return item;
+}
+function equip(s,id){
+ const item=Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;if(!item||item.price&&!s.cosmetics.backs.includes(id))throw new Error('Unlock that card back first.');
+ s.cosmetics.back=id;return item;
+}
+const api={CATALOG,byId,valid,clean,buy,equip};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversCardBacks=api;
+})(typeof self!=='undefined'?self:globalThis);

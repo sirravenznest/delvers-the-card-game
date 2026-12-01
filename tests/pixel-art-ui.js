@@ -25,7 +25,9 @@ let browser;
    ['Giant Rat','Dire Wolf'],['Owlbear','Griffon'],['Pseudodragon','Wyvern'],['Wyvern','Red Dragon'],
    ['Dagger','Assassin Knife'],['Spear','Halberd'],['Rapier','Long Sword'],['Twin Axes','War Hammer'],
    ['Shield','Tower Shield'],['Buckler','Shield'],['Plate Armor','Warding Robes'],
-   ['Fireball','Meteor Swarm'],['Cure Light Wounds','Mass Cure Wounds'],['Mana Potion','Potion of Healing']
+   ['Fireball','Meteor Swarm'],['Cure Light Wounds','Mass Cure Wounds'],['Mana Potion','Potion of Healing'],
+   ['Squire','Town Guard'],['Apprentice','Archmage'],['Hunter','Beastmaster'],
+   ['Ogre','Cyclops'],['Ring of Protection','Ring of Regeneration']
   ]){
    const one=silhouettes.get(a),two=silhouettes.get(b);
    let different=0;for(let i=0;i<one.length;i++)if(one[i]!==two[i])different++;

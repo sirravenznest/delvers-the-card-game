@@ -14,6 +14,9 @@ button{cursor:pointer}button:disabled{cursor:default}
 .abilityTag{display:inline-flex;align-items:center;gap:3px;padding:2px 4px;background:#283047;border:1px solid #8997ae;color:#fff;border-radius:3px;font:11px/1.15 Arial,sans-serif;white-space:normal}
 .abilityTag i{font-style:normal}.card .effect{font:12px/1.2 Arial,sans-serif;color:#f1eedb;margin:0;display:block}
 .card .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:auto;flex:none}
+.card.creature .abilities{flex:0 1 auto;min-height:0;overflow:auto}
+.card.creature .stats{margin-top:0}
+.card.creature .cardFoot{margin-top:auto}
 .card .stat{display:flex;flex-direction:column;align-items:center;background:#111625;border:1px solid #58647c;border-radius:2px;padding:2px;min-height:30px}
 .card .stat b,body.battle .hand .card .stat b{font:700 9px/1 Arial,sans-serif;min-height:0;margin:0;display:block;color:#b9c9de}
 .card .stat strong{font:700 13px/1.2 Arial,sans-serif;color:#fff}
@@ -260,12 +263,14 @@ body.battle .tile .tileGear>span{flex:none;font:inherit}
 .battleNotice>b,.battleNotice>span{display:block;padding:2px 6px;border-radius:3px;background:#111625ed;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;text-align:center}
 .battleNotice>b{color:#bcecff;font-size:11px}
 .battleNotice.equipped>b{color:#ffe297}
+.rollFace{display:grid;place-items:center;width:68px;height:68px;color:#fff4c2;background:#283b58;border:3px solid #e8ca76;clip-path:polygon(50% 0,95% 26%,95% 74%,50% 100%,5% 74%,5% 26%);font:bold 30px Arial,sans-serif;animation:rollTumble .45s ease-out}
+@keyframes rollTumble{from{transform:rotate(-180deg) scale(.5)}to{transform:rotate(0) scale(1)}}
 .playedCard{width:calc(var(--card-width)*var(--played-scale,1));position:relative}
 .playedCard>.card{position:absolute;top:0;left:0;transform:scale(var(--played-scale));transform-origin:top left;margin:0}
 .fx-equip{animation:equipPulse .7s ease-out}
 @keyframes battleNoticeIn{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0}}
 @keyframes equipPulse{50%{outline:2px solid #ffe297;outline-offset:-4px}}
-@media(prefers-reduced-motion:reduce){.battleNotice,.fx-equip{animation:none}}
+@media(prefers-reduced-motion:reduce){.battleNotice,.fx-equip,.rollFace{animation:none}}
 body.battle .tile .ab{width:100%;flex:0 0 9px;min-height:9px;flex-wrap:nowrap;line-height:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 body.battle .tile .ab .abilityTag{flex:none;font-size:8px;line-height:1;padding:0 1px}
 body.battle .tile.u.ready{box-shadow:inset 0 -2px #8ee4b0}
@@ -274,6 +279,26 @@ body.battle .tile.u.tgt{box-shadow:inset 0 0 0 2px #ff5a4a;animation:none}
 body.battle .tile .hit{top:auto;bottom:1px;right:1px;background:#7d2920;color:#fff;font:700 9px Arial,sans-serif;z-index:1}
 body.battle .mid{font:11px/1.3 Arial,sans-serif;padding:4px;overflow:auto;min-height:0;flex:1}
 body.battle .mid .lg{display:none}
+.currencyDisplay small{display:block}
+.copyCurrency{font-size:11px;white-space:nowrap}
+.cardBack{display:inline-grid;place-items:center;box-sizing:border-box;width:54px;height:76px;border:3px double #c7b477;border-radius:4px;background:repeating-linear-gradient(45deg,#16263a,#16263a 5px,#203b4d 5px,#203b4d 10px);color:#e6d39a;box-shadow:inset 0 0 0 2px #1119;font:24px/1 serif}
+.cardBack.back-dragon{background:radial-gradient(circle,#9c4a24,#3a1014);color:#ffd27b}
+.cardBack.back-moon{background:radial-gradient(circle,#435b79,#141a3a);color:#e8e8f7}
+.cardBack.back-anvil{background:repeating-linear-gradient(135deg,#3b474b,#3b474b 5px,#273136 5px,#273136 10px);color:#dfdfe0}
+.cosmeticCard{display:flex;align-items:center;gap:8px}.cosmeticCard small{display:block}
+.battlePiles{display:flex;align-items:center;gap:2px;flex:none;min-width:0}
+.deckPile{display:flex;align-items:center;gap:3px;flex:none}
+.battlePiles .cardBack{width:20px;height:28px;border-width:2px;font-size:12px}
+.battlePiles small{font:9px/1.1 Arial,sans-serif}
+.foeHand{display:flex;align-items:center;min-width:0;overflow:hidden}
+.foeHand .cardBack{flex:none;margin-right:-16px}
+.foeHand .cardBack:last-of-type{margin-right:2px}
+.foeHand small{white-space:nowrap}
+.recentLog{overflow-wrap:anywhere}.recentLog>b{color:#d9c99c}
+.recentLog>div{border-top:1px solid #ffffff24;padding:2px 0}
+.drawGhost{position:fixed;z-index:25;pointer-events:none;animation:drawHand .65s ease-in both}
+@keyframes drawHand{from{transform:translate(0,0) scale(.5);opacity:1}to{transform:translate(var(--draw-x),var(--draw-y)) scale(.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.drawGhost{animation:none;display:none}}
 .logShade{position:fixed;inset:0;z-index:75;background:#070b13eF;display:grid;place-items:center;padding:10px}
 #battleLog{display:flex;flex-direction:column;width:min(900px,100%);height:100%;max-height:650px;min-height:0;padding:10px;background:#151e30;border:2px solid #aebbd0;color:#fff;border-radius:5px}
 #battleLog header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}

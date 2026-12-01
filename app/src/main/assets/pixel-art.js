@@ -96,6 +96,45 @@ function sprite(c,transparent=false){
   if(detail==='leaves'||detail==='paw'){r(16,22,6,6,p.green);r(14,19,3,3,p.green);r(20,18,3,3,p.green)}
   if(detail==='tusks'){r(x+2,17,2,4,p.light);r(x+w-4,17,2,4,p.light)}
   tool(weapon);
+  switch(c.name){
+   case 'Squire': path('M17 23l4-3 4 3v7l-4 3-4-3Z',p.blue);r(20,23,2,7,p.gold);break;
+   case 'Town Guard': r(25,6,15,2,p.gold);path('M17 21h7v10l-3 3-4-3Z',p.blue);r(20,23,2,7,p.light);break;
+   case 'Tusk Raider': path('M21 21l-7-5 2 9 5 3Zm21 0 7-5-2 9-5 3Z',p.red);r(28,18,3,4,p.light);r(35,18,3,4,p.light);break;
+   case 'Pikeman': path('M21 23l-5 3v8h8v-8Zm22 0 5 3v8h-8v-8Z',p.stone);r(29,25,7,3,p.gold);break;
+   case 'Dwarf Fighter': path('M26 18h14l-2 10-5 4-5-4Z',p.light);r(30,26,2,6,p.gold);r(35,26,2,6,p.gold);break;
+   case 'Paladin': path('M24 19l8 3 8-3 4 15-12 3-12-3Z',p.light);cross(28,23,p.gold);break;
+   case 'Bladedancer': path('M25 25l-9 4 7 3 5-4Zm13 0 10 5-8 2-5-4Z',p.red);r(24,7,3,12,p.gold);break;
+   case 'Emberguard Knight': path('M21 21l-5-8 2 12Zm22 0 5-8-2 12Z',p.red);path('M29 30l-1-5 3 2 2-7 4 10Z',p.gold);break;
+   case 'Apprentice': r(16,23,9,10,p.blue);r(17,24,7,8,p.light);r(20,24,1,8,p.gold);break;
+   case 'Illusionist': path('M13 16l5-7 5 7-5 7Zm28-6 6-7 5 7-5 7Z',p.blue);r(17,15,2,3,p.white);r(46,9,2,3,p.white);break;
+   case 'Evoker': path('M16 20l-3-7 4 2 2-7 4 12Z',p.red);path('M17 20l2-7 2 7Z',p.gold);break;
+   case 'Archmage': cross(15,9,p.gold);cross(43,3,p.light);r(29,24,2,2,p.white);r(35,28,2,2,p.white);break;
+   case 'Battle Mage': path('M20 20l5-4 4 5-3 4Zm24 0-5-4-4 5 3 4Z',p.stone);bolt(29,20,p.gold);break;
+   case 'Acolyte': path('M23 11l-5 10 5 11h4l-3-11 3-10Z',p.light);r(28,24,7,9,p.dark);break;
+   case 'Priest': r(24,6,17,3,p.gold);path('M27 21h10l3 13H24Z',p.light);cross(28,22,p.gold);break;
+   case 'War Cleric': path('M16 21h9v10l-4 4-5-4Z',p.stone);cross(17,22,p.gold);break;
+   case 'High Priestess': path('M24 10l-6 9 2 15h5l2-20Zm15 0 6 9-2 15h-5l-2-20Z',p.light);r(30,4,4,3,p.blue);break;
+   case 'Cutpurse': path('M23 23l-6 3 2 7h6l2-7Z','#98603a');r(19,24,4,3,p.gold);break;
+   case 'Goblin Skulker': path('M25 13l-9-5 3 10h6Zm14 0 9-5-3 10h-6Z',p.green);r(30,16,2,2,p.red);break;
+   case 'Cat Burglar': path('M25 9l2-7 5 5 5-5 3 7Z',p.dark);r(29,16,2,2,p.gold);r(35,16,2,2,p.gold);break;
+   case 'Assassin': path('M23 20l9 8 9-8-2 8-7 5-7-5Z',p.dark);r(28,18,9,2,p.red);break;
+   case 'Woodsman': path('M23 21l-6 3 2 9h6Zm18 0 6 3-2 9h-6Z','#98603a');r(28,19,9,6,p.light);break;
+   case 'Hunter': path('M19 11h5v20h-5Z','#98603a');for(let i=0;i<3;i++)r(19+i*2,8,1,9,p.light);break;
+   case 'Elven Ranger': path('M26 13l-8-5 4 9h4Zm13 0 8-5-4 9h-4Z',p.light);path('M25 21l7 6 7-6-2 9-5 3-5-3Z',p.green);break;
+   case 'Beastmaster': path('M13 28l4-6 6 1 3 5-3 5h-8Z','#926a49');r(17,25,2,2,p.ink);r(22,25,2,2,p.ink);break;
+   case 'Druid': path('M27 21l-8 9 5 2 8-8 8 8 5-2-8-9Z',p.green);r(15,9,5,4,p.green);r(45,8,5,4,p.green);break;
+   case 'Sister Cera, Last Candle': path('M24 10l-6 11 2 13h5l1-20Zm16 0 6 11-2 13h-5l-1-20Z',p.white);cross(28,23,p.gold);break;
+   case 'Nim, Gatemarket Guide': r(14,22,10,9,p.light);path('M15 27l3-3 3 4 2-3',p.red);r(19,25,1,4,p.blue);break;
+   case 'Ashen Road Escort': path('M22 20l4 2 13 9-4 2-13-9Z',p.red);r(26,7,12,2,p.gold);break;
+   case 'Hollow Seal Scribe': r(14,21,10,11,p.light);r(16,23,6,1,p.blue);r(16,26,6,1,p.blue);r(18,29,3,2,p.red);break;
+   case 'Gloamwood Lookout': path('M23 20l-7 6 5 7 6-8Zm18 0 7 6-5 7-6-8Z',p.green);r(18,15,3,3,p.green);break;
+   case 'Rustfang Runner': path('M26 13l-9-5 3 10h6Zm13 0 9-5-3 10h-6Z',p.green);path('M25 23l7 4 7-4-2 5-5 3-5-3Z',p.red);break;
+   case 'Ashen Standard-Bearer': path('M46 7h9v12l-4 4-5-4Z',p.red);cross(46,9,p.gold);break;
+   case 'Lanternbound Adept': r(14,13,9,12,p.gold);r(16,15,5,8,p.white);r(30,25,4,4,p.blue);break;
+   case 'Emberheart Confessor': path('M22 11l-4 11 3 12h5l-2-13 3-10Zm20 0 4 11-3 12h-5l2-13-3-10Z',p.red);path('M29 30l3-9 4 9Z',p.gold);break;
+   case 'Vaultstep Infiltrator': r(26,16,13,4,p.dark);path('M15 25h8v7h-8Zm2 2v3h4v-3Z',p.gold);r(20,30,2,5,p.gold);break;
+   case 'Embertrail Archer': path('M17 15l3-8 3 8Zm-1 5 4-4 4 4Z',p.red);r(19,11,2,8,p.gold);break;
+  }
  }
  function monster(){
   const n=c.name;
@@ -322,7 +361,14 @@ function sprite(c,transparent=false){
     }
    }
   }else if(/Boots/.test(n)){r(21,14,8,19,p.gold);r(35,14,8,19,p.gold);r(17,28,12,6,col);r(35,28,12,6,col);if(n==='Winged Boots'){path('M21 19 12 9v13l9 5Zm22 0 9-10v13l-9 5Z',p.light)}else bolt(28,5,p.blue)}
-  else if(/Ring/.test(n)){path('M22 14h20v18H22Zm4 4v10h12V18Z',p.gold);r(28,10,8,8,n==='Ring of Regeneration'?p.green:p.blue)}
+  else if(n==='Ring of Protection'){
+   path('M20 14l12-5 12 5v13l-12 9-12-9Zm5 3v8l7 6 7-6v-8l-7-3Z',p.gold);
+   path('M27 8l5-5 5 5-5 7Z',p.blue);path('M32 5v8l3-5Z',p.white);
+  }else if(n==='Ring of Regeneration'){
+   path('M25 14h14l6 6v9l-6 6H25l-6-6v-9Zm2 5-3 3v5l3 3h10l3-3v-5l-3-3Z',p.gold);
+   path('M22 12l5-6 5 4 5-4 5 6-10 6Z',p.green);cross(28,7,p.white);
+   path('M19 18l-6-5 2 7 4 3Zm26 0 6-5-2 7-4 3Z',p.green);
+  }
   else if(/Cloak/.test(n)){path('M25 7h14l10 28H15Z',p.green);r(27,8,10,8,p.dark);r(31,19,2,13,p.gold)}
   else if(/Staff|Rod/.test(n)){tool('staff',30);if(n==='Rod of Reaching'){r(22,10,20,2,p.light);r(20,8,3,6,p.gold);r(42,8,3,6,p.gold)}}
   else if(/Bracers|Gauntlets/.test(n)){r(19,14,11,20,p.stone);r(35,14,11,20,p.stone);r(19,18,11,3,p.gold);r(35,18,11,3,p.gold);if(n==='Gauntlets of Ogre Power'){r(18,10,13,8,p.green);r(34,10,13,8,p.green)}}
@@ -335,6 +381,46 @@ function sprite(c,transparent=false){
  else if(c.t==='i')gear();
  else if(figures[c.name]||c.ct==='Humanoid')person();
  else monster();
+ switch(c.name){
+  case 'Giant Spider': path('M26 22l-10 5-4 8h4l3-6 7-3Zm13 0 10 5 4 8h-4l-3-6-7-3Z',p.dark);r(28,19,3,3,p.red);r(34,19,3,3,p.red);break;
+  case 'Gelatinous Cube': path('M22 30h18v2H22Z',p.white);r(25,13,3,7,p.light);r(37,23,4,4,p.gold);break;
+  case 'Ancient Treant': path('M27 15l-6-6 2-2 7 6Zm10 0 6-7 3 2-8 9Z','#806344');path('M28 27l4 4 5-4-1 5h-7Z',p.dark);break;
+  case 'Fire Elemental': path('M19 30l-5-7 1-7 5 6 3-10 4 12Zm24 0 5-7-1-7-5 6-3-10-4 12Z',p.red);r(29,20,2,2,p.white);r(35,20,2,2,p.white);break;
+  case 'Air Elemental': path('M16 14l-5 4 5 3h7v-2h-6l-2-1 2-2h8v-2Zm26 10h8l3 3-4 3H38v-2h10l2-1-2-1h-6Z',p.white);break;
+  case 'Earth Elemental': path('M18 22l-6 4 4 8 8-2 3-6Zm28 0 6 4-4 8-8-2-3-6Z',p.stone);path('M24 25l5-3 3 5-4 5Zm10-12 5 2-3 5-5-2Z',p.light);break;
+  case 'Briar Elemental': path('M24 26l-8 4 3-6-6-2 10-1Zm17 0 8 4-3-6 6-2-10-1Z',p.green);path('M27 21l4 3 4-3-1 5h-6Z',p.gold);break;
+  case 'Ogre': path('M20 24l5-4 6 5 8-5 5 4-3 10H23Z','#765342');r(28,28,8,2,p.gold);break;
+  case 'Hill Giant': path('M20 20l5 4 7-3 7 3 5-4-2 15H22Z','#806344');path('M12 23l4-4 9 2-2 11-9 1-3-5Z',p.stone);break;
+  case 'Cyclops': path('M24 20h17l4 14H20Z','#806344');r(30,12,5,4,p.white);r(32,13,2,2,p.ink);path('M25 25l7 4 7-4-2 7H27Z',p.stone);break;
+  case 'Gargoyle': path('M24 21 11 8l2 13-4 4 14 6Zm17 0L54 8l-2 13 4 4-14 6Z',p.stone);path('M26 5l2-4 4 4 4-4 3 4Z',p.dark);break;
+  case 'Magic Missile': path('M15 12l6-3-2 5Zm9 7 6-3-2 5Zm9 7 6-3-2 5Z',p.white);break;
+  case 'Burning Hands': path('M17 31v-9l2-5 2 1-1 5 2-7 2 1-1 7 2-4 2 2-3 9Zm30 0v-9l-2-5-2 1 1 5-2-7-2 1 1 7-2-4-2 2 3 9Z',shade);break;
+  case 'Lightning Bolt': path('M32 5l-4 12h5l-6 18 15-21h-6l3-9Z',p.white);break;
+  case 'Fireball': path('M23 27l-6-5 6 1-1-8 6 4 5-11 4 10 6-4-1 9 5-1-5 6Z',p.red);path('M27 27l2-9 4 4 3-5 3 10Z',p.gold);break;
+  case 'Cone of Cold': path('M15 19l9-4v10l-9-4Z',p.white);cross(38,17,p.light);break;
+  case 'Chain Lightning': path('M15 29l5-5-2-4 8-4 3 2-7 4 2 3-7 6Zm29-15 5-4-2-3 4-3',p.white);break;
+  case 'Meteor Swarm': path('M14 8l7 7-2 2-7-7Zm16-4 7 7-2 2-7-7Zm12 13 7 7-2 2-7-7Z',p.gold);break;
+  case 'Sleep': path('M16 29l5-5 8 2 3 5-3 3H17Z',shade);r(19,27,3,2,p.dark);r(44,8,3,2,p.white);break;
+  case 'Hold Person': path('M19 18h26v3H19Zm0 8h26v3H19Z',p.gold);r(30,19,5,6,p.dark);break;
+  case 'Arcane Insight': path('M26 10l6-5 6 5-6 5Z',p.blue);r(31,8,2,5,p.white);break;
+  case 'Disintegrate': path('M18 16l-5-4 1 6-3 4 7-2Z',p.gold);r(44,12,3,3,p.light);r(48,27,2,2,p.white);break;
+  case 'Potion of Speed': path('M13 18h9v2h-9Zm-2 6h11v2H11Zm2 6h9v2h-9Z',p.white);break;
+  case 'Wand of Lightning': path('M37 9l-4 8h4l-3 8 10-12h-4l2-4Z',p.white);break;
+  case 'Lantern Study': r(16,12,3,20,p.stone);r(45,12,3,20,p.stone);r(28,19,8,2,p.blue);break;
+  case 'Ashen Reprisal': path('M26 28l5-10-1 8 7-3-6 10Z',p.red);r(14,11,3,3,p.gold);break;
+  case 'Boots of Speed': path('M19 19l-7-4 3 6-4 3 8-1Zm26 0 7-4-3 6 4 3-8-1Z',p.blue);break;
+  case 'Cloak of Elvenkind': path('M23 16l9 6 9-6-3 12-6 5-6-5Z','#325b43');r(30,13,4,4,p.gold);break;
+  case 'Amulet of Health': path('M27 21l5-3 5 3v7l-5 5-5-5Z',p.red);cross(28,21,p.white);break;
+  case 'Amulet of Warding': path('M26 20l6-3 6 3v7l-6 6-6-6Z',p.blue);path('M29 22h6v5l-3 3-3-3Z',p.white);break;
+  case 'Eye of Keenness': path('M15 21l10-9h14l10 9-10 9H25Z',p.light);r(27,15,10,13,p.blue);r(31,16,3,10,p.ink);r(34,17,2,2,p.white);break;
+  case 'Rod of Reaching': path('M15 12h34v3H15Z',p.light);path('M15 9l-5 5 5 5Zm34 0 5 5-5 5Z',p.gold);break;
+  case 'Bracers of Defense': path('M19 15h11v18H19Zm16 0h11v18H35Z',p.stone);path('M21 19h7v8l-3 4-4-4Zm16 0h7v8l-3 4-4-4Z',p.blue);break;
+  case 'Gauntlets of Ogre Power': path('M18 11h13v20l-4 4h-9Zm16 0h13v24h-9l-4-4Z',p.green);for(let i=0;i<3;i++){r(19+i*4,11,2,7,p.light);r(35+i*4,11,2,7,p.light)}break;
+  case 'Staff of Striking': path('M29 8h5v27h-5Z','#98603a');path('M24 10l7-7 8 7-8 8Z',p.blue);bolt(27,7,p.white);break;
+  case 'Winged Boots': path('M21 19 11 9l2 9-3 3 11 6Zm22 0L53 9l-2 9 3 3-11 6Z',p.white);break;
+  case 'Orb of Dragonkind': path('M21 20l6-8 9-3 7 6-4 4-5-3-5 3 5 3 7-2-2 8-9 4-8-4Z',p.red);path('M25 20l5-5 8-2-4 6 6 3-5 1-5-2Z',p.gold);break;
+  case 'Deep Anvil Charm': path('M17 15h30l-3 7h-8v7h6v5H22v-5h6v-7h-8Z',p.stone);path('M20 16h24l-2 3H22Z',p.light);break;
+ }
  return a;
 }
 function art(c,cls='art'){const unit=cls==='unitSprite';return `<svg class="${cls}" viewBox="${unit?'8 0 48 38':'0 0 64 40'}" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${c.name.replace(/["&<>]/g,'')} fantasy illustration">${sprite(c,unit)}</svg>`}
