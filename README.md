@@ -3,6 +3,18 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## 2.2.42
+
+Battlefield units reserve a separate artwork column beside compact label/value pairs. Stats, names and ability tags no longer cover the sprite; ownership borders and cosmetic finishes remain intact.
+
+Missions now includes 15 permanent **New player missions**, available once to both new and existing saves. Each pays 100 gold (1,500 total), claimed manually. Progress starts with this update; daily/weekly resets never reset these missions. Completing all 15 leaves a permanent completion summary.
+
+The free **Emberheart Oath** season pass has 100 tiers at 100 XP each. Completed non-tutorial battles give 25 XP, wins give another 25 XP, and 18 seasonal missions award additional XP when claimed. The track contains gold, Arcane Dust, Standard/Veteran/Legendary packs, one sleeve (tier 20), one die (40), one profile picture (60), fearsome Lich art (80) and fearsome Red Dragon art (100). Tier rewards are claimed manually; cosmetics stay unlocked. Alternate art is selected in Missions and applies to all of that player's copies without granting cards or changing their stats.
+
+Seasons last until the next set, not a calendar deadline. `progression.js` keeps the catalog of previous passes: append a new entry and change `CURRENT` when the next set arrives, retaining each previous definition and reward schedule. Players can view and claim any available pass, but only their selected pass earns new progress; switching preserves counters, XP and claim receipts. There are no archived passes at launch. Claims and choices are included in local/cloud saves, with rollback and an error on failed reward writes. Online protocol 11 shares the seasonal sleeve, die and selected alternate card art.
+
+`tests/progression.test.js` covers rewards, ownership, archived selection and normalization. `tests/progression-ui.js` exercises existing-save migration, all 100 tier claims, failed writes, reloads, starter completion, cosmetic equipment and mobile layouts.
+
 ## 2.2.41
 
 Cosmetic frames sit closer to card edges without replacing rarity, playability or ownership borders. Battlefield stat labels and values stay together, while art and class colours remain visible.

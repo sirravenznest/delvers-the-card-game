@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const C=typeof require!=='undefined'?require('./cards.js'):root.DelversCards;
+const P=typeof require!=='undefined'?require('./progression.js'):root.DelversProgression;
 const DUST=[5,15,50,150],SLOTS=['frame','lettering','background','foil'];
 const colors=[['silver','Silver',25],['red','Red',25],['blue','Blue',25],['gold','Gold',75]];
 const options=rows=>rows.map(([id,name,cost])=>({id,name,cost}));
@@ -11,12 +12,12 @@ const CATALOG={
 };
 const PACK_CHANCE=[0,.0025,.0075,.015];
 const option=(slot,id)=>CATALOG[slot]?.find(x=>x.id===id);
-function cleanLook(x){const r={};for(const slot of SLOTS)if(option(slot,x?.[slot]))r[slot]=x[slot];return r}
+function cleanLook(x){const r={};for(const slot of SLOTS)if(option(slot,x?.[slot]))r[slot]=x[slot];if(x?.art==='fearsome')r.art=x.art;return r}
 function cleanCopy(c,id){
  const unlocked={};for(const slot of SLOTS)unlocked[slot]=CATALOG[slot].filter(x=>Array.isArray(c?.unlocked?.[slot])&&c.unlocked[slot].includes(x.id)).map(x=>x.id);
  const earned={};for(const slot of SLOTS)earned[slot]=unlocked[slot].filter(x=>Array.isArray(c?.earned?.[slot])&&c.earned[slot].includes(x));
  const purchased=!!c?.purchased||SLOTS.some(slot=>unlocked[slot].some(x=>!earned[slot].includes(x)));
- const look=cleanLook(c?.look);for(const slot of SLOTS)if(!unlocked[slot].includes(look[slot]))delete look[slot];
+ const look=cleanLook(c?.look);delete look.art;for(const slot of SLOTS)if(!unlocked[slot].includes(look[slot]))delete look[slot];
  return{id,unlocked,earned,purchased,look};
 }
 const cosmeticCopy=c=>SLOTS.some(slot=>c.unlocked[slot].length>0);
@@ -60,7 +61,7 @@ function add(s,name,count=1){
  const result=[];for(let i=0;i<count;i++){const c=cleanCopy(null,'c'+s.nextCopy++);s.copies[name].push(c);result.push(c.id)}
  s.col[name]+=count;return result;
 }
-function styled(s,name,id){const c=s.copies[name]?.find(c=>c.id===id);return{...C.BN[name],copyId:c?.id,look:cleanLook(c?.look)}}
+function styled(s,name,id){const c=s.copies[name]?.find(c=>c.id===id),look=cleanLook(c?.look);if(s.progression?.art?.[name]&&P.ownsArt(s,name))look.art='fearsome';return{...C.BN[name],copyId:c?.id,look}}
 function deckCards(s){return s.deck.map((name,i)=>styled(s,name,s.deckCopies[i]))}
 function select(s,position,id){
  const name=s.deck[position],copy=s.copies[name]?.find(c=>c.id===id);
