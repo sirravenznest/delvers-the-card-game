@@ -7,6 +7,10 @@ Progress is saved in the WebView's `localStorage` (key `delvers2`, with older sa
 
 The season pass has its own main-menu section, with separate reward-ready indicators from Missions.
 
+Foil and holographic cosmetics share one compact Finishes chooser. They can still be combined, and an equipped finish can be tapped again to remove it without losing its unlock.
+
+Player level and its reward track are accessible from the main menu and Profile. Both new and existing players start at level 1; progress starts with this update. Each non-tutorial battle awards 25 player XP, plus 25 for a win. Every 100 XP gains one level, up to 1,000; levels 2–1,000 each grant 10 gold when claimed (9,990 total). Player XP and claims are permanent, saved with progression and independent of the selected season pass.
+
 ## 2.2.42
 
 Battlefield units reserve a separate artwork column beside compact label/value pairs. Stats, names and ability tags no longer cover the sprite; ownership borders and cosmetic finishes remain intact.

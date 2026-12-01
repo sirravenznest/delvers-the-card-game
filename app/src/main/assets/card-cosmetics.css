@@ -59,6 +59,10 @@ body.battle .tile.u[class*="cc-foil-"]::before{inset:1px;opacity:.55}
 .cosmeticChoices{display:flex;flex-wrap:wrap;gap:5px}.cosmeticChoices .btn{padding:6px;flex:1 1 85px}
 .cosmeticOption{flex:1 1 85px;min-width:0}.cosmeticOption>.btn{width:100%;height:auto;min-height:44px}
 .cosmeticOption.pending{flex-basis:100%}
+.finishChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.finishChoices>.btn{min-height:44px}
+.finishChoices .cosmeticOption:not(.pending)>.btn{height:100%}
+.finishChoices .cosmeticOption.pending{grid-column:1/-1}
 .cosmeticOption .cosmeticConfirm .btn{min-height:44px}
 .cosmeticChoices small{display:block;font:11px Arial,sans-serif}
 .cosmeticChoices [aria-pressed="true"],.copyControls [data-a="copydeck"][aria-pressed="true"]{border-color:#bcecff;background:#314451}

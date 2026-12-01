@@ -20,6 +20,8 @@ let browser;
  const finishes=p.locator('.copyControls fieldset').filter({has:p.locator('legend', {hasText:'Finishes'})});
  assert.equal(await finishes.locator('.cosmeticChoices').count(),1,'foil and holographic options share one visual group');
  assert.equal(await finishes.locator('[data-a="lookpreview"]').count(),4,'all finishes share one section');
+ assert.equal(await finishes.locator('[data-a="lookdefault"]').count(),1,'one default clears both finishes');
+ assert.equal(await finishes.locator('[data-a="lookdefault"]').innerText(),'No finishes');
  const treatments=[['frame','gold',75],['lettering','blue',25],['background','gold-holographic',1200],['foil','foil',300]];
  let dust=4000;
  for(const [slot,treatment,cost] of treatments){
@@ -36,6 +38,19 @@ let browser;
   dust-=cost;assert.equal(await p.evaluate(()=>S.dust),dust);
   assert.equal(await p.evaluate(({id,slot})=>CF.find(S,id).copy.look[slot],{id,slot}),treatment);
  }
+ assert(await p.locator('.copyPreview .cc-background-gold-holographic.cc-foil-foil').count(),'holographic and foil can be combined');
+ await p.click('[data-a="lookpreview"][data-slot="foil"][data-k="foil"]');
+ assert.equal(await p.evaluate(id=>CF.find(S,id).copy.look.foil||null,id),null,'tapping an equipped finish removes just that finish');
+ assert.equal(await p.evaluate(id=>CF.find(S,id).copy.look.background,id),'gold-holographic');
+ await p.click('[data-a="lookpreview"][data-slot="foil"][data-k="foil"]');
+ await p.click('[data-a="lookpreview"][data-slot="background"][data-k="holographic"]');
+ await p.click('[data-a="lookpreview"][data-slot="background"][data-k="gold-holographic"]');
+ assert.equal(await p.evaluate(id=>CF.find(S,id).copy.look.background,id),'gold-holographic','returning to an equipped finish cancels a preview');
+ await p.click('[data-a="lookdefault"][data-slot="finishes"]');
+ assert.deepEqual(await p.evaluate(id=>{const look=CF.find(S,id).copy.look;return [look.background||null,look.foil||null]},id),[null,null]);
+ assert.equal(await p.evaluate(()=>S.dust),dust,'clearing finishes is free');
+ await p.click('[data-a="lookpreview"][data-slot="background"][data-k="gold-holographic"]');
+ await p.click('[data-a="lookpreview"][data-slot="foil"][data-k="foil"]');
  for(const [slot,treatment,cost,old] of [['lettering','green',25,'blue'],['foil','silver',300,'foil']]){
   await p.click(`[data-a="lookpreview"][data-slot="${slot}"][data-k="${treatment}"]`);
   assert.equal(await p.evaluate(()=>S.dust),dust,'new treatment preview is free');
@@ -52,7 +67,7 @@ let browser;
  await p.click('[data-a="lookbuy"]');dust-=25;
  assert.equal(await p.evaluate(({id})=>CF.find(S,id).copy.look.frame,{id}),'green');
  await p.click('[data-a="lookpreview"][data-slot="frame"][data-k="gold"]');
- await p.click('[data-a="lookdefault"][data-slot="foil"]');
+ await p.click('[data-a="lookpreview"][data-slot="foil"][data-k="foil"]');
  assert.equal(await p.evaluate(()=>S.dust),dust,'switching off is free');
  assert(await p.evaluate(id=>CF.protectedCopy(CF.find(S,id).copy),id),'default appearance retains purchase protection');
  await p.click('[data-a="lookpreview"][data-slot="foil"][data-k="foil"]');
@@ -64,7 +79,8 @@ let browser;
   await p.setViewportSize({width:size[0],height:size[1]});
   const fits=await p.locator('#copyManager').evaluate(e=>{
    const r=e.getBoundingClientRect(),scroll=e.querySelector('.copyControls'),header=e.querySelector('header');
-   return r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&scroll.clientHeight>100&&scroll.scrollWidth<=scroll.clientWidth+1&&header.scrollWidth<=header.clientWidth+1;
+   const choices=[...e.querySelectorAll('.finishChoices button')];
+   return r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&scroll.clientHeight>100&&scroll.scrollWidth<=scroll.clientWidth+1&&header.scrollWidth<=header.clientWidth+1&&choices.every(b=>b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1);
   });
   assert(fits,'customization fits '+size.join('x'));
  }

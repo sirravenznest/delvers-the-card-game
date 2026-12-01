@@ -69,13 +69,23 @@ let browser;
    const visible=(await tile.screenshot()).toString('base64');
    await tile.evaluate(e=>e.classList.add('finishPixelOff'));
    const hidden=(await tile.screenshot()).toString('base64');
-   const difference=await p.evaluate(async({visible,hidden})=>{
+   const regions=await tile.evaluate(e=>{
+    const tile=e.getBoundingClientRect();
+    return Object.fromEntries(['unitArt','stats'].map(cls=>{const r=e.querySelector('.'+cls).getBoundingClientRect();return [cls,{left:r.left-tile.left,top:r.top-tile.top,right:r.right-tile.left,bottom:r.bottom-tile.top}]}));
+   });
+   const difference=await p.evaluate(async({visible,hidden,regions})=>{
     async function pixels(data){const image=new Image();image.src='data:image/png;base64,'+data;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);return ctx.getImageData(0,0,canvas.width,canvas.height).data}
-    const a=await pixels(visible),b=await pixels(hidden);let changed=0,total=0;
-    for(let i=0;i<a.length;i+=4){const delta=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);if(delta>=24)changed++;total++}
-    return changed/total;
-   },{visible,hidden});
-   assert(difference>=.15,'finish must visibly affect at least 15% of actual unit pixels, not merely exist behind opaque panels: '+JSON.stringify({width,height,look,phase,difference}));
+    const image=new Image();image.src='data:image/png;base64,'+visible;await image.decode();
+    const a=await pixels(visible),b=await pixels(hidden),measure=r=>{
+     let changed=0,total=0;
+     for(let y=Math.max(0,Math.ceil(r.top));y<Math.min(image.height,Math.floor(r.bottom));y++)for(let x=Math.max(0,Math.ceil(r.left));x<Math.min(image.width,Math.floor(r.right));x++){
+      const i=(y*image.width+x)*4,delta=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);if(delta>=24)changed++;total++;
+     }
+     return total?changed/total:0;
+    };
+    return {all:measure({left:0,top:0,right:image.width,bottom:image.height}),art:measure(regions.unitArt),stats:measure(regions.stats)};
+   },{visible,hidden,regions});
+   assert(difference.all>=.15&&difference.art>=.05&&difference.stats>=.05,'finish must visibly cover artwork and stats, not merely exist behind opaque panels: '+JSON.stringify({width,height,look,phase,difference}));
    }
    await tile.evaluate(e=>{e.classList.remove('finishPixelTest','finishPixelOff');e.style.removeProperty('--finish-test-position')});
   }

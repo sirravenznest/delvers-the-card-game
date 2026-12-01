@@ -51,8 +51,10 @@ test('only the selected pass progresses; archived progress, claims and starter c
   s.progression=P.clean(s.progression);
   P.record(s,'win',3);P.claimMission(s,first.id,'win-3');
   P.select(s,next.id);const before=JSON.stringify(s.progression.passes[first.id]);
+  const playerBefore=s.progression.player.xp;
   P.record(s,'win',10);
   assert.equal(JSON.stringify(s.progression.passes[first.id]),before);
+  assert.equal(s.progression.player.xp,playerBefore+250,'player XP is independent of pass selection');
   assert.equal(s.progression.passes[next.id].p['win-10'],10);
   P.select(s,first.id);P.record(s,'fight');
   assert.equal(s.progression.passes[first.id].xp,200);
@@ -62,6 +64,33 @@ test('only the selected pass progresses; archived progress, claims and starter c
   assert.deepEqual(s.progression.passes[first.id].c,['win-3']);
   assert.throws(()=>P.select(s,'missing'),/unavailable/);
  }finally{P.PASSES.pop()}
+});
+test('permanent player levels grant battle XP and claimable gold through level 1000',()=>{
+ const s=fresh();
+ assert.equal(P.playerLevel(s.progression.player),1);
+ assert.throws(()=>P.claimLevel(s,1),/unavailable/);
+ assert.throws(()=>P.claimLevel(s,2),/more player XP/);
+ P.record(s,'fight',3);assert.equal(s.progression.player.xp,75);
+ P.record(s,'win');assert.equal(P.playerLevel(s.progression.player),2);
+ assert(P.levelReady(s));P.claimLevel(s,2);assert.equal(s.gold,160);
+ assert(!P.levelReady(s));assert.throws(()=>P.claimLevel(s,2),/already/);
+ P.record(s,'play',100);assert.equal(s.progression.player.xp,100);
+ P.record(s,'fight',10000);
+ assert.equal(s.progression.player.xp,99900);assert.equal(P.playerLevel(s.progression.player),1000);
+ for(let n=3;n<=1000;n++)P.claimLevel(s,n);
+ assert.equal(s.gold,150+9990);assert(!P.levelReady(s));
+ assert.throws(()=>P.claimLevel(s,1001),/unavailable/);
+ s.progression=P.clean(JSON.parse(JSON.stringify(s.progression)));
+ assert.equal(s.progression.player.claimed.length,999);
+ assert.throws(()=>P.claimLevel(s,1000),/already/);
+});
+test('player level migration and normalization preserve only earned unique claims',()=>{
+ const old=P.clean({version:1,passes:{[P.CURRENT]:{xp:200}}});
+ assert.equal(old.version,2);assert.deepEqual(old.player,{xp:0,claimed:[]});
+ assert.equal(old.passes[P.CURRENT].xp,200);
+ const x=P.clean({version:2,player:{xp:150,claimed:[2,2,3,1,'2',-1,1001]}});
+ assert.deepEqual(x.player,{xp:150,claimed:[2]});
+ assert.deepEqual(P.clean({player:{xp:-1,claimed:[2]}}).player,{xp:0,claimed:[]});
 });
 test('season cosmetics are locked until earned and cannot be purchased for zero gold',()=>{
  const s=fresh(),before=JSON.stringify(s);
@@ -99,5 +128,5 @@ test('normalization rejects impossible claims and invalid event amounts',()=>{
  const s=fresh(),before=JSON.stringify(s);
  for(const n of [-1,0,Infinity,1.5,NaN])assert.throws(()=>P.record(s,'win',n),/Invalid/);
  assert.equal(JSON.stringify(s),before);
- assert.throws(()=>P.clean({version:2}),/newer app/);
+ assert.throws(()=>P.clean({version:3}),/newer app/);
 });
