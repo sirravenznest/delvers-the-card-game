@@ -243,13 +243,14 @@ table.rates{width:100%;border-collapse:collapse;margin:4px 0;font-size:13.5px}ta
 .sar:active{transform:scale(.94);filter:brightness(1.2)}
 </style><link rel="stylesheet" href="v224.css"><link rel="stylesheet" href="card-cosmetics.css"></head>
 <body><div class="rotateHint" role="status"><strong>Turn your device sideways</strong>Delvers uses landscape for readable cards and battles.</div><div id="app"></div>
-<script src="cards.js"></script><script src="card-cosmetics.js"></script><script src="card-backs.js"></script><script src="dice.js"></script><script src="pixel-art.js"></script><script src="battle-music.js"></script><script src="menu-music.js"></script><script src="story.js"></script><script src="emotes.js"></script><script src="engine.js"></script><script src="pvp.js"></script><script src="ranked-bots.js"></script><script src="campaign-decks.js"></script><script src="net.js"></script><script src="social.js"></script>
+<script src="cards.js"></script><script src="progression.js"></script><script src="card-cosmetics.js"></script><script src="card-backs.js"></script><script src="dice.js"></script><script src="pixel-art.js"></script><script src="battle-music.js"></script><script src="menu-music.js"></script><script src="story.js"></script><script src="emotes.js"></script><script src="engine.js"></script><script src="pvp.js"></script><script src="ranked-bots.js"></script><script src="campaign-decks.js"></script><script src="net.js"></script><script src="social.js"></script>
 <script>
 const SET={name:'First Adventures',size:122};
 const SAVE_KEY='delvers2';
 const SAVE_EPOCH=1;
 const MAXB=10;
 const CF=DelversCardCosmetics;
+const DP=DelversProgression;
 const AVATARS=[
  {id:'vanguard',name:'Vanguard',glyph:'🛡️',bg:'#7c3c2b',fg:'#ffd08a'},
  {id:'arcanist',name:'Arcanist',glyph:'🧙',bg:'#334b91',fg:'#a8d7ff'},
@@ -271,7 +272,8 @@ const AVATARS=[
  {id:'foxblade',name:'Foxblade',glyph:'🦊',bg:'#683e2b',fg:'#ffd0a1',price:450},
  {id:'ravenknight',name:'Raven Knight',glyph:'♞',bg:'#30364d',fg:'#c4cfec',price:500},
  {id:'sunlion',name:'Sun Lion',glyph:'🦁',bg:'#745126',fg:'#ffe19b',price:600},
- {id:'crystalheart',name:'Crystalheart',glyph:'💎',bg:'#493761',fg:'#e2bcff',price:600}
+ {id:'crystalheart',name:'Crystalheart',glyph:'💎',bg:'#493761',fg:'#e2bcff',price:600},
+ {id:'oathkeeper',name:'Ember Oathkeeper',glyph:'🔥',bg:'#602b22',fg:'#ffba63',pass:true}
 ];
 const BG_SKIN_DEFS=[
  {id:'crystal-cavern',name:'Crystal Cavern',price:350,colors:['#08141d','#2b6070','#101b2c'],shape:'<path d="M0 800V560L65 330l55 230 52-150 52 150 88-310 78 310v240Z" fill="#192c40"/><path d="M65 560l40-170 24 170m126-20 62-220 15 220" fill="none" stroke="#7eeaff" stroke-width="14" opacity=".45"/>'},
@@ -363,10 +365,10 @@ function clean(data){
    col,deck,builds:(Array.isArray(data.builds)?data.builds:[]).slice(0,MAXB).map(b=>({name:String(b&&b.name||'Build').slice(0,20),deck:(Array.isArray(b&&b.deck)?b.deck:[]).filter(x=>BN[x]).slice(0,30),copyIds:b?.copyIds})),
    prog:Number.isFinite(Number(data.prog))?Math.max(0,Math.min(CAMP.length,Math.floor(Number(data.prog))*(data.ver==2?1:3))):0,ver:2,stars:cleanStars(data.stars),ts:Math.max(0,Math.floor(Number(data.ts))||0),
    packs:{std:Math.max(0,Math.floor(Number(data.packs&&data.packs.std)||0))+Math.max(0,Math.floor(Number(data.packs&&data.packs.pre)||0)),t2:Math.max(0,Math.floor(Number(data.packs&&data.packs.t2)||0)),t3:Math.max(0,Math.floor(Number(data.packs&&data.packs.t3)||0))},
-   avatar:av&&(!av.price||cosmetics.avatars.includes(av.id))?av.id:'vanguard',
+   avatar:av&&(!av.price&&!av.pass||cosmetics.avatars.includes(av.id))?av.id:'vanguard',
    cosmetics,emotesMuted:!!data.emotesMuted,lastOnlineMatch:typeof data.lastOnlineMatch=='string'?data.lastOnlineMatch.slice(0,80):'',sp:['tut','none','ptut','pacct','done'].includes(data.sp)?data.sp:'pacct',sd:(Array.isArray(data.sd)?data.sd:[]).filter(x=>STARTERS.some(d=>d.id==x)),ms:cleanM(data.ms),
    cardCosmeticsVersion:data.cardCosmeticsVersion,dust:data.dust,copies:data.copies,nextCopy:data.nextCopy,deckCopies:data.deckCopies,lastPack:data.lastPack,
-   tutorialMenus:cleanTutorialMenus(data.tutorialMenus,data.sp)
+   tutorialMenus:cleanTutorialMenus(data.tutorialMenus,data.sp),progression:DP.clean(data.progression)
   });
 }
 function cleanTutorialMenus(value,starter){
@@ -419,7 +421,7 @@ function continueTutorialMenus(){
   if(!sv()){S=JSON.parse(before);return}V.menuTutorial=false;V.v='hub';
  }
 }
-const cleanCosmetics=x=>{const avatars=AVATARS.filter(a=>a.price&&Array.isArray(x&&x.avatars)&&x.avatars.includes(a.id)).map(a=>a.id),backgrounds=BG_SKIN_DEFS.filter(a=>a.price&&Array.isArray(x&&x.backgrounds)&&x.backgrounds.includes(a.id)).map(a=>a.id),scene=x&&x.scene;
+const cleanCosmetics=x=>{const avatars=AVATARS.filter(a=>(a.price||a.pass)&&Array.isArray(x&&x.avatars)&&x.avatars.includes(a.id)).map(a=>a.id),backgrounds=BG_SKIN_DEFS.filter(a=>a.price&&Array.isArray(x&&x.backgrounds)&&x.backgrounds.includes(a.id)).map(a=>a.id),scene=x&&x.scene;
  return{avatars,backgrounds,scene:scene=='story'||backgrounds.includes(scene)?scene:'story',emotes:DelversEmotes.clean(x&&x.emotes),...DelversDice.clean(x),...DelversCardBacks.clean(x)}};
 const cleanStars=o=>{const r={};if(o&&typeof o=='object')for(const k of Object.keys(o)){const i=+k,v=Math.floor(Number(o[k]));if(Number.isInteger(i)&&i>=0&&i<CAMP.length&&v>=1)r[i]=Math.min(3,v)}return r};
 function loadSave(){
@@ -430,7 +432,7 @@ function loadSave(){
  }catch(e){V.saveMsg='Saved progress could not be loaded. A new game was started.';return null}
 }
 let lastSig='';const sig=()=>JSON.stringify({...S,ts:0});
-const sv=keepLoadWarning=>{const previousTs=S.ts;try{CF.normalize(S);const sg=sig(),ch=sg!==lastSig;if(ch)S.ts=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));lastSig=sg;if(ch)cloudQueue();if(!keepLoadWarning)V.saveMsg='';return true}catch(e){S.ts=previousTs;V.saveMsg='Progress could not be saved. Check device storage and try again. '+e.message;return false}};
+const sv=keepLoadWarning=>{const previousTs=S.ts;try{CF.normalize(S);S.progression=DP.clean(S.progression);const sg=sig(),ch=sg!==lastSig;if(ch)S.ts=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));lastSig=sg;if(ch)cloudQueue();if(!keepLoadWarning)V.saveMsg='';return true}catch(e){S.ts=previousTs;V.saveMsg='Progress could not be saved. Check device storage and try again. '+e.message;return false}};
 // ===== Cloud save: Google sign-in (native Android) -> Firebase Auth + Firestore over REST =====
 // Fill these three public identifiers from your Firebase project (see CLOUD_SETUP.md). Empty = cloud save off.
 const CLOUD={apiKey:'AIzaSyAG1SVkMdRVLsqTHTiLfL8TT80GKGgmsEU',projectId:'delvers-3f05b',webClientId:'394076237098-i6b01fpbjcq30946ahkf1dapp6r11bhs.apps.googleusercontent.com',dbUrl:'https://delvers-3f05b-default-rtdb.firebaseio.com'};
@@ -498,7 +500,7 @@ function cloudHTML(){if(V.v!='profile')return'';const c=V.cloud;
  if(c.msg)h+=`<small role="${c.st=='err'?'alert':'status'}" style="display:block;margin-top:4px${c.st=='err'?';color:#ff9a7a':''}">${esc(c.msg)}</small>`;
  return h+`<div class="bar" style="margin-top:6px"><button class="btn" style="flex:1" data-a="gsync" ${c.st=='syncing'||c.conf?'disabled':''}>Sync now</button><button class="btn" style="flex:1" data-a="gout">Sign out</button></div></div>`}
 function profileHTML(){const a=AVATARS.find(x=>x.id==S.avatar)||AVATARS[0],owned=Object.values(S.col).reduce((n,x)=>n+(x>0),0),cos=S.cosmetics,rr=NET&&NET.rec;
- const avatars=AVATARS.filter(x=>!x.price||cos.avatars.includes(x.id));
+ const avatars=AVATARS.filter(x=>!x.price&&!x.pass||cos.avatars.includes(x.id));
  const scenes=[{id:'story',name:'Story scenes',url:storySceneFor(S.prog)},...BG_SKINS.filter(x=>cos.backgrounds.includes(x.id))];
  let h=`<div class="sec"><h4>Profile</h4><div class="profileHead">${portrait(a.id,'portraitLg')}<div><b>${esc(UN()||'Choose a name')}</b><small>${AU?esc(AU.email||'Google account connected'):'This profile is saved on this device'}</small></div></div>`;
  h+=`<h4 class="avTitle">Profile picture</h4><div class="avatarGrid">${avatars.map(x=>`<button class="avatarChoice ${S.avatar==x.id?'selected':''}" data-a="avatar" data-k="${x.id}" aria-label="${x.name} profile picture" aria-pressed="${S.avatar==x.id}">${portrait(x.id)}<small>${x.name}</small></button>`).join('')}</div></div>`;
@@ -512,19 +514,19 @@ function profileHTML(){const a=AVATARS.find(x=>x.id==S.avatar)||AVATARS[0],owned
 function cosmeticStoreHTML(){const av=AVATARS.filter(x=>x.price),ownedA=new Set(S.cosmetics.avatars),ownedB=new Set(S.cosmetics.backgrounds);
  const item=(x,type,owned,preview)=>`<div class="op"><div class="cosmeticCard">${preview}<span><b>${x.name}</b><small>${owned?'Unlocked':'Cosmetic only · no gameplay effect'}</small></span></div><button class="btn ${owned?'':'pri'}" data-a="buycos" data-k="${type}:${x.id}" ${owned||S.gold<x.price?'disabled':''}>${owned?'Owned':'🪙 '+x.price}</button></div>`;
  return `<div class="sec currencyDisplay"><h4>Your currency</h4><b>🪙 ${S.gold} Gold · ${S.dust} Arcane Dust</b><small>Gold buys store cosmetics; Dust unlocks treatments on individual cards.</small></div>
- <div class="sec"><h4>Card backs</h4><p>Choose the back shown on your deck and to your opponent. Unlocks are permanent.</p>${DelversCardBacks.CATALOG.map(x=>{const owned=!x.price||S.cosmetics.backs.includes(x.id),selected=S.cosmetics.back===x.id;return `<div class="op"><div class="cosmeticCard">${cardBackHTML(x.id)}<span><b>${x.name}</b><small>${selected?'Equipped':owned?'Unlocked':'Cosmetic only'}</small></span></div><button class="btn ${selected?'':'pri'}" data-a="${owned?'backequip':'backbuy'}" data-k="${x.id}" ${selected||!owned&&S.gold<x.price?'disabled':''}>${selected?'Equipped':owned?'Equip':'Buy · 🪙 '+x.price}</button></div>`}).join('')}</div>
+ <div class="sec"><h4>Card backs</h4><p>Choose the back shown on your deck and to your opponent. Unlocks are permanent. Seasonal sleeves are earned in Missions.</p>${DelversCardBacks.CATALOG.filter(x=>!x.pass||S.cosmetics.backs.includes(x.id)).map(x=>{const owned=!x.price&&!x.pass||S.cosmetics.backs.includes(x.id),selected=S.cosmetics.back===x.id;return `<div class="op"><div class="cosmeticCard">${cardBackHTML(x.id)}<span><b>${x.name}</b><small>${selected?'Equipped':owned?'Unlocked':'Cosmetic only'}</small></span></div><button class="btn ${selected?'':'pri'}" data-a="${owned?'backequip':'backbuy'}" data-k="${x.id}" ${selected||!owned&&S.gold<x.price?'disabled':''}>${selected?'Equipped':owned?'Equip':'Buy · 🪙 '+x.price}</button></div>`}).join('')}</div>
  <div class="sec"><h4>Upcoming set</h4><b>The Monster Handbook</b><span class="hint">A new set in development, focused on more fantasy creatures and powerful Legendary heroes.</span><button class="btn" data-a="monpreview">View set preview</button></div>
  <div class="sec"><h4>Profile pictures</h4><span class="hint">Unlock new portraits with gold; select them on your Profile page.</span>${av.map(x=>item(x,'avatar',ownedA.has(x.id),portrait(x.id))).join('')}</div>
  <div class="sec"><h4>Battlefield backgrounds</h4><span class="hint">Unlock original themes with gold; select a theme on your Profile page.</span>${BG_SKINS.map(x=>item(x,'background',ownedB.has(x.id),`<span class="sceneThumb" style="background-image:${x.url}"></span>`)).join('')}</div>${V.shopMsg?`<div class="mid" role="status">${esc(V.shopMsg)}</div>`:''}`}
 function dieHTML(id,value,rolled=false){
  const d=DelversDice.byId[DelversDice.valid(id)];
- const emblem=d.id==='gold-sun'?'<g class="dieEmblem"><circle cx="50" cy="18" r="5"/><path d="M50 8v3m0 14v3M40 18h3m14 0h3m-17-7 2 2m10 10 2 2m0-14-2 2m-10 10-2 2"/></g>':d.id==='silver-moon'?'<g class="dieEmblem"><path d="M47 10a8 8 0 1 0 9 12 7 7 0 0 1-9-12Z"/><path d="M63 11v5m-2.5-2.5h5M36 19v4m-2-2h4"/></g>':'';
+ const emblem=d.id==='gold-sun'?'<g class="dieEmblem"><circle cx="50" cy="18" r="5"/><path d="M50 8v3m0 14v3M40 18h3m14 0h3m-17-7 2 2m10 10 2 2m0-14-2 2m-10 10-2 2"/></g>':d.id==='silver-moon'?'<g class="dieEmblem"><path d="M47 10a8 8 0 1 0 9 12 7 7 0 0 1-9-12Z"/><path d="M63 11v5m-2.5-2.5h5M36 19v4m-2-2h4"/></g>':d.id==='ember-oath'?'<g class="dieEmblem"><path d="M43 25l-2-8 5 3 4-11 5 10 4-3-3 9Z"/></g>':'';
  return `<span class="d20 ${rolled?'d20Rolling':''}" data-die="${d.id}" style="--die-body:${d.body};--die-edge:${d.edge};--die-ink:${d.ink}" role="img" aria-label="${d.name} d20${Number.isInteger(value)?': '+value:''}"><svg viewBox="0 0 100 110" aria-hidden="true"><path class="dieBody" d="M50 3 94 28 94 80 50 107 6 80 6 28Z"/><path class="dieFacet" d="m50 3 24 72H26Zm-44 25 20 47-20 5m88-52L74 75l20 5M6 28h88M26 75l24 32 24-32H26"/><path class="dieShade" d="m50 3 44 25H6Zm24 72 20 5-44 27Z"/>${emblem}</svg><strong>${value==null?'?':value}</strong></span>`;
 }
-function cardBackHTML(id){id=DelversCardBacks.valid(id);return `<span class="cardBack back-${id}" role="img" aria-label="${DelversCardBacks.byId[id].name} card back"><span aria-hidden="true">${{classic:'◆',dragon:'🐉',moon:'☾',anvil:'⚒'}[id]}</span></span>`}
+function cardBackHTML(id){id=DelversCardBacks.valid(id);return `<span class="cardBack back-${id}" role="img" aria-label="${DelversCardBacks.byId[id].name} card back"><span aria-hidden="true">${{classic:'◆',dragon:'🐉',moon:'☾',anvil:'⚒','ember-oath':'♜'}[id]}</span></span>`}
 function diceStoreHTML(){
- return `<div class="sec"><h4>Custom d20s</h4><p>Each player rolls their own d20 before Story, ranked, rated-bot and friendly battles. Highest goes first; ties reroll. Dice are cosmetic only: every face has the same chance. Unlocks are Store-only, permanent, and cost gold.</p>${DelversDice.CATALOG.map(d=>{
-  const owned=!d.price||S.cosmetics.dice.includes(d.id),selected=S.cosmetics.die===d.id;
+ return `<div class="sec"><h4>Custom d20s</h4><p>Each player rolls their own d20 before Story, ranked, rated-bot and friendly battles. Highest goes first; ties reroll. Dice are cosmetic only: every face has the same chance. Buy permanent dice with gold, or earn a seasonal die in Missions.</p>${DelversDice.CATALOG.filter(d=>!d.pass||S.cosmetics.dice.includes(d.id)).map(d=>{
+  const owned=!d.price&&!d.pass||S.cosmetics.dice.includes(d.id),selected=S.cosmetics.die===d.id;
   return `<div class="op diceItem"><div class="cosmeticCard">${dieHTML(d.id,20)}<span><b>${d.name}</b><small>${selected?'Equipped':owned?'Unlocked':'Cosmetic only'}</small></span></div><button class="btn ${selected?'':'pri'}" data-a="${owned?'dieequip':'diebuy'}" data-k="${d.id}" ${selected||!owned&&S.gold<d.price?'disabled':''}>${selected?'Equipped':owned?'Equip':'Buy · 🪙 '+d.price}</button></div>`;
  }).join('')}${V.diceMsg?`<p role="status">${esc(V.diceMsg)}</p>`:''}</div>`;
 }
@@ -536,9 +538,9 @@ function auto(save=S){const d=[],add=(c,lim)=>{for(let i=0;i<Math.min(3,save.col
  srt.filter(c=>c.t=='c').forEach(c=>add(c,18));srt.filter(c=>c.t!='c').forEach(c=>add(c,30));srt.forEach(c=>add(c,30));return d}
 S=loadSave();
 const newSave=!S;
-function freshSave(){const save={saveEpoch:SAVE_EPOCH,gold:150,col:Object.fromEntries(ALL.map(c=>[c.name,ST[c.name]||0])),deck:[],prog:0,ver:2,stars:{},builds:[],packs:{std:0,t2:0,t3:0},avatar:'vanguard',cosmetics:cleanCosmetics(null),emotesMuted:false,lastOnlineMatch:'',sp:'tut',sd:[],ms:cleanM(null),ts:0,tutorialMenus:cleanTutorialMenus(null,'tut')};save.deck=auto(save);return CF.normalize(save)}
+function freshSave(){const save={saveEpoch:SAVE_EPOCH,gold:150,col:Object.fromEntries(ALL.map(c=>[c.name,ST[c.name]||0])),deck:[],prog:0,ver:2,stars:{},builds:[],packs:{std:0,t2:0,t3:0},avatar:'vanguard',cosmetics:cleanCosmetics(null),emotesMuted:false,lastOnlineMatch:'',sp:'tut',sd:[],ms:cleanM(null),progression:DP.clean(null),ts:0,tutorialMenus:cleanTutorialMenus(null,'tut')};save.deck=auto(save);return CF.normalize(save)}
 if(!S)S=freshSave();
-const {d20,opp,row,dist,mk,units,log,draw,startTurn,dmg,heal,saves,roll,attack,ok,mres,cast,AREA,hits}=DelversEngine,play=(...a)=>{const r=DelversEngine.play(...a);if(a[0]=='p'&&G&&!G.tut)msnAdd('play',1);return r},sl=ms=>new Promise(r=>setTimeout(r,ms));
+const {d20,opp,row,dist,mk,units,log,draw,startTurn,dmg,heal,saves,roll,attack,ok,mres,cast,AREA,hits}=DelversEngine,play=(...a)=>{const r=DelversEngine.play(...a);if(a[0]=='p'&&G&&!G.tut)msnAdd('play',1,a[1]);return r},sl=ms=>new Promise(r=>setTimeout(r,ms));
 function newGame(oi,t,practice=false){t=Math.max(1,Math.min(3,t|0||1));const o=CAMP[oi].slice(),mkp=n=>({hp:n,mx:n,mp:0,max:0,deck:[],hand:[]});
  o[1]=Math.round(o[1]*(1+.2*(t-1)));o[2]=Math.min(3,o[2]+t-1);o[3]=Math.min(3,o[3]+t-1);o[5]+=t>2?1:0;
  G={fx:true,oi,tier:t,opp:{n:o[0],lvl:o[2]},b:Array(NT).fill(null),p:mkp(20),e:mkp(o[1]),turn:'p',busy:false,over:null,sel:null,msg:'',log:['Battle begins!']};
@@ -605,7 +607,7 @@ const GL={F:'⚔️',W:'🧙',C:'✨',T:'🗡️',R:'🏹',B:'🐺',U:'💀',G:'
 const GO=[[/Rat/,'🐀'],[/Spider/,'🕷️'],[/Bat/,'🦇'],[/Snake|Serpent|Wyrm|Basilisk/,'🐍'],[/Bear|Owlbear/,'🐻'],[/Boar/,'🐗'],[/Eagle|Hawk|Griffon|Roc/,'🦅'],[/Golem|Gargoyle/,'🗿'],[/Skeleton|Zombie|Wight|Lich|Wraith|Ghoul|Vampire|Death/,'💀'],[/Ghost|Spectre|Shade/,'👻'],[/Ogre|Troll|Giant|Titan/,'👹'],[/Goblin|Kobold|Tusk/,'👺'],[/Dragon|Drake|Wyvern/,'🐉'],[/Wolf|Hound|Jackal/,'🐺'],[/Elemental|Salamander/,'🔥'],[/Archer|Bow|Ranger/,'🏹'],[/Mage|Wizard|Apprentice|Sorcerer/,'🧙'],[/Priest|Cleric|Acolyte|Monk/,'🙏'],[/Knight|Squire|Paladin|Guard/,'🛡️'],[/Rogue|Thief|Assassin|Skulker|Cutpurse/,'🗡️'],[/Potion/,'🧪'],[/Wand|Rod|Staff/,'🪄'],[/Ring/,'💍'],[/Boots/,'👢'],[/Cloak/,'🧥'],[/Shield/,'🛡️'],[/Armor|Mail|Plate|Shirt/,'🛡️'],[/Amulet/,'📿'],[/Gauntlet|Bracer/,'🧤'],[/Orb/,'🔮'],[/Hammer|Club/,'🔨'],[/Axe|Halberd/,'🪓'],[/Spear/,'🔱'],[/Sword|Blade|Dagger|Rapier|Tongue/,'🗡️'],[/Missile|Lightning|Bolt/,'⚡'],[/Fire|Flame|Burning|Meteor/,'🔥'],[/Cold|Frost/,'❄️'],[/Cure|Heal|Regenerat/,'💚'],[/Sleep|Hold/,'💤'],[/Bless/,'🙏'],[/Smite/,'☀️']];
 const hsh=t=>{let h=7;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;return h};
 const AC_={};
-function art(c,cls){const k=c.name+(cls||'');return AC_[k]||(AC_[k]=DelversArt.art(c,cls||'art'))}
+function art(c,cls){const k=c.name+(cls||'')+(c.look?.art||'');return AC_[k]||(AC_[k]=DelversArt.art(c,cls||'art'))}
 const bgS=t=>"url('data:image/svg+xml,"+encodeURIComponent(t).replace(/'/g,'%27')+"')";
 const ST_='<g fill="#fff">'+Array.from({length:40},(_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*53)%260}" r="${i%5?1:1.6}" opacity=".7"/>`).join('')+'</g>';
 const BGM=DelversArt.scene('Hallowspire hub'),BGH=DelversArt.hubScene();
@@ -698,6 +700,7 @@ function gameHTML(){const P=G.p,E=G.e,sel=G.sel,sp=sel&&sel.m=='spell'?sel.c:nul
  +(G.over?`<div id="ov"><div>${G.res}</div>${!G.pvp&&G.over!='p'?'<button class="btn pri" data-a="retry">Retry battle</button>':''}${!G.pvp&&!G.tut&&G.over=='p'&&G.oi+1<CAMP.length&&G.oi+1<=S.prog?'<button class="btn pri" data-a="nextstory">Next encounter →</button>':''}<button class="btn" data-a="logtoggle" aria-label="Review combat log">Combat log</button><button class="btn" data-a="quit">${!G.pvp&&!G.tut?'Return to Story':'Continue'}</button></div>`:'')
  +(V.intro?matchIntroHTML(V.intro):'')+tutorialObjectiveHTML()+emoteHTML()+combatLogHTML()}
 const GUIDE=[
+['Permanent missions and season passes',`<p>In <b>Missions → New player missions</b>, new and existing players can complete 15 goals once for 100 gold each (1,500 total). Progress starts with this update. Claim each reward; these goals never reset. Daily and weekly missions keep their own resets.</p><p><b>Missions → Season pass</b> offers 100 free tiers. Each tier needs 100 XP: finishing a non-tutorial battle gives 25 XP, winning adds another 25 XP, and seasonal missions grant extra XP when claimed. Claim tier rewards for gold, Arcane Dust, packs, a sleeve, a die, a portrait and alternate Red Dragon/Lich art. Equipped alternate art changes no stats and does not grant the card.</p><p>A season stays current until the next set releases. Previous passes remain selectable and completable. Only the selected pass earns new progress; switching keeps earned progress, claims and rewards. Lessons and practice do not give battle or card-play mission progress.</p>`],
 ['Hub, Story and landscape',`<p>The <b>Hub</b> links directly to Story, Ranked, Collection, Deck, Store, Packs, Missions, Social, Profile, Lore and this Guide. Story is a chapter book: turn pages to browse encounters, then defeat them in order. Rotate your device horizontally; the board stays 4 columns by 5 rows, with your hand along the bottom and battle controls on the right.</p><p><b>Your units</b> have a blue solid border and a YOU badge. <b>Opponent units</b> have a red dashed border and a FOE badge. These markers follow units wherever they move; the top and bottom deployment rows do not determine ownership. Hold a unit or hand card to inspect its full details.</p><p>After a single-player defeat, <b>Retry battle</b> restarts the same encounter and difficulty without another reward for pressing Retry.</p>`],
 ['A continuous story',`<p>Each encounter follows a discovery from the previous fight. Read the original introductory dialogue, win to reveal the next clue, then choose <b>Next encounter</b> to continue directly to its briefing. Returning to the book does not lose your place: <b>Continue story</b> opens the next uncleared encounter. The final battle concludes the chronicle. Dialogue is text, not recorded or synthesized speech.</p>`],
 ['Opening d20 &amp; custom dice',`<p>In Story, Ranked, rated-bot and friendly battles, each player rolls their own d20. Tap <b>Roll d20</b> on the opening screen: the higher roll goes first, and ties reroll automatically until there is a winner. Both online players see the same results, including after reconnecting; a roll cannot be changed by closing the screen or tapping again. The second player keeps the extra opening card, whichever seat wins the roll.</p><p><b>Store → Custom d20s</b> offers permanent cosmetic dice for gold: Emberheart 250, Deep Anvil 400, Gloamwood 550 Starless Court 800, Shining Gold Sun 600 and Glittering Silver Moon 700. Guild Ivory is included. Buy or equip a die there, or follow the dice link from Profile. Your equipped die appears in every normal mode and is visible to your online opponent. Dice never change the odds: every face has a 1-in-20 chance. There are no Story dice rewards.</p><p>Rolling has an original tumble animation and synthesized sound effects. Sound mute applies; reduced motion shows the result without tumbling. Online play waits for both players to roll, then starts the normal turn clock; failing to roll within the opening time limit forfeits. Guided lessons and practice keep their fixed first turn and need no opening roll.</p>`],
@@ -741,12 +744,12 @@ const tierHTML=i=>{const m=star(i);if(m<1)return'';const t=V.tier||1,h=[1,2,3].m
 function briefHTML(){const o=CAMP[V.brief],s=STORY[V.brief];return `<section class="storyBriefLayout"><div class="op storyBrief"><small>${o[8]} · Encounter ${V.brief+1} / ${CAMP.length}</small><h3>${o[12]?'👑 ':''}${o[0]}</h3><small><b>${o[7]}</b> · ❤ ${o[1]} · 🪙 ${rew(o,V.brief,V.tier||1)}${firstClear(V.brief,V.tier||1)?' (first clear)':' (replay)'}<br>Fields: ${o[6].map(c=>CL[c][0]).join(' / ')}</small><p>${o[9]}</p><blockquote><b>${s.speaker}</b><br>${s.line}</blockquote></div><div class="briefControls">${tierHTML(V.brief)}<div class="bar"><button class="btn pri" data-a="begin">Begin encounter</button><button class="btn" data-a="back">Back to Story</button></div></div></section>`}
 const SELL=DelversCards.SELL,KEEP=3,xtra=c=>Math.min(Math.max(0,own(c.name)-KEEP),S.copies[c.name].filter(c=>!CF.cosmeticCopy(c)&&!CF.protectedCopy(c)).length),xtraAll=()=>{const q=CF.quote(S,CF.extras(S));return[q.cards.length,q.gold,q.dust]};
 const costBand=n=>n<=1?'0':n<=3?'1':n<=5?'2':'3';
-function copyLabel(c){if(!c)return'Plain';const look=CF.cleanLook(c.look),text=Object.entries(look).map(([slot,id])=>CF.option(slot,id).name+' '+slot).join(', ');return text||'Default appearance'}
+function copyLabel(c){if(!c)return'Plain';const look=CF.cleanLook(c.look),text=Object.entries(look).map(([slot,id])=>slot==='art'?'Fearsome alternate art':CF.option(slot,id).name+' '+slot).join(', ');return text||'Default appearance'}
 function copyManagerHTML(){
  if(G||!V.copyName)return'';
  const list=S.copies[V.copyName]||[],c=list.find(c=>c.id===V.copyId);
  if(!c)return'';
- const preview={...CF.styled(S,V.copyName,c.id),look:V.lookDraft||c.look},purchase=V.lookPurchase;
+ const styled=CF.styled(S,V.copyName,c.id),preview={...styled,look:{...(V.lookDraft||c.look),...(styled.look.art?{art:styled.look.art}:{})}},purchase=V.lookPurchase;
  const confirmation=purchase?`<div class="cosmeticConfirm" role="group" aria-label="Confirm cosmetic purchase"><b>Unlock ${CF.option(purchase.slot,purchase.id).name} ${purchase.slot} for ${CF.option(purchase.slot,purchase.id).cost} Arcane Dust?</b><p>This copy will permanently become protected from breakdown.</p><button class="btn pri" data-a="lookbuy" ${S.dust<CF.option(purchase.slot,purchase.id).cost?'disabled':''}>Confirm purchase</button><button class="btn" data-a="lookcancel">Cancel preview</button></div>`:'';
  const slots=[['Frame',['frame']],['Lettering',['lettering']],['Finishes',['background','foil']]].map(([label,group])=>`<fieldset><legend>${label}</legend><div class="cosmeticChoices" role="group" aria-label="${label}">${group.map(slot=>`<button class="btn" data-a="lookdefault" data-slot="${slot}" aria-pressed="${!preview.look[slot]}">${slot==='background'?'No holographic':slot==='foil'?'No foil':'Default'}</button>${CF.CATALOG[slot].map(x=>{
   const owned=c.unlocked[slot].includes(x.id);
@@ -916,15 +919,50 @@ const MD=[['win','Win a battle',1,{g:MG.daily[0]}],['play','Play 10 cards',10,{g
 const rewTxt=r=>[r.g&&'🪙 '+r.g,r.p&&'🎴 '+r.p+' pack'+(r.p>1?'s':''),r.v&&'★★ '+r.v+' Veteran pack'].filter(Boolean).join(' + ');
 const MBON={d:{p:1},w:{v:1}};
 function msnSync(){const M=S.ms||(S.ms=cleanM(null));for(const [w,k] of [['d',dayK()],['w',weekK()]])if(!M[w].k||k>M[w].k)M[w]={k,p:{},c:{}};return M}
-function msnAdd(id,n){const M=msnSync();for(const [w,l] of [['d',MD],['w',MW]]){const m=l.find(x=>x[0]==id);if(m)M[w].p[id]=Math.min(m[2],(M[w].p[id]||0)+n)}sv()}
+function msnAdd(id,n,card){const M=msnSync();for(const [w,l] of [['d',MD],['w',MW]]){const m=l.find(x=>x[0]==id);if(m)M[w].p[id]=Math.min(m[2],(M[w].p[id]||0)+n)}if(id!=='pvp')DP.record(S,id,n);if(card)DP.record(S,card.t==='c'?'creature':card.t==='i'?'gear':'spell',n);sv()}
 function msnFight(g){msnAdd('fight',1);if(g.over=='p'){msnAdd('win',1);if(g.pvp)msnAdd('pvp',1)}}
-function msnReady(){const M=msnSync();return [['d',MD],['w',MW]].some(([w,l])=>l.some(m=>(M[w].p[m[0]]||0)>=m[2]&&!M[w].c[m[0]])||(l.every(m=>M[w].c[m[0]])&&!M[w].c.all))}
+function msnReady(){const M=msnSync();return DP.ready(S)||[['d',MD],['w',MW]].some(([w,l])=>l.some(m=>(M[w].p[m[0]]||0)>=m[2]&&!M[w].c[m[0]])||(l.every(m=>M[w].c[m[0]])&&!M[w].c.all))}
 function mClaim(w,id){const M=msnSync(),l=w=='d'?MD:MW;if(id=='all'){if(M[w].c.all||!l.every(m=>M[w].c[m[0]]))return;M[w].c.all=1;S.packs.std+=MBON[w].p||0;S.packs.t2+=MBON[w].v||0}
  else{const m=l.find(x=>x[0]==id);if(!m||M[w].c[id]||(M[w].p[id]||0)<m[2])return;M[w].c[id]=1;S.gold+=m[3].g||0;S.packs.std+=m[3].p||0}sv()}
-function missionsHTML(){const M=msnSync(),sec=(w,t,l,note)=>{const X=M[w],all=l.every(m=>X.c[m[0]]);return `<h3>${t}</h3><small>${note}</small>`+l.map(m=>{const p=Math.min(m[2],X.p[m[0]]||0),d=p>=m[2],c=X.c[m[0]];return `<div class="op"><div style="flex:1"><b>${m[1]}</b><br><small>${p}/${m[2]} · ${rewTxt(m[3])}</small><i class="pb"><s style="width:${100*p/m[2]}%"></s></i></div><button class="btn ${d&&!c?'pri':''}" data-a="mclaim" data-w="${w}" data-id="${m[0]}" ${d&&!c?'':'disabled'}>${c?'Claimed':d?'Claim':'Keep going'}</button></div>`}).join('')+`<div class="op"><div style="flex:1"><b>Complete all</b><br><small>${rewTxt(MBON[w])}</small></div><button class="btn ${all&&!X.c.all?'pri':''}" data-a="mclaim" data-w="${w}" data-id="all" ${all&&!X.c.all?'':'disabled'}>${X.c.all?'Claimed':all?'Claim':'Locked'}</button></div>`};
+function recurringMissionsHTML(){const M=msnSync(),sec=(w,t,l,note)=>{const X=M[w],all=l.every(m=>X.c[m[0]]);return `<h3>${t}</h3><small>${note}</small>`+l.map(m=>{const p=Math.min(m[2],X.p[m[0]]||0),d=p>=m[2],c=X.c[m[0]];return `<div class="op"><div style="flex:1"><b>${m[1]}</b><br><small>${p}/${m[2]} · ${rewTxt(m[3])}</small><i class="pb"><s style="width:${100*p/m[2]}%"></s></i></div><button class="btn ${d&&!c?'pri':''}" data-a="mclaim" data-w="${w}" data-id="${m[0]}" ${d&&!c?'':'disabled'}>${c?'Claimed':d?'Claim':'Keep going'}</button></div>`}).join('')+`<div class="op"><div style="flex:1"><b>Complete all</b><br><small>${rewTxt(MBON[w])}</small></div><button class="btn ${all&&!X.c.all?'pri':''}" data-a="mclaim" data-w="${w}" data-id="all" ${all&&!X.c.all?'':'disabled'}>${X.c.all?'Claimed':all?'Claim':'Locked'}</button></div>`};
  return `<small>Battles in every mode count (practice fights do not). Missions reset by your device clock.</small>`+sec('d','Daily missions',MD,'Resets at midnight, your local time.')+sec('w','Weekly missions',MW,'Resets every Monday.')}
 
-const DESTINATIONS=[['duel','Story','Your adventure in Vaelmark'],['ranked','Ranked','Players and rated bots'],['cards','Collection','Browse your cards'],['deck','Deck','Build and save decks'],['store','Store','Packs and cosmetics'],['packs','Packs','Open packs and odds'],['missions','Missions','Daily and weekly goals'],['friends','Social','Friends and private duels'],['profile','Profile','Cloud save and settings'],['lore','Lore','World of Vaelmark'],['guide','Guide','Rules and lessons']];
+function progressionAction(action){
+ if(AU&&agreed()&&cloudOn()&&(!V.cloud.ready||V.cloud.conf)){V.progressMsg='Sync your cloud save before changing progression or claiming rewards.';return false}
+ const before=JSON.stringify(S);
+ try{action();if(!sv()){S=JSON.parse(before);V.progressMsg='Change was not saved. '+V.saveMsg;return false}V.progressMsg='Saved.';return true}
+ catch(e){S=JSON.parse(before);V.progressMsg=e.message;return false}
+}
+function progressionMissionHTML(m,track,season){
+ const done=track.p[m.id]>=m.target,claimed=track.c.includes(m.id),progress=track.p[m.id]||0;
+ return `<div class="op progressionMission"><div><b>${m.title}</b><small>${progress}/${m.target} · ${season?m.xp+' season XP':m.gold+' gold'}</small><i class="pb"><s style="width:${100*progress/m.target}%"></s></i></div><button class="btn ${done&&!claimed?'pri':''}" data-a="${season?'seasonmission':'starterclaim'}" data-k="${m.id}" ${season?`data-pass="${season}"`:''} ${done&&!claimed?'':'disabled'}>${claimed?'Claimed':done?'Claim':'Keep going'}</button></div>`;
+}
+function starterMissionsHTML(){
+ const track=S.progression.starter,complete=track.c.length===DP.STARTER.length;
+ return `<section id="starterMissions"><h3>New player missions</h3><p>15 one-time missions · 100 gold each · 1,500 gold total. Available once to new and existing players. Progress starts with this update; lessons and practice do not count.</p><b>${track.c.length}/15 claimed · ${track.c.length*100}/1,500 gold received</b>${complete?'<p role="status">Completed forever. All 1,500 gold claimed.</p>':DP.STARTER.map(m=>progressionMissionHTML(m,track)).join('')}</section>`;
+}
+function seasonRewardText(r){
+ return r.name||(r.kind==='gold'?r.amount+' gold':r.kind==='dust'?r.amount+' Arcane Dust':r.amount+' '+({std:'Standard',t2:'Veteran',t3:'Legendary'}[r.id])+' pack');
+}
+function seasonRewardPreview(r){
+ if(r.kind==='back')return cardBackHTML(r.id);
+ if(r.kind==='die')return dieHTML(r.id,20);
+ if(r.kind==='avatar')return portrait(r.id);
+ if(r.kind==='art')return `<span class="seasonArt">${DelversArt.art({...BN[r.id],look:{art:'fearsome'}},'unitSprite')}</span>`;
+ return '';
+}
+function seasonPassHTML(){
+ const def=DP.pass(V.passView)||DP.pass(S.progression.active),track=S.progression.passes[def.id],earned=DP.tier(track),page=Math.max(0,Math.min(9,V.passPage??Math.floor(Math.min(99,earned)/10))),active=S.progression.active===def.id;
+ return `<section id="seasonPass"><h3>Season pass · ${def.name}</h3><p>Entirely free · 100 tiers · 100 XP per tier. Finish a battle for 25 XP; a win gives another 25 XP. Seasonal missions award extra XP. Lessons and practice do not count.</p><p>The current season lasts until the next set releases. Previous passes remain available to select and finish; only your active pass earns new progress. Switching never deletes earned progress or unclaimed rewards.</p><div class="missionTabs" aria-label="Available passes">${DP.PASSES.map(p=>`<button class="btn" data-a="passview" data-k="${p.id}" aria-pressed="${p.id===def.id}">${p.name}${p.id===DP.CURRENT?' · Current':' · Archived'}${p.id===S.progression.active?' · Active':''}</button>`).join('')}</div>${DP.PASSES.length===1?'<small>No archived passes yet. This pass will stay accessible when the next set arrives.</small>':''}${active?'<b>Active pass</b>':`<button class="btn pri" data-a="passselect" data-k="${def.id}">Progress this pass</button>`}<p><b>Tier ${earned}/100</b> · ${track.xp}/10,000 XP · ${track.tiers.length}/100 rewards claimed</p><i class="pb"><s style="width:${track.xp/100}%"></s></i><div class="seasonShowcase">${def.rewards.filter(r=>r.name).map(r=>`<div>${seasonRewardPreview(r)}<small>Tier ${r.tier} · ${r.name}</small></div>`).join('')}</div><h4>Tier rewards</h4><div class="missionTabs" aria-label="Reward pages">${Array.from({length:10},(_,i)=>`<button class="btn" data-a="passpage" data-k="${i}" aria-pressed="${i===page}">${i*10+1}–${i*10+10}</button>`).join('')}</div>${def.rewards.slice(page*10,page*10+10).map(r=>{
+  const claimed=track.tiers.includes(r.tier),ready=r.tier<=earned;
+  return `<div class="op seasonTier" data-tier="${r.tier}"><span><b>Tier ${r.tier}</b><small>${seasonRewardText(r)}</small></span><button class="btn ${ready&&!claimed?'pri':''}" data-a="seasonclaim" data-pass="${def.id}" data-k="${r.tier}" ${ready&&!claimed?'':'disabled'}>${claimed?'Claimed':ready?'Claim':'Locked'}</button></div>`;
+ }).join('')}<details class="seasonMissions"><summary>Seasonal missions · ${track.c.length}/${def.missions.length} claimed</summary>${def.missions.map(m=>progressionMissionHTML(m,track,def.id)).join('')}</details><h4>Alternate card art</h4><p>Cosmetic only. Applies to your copies in the collection, deck and battles; original art stays available. Card ownership and stats are unchanged.</p>${['Lich','Red Dragon'].map(name=>{const owned=DP.ownsArt(S,name),on=!!S.progression.art[name];return `<div class="op"><span><b>${name}</b><small>${owned?on?'Fearsome art equipped':'Original art equipped':'Claim its season tier to unlock'}</small></span><button class="btn" data-a="seasonart" data-k="${name}" ${owned?'':'disabled'}>${on?'Use original':'Use fearsome art'}</button></div>`}).join('')}</section>`;
+}
+function missionsHTML(){
+ const tab=['recurring','starter','season'].includes(V.missionTab)?V.missionTab:'recurring';
+ return `<div class="missionTabs" aria-label="Mission categories">${[['recurring','Daily & weekly'],['starter','New player missions'],['season','Season pass']].map(([id,title])=>`<button class="btn" data-a="missiontab" data-k="${id}" aria-pressed="${tab===id}">${title}</button>`).join('')}</div>${V.progressMsg?`<p role="status">${esc(V.progressMsg)}</p>`:''}${tab==='starter'?starterMissionsHTML():tab==='season'?seasonPassHTML():recurringMissionsHTML()}`;
+}
+const DESTINATIONS=[['duel','Story','Your adventure in Vaelmark'],['ranked','Ranked','Players and rated bots'],['cards','Collection','Browse your cards'],['deck','Deck','Build and save decks'],['store','Store','Packs and cosmetics'],['packs','Packs','Open packs and odds'],['missions','Missions','Daily, new-player and seasonal goals'],['friends','Social','Friends and private duels'],['profile','Profile','Cloud save and settings'],['lore','Lore','World of Vaelmark'],['guide','Guide','Rules and lessons']];
 function welcomeHTML(){return `<main class="titleScreen"><section class="titlePanel" aria-labelledby="welcomeName"><small class="titleEyebrow">WELCOME TO VAELMARK</small><h2 id="welcomeName">Your first adventure</h2><p class="titleStory">Learn battles, then earn a free starter deck and one free pack. Open your pack, learn gold and Arcane Dust, and try the deck builder.</p><div class="titleActions"><button class="btn pri" data-a="tutstart">Learn to play</button><button class="btn" data-a="tutskipmenu">Skip for now</button></div><small class="titlePrivacy">No account needed. You can start or replay the tutorial from the Guide.</small></section></main>`}
 function hubHTML(){const pending=S.sp==='done'&&S.tutorialMenus.stage!=='done';return `${tutBanner()}${pending?'<div class="op"><div><b>Continue tutorial</b><small>Resume pack, currency and deck lessons.</small></div><button class="btn" data-a="tutorialresume">Continue</button></div>':''}<div class="hubGrid">${DESTINATIONS.map(([v,n,d])=>`<button class="hubTile" data-a="nav" data-v="${v}"><strong>${n}${v=='missions'&&msnReady()?' ●':''}</strong><small>${d}</small></button>`).join('')}</div>`}
 function titleHTML(){const art=DelversArt.hubScene(),sparks=Array.from({length:7},(_,i)=>`<i class="titleSpark s${i+1}" aria-hidden="true"></i>`).join('');
@@ -1043,12 +1081,12 @@ function pvClick(a,i){const T=NET,v=G,pv=V.pv,s=T.seat,o=s=='p'?'e':'p',ci=x=>s=
  pv.rc=false;if(v.over||v.turn!='p'){pvSync();return}
  let sel=pv.sel;const say=r=>{if(!r.ok)pv.msg=r.err},tg=(side,x)=>({side:side=='p'?s:o,i:x==null?null:ci(x)});
  const trySpell=(side,x)=>{if(sel&&sel.m=='spell'){const c=v.p.hand[sel.h],t={side,c:x==null?null:v.b[x]};
-   if(ok(c.tg,'p',t,c)){say(T.act({a:'cast',h:sel.h,t:tg(side,x)}));msnAdd('play',1);sel=null;return 1}
+   if(ok(c.tg,'p',t,c)){const result=T.act({a:'cast',h:sel.h,t:tg(side,x)});say(result);if(result.ok)msnAdd('play',1,c);sel=null;return 1}
    if(t.c&&side=='p'&&c.slot&&t.c['s'+c.slot]){pv.msg='That creature already carries a '+c.sub.toLowerCase()+'.';return 1}}};
  if(a=='end'){say(T.act({a:'end'}));sel=null}
- else if(a=='hand'){const c=v.p.hand[i];if(sel&&sel.m!='unit'&&sel.h==i)sel=null;else if(c.cost>v.p.mp)pv.msg='Not enough mana.';else if(c.t=='c')sel={m:'place',h:i};else if(c.tg=='none'){say(T.act({a:'cast',h:i}));msnAdd('play',1);sel=null}else sel={m:'spell',h:i}}
+ else if(a=='hand'){const c=v.p.hand[i];if(sel&&sel.m!='unit'&&sel.h==i)sel=null;else if(c.cost>v.p.mp)pv.msg='Not enough mana.';else if(c.t=='c')sel={m:'place',h:i};else if(c.tg=='none'){const result=T.act({a:'cast',h:i});say(result);if(result.ok)msnAdd('play',1,c);sel=null}else sel={m:'spell',h:i}}
  else if(a=='cell'){const u=v.b[i];
-  if(sel&&sel.m=='place'){if(!u&&row(i)==ROWS-1){say(T.act({a:'summon',h:sel.h,pos:ci(i)}));msnAdd('play',1);sel=null}else pv.msg='Place on your back row (bottom).'}
+  if(sel&&sel.m=='place'){if(!u&&row(i)==ROWS-1){const c=v.p.hand[sel.h],result=T.act({a:'summon',h:sel.h,pos:ci(i)});say(result);if(result.ok)msnAdd('play',1,c);sel=null}else pv.msg='Place on your back row (bottom).'}
   else if(u&&trySpell(u.o,i)){}
   else if(u&&u.o=='p'){if(u.mv>0||u.ready)sel=sel&&sel.m=='unit'&&sel.i==i?null:{m:'unit',i};else pv.msg='Already acted.'}
   else if(sel&&sel.m=='unit'){const m=v.b[sel.i],p=sel.i;
@@ -1407,6 +1445,19 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
   if(a==='packextrascancel')$app.querySelector('[data-a="packextrasask"]')?.focus();
   return;
  }
+ if(!G&&['missiontab','passview','passpage','passselect','starterclaim','seasonmission','seasonclaim','seasonart'].includes(a)){
+  if(a==='missiontab'){V.missionTab=k;V.progressMsg=''}
+  else if(a==='passview'){V.passView=k;V.passPage=null;V.progressMsg=''}
+  else if(a==='passpage')V.passPage=Number(k);
+  else progressionAction(()=>{
+   if(a==='passselect')DP.select(S,k);
+   else if(a==='starterclaim')DP.claimStarter(S,k);
+   else if(a==='seasonmission')DP.claimMission(S,b.dataset.pass,k);
+   else if(a==='seasonclaim')DP.claimTier(S,b.dataset.pass,Number(k));
+   else DP.equipArt(S,k,!S.progression.art[k]);
+  });
+  render();return;
+ }
  if(G&&a=='logtoggle'){V.logOpen=!V.logOpen;if(V.logOpen){V.logFilter='all';V.logFollow=true;V.emoteOpen=false}render();$app.querySelector(V.logOpen?'#battleLog [data-a="logtoggle"]':'[data-a="logtoggle"]')?.focus();return}
  if(G&&a=='logfilter'){V.logFilter=k;V.logFollow=true;render();$app.querySelector(`#battleLog [data-k="${k}"]`)?.focus();return}
  if(G&&a=='loglatest'){V.logFollow=true;render();$app.querySelector('[data-a="loglatest"]')?.focus();return}
@@ -1452,10 +1503,10 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
  }
  else if(a=='storecategory'){V.storeTab=k;V.emoteShop='';V.shopMsg='';V.stMsg='';render();$app.scrollTop=0;$app.querySelector(`[data-a="storecategory"][data-k="${k}"]`)?.focus({preventScroll:true});return}
  else if(a=='emoteunlock'){const e=DelversEmotes.byId[k];if(!e)V.emoteShop='That emote is unavailable.';else if(S.cosmetics.emotes.includes(k))V.emoteShop='Already unlocked.';else if(S.gold<e.price)V.emoteShop='You need more gold for that graphic emote.';else{S.gold-=e.price;S.cosmetics.emotes.push(k);V.emoteShop=e.name+' unlocked! Ready in your collection and in every battle.'}}
- else if(a=='avatar'){const av=AVATARS.find(x=>x.id==k);if(av&&(!av.price||S.cosmetics.avatars.includes(av.id))){S.avatar=k;sv();V.sm='';if(AU){netInit();onlineAction(()=>SOC.ensureProfile())}}}
+ else if(a=='avatar'){const av=AVATARS.find(x=>x.id==k);if(av&&(!av.price&&!av.pass||S.cosmetics.avatars.includes(av.id))){S.avatar=k;sv();V.sm='';if(AU){netInit();onlineAction(()=>SOC.ensureProfile())}}}
  else if(a=='scene'){if(k=='story'||S.cosmetics.backgrounds.includes(k)){S.cosmetics.scene=k;sv()}}
  else if(a=='buycos'){const [type,id]=String(k||'').split(':'),a2=AVATARS.find(x=>x.id==id),bg=BG_SKIN_DEFS.find(x=>x.id==id),item=type=='avatar'?a2:type=='background'?bg:null,owned=type=='avatar'?S.cosmetics.avatars.includes(id):S.cosmetics.backgrounds.includes(id);
-  if(!item||owned)V.shopMsg=owned?'Already unlocked.':'That cosmetic is not available.';
+  if(!item||item.pass||owned)V.shopMsg=owned?'Already unlocked.':'That cosmetic is not available to buy.';
   else if(S.gold<item.price)V.shopMsg='You need more gold to unlock that cosmetic.';
   else{S.gold-=item.price;(type=='avatar'?S.cosmetics.avatars:S.cosmetics.backgrounds).push(id);V.shopMsg=item.name+' unlocked! Select it on your Profile page.'}}
  else if(a=='monpreview')V.monPreview=true;else if(a=='storeback')V.monPreview=false;

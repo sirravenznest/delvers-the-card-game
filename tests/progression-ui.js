@@ -1,0 +1,128 @@
+const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
+const url=process.env.DELVERS_URL||'http://127.0.0.1:8765/app/src/main/assets/index.html';
+let browser;
+(async()=>{
+ browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:568,height:320},hasTouch:true}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{localStorage.delvers_mute='1';localStorage.delvers_consent='2026-11-09'});
+ await page.goto(url);await page.locator('.titleActions .pri').click();await page.click('[data-a="tutskipmenu"]');await page.mouse.move(0,0);
+ await page.evaluate(()=>{const old=JSON.parse(JSON.stringify(S));delete old.progression;old.gold=777;old.sp='done';old.tutorialMenus.stage='done';localStorage.setItem(SAVE_KEY,JSON.stringify(old))});
+ await page.reload();await page.click('[data-a="titlecontinue"]');
+ await page.click('.hubGrid [data-a="nav"][data-v="missions"]');
+ await page.click('[data-a="missiontab"][data-k="starter"]');
+ assert.equal(await page.locator('#starterMissions [data-a="starterclaim"]').count(),15);
+ assert.equal(await page.evaluate(()=>S.gold),777,'migration preserves existing currency');
+ assert.equal(await page.locator('#starterMissions [data-a="starterclaim"]:enabled').count(),0);
+ assert.equal(await page.evaluate(()=>S.cosmetics.avatars.includes('oathkeeper')),false);
+ const events=await page.evaluate(()=>{
+  newGame(0,1);V.intro=null;G.ev=[];G.b=Array(NT).fill(null);G.p.mp=10;G.p.hand=[];
+  const u=mk(BN.Squire);play('p',u,null,16);
+  play('p',mk(BN.Dagger),{side:'p',c:u});
+  play('p',mk(BN['Magic Missile']),{side:'e',c:null});
+  G.over='p';render();const xp=S.progression.passes[DP.CURRENT].xp;
+  for(let i=0;i<5;i++)render();
+  const result={xp,after:S.progression.passes[DP.CURRENT].xp,starter:JSON.parse(JSON.stringify(S.progression.starter.p))};
+  G=null;V.v='missions';V.missionTab='starter';render();return result;
+ });
+ assert.equal(events.xp,50);assert.equal(events.after,50,'rerenders do not duplicate battle XP');
+ assert.equal(events.starter['play-5'],3);assert.equal(events.starter['creature-10'],1);
+ assert.equal(events.starter['spell-5'],1);assert.equal(events.starter['gear-5'],1);
+ const cloud=await page.evaluate(()=>{
+  const auth=AU,cloud=V.cloud,before=JSON.stringify(S),results=[];
+  try{
+   AU={uid:'progression-test'};V.cloud={...cloud,ready:false,conf:null};
+   results.push(progressionAction(()=>DP.claimStarter(S,'fight-1')));
+   V.cloud.ready=true;V.cloud.conf={};
+   results.push(progressionAction(()=>DP.claimStarter(S,'fight-1')));
+   return {configured:cloudOn(),results,unchanged:before===JSON.stringify(S),message:V.progressMsg};
+  }finally{AU=auth;V.cloud=cloud}
+ });
+ assert(cloud.configured);assert.deepEqual(cloud.results,[false,false]);assert(cloud.unchanged);
+ assert.match(cloud.message,/Sync your cloud save/);
+ const gold=await page.evaluate(()=>S.gold);
+ await page.click('[data-a="starterclaim"][data-k="fight-1"]');
+ assert.equal(await page.evaluate(()=>S.gold),gold+100);
+ assert.equal(await page.locator('[data-a="starterclaim"][data-k="fight-1"]').innerText(),'Claimed');
+ await page.evaluate(()=>{window.realSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===SAVE_KEY)throw new Error('test storage full');return window.realSet.call(this,k,v)}});
+ await page.click('[data-a="starterclaim"][data-k="win-1"]');
+ assert.equal(await page.evaluate(()=>S.gold),gold+100,'failed claims roll back currency and claim markers');
+ assert.equal(await page.evaluate(()=>S.progression.starter.c.includes('win-1')),false);
+ assert.match(await page.locator('#app p[role="status"]').first().innerText(),/not saved/);
+ await page.evaluate(()=>{Storage.prototype.setItem=window.realSet;delete window.realSet});
+ await page.click('[data-a="starterclaim"][data-k="win-1"]');
+ assert.equal(await page.evaluate(()=>S.gold),gold+200);
+ await page.reload();await page.click('[data-a="titlecontinue"]');
+ assert.equal(await page.evaluate(()=>S.progression.starter.c.length),2,'claims survive reload');
+ const pack=await page.evaluate(()=>{
+  S.packs.std++;const before=S.progression.starter.p['open-1'],season=S.progression.passes[DP.CURRENT].p['open-3'];
+  const opened=openPacks(1);V.pk=null;V.rev=[];return {opened,before,after:S.progression.starter.p['open-1'],seasonBefore:season,seasonAfter:S.progression.passes[DP.CURRENT].p['open-3']};
+ });
+ assert(pack.opened);assert.equal(pack.after,pack.before+1);assert.equal(pack.seasonAfter,pack.seasonBefore+1,'real pack opening progresses both tracks');
+ await page.evaluate(()=>{V.v='missions';V.missionTab='season';S.progression.passes[DP.CURRENT].xp=1999;V.passPage=1;render()});
+ assert(await page.locator('[data-a="seasonclaim"][data-k="20"]').isDisabled(),'tier 20 requires all 2000 XP');
+ await page.evaluate(()=>{S.progression.passes[DP.CURRENT].xp=10000;sv();render()});
+ const before=await page.evaluate(()=>({gold:S.gold,dust:S.dust,packs:{...S.packs}})),seen=[];
+ for(let i=0;i<10;i++){
+  await page.click(`[data-a="passpage"][data-k="${i}"]`);
+  seen.push(...await page.locator('.seasonTier').evaluateAll(rows=>rows.map(r=>Number(r.dataset.tier))));
+  for(const k of await page.locator('[data-a="seasonclaim"]:enabled').evaluateAll(buttons=>buttons.map(b=>b.dataset.k)))await page.click(`[data-a="seasonclaim"][data-k="${k}"]`);
+ }
+ assert.deepEqual(seen,Array.from({length:100},(_,i)=>i+1),'all 100 tiers are accessible');
+ const claimed=await page.evaluate(()=>({tiers:S.progression.passes[DP.CURRENT].tiers.length,gold:S.gold,dust:S.dust,packs:S.packs,rewards:DP.pass(DP.CURRENT).rewards,cosmetics:S.cosmetics}));
+ assert.equal(claimed.tiers,100);
+ assert.equal(claimed.gold-before.gold,claimed.rewards.filter(r=>r.kind==='gold').reduce((n,r)=>n+r.amount,0));
+ assert.equal(claimed.dust-before.dust,claimed.rewards.filter(r=>r.kind==='dust').reduce((n,r)=>n+r.amount,0));
+ for(const id of ['std','t2','t3'])assert.equal(claimed.packs[id]-before.packs[id],claimed.rewards.filter(r=>r.kind==='pack'&&r.id===id).reduce((n,r)=>n+r.amount,0));
+ assert(claimed.cosmetics.dice.includes('ember-oath')&&claimed.cosmetics.backs.includes('ember-oath')&&claimed.cosmetics.avatars.includes('oathkeeper'));
+ for(const name of ['Lich','Red Dragon']){
+  await page.click(`[data-a="seasonart"][data-k="${name}"]`);
+  assert.equal(await page.evaluate(name=>CF.styled(S,name).look.art,name),'fearsome');
+ }
+ await page.evaluate(()=>{V.v='store';V.storeTab='dice';render()});
+ await page.click('[data-a="dieequip"][data-k="ember-oath"]');
+ assert.equal(await page.evaluate(()=>S.cosmetics.die),'ember-oath');
+ await page.evaluate(()=>{V.storeTab='cosmetics';render()});
+ await page.click('[data-a="backequip"][data-k="ember-oath"]');
+ await page.evaluate(()=>{V.v='profile';render()});
+ await page.click('[data-a="avatar"][data-k="oathkeeper"]');
+ assert.equal(await page.evaluate(()=>S.avatar),'oathkeeper');
+ await page.reload();await page.click('[data-a="titlecontinue"]');
+ assert(await page.evaluate(()=>S.cosmetics.die==='ember-oath'&&S.cosmetics.back==='ember-oath'&&S.avatar==='oathkeeper'&&S.progression.art.Lich&&S.progression.art['Red Dragon']));
+ await page.evaluate(()=>{
+  for(const event of ['fight','win','play','open','creature','spell','gear'])DP.record(S,event,1000);
+  for(const m of DP.STARTER)if(!S.progression.starter.c.includes(m.id))DP.claimStarter(S,m.id);
+  sv();S=clean(JSON.parse(localStorage.getItem(SAVE_KEY)));V.v='missions';V.missionTab='starter';render();
+ });
+ assert.match(await page.locator('#starterMissions').innerText(),/Completed forever/);
+ assert.equal(await page.locator('#starterMissions [data-a="starterclaim"]').count(),0);
+ const archive=await page.evaluate(()=>{
+  const old={...DP.pass(DP.CURRENT),id:'archive-fixture',name:'Archived fixture'};DP.PASSES.push(old);
+  S.progression=DP.clean(S.progression);DP.select(S,old.id);
+  const previous=S.progression.passes[DP.CURRENT].xp;msnAdd('fight',1);
+  V.missionTab='season';V.passView=old.id;render();
+  return {previous,current:S.progression.passes[DP.CURRENT].xp,archived:S.progression.passes[old.id].xp};
+ });
+ assert.equal(archive.current,archive.previous);assert.equal(archive.archived,25);
+ assert.match(await page.locator('#seasonPass').innerText(),/Archived/);
+ await page.click('[data-a="passview"][data-k="emberheart"]');
+ await page.click('[data-a="passselect"][data-k="emberheart"]');
+ assert.equal(await page.evaluate(()=>S.progression.active),'emberheart');
+ await page.evaluate(()=>{DP.PASSES.pop();S.progression=DP.clean(S.progression);sv()});
+ for(const [width,height]of [[568,320],[844,390],[1024,600],[1280,720]]){
+  await page.setViewportSize({width,height});
+  for(const tab of ['starter','season','recurring']){
+   await page.click(`[data-a="missiontab"][data-k="${tab}"]`);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal page overflow '+width+' '+tab);
+  }
+ }
+ const tutorial=await page.evaluate(()=>{
+  const before=JSON.stringify(S.progression);startPractice();
+  const u=mk(BN.Squire);G.p.hand=[u];G.b=Array(NT).fill(null);G.p.mp=10;play('p',u,null,16);G.over='p';render();
+  return before===JSON.stringify(S.progression);
+ });
+ assert(tutorial,'practice does not earn starter or season progress');
+ assert.deepEqual(errors,[]);
+ console.log('PASS existing saves, real battle progression, 100 tier claims, 1500 permanent gold, failed writes, reload, cosmetics, alternate art, archive selection and responsive missions');
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{if(browser)await browser.close()});

@@ -7,12 +7,13 @@ const CATALOG=[
  {id:'gloamwood',name:'Gloamwood',price:550,body:'#235444',edge:'#a9e3af',ink:'#f3ffdc'},
  {id:'starless',name:'Starless Court',price:800,body:'#493269',edge:'#dcc0ff',ink:'#fff1ff'},
  {id:'gold-sun',name:'Shining Gold Sun',price:600,body:'#9c6518',edge:'#ffe28a',ink:'#fff8dc'},
- {id:'silver-moon',name:'Glittering Silver Moon',price:700,body:'#435775',edge:'#eef6ff',ink:'#ffffff'}
+ {id:'silver-moon',name:'Glittering Silver Moon',price:700,body:'#435775',edge:'#eef6ff',ink:'#ffffff'},
+ {id:'ember-oath',name:'Ember Oath',price:0,pass:true,body:'#602b22',edge:'#ffba63',ink:'#fff5dc'}
 ];
 const byId=Object.fromEntries(CATALOG.map(d=>[d.id,d]));
 const valid=id=>Object.hasOwn(byId,id)?id:'classic';
 function clean(value){
- const dice=CATALOG.filter(d=>d.price&&Array.isArray(value?.dice)&&value.dice.includes(d.id)).map(d=>d.id);
+ const dice=CATALOG.filter(d=>(d.price||d.pass)&&Array.isArray(value?.dice)&&value.dice.includes(d.id)).map(d=>d.id);
  return{dice,die:valid(value?.die)==='classic'||dice.includes(value?.die)?valid(value?.die):'classic'};
 }
 function buy(save,id){

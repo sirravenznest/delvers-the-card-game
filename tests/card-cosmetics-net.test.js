@@ -4,14 +4,14 @@ const P=require('../app/src/main/assets/pvp.js');
 const N=require('../app/src/main/assets/net.js');
 const SO=require('../app/src/main/assets/social.js');
 const {makeDb,clk}=require('./fakedb');
-const deck=C.STARTERS[0].list;
-const looks=deck.map((_,i)=>({frame:i%2?'blue':'gold',background:'gold-holographic',lettering:'silver',foil:'foil'}));
-const client=(db,uid,cosmetics=[],back='classic')=>N.create({db:'https://x',fetch:db.fetch,now:clk.now,auth:()=>({uid,tok:uid,name:uid}),cardLooks:()=>cosmetics,cardBack:()=>back});
+const deck=['Lich','Red Dragon',...C.STARTERS[0].list.slice(2)];
+const looks=deck.map((name,i)=>({frame:i%2?'blue':'gold',background:'gold-holographic',lettering:'silver',foil:'foil',...(['Lich','Red Dragon'].includes(name)?{art:'fearsome'}:{})}));
+const client=(db,uid,cosmetics=[],back='classic')=>N.create({db:'https://x',fetch:db.fetch,now:clk.now,auth:()=>({uid,tok:uid,name:uid}),avatar:()=>uid==='uA'?'oathkeeper':'vanguard',die:()=>uid==='uA'?'ember-oath':'classic',cardLooks:()=>cosmetics,cardBack:()=>back});
 const signature=g=>['p','e'].map(side=>g[side].deck.concat(g[side].hand).map(c=>[c.name,c.look]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))));
 const tick=async(...clients)=>{clk.t+=1000;for(const t of clients)await t.tick()};
 (async()=>{
  for(const friendly of [false,true]){
-  clk.t+=100000;const db=makeDb(),a=client(db,'uA',looks,'dragon'),b=client(db,'uB',[],'moon');
+  clk.t+=100000;const db=makeDb(),a=client(db,'uA',looks,'ember-oath'),b=client(db,'uB',[],'moon');
   if(friendly){
    const social=uid=>SO.create({db:'https://x',fetch:db.fetch,auth:()=>({uid,tok:uid,name:uid})});
    const sa=social('uA'),sb=social('uB');await sa.ensureProfile();const code=await sb.ensureProfile();
@@ -20,10 +20,12 @@ const tick=async(...clients)=>{clk.t+=1000;for(const t of clients)await t.tick()
   }else{await a.join(deck);await b.join(deck)}
   for(let i=0;i<6&&(a.st!=='match'||b.st!=='match');i++)await tick(a,b);
   assert.equal(a.st,'match');assert.equal(b.st,'match');assert.notEqual(a.seat,b.seat);
-  assert.deepEqual(a.meta.backs,{uA:'dragon',uB:'moon'},'both card backs are shared in match metadata');
+  assert.deepEqual(a.meta.backs,{uA:'ember-oath',uB:'moon'},'both card backs are shared in match metadata');
+  assert.equal(a.meta.dice.uA,'ember-oath');assert.equal(a.meta.avatars.uA,'oathkeeper');
   assert.deepEqual(b.meta.backs,a.meta.backs);
   assert.deepEqual(signature(a.G),signature(b.G),'both clients receive identical appearances');
   const myCards=a.G[a.seat].deck.concat(a.G[a.seat].hand);
+  assert.deepEqual(myCards.filter(c=>c.look.art==='fearsome').map(c=>c.name).sort(),['Lich','Red Dragon']);
   assert.equal(myCards.filter(c=>c.look.foil==='foil').length,30);
   assert.equal(a.G[b.seat].deck.concat(a.G[b.seat].hand).filter(c=>c.look.foil).length,0);
   const resumed=client(db,'uA');

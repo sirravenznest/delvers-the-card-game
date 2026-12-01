@@ -37,6 +37,29 @@ function sprite(c,transparent=false){
   for(let i=0;i<9;i++)r((h+i*17)%64,(h+i*11)%24,1,1,p.light);
   r(18,36,29,2,p.stone);
  }
+ if(c.look?.art==='fearsome'&&c.name==='Red Dragon'){
+  path('M26 17 10 3l2 15-3 10 15-3-7-8 9 5Zm12 0L54 3l-2 15 3 10-15-3 7-8-9 5Z','#8d2f3c');
+  path('M13 8l10 12-9 2Zm38 0L41 20l9 2Z',p.red);
+  path('M24 13l-4-10 9 7 3-8 3 8 9-7-4 10 3 10-6 10H27l-6-10Z','#ba463d');
+  path('M23 7l-4-6 8 8Zm18 0 4-6-8 8Z',p.gold);
+  path('M25 15l6 2-3 4-3-1Zm14 0-6 2 3 4 3-1Z',p.gold);r(27,17,1,3,p.ink);r(36,17,1,3,p.ink);
+  path('M25 23l7-3 7 3-1 7-6 4-6-4Z',p.dark);
+  for(const x of [26,30,34,37])path(`M${x} 23h2l-1 4Z`,p.white);
+  path('M29 31l3-6 3 6-3 5Z',p.gold);
+  path('M24 28l-6 5-4-1 2 4h12Zm16 0 6 5 4-1-2 4H36Z',p.red);r(18,34,5,2,p.light);r(41,34,5,2,p.light);
+  return a;
+ }
+ if(c.look?.art==='fearsome'&&c.name==='Lich'){
+  path('M24 12l-8 8-4 15 9-3 4 5 7-4 8 4 3-9-5-16Z','#403650');
+  path('M23 20l-7 11 8-4 3 9 4-13Zm14 0 8 12-8-5-3 9-2-13Z',p.dark);
+  path('M25 7h14l2 6-3 10-5 4-7-4-3-10Z',p.light);
+  path('M25 12l6 2-2 4h-4Zm13 0-6 2 2 4h4Z',p.ink);r(26,14,3,2,p.green);r(34,14,3,2,p.green);
+  path('M31 17h3l1 4h-5Z',p.ink);r(28,22,9,3,p.dark);for(const x of [28,31,34])r(x,22,1,3,p.white);
+  path('M23 9l-2-7 7 4 4-6 4 6 7-4-3 7Z',p.gold);r(31,5,3,4,p.red);
+  r(47,11,2,25,p.gold);path('M48 4l5 5-5 5-5-5Z',p.green);r(47,6,2,5,p.white);
+  path('M21 21l-8 3-3-4 2-4 2 5 7-3Z',p.light);r(30,28,5,5,p.gold);r(31,29,3,3,p.green);
+  return a;
+ }
  function tool(kind,x=43){
   if(kind==='bow'){path(`M${x} 8l8 6v14l-8 7 4-10V18Z`,p.gold);r(x,10,1,23,p.light);r(x-5,21,16,1,p.light)}
   else if(['staff','spear','pike','banner','lantern','candle'].includes(kind)){
@@ -472,6 +495,7 @@ function illustratedScene(seed,colors,details=''){
 }
 function portrait(id,bg='#334b91',fg='#a8d7ff'){
  const art={
+  oathkeeper:'<path d="M7 49V36l10-7h14l10 7v13Z" fill="#8d3730"/><path d="M13 14l6-8h12l6 8v17l-7 8H19l-6-8Z" fill="#8795af"/><path d="M14 13l-4-8 10 5 5-8 4 8 10-5-4 10Z" fill="#f3ca69"/><path d="M16 20h18v7H16Z" fill="#242b40"/><path d="M18 22h5v2h-5Zm10 0h4v2h-4Z" fill="#ffba63"/><path d="M22 49l-4-9 5 2 2-9 5 8 4-3-3 11Z" fill="#f3ca69"/><path d="M24 49l2-7 3 7Z" fill="#f1eedb"/>',
   anvilthane:'<path d="M5 49V37h38v12Z" fill="#6c4a35"/><path d="M9 17 14 7h20l6 10v10H9Z" fill="#a5a58b"/><path d="M13 21h23v13H13Z" fill="#d39a72"/><path d="M14 30h21l-2 12-9 7-9-7Z" fill="#e1c49b"/><path d="M16 23h5v3h-5Zm12 0h5v3h-5Zm-5 10h3v11h-3Z" fill="#372f31"/><path d="M8 16h33v4H8Zm13-8h6v10h-6Z" fill="#cfaa68"/><path d="M37 30h4v18h-4Zm-4-3h12v8H33Z" fill="#a8b7c8"/>',
   mosskeeper:'<path d="M12 49 15 16l8-8 12 8 3 33Z" fill="#806344"/><path d="m18 18-11-8 2-6 13 10 2-12h5l2 13L43 5l2 5-12 12Z" fill="#8f744c"/><path d="M5 10h13v7H5Zm24-3h14v8H29ZM12 3h12v6H12Z" fill="#529c74"/><path d="M18 25h5v3h-5Zm10 0h5v3h-5Z" fill="#d7efa4"/><path d="m20 35 5 3 6-4-2 7h-7Z" fill="#322f28"/><path d="m15 40-7 9h11l5-8 5 8h13l-8-10Z" fill="#3c6544"/>',
   tideoracle:'<path d="M7 49V37l12-7h14l10 9v10Z" fill="#326e87"/><path d="M15 14h20v19l-10 9-10-9Z" fill="#8bc3c6"/><path d="m12 30-4-13 9-12 7 3 8-5 9 10-3 23-5-8V15l-8 5-8-5v16Z" fill="#164c69"/><path d="M18 24h5v3h-5Zm10 0h5v3h-5Z" fill="#f1eedb"/><path d="M21 34h9v2h-9Z" fill="#46668b"/><path d="m17 11 7-9 7 9-7 5Z" fill="#b9e8df"/><path d="M5 41h9v3H5Zm29 3h10v3H34Z" fill="#a6e9e9"/>',
