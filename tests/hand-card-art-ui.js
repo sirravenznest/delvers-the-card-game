@@ -40,7 +40,8 @@ let browser;
     if(card.classList.contains('can')&&getComputedStyle(card).borderTopColor!=='rgb(142, 228, 176)')bad.push(i+' playable border');
    }
    const styled=document.querySelector('.hand .card');
-   if(!styled.matches('.cc-frame-gold.cc-lettering-blue.cc-background-gold-holographic.cc-foil-foil')||getComputedStyle(styled,'::after').content==='none'||getComputedStyle(styled.querySelector('.finishSurface')).backgroundImage==='none'||getComputedStyle(styled.querySelector('.cardName')).color!=='rgb(164, 216, 255)')bad.push('cosmetics');
+   const cosmeticFrame=getComputedStyle(styled,'::after');
+   if(!styled.matches('.cc-frame-gold.cc-lettering-blue.cc-background-gold-holographic.cc-foil-foil')||cosmeticFrame.content==='none'||cosmeticFrame.top!=='0px'||cosmeticFrame.right!=='0px'||cosmeticFrame.bottom!=='0px'||cosmeticFrame.left!=='0px'||cosmeticFrame.borderTopWidth!=='1px'||getComputedStyle(styled.querySelector('.finishSurface')).backgroundImage==='none'||getComputedStyle(styled.querySelector('.cardName')).color!=='rgb(164, 216, 255)')bad.push('cosmetics');
    return bad;
   });
   assert.deepEqual(issues,[],width+'x'+height+' hand artwork, class identity and cosmetics');

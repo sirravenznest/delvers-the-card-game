@@ -3,6 +3,12 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## 2.2.41
+
+Cosmetic frames sit closer to card edges without replacing rarity, playability or ownership borders. Battlefield stat labels and values stay together, while art and class colours remain visible.
+
+Flame Tongue now has a visible blade, Mithril Shirt has a distinct hem, and Ashen Road Escort and Sister Cera have more recognizable silhouettes.
+
 ## 2.2.40
 
 Battle d20 notices use each roller's equipped cosmetic die. Shining Gold Sun (600 gold) and Glittering Silver Moon (700 gold) join the permanent Store dice; both include animated emblems that respect reduced motion. Online protocol 10 ensures both players recognize the new designs.
