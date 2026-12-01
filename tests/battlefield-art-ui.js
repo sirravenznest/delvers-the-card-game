@@ -9,8 +9,9 @@ let browser;
  page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{localStorage.delvers_mute='1';localStorage.delvers_consent='2026-11-09'});
  await page.goto(url);await page.locator('.titleActions .pri').click();await page.click('[data-a="tutskipmenu"]');
+ await page.mouse.move(0,0);
  await page.emulateMedia({reducedMotion:'reduce'});
- for(const [width,height] of [[568,320],[640,360],[844,390],[1024,600],[1280,720]]){
+ for(const [width,height] of [[568,320],[640,360],[844,390],[915,412],[960,480],[1024,600],[1280,720]]){
   await page.setViewportSize({width,height});
   for(const look of [{},{frame:'gold',lettering:'blue',background:'gold-holographic',foil:'foil'}]){
    await page.evaluate(look=>{
@@ -28,10 +29,12 @@ let browser;
      const r=e.getBoundingClientRect(),sprite=e.querySelector('.unitSprite'),s=sprite.getBoundingClientRect();
      const labels=[...e.querySelectorAll('.stat b')];
      return {art:sprite.getAttribute('aria-label'),visible:s.width>=20&&s.height>=15&&s.left>=r.left&&s.right<=r.right&&s.top>=r.top&&s.bottom<=r.bottom,
+      clear:[...e.querySelectorAll('.tileHeader,.stats,.ab')].every(x=>{const b=x.getBoundingClientRect();return b.left>=s.right-.5||b.right<=s.left+.5||b.top>=s.bottom-.5||b.bottom<=s.top+.5}),
       stats:labels.map(x=>x.textContent),fit:labels.concat([...e.querySelectorAll('.stat strong')]).every(x=>{const b=x.getBoundingClientRect();return b.top>=r.top&&b.bottom<=r.bottom&&x.scrollWidth<=x.clientWidth+1}),
       owner:e.querySelector('.tileOwner').textContent,gear:e.querySelectorAll('.tileGear>span').length,tags:e.querySelectorAll('.ab .abilityTag').length};
     });
     assert(state.art.includes(name)&&state.visible,'correct visible sprite '+name);
+    assert(state.clear,'art has its own area, clear of stats, name and abilities '+width+'x'+height);
     assert.deepEqual(state.stats,['ATK','HP','GRD','AIM','MOVE','SAVE']);
     assert(state.fit&&state.owner===(index===0?'FOE':'YOU')&&state.gear===3&&state.tags>=4,'stats, ownership, gear and abilities remain intact');
     const shown=(await tile.screenshot()).toString('base64');

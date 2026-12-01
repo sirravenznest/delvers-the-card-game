@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Unreleased
+
+Battlefield units reserve a separate artwork column beside compact label/value pairs. Stats, names and ability tags no longer cover the sprite; ownership borders and cosmetic finishes remain intact.
+
 ## 2.2.41
 
 Cosmetic frames sit closer to card edges without replacing rarity, playability or ownership borders. Battlefield stat labels and values stay together, while art and class colours remain visible.
