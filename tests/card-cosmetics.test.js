@@ -56,10 +56,10 @@ assert.throws(()=>F.unlock(poor,poorId,'frame','blue'),/Not enough/);
 assert.equal(poor.dust,24);assert.equal(F.protectedCopy(F.find(poor,poorId).copy),false);
 {
  const x=fresh(),id=F.add(x,'Squire')[0];
- F.unlock(x,id,'lettering','green');F.unlock(x,id,'foil','silver');
- assert.equal(x.dust,4675);
+ F.unlock(x,id,'frame','green');F.unlock(x,id,'lettering','green');F.unlock(x,id,'foil','silver');
+ assert.equal(x.dust,4650);
  const restored=F.normalize(JSON.parse(JSON.stringify(x)));
- assert.deepEqual(F.find(restored,id).copy.look,{lettering:'green',foil:'silver'});
+ assert.deepEqual(F.find(restored,id).copy.look,{frame:'green',lettering:'green',foil:'silver'});
  assert(F.protectedCopy(F.find(restored,id).copy));
  assert(F.packTreatments(0,1).some(item=>item.slot==='lettering'&&item.id==='green'));
  assert(F.packTreatments(0,1).some(item=>item.slot==='foil'&&item.id==='silver'));

@@ -3,6 +3,12 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## 2.2.39
+
+The cosmetics store displays Gold and Arcane Dust and offers permanent card backs for gold: Dragonfire 350, Moonlit Grove 450 and Deep Anvil 500. The Delver back is free. Equipped backs appear on decks and opponents' hands in battle and are shared in online match metadata; hand identities remain hidden in the interface. Green frames cost 25 Dust per card copy, and holographic and foil treatments remain independently combinable in one Finishes section.
+
+Battle now shows deck piles, recent combat in the side panel, an opening-hand draw animation, and queued d20 animations using actual attack, save and magic-resistance rolls. Reduced-motion settings disable movement. Magic resistance blocks hostile damage and control spells on 16–20 (25%); the online protocol is updated so old rules cannot be mixed. Character, creature, spell and item illustrations have additional subject-specific details.
+
 ## 2.2.38
 
 Removed the shared paint filter. The first subject-specific redraws give dragons, beasts, undead, weapons, armor, healing spells, and potions more recognizable forms. Other cards still need individual art work.
