@@ -19,7 +19,7 @@ function state(seed,side,ward=false,mr=false){
  E.use(g);return g;
 }
 test('eight class-based additions keep all cards, rarities, starter decks and acquisition gates',()=>{
- assert.equal(C.ALL.length,130);
+ assert.equal(C.ALL.filter(c=>c.set==='first').length,130);
  const cards=cases.map(([n])=>C.BN[n]),units=cards.filter(c=>c.t==='c');
  assert.equal(cards.length,8);assert.equal(units.length,5);
  assert.deepEqual(units.map(c=>c.cls).sort(),['C','F','R','T','W']);
@@ -27,7 +27,7 @@ test('eight class-based additions keep all cards, rarities, starter decks and ac
  assert.equal(cards.filter(c=>c.t==='s').length,3);
  assert.deepEqual([0,1,2,3].map(r=>cards.filter(c=>c.rar===r).length),[3,3,2,0]);
  assert.deepEqual(C.PACK_W,{1:[70,22,7,1],2:[50,30,16,4],3:[30,32,28,10]});
- assert.equal(C.ALL.filter(c=>c.rar===3).length,10,'do not dilute individual Legendary odds');
+ assert.equal(C.ALL.filter(c=>c.set==='first'&&c.rar===3).length,10,'do not dilute first-set Legendary odds');
  assert(C.STARTERS.every(s=>s.list.every(n=>!cases.some(([name])=>name===n))),'no automatic starter unlocks');
  for(const c of cards)assert(C.packSlots(1).some(w=>w[c.rar]>0),'all eight can be obtained from ordinary packs');
 });

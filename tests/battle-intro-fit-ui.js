@@ -22,11 +22,11 @@ let browser;
     }
    }
    for(let i=0;i<CAMP.length;i++){
-    G=null;V.intro=null;V.brief=null;V.v='duel';V.bookIndex=false;S.prog=i;render();
+    G=null;V.intro=null;V.brief=null;V.v='duel';V.storyBook=i<60?'first':'wards';V.bookIndex=false;S.prog=i;render();
     const start=document.querySelector('.storyContinue'),r=start.getBoundingClientRect();
     if(start.disabled||Number(start.dataset.i)!==i||r.top<0||r.bottom>innerHeight+1||r.left<0||r.right>innerWidth+1)issues.push('Story '+i+' Continue requires scrolling');
     for(const tier of [1,2,3]){
-     G=null;V.intro=null;V.brief=i;V.tier=tier;S.prog=60;S.stars[i]=tier-1;render();
+     G=null;V.intro=null;V.brief=i;V.tier=tier;S.prog=CAMP.length;S.stars[i]=tier-1;render();
      const app=document.getElementById('app');
      if(app.scrollHeight>app.clientHeight+1||app.scrollWidth>app.clientWidth+1)issues.push('Story briefing '+i+' tier '+tier+' scrolls');
      for(const button of app.querySelectorAll('button')){
@@ -50,7 +50,7 @@ let browser;
    return issues;
   });
   assert.deepEqual(issues,[],width+'x'+height+' all scenes, ranks and roll states');
-  console.log('PASS no intro scrolling or clipped controls; all 60 Story scenes and all PvP ranks',width,height);
+  console.log('PASS no intro scrolling or clipped controls; all Story scenes and all PvP ranks',width,height);
  }
  assert.deepEqual(errors,[]);await browser.close();
 })().catch(async e=>{console.error(e);if(browser)await browser.close();process.exitCode=1});

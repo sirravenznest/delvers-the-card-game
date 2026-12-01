@@ -284,12 +284,23 @@ body.battle .mid .lg{display:none}
 .cardBack.back-dragon{background:radial-gradient(circle,#9c4a24,#3a1014);color:#ffd27b}
 .cardBack.back-moon{background:radial-gradient(circle,#435b79,#141a3a);color:#e8e8f7}
 .cardBack.back-anvil{background:repeating-linear-gradient(135deg,#3b474b,#3b474b 5px,#273136 5px,#273136 10px);color:#dfdfe0}
+.cardBack.back-green-court{background:repeating-linear-gradient(45deg,#244536,#244536 5px,#172c25 5px,#172c25 10px);border-color:#b2d38a;color:#d4eda2;box-shadow:inset 0 0 0 2px #172c25,inset 0 0 0 4px #86ad70}
 .cardBack.back-ember-oath{background:linear-gradient(145deg,#602b22,#171322);border-color:#ffba63;color:#ffba63;box-shadow:inset 0 0 0 2px #602b22,inset 0 0 0 4px #ffba63}
+.cardBack.back-broken-wards{background:radial-gradient(circle at 50% 45%,#537b58,#1a2c2d 68%);border-color:#b9dfa0;color:#d7f0a2;box-shadow:inset 0 0 0 2px #1a2c2d,inset 0 0 0 4px #b9dfa0}
 .missionTabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .missionTabs .btn{min-height:36px}
 .missionTabs .btn[aria-pressed="true"]{border-color:#ffe28c;color:#ffe28c}
 .progressionMission>div,.seasonTier>span{flex:1;min-width:0}
 .progressionMission small,.seasonTier small,#seasonPass>small,#seasonPass>b{display:block}
+.seasonBanner{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:10px 12px;border:1px solid #8a9ab8;background:#111625}
+.seasonBanner>div{min-width:0}.seasonBanner h3{margin:4px 0}.seasonBanner small{color:#ddd}
+.seasonBanner svg{width:min(28%,160px);height:auto;flex:none;image-rendering:pixelated}
+#seasonPass[data-theme="emberheart"] .seasonBanner{border-color:#d99755;background:linear-gradient(115deg,#49271f,#201b29)}
+#seasonPass[data-theme="broken-wards"] .seasonBanner{border-color:#9fc99a;background:linear-gradient(115deg,#233f34,#172a2c)}
+#seasonPass[data-theme="emberheart"] .seasonShowcase>div,#seasonPass[data-theme="emberheart"] .seasonMissions summary{border-color:#b77c48}
+#seasonPass[data-theme="broken-wards"] .seasonShowcase>div,#seasonPass[data-theme="broken-wards"] .seasonMissions summary{border-color:#7ca57c}
+#seasonPass[data-theme="emberheart"] .seasonShowcase>div{background:#291e24}
+#seasonPass[data-theme="broken-wards"] .seasonShowcase>div{background:#1b302c}
 .seasonShowcase{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
 .seasonShowcase>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:140px;padding:8px;background:#111625;border:1px solid #8a9ab8;text-align:center}
 .seasonShowcase .portrait{width:48px;height:52px}
@@ -349,6 +360,7 @@ body.battle .hand .card .identity{grid-area:identity;display:block;min-height:13
 body.battle .hand .card .identity small{display:none}
 body.battle .hand .card .abilities{grid-area:abilities;min-width:0;min-height:0;overflow:auto;gap:2px}
 body.battle .hand .card .abilityTag{font-size:8px;line-height:1.1;padding:1px 2px}
+body.battle .hand .card .abilityTag i{display:none}
 body.battle .hand .card .effect{font-size:10px;line-height:1.2}
 body.battle .hand .card .stats{grid-area:stats;gap:1px}
 body.battle .hand .card .stat{min-height:10px;padding:1px;flex-direction:row;justify-content:space-between}
@@ -379,7 +391,7 @@ body.battle .hand .card.dim{border:2px dashed #7e899c;background:#171c28}
 .storyIndex h2{font:700 clamp(18px,2.4vw,27px)/1.2 Georgia,serif;text-align:center;margin:6px 0}
 .storyIndex .indexContents{grid-column:1/-1}
 .storyIndex:after{top:64px;bottom:35px}
-.indexChapters{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(min-content,1fr));grid-auto-flow:column;column-gap:34px;scrollbar-width:thin}
+.indexChapters{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--story-index-rows),minmax(min-content,1fr));grid-auto-flow:column;column-gap:34px;scrollbar-width:thin}
 .storyIndex .indexEntry{display:flex;align-items:center;gap:6px;width:100%;padding:10px 0;border:0;border-bottom:1px dashed #9e8558;background:none;color:#543823;text-align:left;font:13px/1.2 Georgia,serif;min-height:52px}
 .storyIndex .indexEntry.current{background:#e2c893;box-shadow:inset 3px 0 #805b2b}
 .indexNumber{flex:none;padding:0 4px;font-size:19px;color:#7b352a}
@@ -392,6 +404,12 @@ body[data-view="duel"] #app{gap:5px}
 body[data-view="duel"] #app>.navbar,body[data-view="duel"] #app>.navbar+.sw{display:none}
 .book{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) minmax(0,1fr);flex:1;min-height:178px;margin:6px 3px 9px;border:8px solid #55301e;border-bottom-width:12px;border-radius:12px 12px 17px 17px;outline:1px solid #bc9559;background:#e8d4a9;box-shadow:0 2px 0 #ad8b59,0 5px 0 #e7ce9e,0 7px 0 #68503c,0 9px 0 #d9c092,0 13px 0 #352018,0 17px 22px #000b}
 .book:after{content:"";position:absolute;z-index:2;pointer-events:none;left:calc(50% - 13px);top:0;bottom:0;width:26px;background:linear-gradient(90deg,transparent,#61422e33 30%,#3b26194d 49%,#fff5cd55 54%,transparent)}
+.storyLibrary{padding:8px;max-width:760px;margin:auto}.storyLibrary h2{margin:2px 0}.storyLibrary p{margin:4px 0 8px}
+.storyBooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.storyBook{padding:5px;border:2px solid #aa8752;border-radius:4px 12px 12px 4px;background:#3a261c;color:#fff4d1;text-align:center;min-width:0}
+.storyBookCover{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:145px;padding:8px;background:linear-gradient(#08131ccc,#08131cbb),var(--cover-art) center/cover;border:1px solid #d5bd85}
+.storyBookCover strong{font:700 19px/1.1 Georgia,serif}.storyBookCover small{letter-spacing:.15em}.storyBookCover span{font-size:12px}.storyBookCover b{color:#f4d18c}
+.storyBook:disabled{opacity:.62}.storyBook:disabled b{color:#d4cbb9}
 .bookChapter,.bookPages{display:flex;flex-direction:column;min-height:0;min-width:0;padding:13px 17px 5px;background:radial-gradient(ellipse at 20% 30%,#b9904730,transparent 55%),repeating-linear-gradient(0deg,#94723605 0px,#94723605 1px,transparent 1px,transparent 4px),linear-gradient(90deg,#d9bd87,#f2e3bc 12%,#f2e3bc 87%,#c7aa72);border:0;border-radius:5px 13px 8px 8px}
 .bookPages{background:radial-gradient(ellipse at 80% 75%,#ad814128,transparent 55%),repeating-linear-gradient(0deg,#94723605 0px,#94723605 1px,transparent 1px,transparent 4px),linear-gradient(90deg,#ccb17b,#f5e6bf 13%,#efdeb4 88%,#d1b782);border-radius:13px 5px 8px 8px}
 .pageContent{position:relative;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:0 2px}
@@ -439,6 +457,9 @@ blockquote{margin:8px 0;padding:7px 12px;border-left:3px solid #e8b968;backgroun
 .dieShade{fill:#000;opacity:.2}
 .dieEmblem{fill:var(--die-edge);stroke:var(--die-edge);stroke-width:1.6;stroke-linecap:round;animation:dieGlitter 2s ease-in-out infinite}
 @keyframes dieGlitter{50%{opacity:.55}}
+.dieSparkle{fill:#fff;transform-box:fill-box;transform-origin:center;animation:dieSparkle 2.4s ease-in-out infinite}
+.dieSparkle:nth-child(2){animation-delay:-.8s}.dieSparkle:nth-child(3){animation-delay:-1.6s}
+@keyframes dieSparkle{0%,100%{opacity:.3;transform:scale(.55)}50%{opacity:1;transform:scale(1.15)}}
 .d20 strong{position:relative;margin-top:3px;color:var(--die-ink);font:800 21px/1 Arial,sans-serif}
 .diceItem{gap:10px}.diceItem .cosmeticCard{flex:1;min-width:0}.diceItem .btn{flex:none}
 #openingDice{border-top:1px solid #e8bd7044;margin-top:8px;padding-top:8px;text-align:center}
@@ -472,7 +493,7 @@ blockquote{margin:8px 0;padding:7px 12px;border-left:3px solid #e8b968;backgroun
 .d20Rolling strong{animation:d20Reveal .85s step-end both}
 @keyframes d20Tumble{0%{transform:translate(-14px,-8px) rotate(-150deg) scale(.8)}35%{transform:translate(12px,4px) rotate(110deg)}65%{transform:translate(-5px,-4px) rotate(-35deg)}85%{transform:translate(2px,0) rotate(8deg)}100%{transform:none}}
 @keyframes d20Reveal{0%{opacity:0}100%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.d20Rolling,.d20Rolling strong,.dieEmblem{animation:none}}
+@media(prefers-reduced-motion:reduce){.d20Rolling,.d20Rolling strong,.dieEmblem,.dieSparkle{animation:none}}
 .storeSections .btn{font-size:12px;min-height:32px}.emoteShopStatus{margin:4px 0;color:#ffe1a0}
 .emoteShopStatus:empty{display:none}
 #emoteStore h2{font-size:18px;margin:0}

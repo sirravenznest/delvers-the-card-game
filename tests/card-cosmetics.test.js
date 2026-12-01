@@ -64,6 +64,37 @@ assert.equal(poor.dust,24);assert.equal(F.protectedCopy(F.find(poor,poorId).copy
  assert(F.packTreatments(0,1).some(item=>item.slot==='lettering'&&item.id==='green'));
  assert(F.packTreatments(0,1).some(item=>item.slot==='foil'&&item.id==='silver'));
 }
+{
+ const x=fresh(),id=F.add(x,'Squire')[0];
+ assert.equal(x.cardCosmeticsVersion,1);
+ F.unlock(x,id,'frame','purple');F.unlock(x,id,'lettering','purple');
+ F.unlock(x,id,'sparkle','sparkle');F.unlock(x,id,'foil','foil');
+ assert.equal(x.dust,4050);
+ assert.equal(x.cardCosmeticsVersion,2);
+ let restored=F.normalize(JSON.parse(JSON.stringify(x)));
+ assert.deepEqual(F.find(restored,id).copy.look,{frame:'purple',lettering:'purple',foil:'foil',sparkle:'sparkle'});
+ F.equip(restored,id,'sparkle','');
+ assert(F.protectedCopy(F.find(restored,id).copy));
+ F.equip(restored,id,'sparkle','sparkle');
+ restored=F.normalize(JSON.parse(JSON.stringify(restored)));
+ assert.equal(F.find(restored,id).copy.look.sparkle,'sparkle');
+ assert(F.packTreatments(0,1).some(item=>item.slot==='frame'&&item.id==='purple'));
+ assert(F.packTreatments(0,1).some(item=>item.slot==='lettering'&&item.id==='purple'));
+ assert(!F.packTreatments(3,3).some(item=>item.slot==='sparkle'),'sparkle remains an optional purchase, not a random pack drop');
+ assert.throws(()=>F.normalize({...fresh(),cardCosmeticsVersion:3}),/newer app/);
+}
+{
+ const x=fresh(),id=F.add(x,'Squire')[0],pool=F.packTreatments(0,1);
+ const index=pool.findIndex(item=>item.slot==='frame'&&item.id==='purple');
+ const total=pool.reduce((sum,item)=>sum+item.weight,0),before=pool.slice(0,index).reduce((sum,item)=>sum+item.weight,0);
+ const draws=[0,(before+pool[index].weight/2)/total];
+ assert.equal(F.grantPack(x,id,1,()=>draws.shift()).id,'purple');
+ assert.equal(x.cardCosmeticsVersion,2);
+ assert.deepEqual(F.find(x,id).copy.earned.frame,['purple']);
+ assert.equal(F.protectedCopy(F.find(x,id).copy),false);
+ x.cardCosmeticsVersion=1;
+ assert.equal(F.normalize(x).cardCosmeticsVersion,2,'normalization detects new cosmetics even in a mislabeled save');
+}
 assert.deepEqual(F.cleanLook({frame:'<script>',lettering:'red',background:'holographic',foil:'invalid'}),{lettering:'red',background:'holographic'});
 assert.deepEqual(F.PACK_CHANCE,[0,.0025,.0075,.015]);
 for(let tier=1;tier<=3;tier++)for(let rarity=0;rarity<=3;rarity++){

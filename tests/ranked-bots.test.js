@@ -11,6 +11,13 @@ for(const tier of B.STEPS){
   assert(P.validRanked(d),`${tier.tier} ${theme} must be ranked legal`);
  }
 }
+assert(Object.keys(B.THEMES).length>=7,'ranked bots offer more deck themes');
+for(const theme of ['wardens','wildcourt','breachbeasts','riftmages']){
+ for(const tier of B.STEPS){
+  const deck=B.deckFor(tier.tier,theme);
+  assert(deck.filter(name=>C.BN[name].set==='broken-wards').length>=8,`${theme} includes new-set cards at ${tier.tier}`);
+ }
+}
 assert.strictEqual(B.stepForRating(undefined).tier,'Bronze','unranked starts at Bronze');
 for(const [rating,tier] of [[0,'Bronze'],[1099,'Bronze'],[1100,'Silver'],[1299,'Silver'],
  [1300,'Gold'],[1499,'Gold'],[1500,'Platinum'],[1699,'Platinum'],[1700,'Diamond'],

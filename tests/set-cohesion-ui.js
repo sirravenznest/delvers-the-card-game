@@ -12,7 +12,7 @@ let browser;
  const odds=await p.evaluate(()=>{
   V.v='packs';V.rates=true;render();
   return [...document.querySelectorAll('table.rates')].map((table,i)=>{
-   const slots=packSlots(i+1),chance=k=>100*(1-slots.reduce((v,s)=>v*(1-s[k]/100/ALL.filter(c=>c.rar===k).length),1));
+   const slots=packSlots(i+1),chance=k=>100*(1-slots.reduce((v,s)=>v*(1-s[k]/100/ALL.filter(c=>c.set==='first'&&c.rar===k).length),1));
    return{shown:table.nextElementSibling.textContent,legend:pct(chance(3)),rare:pct(chance(2))};
   });
  });
@@ -20,16 +20,17 @@ let browser;
  for(const x of odds){assert(x.shown.includes('specific Legendary: '+x.legend));assert(x.shown.includes('specific Rare: '+x.rare))}
  assert.match(await p.locator('#app').textContent(),/130 cards: 30 Common · 55 Uncommon · 35 Rare · 10 Legendary/);
  assert.equal(await p.locator('.packCardPool').count(),3,'all pack tiers list their actual card pools');
- assert(await p.locator('.packCardPool').evaluateAll(pools=>pools.every(pool=>ALL.every(c=>pool.querySelector(`[data-rarity="${c.rar}"]`).textContent.includes(c.name)))),'every card, including all eight additions, appears under its correct rarity in every pack');
+ assert(await p.locator('.packCardPool').evaluateAll(pools=>pools.every(pool=>ALL.filter(c=>c.set==='first').every(c=>pool.querySelector(`[data-rarity="${c.rar}"]`).textContent.includes(c.name)))),'every first-set card appears under its correct rarity in every pack');
  const acquisition=await p.evaluate(()=>{
   const saved=JSON.stringify(S),original=Math.random,found=new Set(),counts=[0,0,0,0];let seed=224;
   try{
    Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
    for(let i=0;i<10000;i++)for(const c of packRoll(1)){found.add(c.name);counts[c.rar]++}
   }finally{Math.random=original}
-  return{all:ALL.every(c=>found.has(c.name)),unchanged:JSON.stringify(S)===saved,counts};
+  return{all:ALL.filter(c=>c.set==='first').every(c=>found.has(c.name)),exclusive:[...found].every(n=>BN[n].set==='first'),unchanged:JSON.stringify(S)===saved,counts};
  });
  assert(acquisition.all,'all 130 cards, including the eight additions, are reachable through real packRoll');
+ assert(acquisition.exclusive,'first-set packs do not contain second-set cards');
  assert(acquisition.unchanged,'checking odds cannot grant collection progress');
  for(const [i,expected] of [56,36,7,1].entries())assert(Math.abs(acquisition.counts[i]/500-expected)<.8,'Standard rarity pacing unchanged');
  await p.evaluate(()=>{for(const n of ['Lanternbound Adept','Deep Anvil Charm','Sister Cera, Last Candle','Nim, Gatemarket Guide'])CF.add(S,n,1);V.v='cards';V.fs={};V.q='Warded';render()});

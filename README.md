@@ -3,15 +3,43 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.43
+
+**Second set.** Beyond the Broken Wards has 130 set cards plus 150 exclusive event support cards, pixel art, Rally and Scout, separate Standard packs, four new ranked bot deck themes, a free 100-tier Season pass with two alternate-art cards, and themed Store cosmetics. Existing Standard, Veteran and Legendary packs retain the First Adventures pool. Online protocol 13 separates clients with the new cards, rules and shared cosmetics from older clients.
+
+Ten story chapters follow the original ending with 60 encounters involving Sera, the Green Court, Neris, Vhalra and other travellers. The original and new stories are separate books; the second opens after the original is complete. Each book resumes at its last played encounter, while Continue selects the next uncleared encounter. Existing saves without a last-played position resume at their current progress. First-star clears of new-story bosses award a Broken Wards Standard pack; higher-star clears award First Adventures Veteran and Legendary packs. Story scenes combine existing character art with encounter-specific compositions, while equipped battlefield backgrounds remain selectable.
+
+The Store offers a Gate Seer portrait, Green Court card back, Veilglass d20 and two themed battlefield backgrounds, separate from the Broken Wards pass rewards. The Shining Gold Sun and Glittering Silver Moon d20s have animated sparkles; reduced motion leaves them still.
+
+Use sparkle effects sparingly for select future rewards.
+
+`node tests/all-card-playtest.js 40` exercises all 260 cards in both seats and compares one- and three-copy starter substitutions against all three starters, using 40 seeds and both seats (240 matches per substitution). These are limited heuristic bot samples, not human or optimal-play balance. Three-copy Breachstorm and its first-set counterpart Meteor Swarm both showed large positive swings; Veilglass Enchanter and Thorncrown Trickster showed negative swings. Investigate with varied decks and human play before balance changes or release.
+
+Story opponents now use a 20-creature/7-spell/3-gear deck, lower rarity limits from encounter 11, no bonus starting mana, and 10% lower health from encounter 31; each higher tier adds 10% health. Briefings show the selected tier's actual health. Rewards and progress remain unchanged. `node tests/story-live-playtest.js 8` sampled 20,160 battles across all 120 encounters, three tiers and seven decks using the live campaign AI on both sides. Normal-tier win rates were 66.6% in First Adventures and 51.4% in Broken Wards (previously 42.2% and 20.7%); tier 2 was 44.4% and 27.1%, and tier 3 was 31.6% and 23.4%. Some fights remain particularly difficult: normal-tier encounters 108 and 120 won only 3/56 and 5/56 samples respectively. The samples are small per encounter, and AI is not a human player; human playtesting and further balancing are needed.
+
+**Events:** 50 weekly rotating events provide a dedicated Event tab, unlimited token farming, mission rewards, a token balance bar and four-part stories. Wins earn 10 tokens and losses earn 5. Each event has three exclusive support cards, a portrait, d20, card back, battlefield, and two permanent graphic emotes. Gold and Dust can each be redeemed once per event week; each event card can be redeemed up to three times per week and never beyond three owned copies. Missions and weekly redemption limits reset on rotation, while permanent cosmetic ownership persists. Event battles and redemptions are saved locally and survive cloud adoption.
+
+Fifty event battle profiles use thematic campaign decks and the 150 event support cards are available in the expansion set. `node tests/event-live-playtest.js 16` compared three profiles in 16,800 live-AI matches. The standard profile averaged 64.2% wins but ranged from 26.8% to 95.5% across events (112 samples each); lowering enemy health by four had little effect on several outliers. Event battle balance still needs continued human playtesting; automated AI samples are not proof of player difficulty.
+
+`tests/second-set.test.js` checks summon abilities and ranked bot replay; `tests/second-set-packs-ui.js` checks separate inventory, legacy migration and pack pools; `tests/set-filter-ui.js` checks both set filters in Collection and Deck.
+
+The season pass has its own main-menu section, with separate reward-ready indicators from Missions.
+Each season-pass page has its own themed banner and reward display: Emberheart's flame and Beyond the Broken Wards' fractured gate.
+Each pass also awards three exclusive graphic emotes at tiers 25, 50 and 75, in addition to the existing rewards. Previously claimed tiers unlock their emotes automatically.
+
+Purple frames and lettering cost 25 Dust each. The optional sparkle finish costs 600 Dust per copy and is not a random pack drop. Sparkle, foil and holographic cosmetics share one compact Finishes chooser and can be combined; tapping an equipped finish removes it without losing its unlock. Reduced motion leaves the sparkle still.
+
+Player level and its reward track are accessible from the main menu and Profile. Both new and existing players start at level 1; progress starts with this update. Each non-tutorial battle awards 25 player XP, plus 25 for a win. Every 100 XP gains one level, up to 1,000; levels 2–1,000 each grant 10 gold when claimed (9,990 total). Player XP and claims are permanent, saved with progression and independent of the selected season pass.
+
 ## 2.2.42
 
 Battlefield units reserve a separate artwork column beside compact label/value pairs. Stats, names and ability tags no longer cover the sprite; ownership borders and cosmetic finishes remain intact.
 
 Missions now includes 15 permanent **New player missions**, available once to both new and existing saves. Each pays 100 gold (1,500 total), claimed manually. Progress starts with this update; daily/weekly resets never reset these missions. Completing all 15 leaves a permanent completion summary.
 
-The free **Emberheart Oath** season pass has 100 tiers at 100 XP each. Completed non-tutorial battles give 25 XP, wins give another 25 XP, and 18 seasonal missions award additional XP when claimed. The track contains gold, Arcane Dust, Standard/Veteran/Legendary packs, one sleeve (tier 20), one die (40), one profile picture (60), fearsome Lich art (80) and fearsome Red Dragon art (100). Tier rewards are claimed manually; cosmetics stay unlocked. Alternate art is selected in Missions and applies to all of that player's copies without granting cards or changing their stats.
+The free **Emberheart Oath** season pass has 100 tiers at 100 XP each. Completed non-tutorial battles give 25 XP, wins give another 25 XP, and 18 seasonal missions award additional XP when claimed. The track contains gold, Arcane Dust, Standard/Veteran/Legendary packs, one sleeve (tier 20), one die (40), one profile picture (60), fearsome Lich art (80) and fearsome Red Dragon art (100). Tier rewards are claimed manually; cosmetics stay unlocked. Alternate art is selected in the season pass and applies to all of that player's copies without granting cards or changing their stats.
 
-Seasons last until the next set, not a calendar deadline. `progression.js` keeps the catalog of previous passes: append a new entry and change `CURRENT` when the next set arrives, retaining each previous definition and reward schedule. Players can view and claim any available pass, but only their selected pass earns new progress; switching preserves counters, XP and claim receipts. There are no archived passes at launch. Claims and choices are included in local/cloud saves, with rollback and an error on failed reward writes. Online protocol 11 shares the seasonal sleeve, die and selected alternate card art.
+Seasons last until the next set, not a calendar deadline. `progression.js` keeps the catalog of previous passes, retaining the Emberheart Oath while Beyond the Broken Wards is current. Players can view and claim any available pass, but only their selected pass earns new progress; switching preserves counters, XP and claim receipts. Claims and choices are included in local/cloud saves, with rollback and an error on failed reward writes. The unreleased build uses online protocol 13.
 
 `tests/progression.test.js` covers rewards, ownership, archived selection and normalization. `tests/progression-ui.js` exercises existing-save migration, all 100 tier claims, failed writes, reloads, starter completion, cosmetic equipment and mobile layouts.
 

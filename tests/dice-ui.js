@@ -12,18 +12,18 @@ let browser;
   await p.route(/firebaseio\.com|googleapis\.com/,route=>route.fulfill({status:403,body:'{}'}));
   await p.goto(url);await p.click('.titleActions .pri');await p.click('[data-a="tutskipmenu"]');
   await p.evaluate(()=>{S.gold=2000;sv();V.v='store';V.storeTab='dice';render()});
-  assert.equal(await p.locator('.diceItem').count(),7);
+  assert.equal(await p.locator('.diceItem').count(),8);
   assert.equal(await p.locator('.diceItem [data-a="dieequip"][disabled]').count(),1);
-  await p.click('[data-a="diebuy"][data-k="emberheart"]');
-  assert.equal(await p.evaluate(()=>S.gold),1750);assert.equal(await p.evaluate(()=>S.cosmetics.die),'emberheart');
+  await p.click('[data-a="diebuy"][data-k="veilglass"]');
+  assert.equal(await p.evaluate(()=>S.gold),1450);assert.equal(await p.evaluate(()=>S.cosmetics.die),'veilglass');
   await p.reload();await p.click('[data-a="titlecontinue"]');
-  assert.deepEqual(await p.evaluate(()=>({owned:S.cosmetics.dice,equipped:S.cosmetics.die})),{owned:['emberheart'],equipped:'emberheart'});
+  assert.deepEqual(await p.evaluate(()=>({owned:S.cosmetics.dice,equipped:S.cosmetics.die})),{owned:['veilglass'],equipped:'veilglass'});
   await p.evaluate(()=>{
    V.v='store';V.storeTab='dice';S.gold=100;sv();render();
   });
   assert(await p.locator('[data-a="diebuy"][data-k="starless"]').isDisabled());
   await p.click('[data-a="dieequip"][data-k="classic"]');assert.equal(await p.evaluate(()=>S.gold),100);
-  await p.click('[data-a="dieequip"][data-k="emberheart"]');assert.equal(await p.evaluate(()=>S.gold),100);
+  await p.click('[data-a="dieequip"][data-k="veilglass"]');assert.equal(await p.evaluate(()=>S.gold),100);
   const rollback=await p.evaluate(()=>{
    S.gold=1000;sv();const snapshot=JSON.stringify(S),original=Storage.prototype.setItem;
    Storage.prototype.setItem=function(k,v){if(k===SAVE_KEY)throw new Error('test storage full');return original.call(this,k,v)};
@@ -41,7 +41,7 @@ let browser;
     try{newGame(0,1)}finally{DelversEngine.rollFirst=original}
    },winner);
    assert(await p.locator('[data-a="battleintro"]').isDisabled());
-   assert.equal(await p.locator('#openingDice .d20[aria-label*="Emberheart"]').count(),1,'Story uses equipped die');
+   assert.equal(await p.locator('#openingDice .d20[aria-label*="Veilglass"]').count(),1,'Story uses equipped die');
    await p.evaluate(()=>{
     window.audioNodes=0;
     if(!window.originalOscillator){window.originalOscillator=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(...args){window.audioNodes++;return window.originalOscillator.apply(this,args)}}

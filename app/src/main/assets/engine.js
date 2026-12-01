@@ -81,7 +81,10 @@ function cast(s,c,t){const o=opp(s);ev({k:'spell',kind:c.kind,name:c.name,look:{
  else if(c.kind=='sleep'){if(imm(t.c))log(t.c.name+' is immune.','status',t.side);else if(!mres(t.c,s)&&!saves(t.c)){t.c.sleep=c.n||1;t.c.ready=false;t.c.mv=0;log(`${t.c.name} sleeps for ${t.c.sleep} turns.`,'status',t.side)}}
  else if(c.kind=='bless'){const b=c.n||1;t.c.atk+=b;t.c.hp+=b;t.c.mhp+=b}
  else if(c.kind=='gear'){const d=c.d,u=t.c;u.atk+=d.atk||0;u.thac0+=d.thac0||0;u.ac+=d.ac||0;u.init+=d.init||0;u.mv+=d.init||0;u.save+=d.save||0;u.hp+=d.hp||0;u.mhp+=d.hp||0;u.rch+=d.rch||0;if(d.kw&&!has(u,d.kw)){u.k2=((u.k2||'')+' '+d.kw).trim();if(d.kw=='haste'&&u.fresh){u.ready=true;u.mv=u.init}}if(c.slot){u['s'+c.slot]=1;u.gear={...u.gear,[c.slot]:c.name}}}}
-function play(s,c,t,pos){const X=G[s];X.hand=X.hand.filter(x=>x!==c);X.mp-=c.cost;if(c.t=='c'){c.o=s;c.fresh=1;c.mv=has(c,'haste')?c.init:0;c.ready=has(c,'haste');G.b[pos]=c;ev({k:'sum',i:pos,s});log((s=='p'?'You summon ':'Foe summons ')+c.name+'.','summon',s)}else cast(s,c,t)}
+function play(s,c,t,pos){const X=G[s];X.hand=X.hand.filter(x=>x!==c);X.mp-=c.cost;if(c.t=='c'){c.o=s;c.fresh=1;c.mv=has(c,'haste')?c.init:0;c.ready=has(c,'haste');G.b[pos]=c;ev({k:'sum',i:pos,s});log((s=='p'?'You summon ':'Foe summons ')+c.name+'.','summon',s);
+ if(has(c,'rally'))for(const ally of units(s))if(ally!==c&&dist(pos,ix(ally))===1){ally.atk++;log(`${c.name} rallies ${ally.name} (+1 attack).`,'status',s)}
+ if(has(c,'scout')){log(`${c.name} scouts: draw 1 card.`,'status',s);draw(s)}
+ }else cast(s,c,t)}
 const api={LOG_LIMIT,AREA,hits,has,use,rnd,d20,rollFirst,opp,row,dist,mk,units,log,draw,startTurn,dmg,heal,spellDamage,saves,roll,attack,move,drawValue,refreshValue,ok,mres,cast,play};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversEngine=api;
 })(typeof self!=='undefined'?self:globalThis);

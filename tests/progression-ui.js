@@ -10,7 +10,22 @@ let browser;
  await page.goto(url);await page.locator('.titleActions .pri').click();await page.click('[data-a="tutskipmenu"]');await page.mouse.move(0,0);
  await page.evaluate(()=>{const old=JSON.parse(JSON.stringify(S));delete old.progression;old.gold=777;old.sp='done';old.tutorialMenus.stage='done';localStorage.setItem(SAVE_KEY,JSON.stringify(old))});
  await page.reload();await page.click('[data-a="titlecontinue"]');
+ await page.click('.hubGrid [data-a="nav"][data-v="season"]');
+ assert(await page.locator('#seasonPass').isVisible(),'season pass opens directly from the main menu');
+ assert.equal(await page.locator('#seasonPass').getAttribute('data-theme'),'broken-wards');
+ const wardsBanner=await page.locator('.seasonBanner').evaluate(el=>({background:getComputedStyle(el).backgroundImage,art:el.querySelector('svg').innerHTML}));
+ await page.click('[data-a="passview"][data-k="emberheart"]');
+ assert.equal(await page.locator('#seasonPass').getAttribute('data-theme'),'emberheart');
+ assert.equal(await page.locator('.seasonShowcase .emoteArt').count(),3,'first pass previews its three exclusive emotes');
+ const emberBanner=await page.locator('.seasonBanner').evaluate(el=>({background:getComputedStyle(el).backgroundImage,art:el.querySelector('svg').innerHTML}));
+ assert.notEqual(wardsBanner.background,emberBanner.background,'each pass has its own palette');
+ assert.notEqual(wardsBanner.art,emberBanner.art,'each pass has its own illustration');
+ await page.click('[data-a="passview"][data-k="broken-wards"]');
+ assert.equal(await page.locator('.seasonShowcase .emoteArt').count(),3,'second pass previews its three exclusive emotes');
+ assert.equal(await page.locator('.nav [data-v="season"]').getAttribute('aria-selected'),'true');
+ await page.click('.homeLink');
  await page.click('.hubGrid [data-a="nav"][data-v="missions"]');
+ assert.equal(await page.locator('[data-a="missiontab"][data-k="season"]').count(),0,'season pass has its own section');
  await page.click('[data-a="missiontab"][data-k="starter"]');
  assert.equal(await page.locator('#starterMissions [data-a="starterclaim"]').count(),15);
  assert.equal(await page.evaluate(()=>S.gold),777,'migration preserves existing currency');
@@ -60,9 +75,19 @@ let browser;
   const opened=openPacks(1);V.pk=null;V.rev=[];return {opened,before,after:S.progression.starter.p['open-1'],seasonBefore:season,seasonAfter:S.progression.passes[DP.CURRENT].p['open-3']};
  });
  assert(pack.opened);assert.equal(pack.after,pack.before+1);assert.equal(pack.seasonAfter,pack.seasonBefore+1,'real pack opening progresses both tracks');
- await page.evaluate(()=>{V.v='missions';V.missionTab='season';S.progression.passes[DP.CURRENT].xp=1999;V.passPage=1;render()});
+ await page.click('.hubGrid [data-a="nav"][data-v="season"]');
+ await page.evaluate(()=>{S.progression.passes[DP.CURRENT].xp=1999;V.passPage=1;render()});
  assert(await page.locator('[data-a="seasonclaim"][data-k="20"]').isDisabled(),'tier 20 requires all 2000 XP');
  await page.evaluate(()=>{S.progression.passes[DP.CURRENT].xp=10000;sv();render()});
+ await page.click('[data-a="passpage"][data-k="2"]');
+ assert.match(await page.locator('.seasonTier[data-tier="25"]').innerText(),/Repaired seal emote/);
+ assert.equal(await page.evaluate(()=>ownsEmote('wards-seal')),false,'XP alone does not grant an unclaimed emote');
+ await page.click('[data-a="passpage"][data-k="0"]');
+ await page.evaluate(()=>{window.realSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===SAVE_KEY)throw new Error('test storage full');return window.realSet.call(this,k,v)}});
+ await page.click('[data-a="seasonclaim"][data-k="1"]');
+ assert.match(await page.locator('#app p[role="status"]').first().innerText(),/not saved/);
+ assert.equal(await page.evaluate(()=>S.progression.passes[DP.CURRENT].tiers.includes(1)),false,'season claim rolls back on save failure');
+ await page.evaluate(()=>{Storage.prototype.setItem=window.realSet;delete window.realSet});
  const before=await page.evaluate(()=>({gold:S.gold,dust:S.dust,packs:{...S.packs}})),seen=[];
  for(let i=0;i<10;i++){
   await page.click(`[data-a="passpage"][data-k="${i}"]`);
@@ -74,22 +99,30 @@ let browser;
  assert.equal(claimed.tiers,100);
  assert.equal(claimed.gold-before.gold,claimed.rewards.filter(r=>r.kind==='gold').reduce((n,r)=>n+r.amount,0));
  assert.equal(claimed.dust-before.dust,claimed.rewards.filter(r=>r.kind==='dust').reduce((n,r)=>n+r.amount,0));
- for(const id of ['std','t2','t3'])assert.equal(claimed.packs[id]-before.packs[id],claimed.rewards.filter(r=>r.kind==='pack'&&r.id===id).reduce((n,r)=>n+r.amount,0));
- assert(claimed.cosmetics.dice.includes('ember-oath')&&claimed.cosmetics.backs.includes('ember-oath')&&claimed.cosmetics.avatars.includes('oathkeeper'));
- for(const name of ['Lich','Red Dragon']){
+ for(const id of ['std','t2','t3','wards'])assert.equal(claimed.packs[id]-before.packs[id],claimed.rewards.filter(r=>r.kind==='pack'&&r.id===id).reduce((n,r)=>n+r.amount,0));
+ assert(claimed.cosmetics.dice.includes('riftlight')&&claimed.cosmetics.backs.includes('broken-wards')&&claimed.cosmetics.avatars.includes('riftwarden'));
+ for(const name of ['Vhalra, the Breachwyrm','Sera, Warden of the Last Gate']){
   await page.click(`[data-a="seasonart"][data-k="${name}"]`);
-  assert.equal(await page.evaluate(name=>CF.styled(S,name).look.art,name),'fearsome');
+  assert.equal(await page.evaluate(name=>CF.styled(S,name).look.art,name),'beyond');
  }
  await page.evaluate(()=>{V.v='store';V.storeTab='dice';render()});
- await page.click('[data-a="dieequip"][data-k="ember-oath"]');
- assert.equal(await page.evaluate(()=>S.cosmetics.die),'ember-oath');
+ await page.click('[data-a="dieequip"][data-k="riftlight"]');
+ assert.equal(await page.evaluate(()=>S.cosmetics.die),'riftlight');
  await page.evaluate(()=>{V.storeTab='cosmetics';render()});
- await page.click('[data-a="backequip"][data-k="ember-oath"]');
+ await page.click('[data-a="backequip"][data-k="broken-wards"]');
  await page.evaluate(()=>{V.v='profile';render()});
- await page.click('[data-a="avatar"][data-k="oathkeeper"]');
- assert.equal(await page.evaluate(()=>S.avatar),'oathkeeper');
+ await page.click('[data-a="avatar"][data-k="riftwarden"]');
+ assert.equal(await page.evaluate(()=>S.avatar),'riftwarden');
  await page.reload();await page.click('[data-a="titlecontinue"]');
- assert(await page.evaluate(()=>S.cosmetics.die==='ember-oath'&&S.cosmetics.back==='ember-oath'&&S.avatar==='oathkeeper'&&S.progression.art.Lich&&S.progression.art['Red Dragon']));
+ assert(await page.evaluate(()=>S.cosmetics.die==='riftlight'&&S.cosmetics.back==='broken-wards'&&S.avatar==='riftwarden'&&S.progression.art['Vhalra, the Breachwyrm']&&S.progression.art['Sera, Warden of the Last Gate']));
+ assert(await page.evaluate(()=>['wards-seal','wards-sprout','wards-gate'].every(ownsEmote)),'claimed pass emotes survive reload');
+ await page.evaluate(()=>{S.cosmetics.emotes.push('oath-lantern');newGame(0,1);V.intro=null;render()});
+ await page.click('[data-a="emotetoggle"]');
+ assert.equal(await page.locator('[data-a="emotesend"][data-k="oath-lantern"]').count(),0,'a saved ID does not bypass the season claim');
+ assert.equal(await page.locator('[data-a="emotesend"][data-k="wards-seal"]').count(),1);
+ await page.click('[data-a="emotesend"][data-k="wards-seal"]');
+ assert.match(await page.locator('.emoteBubble.p').innerText(),/wards hold together/);
+ await page.evaluate(()=>{G=null;V.v='hub';render()});
  await page.evaluate(()=>{
   for(const event of ['fight','win','play','open','creature','spell','gear'])DP.record(S,event,1000);
   for(const m of DP.STARTER)if(!S.progression.starter.c.includes(m.id))DP.claimStarter(S,m.id);
@@ -101,7 +134,7 @@ let browser;
   const old={...DP.pass(DP.CURRENT),id:'archive-fixture',name:'Archived fixture'};DP.PASSES.push(old);
   S.progression=DP.clean(S.progression);DP.select(S,old.id);
   const previous=S.progression.passes[DP.CURRENT].xp;msnAdd('fight',1);
-  V.missionTab='season';V.passView=old.id;render();
+  V.v='season';V.passView=old.id;render();
   return {previous,current:S.progression.passes[DP.CURRENT].xp,archived:S.progression.passes[old.id].xp};
  });
  assert.equal(archive.current,archive.previous);assert.equal(archive.archived,25);
@@ -112,11 +145,29 @@ let browser;
  await page.evaluate(()=>{DP.PASSES.pop();S.progression=DP.clean(S.progression);sv()});
  for(const [width,height]of [[568,320],[844,390],[1024,600],[1280,720]]){
   await page.setViewportSize({width,height});
-  for(const tab of ['starter','season','recurring']){
+  await page.click('.nav [data-a="nav"][data-v="missions"]');
+  for(const tab of ['starter','recurring']){
    await page.click(`[data-a="missiontab"][data-k="${tab}"]`);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal page overflow '+width+' '+tab);
   }
+  await page.click('.nav [data-a="nav"][data-v="season"]');
+  assert(await page.locator('#seasonPass').isVisible());
+  for(const id of ['emberheart','broken-wards']){
+   await page.click(`[data-a="passview"][data-k="${id}"]`);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal page overflow '+width+' '+id+' season');
+   assert(await page.locator('.seasonBanner svg').isVisible(),'season artwork is visible at '+width);
+  }
  }
+ await page.evaluate(()=>{window.savedProgress=S.progression;window.savedMissions=S.ms;S.progression=DP.clean(null);S.ms=cleanM(null);S.progression.passes[DP.CURRENT].xp=100;V.v='hub';render()});
+ assert.match(await page.locator('.hubGrid [data-v="season"] strong').innerText(),/●/);
+ assert.doesNotMatch(await page.locator('.hubGrid [data-v="missions"] strong').innerText(),/●/);
+ await page.click('.hubGrid [data-v="season"]');
+ assert.equal(await page.locator('.nav [data-v="season"] .dot').count(),1);
+ assert.equal(await page.locator('.nav [data-v="missions"] .dot').count(),0);
+ await page.evaluate(()=>{S.progression.passes[DP.CURRENT].xp=0;S.progression.starter.p['fight-1']=1;V.v='hub';render()});
+ assert.match(await page.locator('.hubGrid [data-v="missions"] strong').innerText(),/●/);
+ assert.doesNotMatch(await page.locator('.hubGrid [data-v="season"] strong').innerText(),/●/);
+ await page.evaluate(()=>{S.progression=window.savedProgress;S.ms=window.savedMissions;delete window.savedProgress;delete window.savedMissions});
  const tutorial=await page.evaluate(()=>{
   const before=JSON.stringify(S.progression);startPractice();
   const u=mk(BN.Squire);G.p.hand=[u];G.b=Array(NT).fill(null);G.p.mp=10;play('p',u,null,16);G.over='p';render();
