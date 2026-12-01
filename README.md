@@ -3,6 +3,12 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## 2.2.40
+
+Battle d20 notices use each roller's equipped cosmetic die. Shining Gold Sun (600 gold) and Glittering Silver Moon (700 gold) join the permanent Store dice; both include animated emblems that respect reduced motion. Online protocol 10 ensures both players recognize the new designs.
+
+Foil uses one continuous overlay across each card, including its art, and cosmetic lettering keeps its selected colour even on exhausted units.
+
 ## 2.2.39
 
 The cosmetics store displays Gold and Arcane Dust and offers permanent card backs for gold: Dragonfire 350, Moonlit Grove 450 and Deep Anvil 500. The Delver back is free. Equipped backs appear on decks and opponents' hands in battle and are shared in online match metadata; hand identities remain hidden in the interface. Green frames cost 25 Dust per card copy, and holographic and foil treatments remain independently combinable in one Finishes section.

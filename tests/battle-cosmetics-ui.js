@@ -1,4 +1,4 @@
-// Metallic labels must stay mounted above an opaque backing and animated finishes.
+// Label colours and finishes must survive battle refreshes and state changes.
 const assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 const url=process.env.DELVERS_URL||'http://127.0.0.1:8765/app/src/main/assets/index.html';
@@ -14,7 +14,7 @@ let browser;
  for(const [width,height] of [[568,320],[640,360],[844,390],[1024,600],[1280,720]]){
   await p.setViewportSize({width,height});
   const issues=await p.evaluate(()=>{
-   const issues=[],names=['Sister Cera, Last Candle','Ashen Standard-Bearer','Emberheart Confessor','Nim, Gatemarket Guide'];
+   const issues=[],names=['Sister Cera, Last Candle','Ashen Standard-Bearer','Emberheart Confessor','Nim, Gatemarket Guide'],colors={silver:'rgb(226, 235, 255)',red:'rgb(255, 173, 177)',blue:'rgb(164, 216, 255)',gold:'rgb(255, 226, 151)',green:'rgb(164, 232, 169)'};
    for(const lettering of ['silver','red','blue','gold','green'])for(const background of ['holographic','gold-holographic'])for(const foil of [false,'foil','silver']){
     G.b=Array.from({length:NT},(_,i)=>{
      const u=mk(BN[names[i%names.length]]);u.o=i%2?'e':'p';u.ready=i%3!==0;u.mv=u.ready?1:0;
@@ -29,14 +29,13 @@ let browser;
       const name=tile.querySelector('.tileName'),header=tile.querySelector('.tileHeader'),finish=tile.querySelector('.finishSurface');
       const text=getComputedStyle(name),head=getComputedStyle(header),r=name.getBoundingClientRect(),h=header.getBoundingClientRect();
       if(text.filter!=='none')issues.push('filtered label '+lettering);
-      if(!tile.classList.contains('done')&&(text.backgroundImage==='none'||text.webkitTextFillColor!=='rgba(0, 0, 0, 0)'))issues.push('metallic lettering was removed');
+      if(text.color!==colors[lettering]||text.webkitTextFillColor!==colors[lettering])issues.push('lettering colour was removed '+lettering);
       if(name!==mounted[+tile.dataset.i])issues.push('unchanged name remounted during refresh');
       if(head.backgroundColor!=='rgb(17, 22, 37)')issues.push('finish can bleed through label background');
-      if(+head.zIndex<=+getComputedStyle(finish).zIndex||foil&&+head.zIndex<=+getComputedStyle(tile,'::before').zIndex)issues.push('finish paints above header');
+      if(+head.zIndex<=+getComputedStyle(finish).zIndex||foil&&+head.zIndex>=+getComputedStyle(tile,'::before').zIndex)issues.push('finish layer order is wrong');
       if(r.left<h.left-1||r.right>h.right+1||r.top<h.top-1||r.bottom>h.bottom+1)issues.push('name outside header');
       const parts=[...header.children].map(e=>e.getBoundingClientRect());
       if(parts.some((a,i)=>parts.slice(i+1).some(b=>a.left<b.right-1&&a.right>b.left+1)))issues.push('header controls overlap name');
-      if(tile.classList.contains('done')&&text.color!=='rgb(190, 198, 210)')issues.push('exhausted label lost');
      }
     }
    }
