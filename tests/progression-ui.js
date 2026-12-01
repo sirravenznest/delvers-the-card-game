@@ -10,7 +10,12 @@ let browser;
  await page.goto(url);await page.locator('.titleActions .pri').click();await page.click('[data-a="tutskipmenu"]');await page.mouse.move(0,0);
  await page.evaluate(()=>{const old=JSON.parse(JSON.stringify(S));delete old.progression;old.gold=777;old.sp='done';old.tutorialMenus.stage='done';localStorage.setItem(SAVE_KEY,JSON.stringify(old))});
  await page.reload();await page.click('[data-a="titlecontinue"]');
+ await page.click('.hubGrid [data-a="nav"][data-v="season"]');
+ assert(await page.locator('#seasonPass').isVisible(),'season pass opens directly from the main menu');
+ assert.equal(await page.locator('.nav [data-v="season"]').getAttribute('aria-selected'),'true');
+ await page.click('.homeLink');
  await page.click('.hubGrid [data-a="nav"][data-v="missions"]');
+ assert.equal(await page.locator('[data-a="missiontab"][data-k="season"]').count(),0,'season pass has its own section');
  await page.click('[data-a="missiontab"][data-k="starter"]');
  assert.equal(await page.locator('#starterMissions [data-a="starterclaim"]').count(),15);
  assert.equal(await page.evaluate(()=>S.gold),777,'migration preserves existing currency');
@@ -60,9 +65,16 @@ let browser;
   const opened=openPacks(1);V.pk=null;V.rev=[];return {opened,before,after:S.progression.starter.p['open-1'],seasonBefore:season,seasonAfter:S.progression.passes[DP.CURRENT].p['open-3']};
  });
  assert(pack.opened);assert.equal(pack.after,pack.before+1);assert.equal(pack.seasonAfter,pack.seasonBefore+1,'real pack opening progresses both tracks');
- await page.evaluate(()=>{V.v='missions';V.missionTab='season';S.progression.passes[DP.CURRENT].xp=1999;V.passPage=1;render()});
+ await page.click('.hubGrid [data-a="nav"][data-v="season"]');
+ await page.evaluate(()=>{S.progression.passes[DP.CURRENT].xp=1999;V.passPage=1;render()});
  assert(await page.locator('[data-a="seasonclaim"][data-k="20"]').isDisabled(),'tier 20 requires all 2000 XP');
  await page.evaluate(()=>{S.progression.passes[DP.CURRENT].xp=10000;sv();render()});
+ await page.click('[data-a="passpage"][data-k="0"]');
+ await page.evaluate(()=>{window.realSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===SAVE_KEY)throw new Error('test storage full');return window.realSet.call(this,k,v)}});
+ await page.click('[data-a="seasonclaim"][data-k="1"]');
+ assert.match(await page.locator('#app p[role="status"]').first().innerText(),/not saved/);
+ assert.equal(await page.evaluate(()=>S.progression.passes[DP.CURRENT].tiers.includes(1)),false,'season claim rolls back on save failure');
+ await page.evaluate(()=>{Storage.prototype.setItem=window.realSet;delete window.realSet});
  const before=await page.evaluate(()=>({gold:S.gold,dust:S.dust,packs:{...S.packs}})),seen=[];
  for(let i=0;i<10;i++){
   await page.click(`[data-a="passpage"][data-k="${i}"]`);
@@ -101,7 +113,7 @@ let browser;
   const old={...DP.pass(DP.CURRENT),id:'archive-fixture',name:'Archived fixture'};DP.PASSES.push(old);
   S.progression=DP.clean(S.progression);DP.select(S,old.id);
   const previous=S.progression.passes[DP.CURRENT].xp;msnAdd('fight',1);
-  V.missionTab='season';V.passView=old.id;render();
+  V.v='season';V.passView=old.id;render();
   return {previous,current:S.progression.passes[DP.CURRENT].xp,archived:S.progression.passes[old.id].xp};
  });
  assert.equal(archive.current,archive.previous);assert.equal(archive.archived,25);
@@ -112,11 +124,25 @@ let browser;
  await page.evaluate(()=>{DP.PASSES.pop();S.progression=DP.clean(S.progression);sv()});
  for(const [width,height]of [[568,320],[844,390],[1024,600],[1280,720]]){
   await page.setViewportSize({width,height});
-  for(const tab of ['starter','season','recurring']){
+  await page.click('.nav [data-a="nav"][data-v="missions"]');
+  for(const tab of ['starter','recurring']){
    await page.click(`[data-a="missiontab"][data-k="${tab}"]`);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal page overflow '+width+' '+tab);
   }
+  await page.click('.nav [data-a="nav"][data-v="season"]');
+  assert(await page.locator('#seasonPass').isVisible());
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal page overflow '+width+' season');
  }
+ await page.evaluate(()=>{window.savedProgress=S.progression;window.savedMissions=S.ms;S.progression=DP.clean(null);S.ms=cleanM(null);S.progression.passes[DP.CURRENT].xp=100;V.v='hub';render()});
+ assert.match(await page.locator('.hubGrid [data-v="season"] strong').innerText(),/●/);
+ assert.doesNotMatch(await page.locator('.hubGrid [data-v="missions"] strong').innerText(),/●/);
+ await page.click('.hubGrid [data-v="season"]');
+ assert.equal(await page.locator('.nav [data-v="season"] .dot').count(),1);
+ assert.equal(await page.locator('.nav [data-v="missions"] .dot').count(),0);
+ await page.evaluate(()=>{S.progression.passes[DP.CURRENT].xp=0;S.progression.starter.p['fight-1']=1;V.v='hub';render()});
+ assert.match(await page.locator('.hubGrid [data-v="missions"] strong').innerText(),/●/);
+ assert.doesNotMatch(await page.locator('.hubGrid [data-v="season"] strong').innerText(),/●/);
+ await page.evaluate(()=>{S.progression=window.savedProgress;S.ms=window.savedMissions;delete window.savedProgress;delete window.savedMissions});
  const tutorial=await page.evaluate(()=>{
   const before=JSON.stringify(S.progression);startPractice();
   const u=mk(BN.Squire);G.p.hand=[u];G.b=Array(NT).fill(null);G.p.mp=10;play('p',u,null,16);G.over='p';render();

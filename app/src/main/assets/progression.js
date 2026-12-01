@@ -96,13 +96,18 @@ function equipArt(s,name,on){
  if(!ownsArt(s,name))throw new Error('Unlock that alternate art in the season pass first.');
  if(on)state(s).art[name]=true;else delete state(s).art[name];
 }
-function ready(s){
+function starterReady(s){
+ const track=state(s).starter;
+ return STARTER.some(m=>track.p[m.id]>=m.target&&!track.c.includes(m.id));
+}
+function seasonReady(s){
  const progress=state(s);
- return STARTER.some(m=>progress.starter.p[m.id]>=m.target&&!progress.starter.c.includes(m.id))||PASSES.some(def=>{
+ return PASSES.some(def=>{
   const track=progress.passes[def.id];
   return def.missions.some(m=>track.p[m.id]>=m.target&&!track.c.includes(m.id))||def.rewards.some(r=>r.tier<=tier(track)&&!track.tiers.includes(r.tier));
  });
 }
-const api={XP_PER_TIER,TIERS,CURRENT,STARTER,PASSES,pass,tier,clean,record,select,claimStarter,claimMission,claimTier,ownsArt,equipArt,ready};
+const ready=s=>starterReady(s)||seasonReady(s);
+const api={XP_PER_TIER,TIERS,CURRENT,STARTER,PASSES,pass,tier,clean,record,select,claimStarter,claimMission,claimTier,ownsArt,equipArt,starterReady,seasonReady,ready};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversProgression=api;
 })(typeof self!=='undefined'?self:globalThis);
