@@ -164,7 +164,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view android-latest >/dev/null 2>&1 || gh release create android-latest --title "Delvers for Android (latest)" --notes "Android signing key changed in 2.2.14. Back up progress to Cloud Save before upgrading. The new APK cannot update an older install: uninstall the old app (this deletes local-only progress), then install this APK. Future releases will update normally."
+          gh release view android-latest >/dev/null 2>&1 || gh release create android-latest --title "Delvers for Android (latest)" --notes "Versions before 2.2.14 used a different signing key. If upgrading from those versions, back up progress to Cloud Save before uninstalling (uninstalling deletes local-only progress), then install this APK. Versions from 2.2.14 onward signed with the same release key can update normally without uninstalling."
           for f in $(gh release view android-latest --json assets -q '.assets[].name'); do gh release delete-asset android-latest "$f" -y; done
-          gh release edit android-latest --notes "Android signing key changed in 2.2.14. Back up progress to Cloud Save before upgrading. The new APK cannot update an older install: uninstall the old app (this deletes local-only progress), then install this APK. Future releases will update normally."
+          gh release edit android-latest --notes "Versions before 2.2.14 used a different signing key. If upgrading from those versions, back up progress to Cloud Save before uninstalling (uninstalling deletes local-only progress), then install this APK. Versions from 2.2.14 onward signed with the same release key can update normally without uninstalling."
           gh release upload android-latest "${{ steps.apk.outputs.name }}" --clobber

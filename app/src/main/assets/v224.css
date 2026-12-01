@@ -243,7 +243,7 @@ body.battle .tile.yourHome{border-bottom:3px solid #72c6ff;color:#c4e7ff;backgro
 body.battle .tile.u.done{opacity:1;filter:none}
 body.battle .tile.u.done .tileName{color:#bec6d2}
 body.battle .tile .stats{display:grid;flex:none;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr) minmax(0,1.05fr);gap:1px;width:100%}
-body.battle .tile .stat{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:0;text-align:center;background:#111625;border:0;padding:0}
+body.battle .tile .stat{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:2px;text-align:center;background:#111625;border:0;padding:0}
 body.battle .tile .stat b{font:clamp(6px,.9vw,8px)/1 Arial,sans-serif;white-space:nowrap;margin:0;color:#c5d3e6}
 body.battle .tile .stat strong{font:clamp(7px,1vw,10px)/1 Arial,sans-serif;color:#fff;white-space:nowrap}
 body.battle .tile .stat.changed strong{color:#ffe28c}

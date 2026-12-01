@@ -123,9 +123,9 @@ function sprite(c,transparent=false){
    case 'Elven Ranger': path('M26 13l-8-5 4 9h4Zm13 0 8-5-4 9h-4Z',p.light);path('M25 21l7 6 7-6-2 9-5 3-5-3Z',p.green);break;
    case 'Beastmaster': path('M13 28l4-6 6 1 3 5-3 5h-8Z','#926a49');r(17,25,2,2,p.ink);r(22,25,2,2,p.ink);break;
    case 'Druid': path('M27 21l-8 9 5 2 8-8 8 8 5-2-8-9Z',p.green);r(15,9,5,4,p.green);r(45,8,5,4,p.green);break;
-   case 'Sister Cera, Last Candle': path('M24 10l-6 11 2 13h5l1-20Zm16 0 6 11-2 13h-5l-1-20Z',p.white);cross(28,23,p.gold);break;
+   case 'Sister Cera, Last Candle': path('M24 10l-6 11 2 13h5l1-20Zm16 0 6 11-2 13h-5l-1-20Z',p.white);cross(28,23,p.gold);path('M14 29h9v4h-9Z',p.gold);r(16,18,5,11,p.white);path('M16 16l2-7 3 7-2 2Z',p.gold);break;
    case 'Nim, Gatemarket Guide': r(14,22,10,9,p.light);path('M15 27l3-3 3 4 2-3',p.red);r(19,25,1,4,p.blue);break;
-   case 'Ashen Road Escort': path('M22 20l4 2 13 9-4 2-13-9Z',p.red);r(26,7,12,2,p.gold);break;
+   case 'Ashen Road Escort': path('M23 20l-8-4-4 16 11 4 5-8Z',p.dark);path('M22 20l4 2 13 9-4 2-13-9Z',p.red);r(26,7,12,2,p.gold);path('M45 8h9l-3 4 3 4h-9Z',p.red);break;
    case 'Hollow Seal Scribe': r(14,21,10,11,p.light);r(16,23,6,1,p.blue);r(16,26,6,1,p.blue);r(18,29,3,2,p.red);break;
    case 'Gloamwood Lookout': path('M23 20l-7 6 5 7 6-8Zm18 0 7 6-5 7-6-8Z',p.green);r(18,15,3,3,p.green);break;
    case 'Rustfang Runner': path('M26 13l-9-5 3 10h6Zm13 0 9-5-3 10h-6Z',p.green);path('M25 23l7 4 7-4-2 5-5 3-5-3Z',p.red);break;
@@ -324,8 +324,10 @@ function sprite(c,transparent=false){
     path('M32 3l7 8-3 13-4 4-4-4-3-13Z','#a33d4b');path('M32 7l3 5-3 13-3-13Z',p.light);
     path('M20 24l8 3 4-2 4 2 8-3-3 6-9 2-9-2Z',p.dark);r(30,30,4,5,p.red);
    }else if(n==='Flame Tongue'){
-    path('M27 27l-5-8 5 1-1-10 5 4 3-11 4 9 5-3-2 12-5 6Z',p.red);
-    path('M29 25l-2-7 4 2 3-11 3 9-1 7Z',p.gold);path('M23 26h18v3H23Z',p.stone);r(30,29,4,6,'#83573d');
+    path('M26 26l-6-5 4-1-2-8 6 4 4-12 4 12 6-4-2 8 4 1-6 5Z',p.red);
+    path('M27 24l-3-6 4 2 4-12 4 12 4-2-3 6Z',p.gold);
+    path('M32 4l3 6v14l-3 3-3-3V10Z',p.light);path('M32 7v17l2-2V11Z',p.white);
+    path('M23 26h18v3H23Z',p.stone);r(30,29,4,6,'#83573d');r(29,34,6,2,p.gold);
    }else if(n==='Vorpal Blade'){
     path('M32 2l6 8-1 13-5 5-5-5-1-13Z',p.blue);path('M32 4l2 19-2 3-2-3Z',p.white);
     path('M21 25l8 3h6l8-3-3 5H24Z',p.gold);r(30,30,4,5,p.dark);r(20,10,2,2,p.blue);r(42,17,2,2,p.blue);
@@ -352,12 +354,16 @@ function sprite(c,transparent=false){
      path('M23 7h18l8 8-5 6-3-3v16H23V18l-3 3-5-6Z','#993f3a');
      for(let y=12;y<31;y+=5)for(let x=25;x<40;x+=5)path(`M${x} ${y}h4l-2 4Z`,y%2?p.gold:'#df7657');
      path('M17 12l5-8 3 9-4 5Zm30 0-5-8-3 9 4 5Z',p.gold);
+    }else if(n==='Mithril Shirt'){
+     path('M26 7h12l10 5-3 5-5-2v12l3 5-6 3-5-3-5 3-6-3 3-5V15l-5 2-3-5Z','#b9d1df');
+     path('M26 8l6 5 6-5-2 8h-8Z',p.blue);
+     path('M24 28l8 3 8-3 2 4-5 2-5-3-5 3-5-2Z',p.white);
+     for(let y=17;y<27;y+=4)for(let x=27;x<38;x+=4)r(x,y,2,2,p.white);
     }else{
-     const mithril=n==='Mithril Shirt',spiked=n==='Spiked Mail';
-     path(mithril?'M25 7h14l7 6-4 5-3-2v16H25V16l-3 2-4-5Z':'M23 8h18l8 8-5 6-3-3v15H23V19l-3 3-5-6Z',mithril?'#b9d1df':p.stone);
-     for(let y=13;y<31;y+=4)for(let x=26;x<39;x+=4)r(x,y,2,2,mithril?p.white:p.light);
+     const spiked=n==='Spiked Mail';
+     path('M23 8h18l8 8-5 6-3-3v15H23V19l-3 3-5-6Z',p.stone);
+     for(let y=13;y<31;y+=4)for(let x=26;x<39;x+=4)r(x,y,2,2,p.light);
      if(spiked){for(let x=19;x<46;x+=6)path(`M${x} 15l2-8 3 8Z`,p.light);r(27,25,10,3,p.red)}
-     if(mithril)path('M27 8l5 4 5-4-2 6h-6Z',p.blue);
     }
    }
   }else if(/Boots/.test(n)){r(21,14,8,19,p.gold);r(35,14,8,19,p.gold);r(17,28,12,6,col);r(35,28,12,6,col);if(n==='Winged Boots'){path('M21 19 12 9v13l9 5Zm22 0 9-10v13l-9 5Z',p.light)}else bolt(28,5,p.blue)}

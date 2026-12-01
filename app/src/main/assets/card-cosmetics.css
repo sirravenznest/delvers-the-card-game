@@ -7,7 +7,7 @@
 .card[class*="cc-"],.tile[class*="cc-"]{isolation:isolate}
 .card.rar2::after,.card.rar3::after{content:none}
 .cc-frame-silver{--cf-frame:#dce4ef}.cc-frame-red{--cf-frame:#ff8c90}.cc-frame-blue{--cf-frame:#91caff}.cc-frame-gold{--cf-frame:#ffe297}.cc-frame-green{--cf-frame:#a4e8a9}
-.card[class*="cc-frame-"]::after,.tile[class*="cc-frame-"]::after{content:"";position:absolute;inset:4px;pointer-events:none;border:2px solid var(--cf-frame);border-top-color:color-mix(in srgb,var(--cf-frame) 55%,white);border-bottom-color:color-mix(in srgb,var(--cf-frame) 55%,#332a25);border-radius:4px;z-index:5;box-shadow:inset 0 0 3px #fff5,0 0 4px #0009;background:none;animation:none;transform:none;opacity:1}
+.card[class*="cc-frame-"]::after,.tile[class*="cc-frame-"]::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid var(--cf-frame);border-top-color:color-mix(in srgb,var(--cf-frame) 55%,white);border-bottom-color:color-mix(in srgb,var(--cf-frame) 55%,#332a25);border-radius:3px;z-index:5;background:none;animation:none;transform:none;opacity:1}
 .card[class*="cc-background-"],.tile[class*="cc-background-"]{--cf-holo:repeating-linear-gradient(37deg,#ffffff06 0 1px,transparent 1px 7px),linear-gradient(125deg,#263d65,#603a64,#286d67,#6e582d,#263d65)}
 .card.cc-background-gold-holographic,.tile.cc-background-gold-holographic{--cf-holo:repeating-linear-gradient(37deg,#fff1b015 0 1px,transparent 1px 7px),linear-gradient(125deg,#60431d,#96723a,#535373,#99813b,#60431d)}
 .finishSurface{position:absolute;inset:5px;z-index:0;pointer-events:none;background-image:var(--cf-holo,none);background-size:100% 100%,250% 250%;animation:card-holographic 12s ease-in-out infinite;animation-delay:var(--cf-holo-delay,0ms)}

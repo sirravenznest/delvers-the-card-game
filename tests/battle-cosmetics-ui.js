@@ -28,6 +28,9 @@ let browser;
      for(const tile of document.querySelectorAll('.tile.u')){
       const name=tile.querySelector('.tileName'),header=tile.querySelector('.tileHeader'),finish=tile.querySelector('.finishSurface');
       const text=getComputedStyle(name),head=getComputedStyle(header),r=name.getBoundingClientRect(),h=header.getBoundingClientRect();
+      const frame=getComputedStyle(tile,'::after'),border=getComputedStyle(tile);
+      if(frame.top!=='0px'||frame.right!=='0px'||frame.bottom!=='0px'||frame.left!=='0px'||frame.borderTopWidth!=='1px')issues.push('frame is not at the inner edge');
+      if(border.borderTopColor!==(tile.classList.contains('e')?'rgb(245, 155, 137)':'rgb(114, 198, 255)'))issues.push('ownership border changed');
       if(text.filter!=='none')issues.push('filtered label '+lettering);
       if(text.color!==colors[lettering]||text.webkitTextFillColor!==colors[lettering])issues.push('lettering colour was removed '+lettering);
       if(name!==mounted[+tile.dataset.i])issues.push('unchanged name remounted during refresh');
@@ -54,6 +57,12 @@ let browser;
    assert.equal(await tile.locator('.stat').count(),6);
    assert.deepEqual(await tile.locator('.stat strong').allTextContents(),['4','7/7','4','19','1/1','15'],'real gear and Bless retain all six live stats');
    assert.equal(await tile.locator('.stat.changed').count(),3,'ATK, HP and Guard buff markers remain');
+   const spacing=await tile.locator('.stat').evaluateAll(stats=>stats.map(stat=>{
+    const label=stat.querySelector('b'),value=stat.querySelector('strong'),a=label.getBoundingClientRect(),b=value.getBoundingClientRect(),cell=stat.getBoundingClientRect();
+    const column=getComputedStyle(stat).flexDirection==='column';
+    return {gap:column?b.top-a.bottom:b.left-a.right,fit:[label,value].every((e,i)=>{const r=i?b:a;return r.left>=cell.left-1&&r.right<=cell.right+1&&r.top>=cell.top-1&&r.bottom<=cell.bottom+1&&e.scrollWidth<=e.clientWidth+1})};
+   }));
+   assert(spacing.every(s=>s.gap>=-0.1&&s.gap<=3&&s.fit),'stat labels and values stay together without clipping '+JSON.stringify({width,height,spacing}));
    assert.equal(await tile.locator('.tileGear>span').count(),3);assert.equal(await tile.locator('.ab [aria-label^="Tough"]').count(),1);
    for(const phase of ['0%','50%','100%']){
    await tile.evaluate((e,phase)=>{e.classList.remove('finishPixelOff');e.style.setProperty('--finish-test-position',phase)},phase);
