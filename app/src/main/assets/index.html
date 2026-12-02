@@ -634,7 +634,7 @@ function newEventGame(id){
  G={fx:true,event:{id,battleId:id+':'+eventWeek()+':'+Date.now()+':'+Math.random().toString(36).slice(2),plays:0},oi,tier:1,opp:{n:def.opponent,lvl:def.level,avatar:'event-boss-'+id},b:Array(NT).fill(null),p:mkp(20),e:mkp(def.health),turn:'p',busy:false,over:null,sel:null,msg:'',log:['Event battle begins!']};
  CF.normalize(S);DelversEngine.use(G);G.p.deck=sh(CF.deckCards(S).map(c=>mk(c)));
  G.e.deck=DelversEventBattles.build(id,Math.random).deck.map(name=>mk(BN[name]));
- G.opening=DelversEngine.rollFirst();G.turn=G.opening.winner;G.dice={p:S.cosmetics.die,e:'classic'};
+ G.opening=DelversEngine.rollFirst();G.turn=G.opening.winner;G.dice={p:S.cosmetics.die,e:'event-'+id};G.backs={p:S.cosmetics.back,e:'event-'+id};
  G.e.max=0;for(let i=0;i<3;i++){draw('p');draw('e')}draw(opp(G.turn));startTurn(G.turn);
  V.logOpen=false;V.emoteOpen=false;V.emoteBubble=null;V.diceMsg='';
  const story=DelversEventStories.byId[id];

@@ -18,7 +18,7 @@ let browser;
  await page.locator('[data-a="backbuy"][data-k="moon"]').click();
  assert.deepEqual(await page.evaluate(()=>[S.gold,S.cosmetics.back,S.cosmetics.backs]),[550,'green-court',['green-court']]);
  assert.match(await page.locator('[role="status"]').last().innerText(),/not saved/i);
- await page.evaluate(()=>{Storage.prototype.setItem=window.savedSetItem;newGame(0,1);V.intro=null;G.backs={p:'green-court',e:'moon'};G.e.hand=Array(7).fill(mk(BN.Squire));G.log=['Actual recent combat'];render()});
+ await page.evaluate(()=>{Storage.prototype.setItem=window.savedSetItem;newGame(0,1);V.intro=null;G.backs={p:'green-court',e:'moon'};G.e.hand=Array(7).fill(mk(BN.Squire));G.history=[];G.log=['Actual recent combat'];render()});
  assert.equal(await page.locator('[data-pile="p"] .back-green-court').count(),1);
  assert.equal(await page.locator('[data-pile="e"] .back-moon').count(),1);
  assert.equal(await page.locator('.foeHand .back-moon').count(),await page.evaluate(()=>G.e.hand.length));

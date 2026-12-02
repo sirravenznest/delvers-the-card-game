@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.53
+
+Event battles now give the event foe its own d20 and card back for the opening roll and deck. The Gargoyle (bat-winged stone sentinel with glowing eyes) and Clay Golem (segmented brick plates, cracks and rune eyes) have new pixel art.
+
 ## Version 2.2.52
 
 Every story opponent now has a purchasable card back in the Store (450 gold), grouped by book under Avatars & backgrounds, alongside the existing story dice and battlefields.
