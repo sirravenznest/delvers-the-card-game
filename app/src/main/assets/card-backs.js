@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const Catalog=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
+const Story=typeof require!=='undefined'?require('./story-cosmetics.js'):root.DelversStoryCosmetics;
 const CATALOG=[
  {id:'classic',name:'Delver',price:0},
  {id:'dragon',name:'Dragonfire',price:350},
@@ -10,6 +11,7 @@ const CATALOG=[
  {id:'ember-oath',name:'Ember Oath',price:0,pass:true},
  {id:'broken-wards',name:'Broken Wards',price:0,pass:true}
 ];
+if(Story)Story.opponents.forEach(o=>CATALOG.push({id:'story-back-'+String(o.index+1).padStart(2,'0'),name:o.name+' sleeve',price:450,storyIndex:o.index,book:o.book}));
 if(Catalog)Catalog.EVENTS.forEach(event=>CATALOG.push({id:'event-'+event.id,name:event.name+' sleeve',price:0,event:true}));
 const byId=Object.fromEntries(CATALOG.map(x=>[x.id,x]));
 const valid=id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(byId,id)?id:'classic';

@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.52
+
+Every story opponent now has a purchasable card back in the Store (450 gold), grouped by book under Avatars & backgrounds, alongside the existing story dice and battlefields.
+
 ## Version 2.2.51
 
 Event rewards now have unique artwork: every event has its own avatar, boss portrait, card back, battlefield, d20 and emotes. The Ember Oath and Beyond the Broken Wards passes have dedicated sleeves and portraits.

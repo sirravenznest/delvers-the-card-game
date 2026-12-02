@@ -24,3 +24,15 @@ test('season pass sleeves and portraits have dedicated artwork',()=>{
  assert.equal(cosmetics.passSleeve('classic'),'');
  assert.equal(cosmetics.passAvatar('vanguard'),'');
 });
+
+test('story opponents have purchasable, unique card backs',()=>{
+ const backs=require('../app/src/main/assets/card-backs.js');
+ const story=backs.CATALOG.filter(x=>x.book);
+ assert.equal(story.length,40);
+ assert.ok(story.every(x=>x.price===450));
+ assert.equal(new Set(story.map(x=>cosmetics.storySleeve(x.storyIndex))).size,40);
+ const save={gold:500,cosmetics:{backs:[],back:'classic'}};
+ backs.buy(save,'story-back-01');
+ assert.equal(save.gold,50);
+ assert.deepEqual(backs.clean(save.cosmetics).backs,['story-back-01']);
+});

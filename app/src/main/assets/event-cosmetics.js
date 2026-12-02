@@ -120,6 +120,11 @@ function passAvatar(id){
  const p=passes[id];if(!p||!p.face)return '';
  return `<svg viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="48" height="52" fill="${p.dark}"/><path d="M0 0h48v24L24 36 0 24Z" fill="${p.color}" opacity=".35"/><circle cx="24" cy="25" r="21" fill="${p.accent}" opacity=".14"/>${Story.compose(p.face[0],p.face[1],p.skin,p.accent,p.dark)}${motes(id,p.accent,7,46,20)}<path d="M2 2h44v48H2Z" fill="none" stroke="${p.accent}" stroke-opacity=".85"/><path d="M2 46h44v4H2Z" fill="${p.color}"/></svg>`;
 }
-const api={rows,ids,palette,avatar,boss,emote,sleeve,background,die,passSleeve,passAvatar,passes};
+function storySleeve(index){
+ const o=Story.opponents[index];if(!o)return '';
+ const p={color:o.accent,accent:o.accent,dark:o.dark};
+ return `<svg viewBox="0 0 50 70" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="50" height="70" fill="${o.dark}"/><path d="M0 0h50v36L25 52 0 36Z" fill="${o.accent}" opacity=".18"/>${motes('story'+index,o.accent,9,50,70)}<rect x="2.5" y="2.5" width="45" height="65" fill="none" stroke="${o.accent}" stroke-width="1.4"/><rect x="5.5" y="5.5" width="39" height="59" fill="none" stroke="${o.accent}" stroke-width=".6" opacity=".6"/><svg x="6" y="13" width="38" height="41" viewBox="0 0 48 52">${Story.compose(o.kind,o.detail,o.skin,o.accent,o.dark)}</svg><rect x="6" y="56" width="38" height="3" fill="${o.accent}" opacity=".8"/></svg>`;
+}
+const api={storySleeve,rows,ids,palette,avatar,boss,emote,sleeve,background,die,passSleeve,passAvatar,passes};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversEventCosmetics=api;
 })(typeof self!=='undefined'?self:globalThis);
