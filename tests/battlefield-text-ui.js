@@ -44,7 +44,7 @@ let browser;
  assert(spacing.top>=7.9&&spacing.bottom>=7.9&&spacing.gap>=.4,'crowded stat rows have a little breathing room: '+JSON.stringify(spacing));
  assert(spacing.art>=15&&spacing.handHeight>=82&&spacing.handFits,'art and full-height hand cards remain visible: '+JSON.stringify(spacing));
  const total=await page.evaluate(()=>ALL.filter(c=>c.t==='c').length);
- for(const [width,height] of [[568,320],[568,360],[640,360],[640,480],[740,600],[844,390],[844,600],[915,412],[960,480],[1024,600],[1024,650],[1024,651],[1280,650],[1280,651],[1280,720]]){
+ for(const [width,height] of [[568,320],[568,360],[599,320],[600,320],[640,360],[640,480],[740,360],[740,600],[741,360],[800,360],[801,360],[844,390],[844,600],[915,412],[960,480],[1024,600],[1024,650],[1024,651],[1280,650],[1280,651],[1280,720]]){
   await page.setViewportSize({width,height});
   for(let offset=0;offset<total;offset+=19){
    const issues=await page.evaluate(offset=>{
@@ -71,6 +71,10 @@ let browser;
      for(const cell of tile.querySelectorAll('.stat'))if(!within(cell.getBoundingClientRect(),stats))bad.push(name.textContent+': stats');
      for(const x of tile.querySelectorAll('.stat b,.stat strong'))if(!within(x.getBoundingClientRect(),x.parentElement.getBoundingClientRect())||x.scrollWidth>x.clientWidth+1||getComputedStyle(x).textOverflow==='ellipsis')bad.push(name.textContent+': stat text '+x.textContent);
      for(const cell of tile.querySelectorAll('.stat'))if(overlap(cell.querySelector('b').getBoundingClientRect(),cell.querySelector('strong').getBoundingClientRect()))bad.push(name.textContent+': stat overlap');
+     const aim=tile.querySelector('.stat:nth-child(4)'),aimLabel=aim.querySelector('b'),aimValue=aim.querySelector('strong');
+     const aimRange=document.createRange();aimRange.selectNodeContents(aimLabel);
+     const aimText=aimRange.getBoundingClientRect(),aimCell=aim.getBoundingClientRect(),aimNumber=aimValue.getBoundingClientRect();
+     if(aimText.left<aimCell.left-.05||aimNumber.right>aimCell.right+.05||aimNumber.left-aimText.right<1.5)bad.push(name.textContent+': Aim label and value spacing');
      const lower=[...tile.querySelectorAll('.stat')].slice(3);
      for(let i=0;i<lower.length-1;i++){
       const current=lower[i].querySelector('strong').getBoundingClientRect(),next=lower[i+1].querySelector('b').getBoundingClientRect();
@@ -87,5 +91,5 @@ let browser;
   }
  }
  assert.deepEqual(errors,[]);
- console.log('PASS battlefield names, stat text, artwork and stacked target indicators across fifteen sizes');
+ console.log('PASS battlefield names, stat text, artwork and stacked target indicators across twenty-one sizes');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{if(browser)await browser.close()});

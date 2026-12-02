@@ -675,6 +675,8 @@ body.battle .tile.u b.tileName{white-space:normal;overflow:visible;text-overflow
 body.battle .tile.u .unitArt{grid-row:2}
 body.battle .tile.u .stats{grid-row:2;align-self:stretch;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr) minmax(0,.95fr);column-gap:2px;row-gap:1px}
 body.battle .tile.u .stat b{overflow:visible;text-overflow:clip}
+body.battle .tile.u .stat:nth-child(4){gap:2px}
+body.battle .tile.u .stat:nth-child(4) b,body.battle .tile.u .stat:nth-child(4) strong{flex-shrink:0}
 body.battle .tileFooter{grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;align-items:center;min-width:0;gap:0;z-index:3}
 body.battle .tileFooter .ab,body.battle .tileFooter .tileGear{display:contents}
 body.battle .tileFooter .hit{position:static;font:700 7px/1 Arial,sans-serif}
@@ -687,7 +689,7 @@ body.battle .tileFooter .tileGear>span{font:9px/1 Arial,sans-serif}
  body.battle .tileFooter .ab .abilityTag{font-size:6px;line-height:1;padding:0;border:0}
 }
 @media(max-height:560px){
- body.battle .tile.u .stats{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr) minmax(0,1.05fr)}
+ body.battle .tile.u .stats{grid-template-columns:minmax(0,.90fr) minmax(0,1.20fr) minmax(0,1.05fr)}
 }
 @media(max-width:950px) and (min-height:561px){
  body.battle .tile.u .stats{grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1.05fr)}
@@ -711,6 +713,9 @@ body.battle .tileFooter .tileGear>span{font:9px/1 Arial,sans-serif}
  body.battle .tile.u .stat strong{font-size:6px}
 }
 @media(min-width:600px) and (max-width:740px){body.battle .tile.u{grid-template-columns:24px minmax(0,1fr)}}
+@media(max-width:800px) and (max-height:560px){
+ body.battle .tile.u{border-left-width:2px;border-right-width:1px}
+}
 @media(orientation:portrait){.rotateHint{display:block;position:fixed;inset:0;z-index:100;background:#111625;color:#fff;padding:20vh 24px;text-align:center;font:20px/1.5 Arial,sans-serif}.rotateHint strong{display:block;font-size:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 
