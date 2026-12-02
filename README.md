@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.49
+
+Battlefield spacing now protects all six stat labels and values from touching or clipping on compact screens.
+
 ## Version 2.2.48
 
 The battlefield Aim label and value have slightly more separation on compact screens.

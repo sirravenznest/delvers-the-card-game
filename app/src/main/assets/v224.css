@@ -643,6 +643,7 @@ body.battle .tile.u .ab{grid-column:2;grid-row:3}
 @media(max-width:740px){
  body.battle .tile.u{grid-template-columns:20px minmax(0,1fr);column-gap:0;padding:0}
  body.battle .tile .stat b,body.battle .tile .stat strong{letter-spacing:-.25px}
+ body.battle .tile.u .stat:nth-child(5) b,body.battle .tile.u .stat:nth-child(6) b{letter-spacing:-.5px}
 }
 body.battle .tile.u .stats,body.battle .tile.u .ab,body.battle .tile.u .tileHeader{z-index:3}
 body.battle .tile.u .stat{background:#111625b3}
@@ -673,10 +674,10 @@ body.battle .tile.u{grid-template-rows:auto minmax(0,1fr) auto;gap:0}
 body.battle .tile.u .tileHeader{grid-column:1/-1;grid-row:1;padding:0}
 body.battle .tile.u b.tileName{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;font-size:clamp(7.2px,1vw,12px);line-height:1.2;letter-spacing:-.03px;padding-top:1px}
 body.battle .tile.u .unitArt{grid-row:2}
-body.battle .tile.u .stats{grid-row:2;align-self:stretch;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr) minmax(0,.95fr);column-gap:2px;row-gap:1px}
+body.battle .tile.u .stats{grid-row:2;align-self:stretch;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr) minmax(0,1.05fr);column-gap:2px;row-gap:1px}
 body.battle .tile.u .stat b{overflow:visible;text-overflow:clip}
-body.battle .tile.u .stat:nth-child(4){gap:2px}
-body.battle .tile.u .stat:nth-child(4) b,body.battle .tile.u .stat:nth-child(4) strong{flex-shrink:0}
+body.battle .tile.u .stat{gap:2px}
+body.battle .tile.u .stat:nth-child(n+4) b,body.battle .tile.u .stat:nth-child(n+4) strong{flex-shrink:0}
 body.battle .tileFooter{grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;align-items:center;min-width:0;gap:0;z-index:3}
 body.battle .tileFooter .ab,body.battle .tileFooter .tileGear{display:contents}
 body.battle .tileFooter .hit{position:static;font:700 7px/1 Arial,sans-serif}
@@ -697,6 +698,9 @@ body.battle .tileFooter .tileGear>span{font:9px/1 Arial,sans-serif}
  body.battle .tile.u .stat strong{font-size:8px}
 }
 @media(min-width:741px) and (max-width:950px) and (min-height:561px){body.battle .tile.u{grid-template-columns:24px minmax(0,1fr)}}
+@media(min-width:741px) and (max-height:560px){
+ body.battle .tile.u .stat:nth-child(5) b,body.battle .tile.u .stat:nth-child(6) b{letter-spacing:-.4px}
+}
 @media(max-height:420px){
  body.battle #app{grid-template-rows:minmax(0,1fr) calc(var(--battle-card-height) + 12px)}
  body.battle .handLabel{flex-basis:9px;font-size:9px;line-height:9px}
