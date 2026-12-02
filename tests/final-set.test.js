@@ -14,7 +14,7 @@ const cases=[
  ['Ashen Reprisal',1,['Lightning Bolt','Burning Hands','Burning Hands']]
 ];
 function state(seed,side,ward=false,mr=false){
- const o=side==='p'?'e':'p',g={rs:seed,turn:side,log:[],b:Array(C.NT).fill(null),p:{hp:20,mx:20},e:{hp:20,mx:20}};
+ const o=side==='p'?'e':'p',player=()=>({hp:20,mx:20,mp:5,hand:[],deck:[E.mk(C.BN.Squire)]}),g={rs:seed,turn:side,log:[],b:Array(C.NT).fill(null),p:player(),e:player()};
  for(const i of [4,5,6])g.b[i]={...E.mk(C.BN.Squire),hp:100,mhp:100,o,cls:'U',kw:mr?'mr':'',k2:ward?'ward ward':''};
  E.use(g);return g;
 }

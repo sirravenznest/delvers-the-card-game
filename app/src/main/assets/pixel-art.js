@@ -24,7 +24,7 @@ const figures={
  'Emberheart Confessor':['veil','staff','flame'],'Vaultstep Infiltrator':['hood','key','mask'],
  'Embertrail Archer':['cap','bow','flame'],
  'Wardroad Sentinel':['helm','spear','shield'],'Breachwall Pikewarden':['crest','pike','mail'],
- 'Ruinshield Veteran':['helm','sword','shield'],'Gatehold Captain':['crest','banner','mail'],
+ 'Ruinshield Veteran':['helm','axe','shield'],'Gatehold Captain':['crest','banner','mail'],
  'Sera, Warden of the Last Gate':['crest','sword','sun'],'Vaultblade Sellsword':['hood','twins','purse'],
  'Mirehold Shieldbearer':['helm','spear','robe'],'Breachland Duelist':['hair','twins','sash'],
  'Ashen Wall Recruit':['cap','spear','mail'],'Wardline Commander':['crest','banner','shield'],
@@ -48,7 +48,33 @@ const figures={
  'Elder of the Green Court':['crown','staff','leaves'],'Veilwing Herald':['hair','bow','wings'],
  'Gravebound Watcher':['hood','spear','runes'],'Cairn Lantern Wraith':['hood','lantern','veil'],
  'Hollow Oath Revenant':['helm','sword','runes'],'Cryptjaw Bonecaller':['hood','staff','tusks'],
- 'Breachseal Automaton':['helm','spear','runes'],'Runeshell Guardian':['crest','shield','runes']
+ 'Breachseal Automaton':['helm','spear','runes'],'Runeshell Guardian':['crest','shield','runes'],
+ 'Emberroad Warden':['helm','spear','shield'],
+ 'Vigil Shieldbearer':['helm','sword','shield'],'Briarpath Escort':['hood','staff','leaves'],
+ 'Marsh Surveyor':['point','orb','map'],'Roost Tender':['hair','staff','paw'],
+ 'Bellroad Messenger':['hood','banner','sash'],'Cairn Echo-Seeker':['hood','hammer','runes'],
+ 'Keyward Scout':['hood','key','purse'],'Ledger Conservator':['point','book','runes'],
+ 'Lantern Caravaner':['helm','lantern','shield'],'Vaultmark Informant':['hood','map','purse'],
+ 'Boundary Gardener':['hair','staff','leaves'],'Blackfen Tender':['hood','staff','paw'],
+ 'Versekeeper':['hair','book','sash'],'Oathroad Witness':['veil','candle','sun'],
+ 'Foundry Apprentice':['cap','hammer','runes'],'Colossus Pathfinder':['hood','spear','map'],
+ 'Sealway Negotiator':['hair','book','sash'],'Tempest Guide':['hood','staff','map'],
+ 'Veilwing Courier':['hair','banner','ears'],'Accord Guardian':['crest','spear','shield'],
+ 'Gatemarket Lookout':['hood','knife','purse'],'Ashen Quartermaster':['helm','banner','purse'],
+ 'Drumtrail Scout':['hood','bow','quiver'],'Candlelit Acolyte':['veil','candle','sun'],
+ 'Chapel Lamplighter':['veil','lantern','sun'],'Ironmaw Peacemaker':['helm','banner','shield'],
+ 'Anvil Oathkeeper':['helm','hammer','beard'],'Silkroad Courier':['hood','rope','mask'],
+ 'Furnace Mechanic':['cap','hammer','runes'],'Legion Remembrancer':['veil','banner','sun'],
+ 'Cinder Nestkeeper':['hair','spear','paw'],'Duskbridge Sentinel':['crest','spear','shield'],
+ 'Gloomthread Cutter':['hood','shears','mask'],'Pitgate Liberator':['helm','key','shield'],
+ 'Archive Pagekeeper':['point','book','book'],'Tidewatch Diver':['hood','spear','map'],
+ 'Thornwood Healer':['hood','staff','herbs'],'Herdway Ranger':['hood','bow','quiver'],
+ 'Starless Witness':['veil','book','stars'],'Dawnward Witness':['veil','candle','sun'],
+ 'Mothlight Keeper':['point','lantern','stars'],'Mireglass Ferrier':['hood','staff','map'],
+ 'Roadside Herbalist':['hood','staff','leaves'],'Wildsong Player':['hair','staff','leaves'],
+ 'Sealflare Technician':['cap','wand','runes'],'Reefway Diver':['hood','spear','map'],
+ 'Basilisk Watcher':['hood','bow','quiver'],'Archive Lamplighter':['point','lantern','book'],
+ 'Groveheart Envoy':['crown','staff','leaves'],'Accord Roadkeeper':['helm','staff','shield']
 };
 function sprite(c,transparent=false){
  const h=hash(c.name),p=palette,col=(root.DelversCards.CL[c.cls]||['',p.blue])[1];
@@ -123,6 +149,16 @@ function sprite(c,transparent=false){
   else if(kind==='key'){r(x-3,18,8,7,p.gold);r(x,23,2,11,p.gold);r(x+2,30,4,2,p.gold)}
   else if(kind==='rope'){path(`M${x-4} 17h10v15h-10Zm2 2v11h6V19Z`,p.gold)}
   else if(kind==='wand'){path(`M${x-3} 33l8-20 2 1-8 20Z`,'#98603a');cross(x+1,7,p.gold)}
+  else if(kind==='flute'){path(`M${x-9} 30l16-15 2 3-16 15Z`,p.gold);for(let i=0;i<3;i++)r(x-4+i*4,25-i*4,2,2,p.dark)}
+  else if(kind==='map'){path(`M${x-5} 17l11-3 3 3v15l-11 3-3-3Z`,p.light);path(`M${x-3} 21l4 2 4-4v3l-4 4-4-2Z`,p.red)}
+  else if(kind==='purse'){path(`M${x-4} 23h9l2 9H${x-6}Z`,'#98603a');r(x-3,21,6,3,p.gold);r(x-1,26,3,2,p.light)}
+  else if(kind==='bomb'){path(`M${x-5} 24l3-4h7l3 4v7l-4 3h-7l-3-3Z`,p.dark);r(x,17,2,4,p.gold);r(x+3,15,3,3,p.red)}
+  else if(kind==='paw'){path(`M${x-6} 27l3-7 4 2 4-3 3 8-3 5H${x-3}Z`,p.green);r(x-3,25,2,2,p.ink);r(x+3,25,2,2,p.ink)}
+  else if(kind==='herbs'||kind==='leaves'){r(x,16,2,18,p.green);path(`M${x+1} 22l-7-6 2 7 5 2Zm1 5 7-7-2 7-5 3Z`,p.green);if(kind==='herbs')r(x+4,17,3,3,p.white)}
+  else if(kind==='mirrors'){path(`M${x-5} 16l5-5 6 5-1 12-5 4-5-4Z`,p.stone);path(`M${x-3} 17l3-3 4 3-1 9-3 3-3-3Z`,p.blue)}
+  else if(kind==='shield'){path(`M${x-5} 20l5-3 6 3v8l-6 5-5-5Z`,p.stone);r(x-1,21,2,8,p.gold)}
+  else if(kind==='bell'){path(`M${x-4} 25l2-7h5l2 7 2 3h-13Z`,p.gold);r(x,15,2,3,p.stone);r(x-1,29,3,2,p.light)}
+  else if(kind==='shears'){path(`M${x-7} 11l9 12-1 2-10-10Zm14 0-9 12 1 2 10-10Z`,p.light);path(`M${x-3} 25l-4 3v5h5l3-4Zm6 0 4 3v5h-5l-3-4Z`,p.gold)}
   else{
    const short=kind==='knife',y=short?22:10;
    r(x,y,3,short?8:18,p.light);r(x-3,y+(short?8:18),9,2,accent);r(x+1,y+(short?10:20),2,5,p.gold);
@@ -164,7 +200,13 @@ function sprite(c,transparent=false){
   if(detail==='book'){r(15,21,9,10,p.gold);r(17,22,6,8,p.light);r(20,22,1,8,p.blue)}
   if(detail==='purse'){r(16,25,8,8,p.gold);r(18,23,4,2,p.gold)}
   if(detail==='quiver'){r(18,18,5,14,p.gold);r(18,12,1,9,p.light);r(21,11,1,9,p.light)}
-  if(detail==='leaves'||detail==='paw'){r(16,22,6,6,p.green);r(14,19,3,3,p.green);r(20,18,3,3,p.green)}
+  if(detail==='leaves'){r(16,22,6,6,p.green);r(14,19,3,3,p.green);r(20,18,3,3,p.green)}
+  if(detail==='paw'){path('M14 25l3-4 5 1 2 5-3 4h-6Z',p.gold);r(15,18,2,3,p.gold);r(19,17,2,3,p.gold);r(23,19,2,3,p.gold)}
+  if(detail==='wings'){path('M24 23 12 11l2 12 8 7Zm16 0 12-12-2 12-8 7Z',p.blue)}
+  if(detail==='lantern'){r(14,22,10,9,p.gold);r(16,24,6,5,p.white)}
+  if(detail==='herbs'){path('M17 31v-9l-5-4 2 6 3 2 5-7-1 7-4 3Z',p.green)}
+  if(detail==='bell'){path('M15 27l3-8h4l3 8v3H15Z',p.gold);r(19,16,2,3,p.light)}
+  if(detail==='veil'){path('M24 12l-7 9 2 12h5l2-12Zm15 0 7 9-2 12h-5l-2-12Z',p.light)}
   if(detail==='tusks'){r(x+2,17,2,4,p.light);r(x+w-4,17,2,4,p.light)}
   tool(weapon);
   switch(c.name){
@@ -205,11 +247,123 @@ function sprite(c,transparent=false){
    case 'Emberheart Confessor': path('M22 11l-4 11 3 12h5l-2-13 3-10Zm20 0 4 11-3 12h-5l2-13-3-10Z',p.red);path('M29 30l3-9 4 9Z',p.gold);break;
    case 'Vaultstep Infiltrator': r(26,16,13,4,p.dark);path('M15 25h8v7h-8Zm2 2v3h4v-3Z',p.gold);r(20,30,2,5,p.gold);break;
    case 'Embertrail Archer': path('M17 15l3-8 3 8Zm-1 5 4-4 4 4Z',p.red);r(19,11,2,8,p.gold);break;
+   case 'Candlelit Acolyte': path('M14 15l3-7 3 7-3 3Z',p.gold);r(15,18,4,8,p.white);break;
+   case 'Foundry Apprentice': path('M11 24h11v9H11Z',p.light);r(13,26,7,1,p.blue);r(16,27,1,4,p.blue);break;
+   case 'Furnace Mechanic': path('M13 18h8v3l3 2v6l-3 2v3h-8v-3l-3-2v-6l3-2Z',p.stone);r(15,23,4,4,p.gold);break;
+   case 'Drumtrail Scout': r(11,24,11,8,'#98603a');r(10,22,13,3,p.gold);r(10,32,13,2,p.gold);path('M12 26l3 5 3-5 3 5',p.light);break;
+   case 'Basilisk Watcher': path('M10 19l7-3 7 3v9l-7 6-7-6Z',p.stone);path('M12 23l5-3 5 3-5 4Z',p.gold);r(16,21,2,5,p.dark);break;
+   case 'Herdway Ranger': path('M19 11 12 4l2-2 6 5 2-6h2l-1 10Zm19 0 7-7-2-2-6 5-2-6h-2l1 10Z',p.gold);break;
+   case 'Briarpath Escort': path('M10 30l4-16 5 5 4-10 2 3-5 12-4-4-3 12Z',p.green);r(10,13,5,4,p.green);break;
+   case 'Briar Court Envoy': path('M23 23 10 12l3 11 8 7Zm17 0 13-11-3 11-8 7Z','#8aaf90');break;
+   case 'Elder of the Green Court': path('M23 31l-9-3-5 5 10 1 4-2Zm18 0 9-3 5 5-10 1-4-2Z',p.green);path('M24 7 15 3l2 7 7 3Zm16 0 9-4-2 7-7 3Z',p.green);break;
+   case 'Groveheart Envoy': path('M14 30q-5-8 2-12l7 6-2 8Z',p.green);path('M16 28l5-6',p.light);r(13,15,5,4,p.gold);break;
+   case 'Ilyra, Voice of the Grove': path('M22 30l-11-7 2 10 10 3Zm20 0 11-7-2 10-10 3Z','#598c66');path('M24 7l-6-5 2 9 5 2Zm16 0 6-5-2 9-5 2Z',p.green);break;
+   case 'Wardroad Sentinel': path('M11 18l7-4 7 4v11l-7 5-7-5Z',p.stone);r(16,19,3,11,p.blue);break;
+   case 'Emberroad Warden': path('M12 30l3-10 3 4 3-8 4 14Z',p.red);path('M15 30l3-7 3 7Z',p.gold);break;
+   case 'Vigil Shieldbearer': path('M10 19l7-4 8 4v10l-8 6-7-6Z',p.blue);path('M13 24h9v3h-9Z',p.gold);break;
+   case 'Duskbridge Sentinel': path('M10 29v-7l6-6 6 6v7h-3v-6l-3-3-3 3v6Z',p.stone);path('M10 30h14v3H10Z',p.gold);break;
+   case 'Accord Guardian': path('M12 18l5-7 7 4v15l-6 5-7-5Z',p.stone);path('M14 22l4-4 4 4-4 4Z',p.blue);break;
+   case 'Accord Roadkeeper': r(11,10,3,24,p.gold);path('M14 12h10l4 4-4 4H14Z',p.blue);r(17,15,6,2,p.light);break;
+   case 'Wardline Commander': path('M11 13h12v10l-6-2-6 3Z',p.red);r(11,11,2,23,p.gold);break;
+   case 'Ironmaw Peacemaker': path('M25 10 19 3l2 9Zm14 0 6-7-2 9Z',p.light);path('M11 27l5-8 6 8-2 6h-7Z',p.stone);break;
+   case 'Gloomthread Cutter': path('M12 20l5 4 5-4-4 6 4 7-5-5-5 5 4-7Z',p.stone);r(16,24,3,3,p.gold);break;
+   case 'Gatemarket Lookout': path('M11 21l6-4 6 4v9l-6 4-6-4Z',p.gold);r(15,23,4,7,p.light);break;
+   case 'Vaultmark Informant': path('M11 19h12v13H11Z',p.light);r(13,21,8,1,p.blue);r(13,25,6,1,p.blue);r(16,28,5,2,p.red);break;
+   case 'Colossus Pathfinder': path('M11 29l4-12 5-6 4 6-3 12Z',p.stone);r(16,19,2,2,p.gold);r(21,19,2,2,p.gold);break;
+   case 'Tidewatch Diver': path('M24 9l8-5 8 5 2 8-3 5H25l-3-5Z',p.stone);path('M27 11h10v7H27Z',p.blue);r(30,13,4,3,p.white);break;
+   case 'Reefway Diver': path('M13 17l5-7 5 7-2 10-3 6-3-6Z',p.blue);path('M18 11v17m-3-7 6 0',p.light);break;
+   case 'Tempest Guide': path('M11 14h12v2H11Zm-2 5h14v2H9Zm3 5h11v2H12Z',p.light);path('M15 27l5-5-2 6h4l-7 7 2-6h-4Z',p.gold);break;
+   case 'Boundary Gardener': path('M11 31l4-12 4 4 4-9 2 2-5 12-4-4-3 9Z',p.green);r(11,16,5,4,p.green);r(20,12,5,4,p.green);break;
+   case 'Wildsong Player': path('M10 15h3v10h-3Zm3 0 5 2v3l-5-2Zm4 11h3v7h-3Zm3 0 4 2v3l-4-1Z',p.gold);break;
+   case 'Versekeeper': path('M11 15h3v10h-3Zm3 0 5 2v3l-5-2Z',p.blue);r(10,24,5,3,p.gold);break;
+   case 'Sealway Negotiator': r(16,14,2,15,p.gold);path('M10 17h14v2H10Zm1 2-3 5h6Zm12 0-3 5h6Z',p.stone);break;
+   case 'Cloister Shadow': path('M23 20l-12-9 3 12-4 9 14-4Zm18 0 12-9-3 12 4 9-14-4Z',p.dark);break;
+   case 'Dawnward Witness': path('M11 20l6-8 7 8-7 8Z',p.gold);path('M17 7v5m-8 2 4 3m12-3-4 3m-11 13 3-3m12 3-3-3',p.gold);break;
+   case 'Gatehold Captain': r(11,9,3,26,p.gold);path('M14 10h12v10l-6-3-6 4Z',p.blue);path('M16 12h8v2h-8Z',p.light);break;
+   case 'Bellroad Messenger': path('M11 25l3-9h7l3 9 2 3H9Z',p.gold);r(16,12,3,4,p.stone);r(15,29,5,3,p.light);break;
+   case 'Legion Remembrancer': path('M11 11h12v14l-6-3-6 3Z',p.dark);r(11,9,2,25,p.stone);path('M14 15h6v6h-6Z',p.light);break;
+   case 'Ruinshield Veteran': path('M10 19l7-5 8 5-2 10-6 6-7-6Z',p.stone);path('M14 20l6 8m-6 0 6-8',p.dark);path('M26 8l5-6 3 5 5-4v6Z',p.gold);break;
+   case 'Oathroad Witness': path('M10 11h7v7h-3v-4h-4Zm7 7h7v8h-4v-4h-3Zm-7 8h7v6h-7Z',p.stone);break;
+   case 'Silkroad Courier': path('M10 13l8-5 7 5-2 15-5 5-6-5Z',p.light);path('M13 16l9 8m-9 0 9-8',p.blue);break;
+   case 'Sera, Warden of the Last Gate': path('M23 19 11 8l2 14 8 7Zm18 0L53 8l-2 14-8 7Z',p.stone);path('M11 13l5 8 4 1Zm42 0-5 8-4 1Z',p.gold);break;
+   case 'Breachseal Automaton': path('M24 7l8-5 8 5 2 12-10 5-10-5Z',p.stone);r(26,12,4,3,p.blue);r(35,12,4,3,p.blue);path('M10 24l5-7 8 3-2 11-7 3Z',p.stone);break;
+   case 'Roost Tender': path('M10 27l5-6 6 2 4 7-5 4h-8Z','#a58266');path('M12 25l-3-7 7 5 4-5 2 7Z',p.green);r(15,27,2,2,p.gold);break;
+   case 'Wildward Tracker': path('M11 24l4-9 5-3 4 8-3 9-6 4Z',p.green);path('M14 21l5-4 3 5-4 5Z',p.light);break;
   }
  }
  function monster(){
   const n=c.name;
-  if(/Spider/.test(n)){
+  if(n==='Ashrift Imp'){
+   path('M26 23 14 12l3 9-5 5 13 3Zm12 0 12-11-3 9 5 5-13 3Z','#88475a');
+   path('M25 14l-3-8 7 4 3-5 4 5 7-4-3 8 3 8-5 8-6 4-6-4-5-8Z','#ae5146');
+   path('M27 27l5 4 5-4 3 7h-5l-3-3-3 3h-5Z','#8a3c39');
+   r(27,16,3,2,p.gold);r(35,16,3,2,p.gold);path('M39 31l9 2 4-5 2 3-5 5-10-2Z','#ae5146');
+  }else if(n==='Veilbound Demon'){
+   path('M25 22 9 9l2 13-5 5 16 4Zm14 0L55 9l-2 13 5 5-16 4Z','#4a374f');
+   path('M24 13 17 4l10 5 5-4 5 4 10-5-7 9 3 10-4 9-7 4-7-4-4-9Z','#704153');
+   path('M26 14l6-3 6 3 2 7-4 5h-8l-4-5Z','#b76563');
+   r(26,17,4,2,p.gold);r(35,17,4,2,p.gold);path('M28 24h9l-2 3h-5Z',p.light);
+   path('M24 28l-8 4 2 4 9-3Zm16 0 8 4-2 4-9-3Z','#704153');
+  }else if(n==='Cinderveil Temptress'){
+   path('M26 23 14 12l1 11-5 3 14 4Zm12 0 12-11-1 11 5 3-14 4Z','#71384b');
+   path('M24 13l-4-7 8 4 4-5 4 5 8-4-4 7 3 10-5 6-6 4-6-4-5-6Z','#b24f56');
+   path('M25 25l7 5 7-5 4 10H21Z','#4a3044');
+   r(27,17,3,2,p.gold);r(35,17,3,2,p.gold);
+   path('M39 31l9 1 4-5 2 4-5 5-10-2Z','#b24f56');
+  }else if(n==='Bramblehide Boar'){
+   path('M18 22l6-8 15 1 7 7 2 8-4 4h-5l-1-5h-9l-2 5h-5l1-6-7-1-4-4Z','#785747');
+   path('M22 16l2-7 4 5 3-7 3 7 5-5 1 8Z',p.green);
+   path('M17 23l-5 1 1 5 7 2 4-4Z','#ad8265');r(17,22,2,2,p.gold);path('M14 27l-3 3 5-1Z',p.light);
+  }else if(n==='Hollowfang Wolf'){
+   path('M14 24l5-6 1-9 5 6 5-6 3 8 12 3 4 7-4 6h-5l-2-6-8 1-3 6h-5l1-7-8 1-4-2Z','#566b78');
+   path('M15 23l8-3 4 4-5 3-10 1Z','#bdc8c0');r(20,21,2,2,p.gold);path('M45 21l8-8-1 10-5 4Z','#566b78');
+  }else if(n==='Mireback Crocodile'){
+   path('M12 25l10-4 4-4h16l7 5 5-2-3 6-8 3H25l-4 4h-5l2-5-7 1Z','#527d57');
+   path('M23 20l3-6 3 4 3-5 3 5 3-4 3 6Z',p.green);path('M11 25l10 1-2 3h-8Z',p.light);r(18,23,2,2,p.gold);
+  }else if(n==='Ridgehorn Stag'){
+   path('M22 19h17l5 8-3 3-2 6h-3l1-8-9 1-3 7h-3l1-9-5-5Z','#a77b54');
+   path('M20 20l-4-7 3-4 6 2 2 8-3 5Z','#b99468');r(20,14,2,2,p.ink);
+   path('M19 11l-5-6 2-1 5 4 1-6h2l-1 9Zm5 0 6-7 2 1-5 6Z',p.gold);
+  }else if(n==='Gloomwing Moth'){
+   path('M30 17 20 7 11 8l2 10 9 5-8 4 3 8 11-5 4-8Zm4 0L44 7l9 1-2 10-9 5 8 4-3 8-11-5-4-8Z','#76638d');
+   path('M30 17l2-5 3 5v12l-3 5-3-5Z',p.dark);path('M30 13l-4-7m8 7 4-7',p.gold);
+   r(17,12,4,4,p.gold);r(43,12,4,4,p.gold);r(20,27,3,3,p.blue);r(41,27,3,3,p.blue);
+  }else if(n==='Shardclaw Basilisk'){
+   path('M15 25l7-7 16 1 7 7-3 7h-7l-2-5-7 1-3 5h-5l2-7Z','#657b52');
+   path('M21 19l-2-8 5 4 4-8 2 8 5-6 1 9Z',p.stone);path('M14 22l-5 2 3 5 10 1 3-5Z','#809765');
+   path('M43 25l8-5 3 3-5 6-7 1Z','#657b52');r(17,23,2,2,p.gold);
+  }else if(n==='Gravelmaw Burrower'){
+   path('M13 29l5-10 8-5 14 2 8 7 3 9-7 2-5-6-7 2-6-4-6 7Z','#806e58');
+   path('M18 22l5-9 6 6 5-9 6 10-7 8H23Z',p.stone);
+   path('M21 24l5-4 5 4-2 6h-6Z',p.dark);path('M22 24h7l-2 4h-3Z',p.light);r(36,20,2,2,p.gold);
+  }else if(n==='Mirecoil Serpent'){
+   path('M17 29q0-9 12-9h9q8 0 8-7 0-5-5-6l-4 4 1 6-5 1-2-8 4-7 8 1 6 6-1 9q-3 6-12 6h-8q-5 0-5 4 0 3 5 3h11v4H28q-11 0-11-7Z','#4d8c74');
+   path('M39 8l5-2 2 4-2 4-6-1Z','#83b795');r(42,9,2,2,p.gold);
+  }else if(n==='Cairnback Manticore'){
+   path('M26 23 15 8l2 13-5 4 13 3Zm8 0L48 7l-2 13 6 4-15 4Z','#8d765b');
+   path('M22 24l5-7 11 2 6 8-3 7h-5l-2-5h-6l-2 5h-5Z','#b39165');
+   path('M19 20l5-6 7 3 1 7-5 4-8-2Z','#8d6849');r(22,20,2,2,p.gold);
+   path('M42 27l7-1 3-8 3 3-3 9-9 2Z','#8d6849');path('M51 18l3-5 2 5-2 3Z',p.light);
+  }else if(n==='Blackfen Hydra'){
+   path('M21 30l4-9 14-1 5 10-4 5H25Z','#4f805e');
+   path('M26 25l-7-5-2-9 4-5 5 3-2 3 2 7 5 3Zm6-3-2-12 4-7 5 4-2 3 2 11Zm6 1 4-8-1-7 5-3 4 5-3 2 1 5-5 9Z','#639d70');
+   r(19,9,2,2,p.gold);r(33,6,2,2,p.gold);r(45,8,2,2,p.gold);
+  }else if(n==='Gloamreef Lurker'){
+   path('M12 25l8-8 15-2 10 6 7 1-5 5-10 1-8 7-3-6-8 1Z','#426e79');
+   path('M24 17l5-8 3 7 5-6 1 7Z',p.blue);path('M13 24l8 1-3 4-6-1Z',p.light);
+   path('M39 20l9-7-3 9 8 2-8 3Z','#6797a1');r(20,22,2,2,p.gold);
+  }else if(n==='Dustveil Wisp'){
+   path('M32 5l6 7 5 3-3 5 5 4-8 2-5 9-5-9-8-2 5-4-3-5 5-3Z','#a5c9d0');
+   path('M32 11l5 7-2 8-3 5-3-5-2-8Z',p.white);r(16,12,2,2,p.blue);r(47,25,2,2,p.gold);
+  }else if(n==='Riftstone Colossus'){
+   path('M23 14l5-7 9 1 5 6 7 6-3 12-7 3-3-8h-7l-3 8-8-3-3-12Z','#6e777f');
+   path('M27 8l5-5 6 5-1 9H27Z',p.stone);path('M28 20l4-3 4 3-4 5Z',p.blue);
+   path('M17 20l-5 6 3 7 6-3Zm30 0 5 6-3 7-6-3Z',p.stone);r(29,12,2,2,p.gold);r(35,12,2,2,p.gold);
+  }else if(n==='Cairn Giant'){
+   path('M23 18l-7 5-3 12h8l5-9 3 9h7l3-9 5 9h8l-4-12-8-5Z','#ae8d70');
+   path('M25 8l5-5h7l5 5-1 10-5 4h-8l-4-4Z','#cba786');r(28,12,2,2,p.ink);r(36,12,2,2,p.ink);
+   path('M13 20l8-7 4 8-5 6-7-2Zm37 0-8-7-4 8 5 6 7-2Z',p.stone);r(28,26,10,3,p.gold);
+  }else if(/Spider/.test(n)){
    r(25,16,15,15,'#744a85');r(28,10,9,8,p.dark);
    for(let i=0;i<4;i++){path(`M26 ${17+i*3}l-10 ${i*3-6}h-4v3h3l11 6Zm13 0 10 ${i*3-6}h4v3h-3l-11 6Z`,p.stone)}
    r(29,12,2,2,p.red);r(34,12,2,2,p.red);
@@ -224,6 +378,16 @@ function sprite(c,transparent=false){
    if(n.startsWith('Fire')){path('M20 33l-4-10 8 3-2-12 7 5 5-16 5 17 7-7-1 12 6-2-6 10Z',p.red);path('M26 33l2-13 5 6 3-10 5 17Z',p.gold)}
    if(n.startsWith('Air')){for(let i=0;i<5;i++){r(16+i*3,9+i*5,31-i*5,2,p.light);r(42-i*2,11+i*5,3,3,p.blue)}}
    if(n.startsWith('Earth')){path('M21 34l-4-12 5-5-2-8 12-5 13 7-2 11 5 12Z',p.stone);r(24,13,8,5,'#8e8067');r(33,22,7,8,'#ad9870')}
+   if(n==='Stormglass Elemental'){
+    path('M17 33l4-13-5-5 10 1 6-13 5 10 10-2-5 10 5 12-11-3-4 6-5-6Z','#668aa7');
+    path('M24 28l4-8-4-4 7 1 3-9 4 9 6-2-5 8 2 6-8-3-4 6Z','#a7d6dd');
+    path('M32 10l-4 10h4l-3 9 8-12h-4l3-7Z',p.gold);
+   }
+   if(n==='Mirewater Elemental'){
+    path('M16 33l5-8-3-9 8 3 6-13 6 12 8-2-3 9 6 8-9-2-8 5-8-5Z','#438d88');
+    path('M20 28q5-7 11 0t13 0v5q-7-3-13 2t-11-2Z','#82c4aa');
+    path('M22 18l-5-5 8 2 3-5 2 8Zm18 0 5-5-8 2-3-5-2 8Z',p.green);
+   }
    r(28,19,2,2,p.white);r(35,19,2,2,p.white);
   }else if(n==='Harpy'){
    path('M25 21 12 7v15l13 8Zm14 0L52 7v15l-13 8Z','#9b6789');
@@ -258,6 +422,20 @@ function sprite(c,transparent=false){
     path('M27 15l4-5-2-5 5 4 4 5-2 12-4 7-4-7Z','#526e57');
     path('M34 28l7 3 8-3 1-5 4 4-4 6-9 2-8-3Z','#526e57');path('M50 23l1-6 4 6Z',p.gold);
     r(31,15,2,2,p.gold);
+   }else if(n==='Riftwing Drake'){
+    path('M26 23 13 9l2 12-5 4 15 4Zm12 0L51 9l-2 12 5 4-15 4Z','#537fa3');
+    path('M25 25 18 13l8 6 3 8Zm14 0 7-12-8 6-3 8Z','#a0c6d4');
+    path('M27 29l-2-8 4-8 3-5 4 5 4 8-2 8-6 5Z','#426786');
+    path('M27 16l5-3 5 3-1 6-4 3-4-3Z','#82aebb');
+    r(28,17,2,2,p.gold);r(34,17,2,2,p.gold);
+    path('M36 29l8 2 7-5 3 3-8 6-10-2Z','#426786');
+   }else if(n==='Vhalra, the Breachwyrm'){
+    path('M26 22 8 6l3 15-6 5 19 5Zm12 0L56 6l-3 15 6 5-19 5Z','#365e4e');
+    path('M24 25 15 11l10 7 4 10Zm16 0 9-14-10 7-4 10Z','#89ad7b');
+    path('M24 32l-1-10 5-9-3-7 6 4 2-7 4 8 4 5-1 12 5 6h-9l-3-4-3 4Z','#4a795d');
+    path('M27 15l5-3 7 3-1 7-6 4-5-4Z','#82a76e');
+    r(29,17,2,2,p.gold);r(35,17,2,2,p.gold);
+    path('M37 29l8 2 8-5 3 3-10 6-9-2Z','#4a795d');
    }else if(n==='Red Dragon'){
     path('M26 23 10 4l2 15-6 5 18 6Zm12 0L54 4l-2 15 6 5-18 6Z','#a53431');
     path('M25 25 15 10l2 11-5 2 13 4Zm14 0L49 10l-2 11 5 2-13 4Z','#d36a43');
@@ -307,6 +485,93 @@ function sprite(c,transparent=false){
   }
  }
  function magic(){
+  const eventScenes={
+   'Hold the Passage':['gate','shield'],'Courtly Challenge':['leaf','sword'],
+   'Measure the Breach':['crystal','eye'],'Shelter the Brood':['wing','shield'],
+   'Carry the Warning':['bell','road'],'Answering Stone':['stone','sound'],
+   'Open the Ledger':['key','book'],'Preserve the Names':['book','heart'],
+   'Beacon Through Fog':['lantern','wind'],'Recover the Stones':['gem','bag'],
+   'Guide the Wardlight':['leaf','crystal'],'Clear the Spring':['water','leaf'],
+   'Names Remembered':['music','heart'],'Release the Watch':['chain','heart'],
+   'Revise the Design':['gear','book'],'Halt the Engine':['gear','lightning'],
+   'Show the Ledger':['book','eye'],'Divert the Surge':['lightning','wind'],
+   'Both Sides Speak':['wing','people'],'Stand in Its Place':['shield','people'],
+   'Count the Toll':['coin','key'],'Share the Rations':['bag','people'],
+   'Silence the Roar':['drum','sound'],'Unravel the Binding':['chain','star'],
+   'Rekindle the Chapel':['flame','bell'],'Break the Hunger-Oath':['chain','sword'],
+   'Set the Waystone':['stone','hammer'],'Untie the Bargain':['key','spider'],
+   'Cool the Engines':['gear','water'],'Lower the Standard':['banner','heart'],
+   'Quench the Fire Bowls':['flame','water'],'Face the Ancient':['dragon','eye'],
+   'Unstitch the Names':['thread','book'],'Open Every Cage':['gate','key'],
+   'File the Truth':['scroll','book'],'Still the Echo':['shell','sound'],
+   'Remember the Light':['crown','star'],'Turn the Herd':['leaf','people'],
+   'Name the Sacrifice':['star','heart'],'End the Bargain':['crown','chain'],
+   'Gather the Lights':['lantern','wing'],'Cross the Mire':['water','boat'],
+   'Reach the Wounded':['heart','road'],'Calm the Herd':['music','leaf'],
+   'Cool the Glyphs':['crystal','water'],'Light the Depths':['lantern','water'],
+   'Guide the Crossing':['eye','shield'],'Chart the Fracture':['book','crystal'],
+   'Gather the Court':['crown','leaf'],'Meet at the Gate':['gate','people'],
+   'Rift Spark':['crystal','lightning'],'Sealflare':['crystal','flame'],
+   'Glass Lightning':['lightning','crystal'],'Wardfall Burst':['shield','star'],
+   'Veil of Stillness':['shield','wind'],'Read the Fracture':['book','gem'],
+   'Sever the Seal':['sword','crystal'],'Breachstorm':['lightning','stone'],
+   'Lantern Blessing':['lantern','heart'],'Balm of the Road':['road','heart'],
+   'Sanctuary Chorus':['music','shield'],'Cairnlight Rebuke':['stone','lightning'],
+   'Bell of Returning':['bell','heart'],'Wardkeeper Benediction':['shield','heart'],
+   'Sun Through the Breach':['star','flame'],'Bramble Snare':['leaf','chain'],
+   'Sap of Renewal':['leaf','heart'],'Groveheart Growth':['leaf','shield'],
+   'Rootbound Surge':['leaf','lightning'],'Rain on the Ruins':['water','stone'],
+   'Song of the Far Road':['music','road'],'Courage in Chorus':['music','sword'],
+   'Ballad of Awakening':['music','star'],'Echo of the Bell':['bell','sound'],
+   'Last Verse of Dawn':['music','flame'],'Flask of Mirefire':['potion','flame'],
+   'Tonic of the Watch':['potion','shield'],'Vial of Swiftstep':['potion','wing'],
+   'Mender’s Draught':['potion','heart']
+  };
+  const scene=eventScenes[c.name];
+  if(scene){
+   function icon(kind,x,y){
+    a+=`<g transform="translate(${x} ${y})">`;
+    if(kind==='gate'){path('M1 19V5L10 1l9 4v14h-5V9H6v10Z',p.stone);r(3,5,14,2,p.gold)}
+    else if(kind==='shield'){path('M2 4l8-3 8 3v9l-3 5-5 3-5-3-3-5Z',p.blue);cross(5,5,p.gold)}
+    else if(kind==='leaf'){path('M2 18Q2 3 19 1q-1 16-17 17Z',p.green);path('M2 19 16 5 7 15Z',p.light)}
+    else if(kind==='sword'){path('M10 1l3 4v9l-3 3-3-3V5Z',p.light);r(3,15,14,2,p.gold);r(9,17,2,4,p.gold)}
+    else if(kind==='crystal'||kind==='gem'){path('M10 1l7 6-2 10-5 4-5-4L3 7Z',kind==='gem'?p.red:p.blue);path('M10 2v17l4-3 1-9Z',p.light)}
+    else if(kind==='eye'){path('M1 10l5-6h8l5 6-5 6H6Z',p.light);r(7,6,6,8,p.blue);r(9,7,2,6,p.dark)}
+    else if(kind==='wing'){path('M2 17 1 4l7 4 2-6 2 7 7-5-3 10-8 5Z',p.blue);path('M3 15l12-6-5 7Z',p.light)}
+    else if(kind==='bell'){path('M6 5h8v4l4 8H2l4-8Z',p.gold);r(8,1,4,4,p.stone);r(8,18,4,2,p.light)}
+    else if(kind==='road'){path('M7 1h6l6 19H1Z',p.stone);r(9,3,2,4,p.light);r(9,10,2,6,p.light)}
+    else if(kind==='stone'){path('M2 17 4 6l6-5 7 4 2 12-6 3H7Z',p.stone);path('M6 8l4-4 4 3-2 7-6 1Z',p.light)}
+    else if(kind==='sound'){path('M3 9h3v7H3Zm4-4h3v15H7Zm4 3h3v9h-3Zm4-6h3v18h-3Z',p.gold)}
+    else if(kind==='key'){path('M4 3h8l3 3v5l-3 3H9v6H6v-6l-2-3Zm3 3v4h5V6Z',p.gold);r(9,16,5,2,p.gold)}
+    else if(kind==='book'||kind==='scroll'){path('M1 3l8 2 2 2 2-2 6-2v14l-7 2-2-2-2 2-7-2Z',p.gold);path('M3 5l6 2v9l-6-1Zm14 0-5 2v9l5-1Z',p.light);if(kind==='scroll')r(7,9,7,2,p.blue)}
+    else if(kind==='heart'){path('M10 19 2 11Q-1 5 4 3q4-1 6 3 2-4 6-3 5 2 2 8Z',p.red);cross(5,6,p.white)}
+    else if(kind==='lantern'){r(6,1,8,3,p.gold);path('M4 5h12l2 14H2Z',p.gold);r(7,7,6,9,'#ffb74c');r(9,8,2,7,p.white)}
+    else if(kind==='wind'){path('M1 5h13q5 0 3-4l-2 2H1Zm2 5h13q5 0 3 5l-2-3H3Zm-2 5h10v3H1Z',p.light)}
+    else if(kind==='bag'){path('M3 8h14l2 12H1Z','#98603a');path('M5 7q5-8 10 0Z',p.gold);r(8,11,4,3,p.light)}
+    else if(kind==='water'){path('M10 1l7 10q4 8-7 9-11-1-7-9Z',p.blue);path('M4 14q3-4 6 0t6 0v3H4Z',p.light)}
+    else if(kind==='music'){r(12,2,3,13,p.gold);path('M15 2l4 2v3l-4-1Z',p.gold);path('M4 14q0-3 5-3t5 3-5 4-5-4Z',p.blue)}
+    else if(kind==='chain'){path('M3 2h7v4H6v5H3Zm7 7h7v9h-7v-4h4v-3h-4Zm-5 2h5v4H5Z',p.stone)}
+    else if(kind==='gear'){path('M7 1h6l1 3 3 1v3l3 1v5l-3 1-1 3-3 1-1 2H7l-1-3-3-1-1-3-2-1V8l3-1 1-3 3-1Z',p.stone);r(7,7,6,6,p.gold)}
+    else if(kind==='lightning'){path('M11 1H5L2 11h6L5 20l13-13h-6Z',p.gold)}
+    else if(kind==='people'){for(const x of [1,8,15]){r(x,4,4,4,p.light);path(`M${x} 9h4l2 10H${x-2}Z`,p.green)}}
+    else if(kind==='coin'){path('M5 2h10l4 4v9l-4 4H5l-4-4V6Z',p.gold);r(8,5,4,10,p.light)}
+    else if(kind==='drum'){r(2,5,16,11,'#98603a');r(1,3,18,3,p.gold);r(1,16,18,3,p.gold);path('M3 7l4 7 3-7 3 7 4-7Z',p.light)}
+    else if(kind==='star'){path('M10 1l2 6h7l-5 4 2 7-6-4-6 4 2-7-5-4h7Z',p.gold)}
+    else if(kind==='flame'){path('M2 18l2-8 3 2 3-11 4 10 4-3 1 10Z',p.red);path('M6 18l4-9 4 9Z',p.gold)}
+    else if(kind==='hammer'){r(9,7,3,13,'#98603a');path('M2 2h16v7H2Z',p.stone);r(4,3,12,2,p.light)}
+    else if(kind==='spider'){r(6,7,8,8,p.dark);r(8,3,4,5,p.stone);path('M7 9 1 4v3l5 4Zm6 0 6-5v3l-5 4Zm-7 4-5 5v-3l5-4Zm8 0 5 5v-3l-5-4Z',p.stone)}
+    else if(kind==='banner'){r(2,1,3,19,p.gold);path('M5 2h13v11l-5-2-4 3-4-2Z',p.blue)}
+    else if(kind==='dragon'){path('M7 11 1 2l1 9-2 2 7 3Zm6 0 6-9-1 9 2 2-7 3Z',p.green);path('M7 7l3-5 4 5-1 10-3 3-3-3Z',p.green);r(8,8,2,2,p.gold)}
+    else if(kind==='thread'){path('M9 1h2v19H9Z',p.gold);path('M3 7l7-4 7 4-7 7Z',p.light);r(3,16,14,2,p.blue)}
+    else if(kind==='shell'){path('M2 15 5 5l8-4 5 5 1 8-5 5H7Z',p.light);path('M6 14l5-8 5 4-2 5-4 2-2-3 3-3',p.blue)}
+    else if(kind==='crown'){path('M2 17 1 4l5 4 4-7 4 7 5-4-1 13Z',p.gold);r(4,13,12,3,p.blue)}
+    else if(kind==='boat'){path('M1 12h18l-3 6H4Z','#98603a');r(9,2,2,10,p.gold);path('M11 3v8h6Z',p.light)}
+    else if(kind==='potion'){r(7,1,6,5,p.gold);path('M6 6h8l4 5-2 8H4l-2-8Z',p.blue);path('M5 12q5-3 10 0v5H5Z',p.green)}
+    a+='</g>';
+   }
+   icon(scene[0],10,10);icon(scene[1],34,10);
+   return;
+  }
   const wards={
    'Rift Spark':'Magic Missile','Sealflare':'Fireball','Glass Lightning':'Lightning Bolt',
    'Wardfall Burst':'Meteor Swarm','Veil of Stillness':'Sleep','Read the Fracture':'Arcane Insight',
@@ -323,7 +588,16 @@ function sprite(c,transparent=false){
    'Bottled Riftlight':'Mana Potion','Mender’s Draught':'Potion of Healing'
   };
   const n=wards[c.name]||c.name;
-  if(c.name==='Bottled Riftlight'){
+  if(c.name==='Cinderwake'){
+   path('M15 30l7-9-2-7 7 3 5-11 5 11 7-3-2 7 7 9Z',p.red);
+   path('M23 29l3-9 4 3 3-9 4 9 4-3 2 9Z',p.gold);
+   path('M28 31l4-7 5 7Z',p.white);
+   path('M10 15h8v2h-8Zm-1 5h9v2H9Zm1 5h7v2h-7Z',p.light);
+  }else if(c.name==='Mireward Renewal'){
+   path('M32 5l8 9 4 9-4 8-8 4-8-4-4-8 4-9Z','#549985');
+   path('M24 24q8-5 16 0v5l-8 4-8-4Z',p.blue);
+   cross(28,13,p.white);
+  }else if(c.name==='Bottled Riftlight'){
    r(28,5,8,4,p.gold);r(29,9,6,6,p.light);
    path('M28 14h8l8 9-4 12H24l-4-12Z','#438f82');
    path('M32 17l-5 8h4l-2 7 9-10h-4l2-5Z',p.white);
@@ -380,6 +654,146 @@ function sprite(c,transparent=false){
   }
  }
  function gear(){
+  const eventItems={
+   'Gatewatch Lantern':'lantern','Envoy’s Thornring':'ring','Neris’s Lens':'lens',
+   'Wyrmkeeper Scale':'scale','Ravel’s Handbell':'bell','Waystone Hammer':'hammer',
+   'Tamsin’s Keyring':'key','Archive Docket':'book','Mara’s Hooded Lamp':'lamp',
+   'Silent Vaultblade':'blade','Ilyra’s Rootstaff':'staff','Mirewater Flask':'flask',
+   'Orin’s Songbook':'songbook','Broken Oathblade':'brokenblade','Reforging Wrench':'wrench',
+   'Stonebreaker Wedge':'wedge','Magister’s Key':'key','Glasswind Charm':'charm',
+   'Herald’s Feather':'feather','First Warden’s Signet':'ring','Nim’s Coinpouch':'pouch',
+   'Company Standard':'banner','Gutterband Drum':'drum','Apprentice’s Grimoire':'grimoire',
+   'Confessor’s Censer':'censer','Warchief’s Horn':'horn','Cairn-King’s Maul':'maul',
+   'Spiderthrone Key':'key','Cogwright Regulator':'regulator','Marshal’s Shield':'shield',
+   'Broodscale Mantle':'mantle','Duskward Buckler':'buckler','Weaver’s Spindle':'spindle',
+   'Champion’s Broken Crown':'broken-crown','Quellon’s Docket':'book','Tidecaller’s Conch':'conch',
+   'Queen’s Thorncrown':'thorn-crown','Antlered Horn':'horn','Herald’s Crown':'crown',
+   'Undying Crown':'crown','Mothfire Lantern':'moth-lantern','Smuggler’s Satchel':'satchel',
+   'Cairnroad Kit':'kit','Reedbound Flute':'flute','Researcher’s Lens':'lens',
+   'Gloamreef Harpoon':'harpoon','Shardclaw Mantle':'mantle','Farseeing Lens':'lens',
+   'Elder’s Root Pendant':'charm','Accord Waymark':'waymark'
+  };
+  const subject=eventItems[c.name];
+  if(subject){
+   if(['lantern','lamp','moth-lantern'].includes(subject)){
+    r(25,6,14,3,p.gold);r(28,3,8,3,p.stone);
+    path('M24 10h16l3 21H21Z',p.gold);path('M27 13h10v15H27Z','#ffb74c');
+    r(31,15,2,11,p.white);
+    if(subject==='lamp')path('M20 11l4-7h16l4 7Z',p.dark);
+    if(subject==='moth-lantern')path('M22 18 12 10l3 12 7 3Zm20 0 10-8-3 12-7 3Z',p.blue);
+   }else if(subject==='lens'){
+    if(c.name==='Neris’s Lens'){
+     path('M15 17l5-9 12-5 12 5 5 9-5 10-12 5-12-5Z',p.gold);
+     path('M22 17l4-6 6-2 6 2 4 6-4 6-6 2-6-2Z',p.blue);cross(28,12,p.white);
+     path('M31 2h2v5h-2Zm0 26h2v7h-2ZM12 16h6v2h-6Zm34 0h6v2h-6Z',p.stone);
+    }else if(c.name==='Researcher’s Lens'){
+     path('M23 7l7-4 10 4 4 9-4 8-10 3-7-4-3-7Z',p.gold);
+     path('M26 10l6-3 6 3 2 6-3 6-7 1-5-5Z',p.blue);bolt(27,8,p.white);
+     path('M30 26h4v4l8 5h-5l-5-3-5 3h-5l8-5Z',p.stone);
+    }else{
+     path('M14 19l10-10h16l10 10-10 10H24Z',p.gold);
+     path('M19 19l8-6h10l8 6-8 6H27Z',p.light);r(28,13,8,12,p.blue);r(31,15,2,8,p.dark);
+     path('M32 29v5m-6 0h12',p.gold);
+    }
+   }else if(subject==='key'){
+    path('M20 8h12l4 4v7l-4 4h-4v9h5v3h-9V23l-4-4Zm4 4v6h8v-6Z',p.gold);
+    if(c.name==='Tamsin’s Keyring')path('M36 8h8l4 5-4 5h-7v-3h5l2-2-2-2h-6Z',p.stone);
+    else if(c.name==='Spiderthrone Key')path('M17 7l-5-3 2 7-5 3 7 1Zm20 0 5-3-2 7 5 3-7 1Z',p.dark);
+    else r(25,26,10,2,p.blue);
+   }else if(['ring','crown','broken-crown','thorn-crown'].includes(subject)){
+    if(subject==='ring'){
+     path('M24 13h16l5 5v10l-5 6H24l-5-6V18Zm4 5-3 3v5l3 3h8l3-3v-5l-3-3Z',p.gold);
+     if(c.name==='Envoy’s Thornring')path('M21 12l-5-6 8 3 3-6 5 5 5-5 3 6 8-3-5 6Z',p.green);
+     else path('M28 9l4-5 4 5-4 5Z',p.blue);
+    }else if(subject==='broken-crown'){
+     path('M17 29l-2-17 8 5 5-11 3 12-3 4 2 7Z',p.gold);
+     path('M33 21l4-7 9-5-3 20h-8l-3-4Z',p.gold);path('M29 17l-2 7 3-2-1 7',p.dark);
+    }else if(c.name==='Herald’s Crown'){
+     path('M19 30l-3-17 8 4 8-14 8 14 8-4-3 17Z',p.gold);
+     path('M32 6l-4 12h8Z',p.blue);path('M14 8l-3-5m39 5 3-5M31 3V1',p.light);
+    }else if(c.name==='Undying Crown'){
+     path('M20 30l-4-17 9 4 7-11 7 11 9-4-4 17Z',p.gold);
+     path('M26 19h12v8l-6 4-6-4Z',p.light);r(28,21,3,3,p.dark);r(34,21,3,3,p.dark);
+     path('M18 11l-5-6 2 9Zm28 0 5-6-2 9Z',p.dark);
+    }else{
+     path('M20 29l-4-19 9 6 7-11 7 11 9-6-4 19Z',subject==='thorn-crown'?p.green:p.gold);
+     if(subject==='thorn-crown')path('M20 10l-5-6 8 3 3-5 3 8Zm24 0 5-6-8 3-3-5-3 8Z',p.green);
+    }
+   }else if(['book','songbook','grimoire'].includes(subject)){
+    if(subject==='songbook'){
+     path('M20 7l20-2 5 3v25l-20 2-5-3Z',p.blue);path('M24 10l17-2v23l-17 2Z',p.light);
+     path('M32 13v13l-4 2-3-2 3-3 2 1V13Z',p.gold);r(45,5,2,8,p.gold);r(42,11,5,3,p.gold);
+    }else if(subject==='grimoire'){
+     path('M18 10l6-5 20 2v26l-20 2-6-4Z',p.dark);path('M22 10l18 1v20l-18 1Z',p.stone);
+     path('M26 21l6-6 6 6-6 6Z',p.red);r(17,15,4,3,p.gold);r(17,25,4,3,p.gold);
+    }else if(c.name==='Quellon’s Docket'){
+     path('M19 8q-5 0-5 4v3h5v15q0 4 5 4h22v-4h-3V12q0-4-5-4Z',p.light);
+     path('M22 14h16v2H22Zm0 5h13v2H22Zm0 5h15v2H22Z',p.blue);path('M45 8l7-5-3 10-5 7-2-2Z',p.gold);
+    }else{
+     path('M17 10l13 3 3 3 3-3 11-3v22l-12 3-3-2-3 2-12-3Z',p.gold);
+     path('M20 13l9 2 2 2v14l-11-2Zm24 0-9 2-2 2v14l11-2Z',p.light);
+     r(22,18,6,1,p.dark);r(35,18,6,1,p.dark);r(13,14,4,4,p.blue);r(13,22,4,4,p.red);r(13,29,4,4,p.green);
+    }
+   }else if(['scale','shield','buckler','mantle'].includes(subject)){
+    if(subject==='mantle'){
+     if(c.name==='Broodscale Mantle')path('M25 8h14l4-5 7 11-5 4 5 16H14l5-16-5-4 7-11Z','#9b4e45');
+     else path('M24 8h16l4-6 3 8 6 8-6 3 2 13H15l2-13-6-3 6-8 3-8Z','#667b67');
+     for(let y=13;y<30;y+=6)for(let x=23;x<41;x+=6)path(`M${x} ${y}h5l-2 4Z`,p.light);
+    }else if(subject==='buckler'){
+     path('M32 5l9 4 5 10-5 10-9 5-9-5-5-10 5-10Z',p.dark);
+     path('M34 10l-7 3-3 6 3 7 7 3-4-6 1-7Z',p.gold);r(39,12,2,2,p.white);
+    }else{
+     path('M21 8l11-4 11 4v15l-4 8-7 5-7-5-4-8Z',p.stone);
+     path('M25 12l7-3 7 3v10l-3 6-4 3-4-3-3-6Z',subject==='scale'?'#a9534a':p.blue);
+     if(subject==='scale')for(let y=15;y<26;y+=5)path(`M27 ${y}h10l-5 4Z`,p.gold);
+     else cross(28,15,p.gold);
+    }
+   }else if(['hammer','maul','wrench','wedge','blade','brokenblade','staff','harpoon'].includes(subject)){
+    if(subject==='staff'||subject==='harpoon'){
+     r(30,10,4,26,'#98603a');path(subject==='harpoon'?'M32 3l5 9-5 4-5-4Zm5 8 5-3-3 8-4 2Z':'M32 12q-10-2-8-8l5 4 3-5 3 5 5-4q2 6-8 8Z',subject==='staff'?p.green:p.light);
+    }else if(subject==='blade'||subject==='brokenblade'){
+     path(subject==='blade'?'M17 9l8-3 17 13 1 6-7 1-11-11Z':'M31 8l5-4v10l-3 2 3 3v6l-4 3-4-3V12Z',p.light);
+     r(24,26,16,3,p.gold);r(30,29,4,6,p.dark);
+    }else if(subject==='wedge'){
+     path('M16 31 39 5l8 7-22 23Z',p.stone);path('M20 30 39 9l3 3-19 20Z',p.light);
+    }else{
+     r(30,13,4,22,'#98603a');
+     if(subject==='wrench')path('M25 6l-3-4 7 2 3 5 3-5 7-2-3 4 2 7-9 5-9-5Z',p.stone);
+     else if(subject==='maul')path('M15 9l8-6 9 4 9-4 8 6-3 12-8-3-6 4-6-4-8 3Z',p.dark);
+     else path('M19 6h26l2 9-6 5H23l-6-5Z',p.stone);
+     r(24,8,16,3,p.light);
+    }
+   }else if(subject==='kit'){
+    path('M17 15h30v19H17Z',p.green);path('M24 15v-5h16v5h-3v-2H27v2Z',p.gold);cross(28,20,p.white);
+   }else if(['pouch','satchel'].includes(subject)){
+    path('M21 16h22l3 18H18Z',subject==='kit'?p.green:'#98603a');
+    path('M23 14h18l2 7H21Z',p.gold);r(30,19,4,5,p.light);
+    if(subject==='satchel')path('M24 14q8-11 16 0',p.dark);
+   }else if(['flute','horn','conch','bell','drum','spindle'].includes(subject)){
+    if(subject==='flute'){path('M16 28 42 7l4 4-26 21Z',p.gold);for(let i=0;i<4;i++)r(24+i*4,24-i*3,2,2,p.dark)}
+    else if(subject==='bell'){path('M27 9h10v5l5 14H22l5-14Z',p.gold);r(30,5,4,5,p.stone);r(30,29,4,4,p.light)}
+    else if(subject==='drum'){r(20,14,24,17,'#98603a');r(18,12,28,4,p.gold);r(18,30,28,4,p.gold);path('M22 17l5 11 5-11 5 11 5-11Z',p.light)}
+    else if(subject==='spindle'){path('M31 4h3v27h-3Z',p.gold);path('M21 15l11-5 11 5-11 10Z',p.light);path('M23 17l18 5m-18 0 18-5',p.blue)}
+    else if(subject==='conch'){path('M17 25l5-12 12-6 13 5 4 12-8 9H27Z',p.light);path('M25 23l8-10 10 4-2 9-7 4-5-3 3-5',p.blue)}
+    else if(c.name==='Antlered Horn'){path('M16 26q14 4 24-12l8 4q-12 19-30 15Z',p.gold);path('M40 14l-4-9 3 3 2-6 2 7 5-5-2 9Z',p.green)}
+    else{path('M14 24q14 7 24-11l10 2q-10 23-32 19Z',p.gold);path('M38 12l8-4 4 9-7 3Z',p.stone);r(20,28,4,3,p.red)}
+   }else if(subject==='feather'){
+    path('M18 32Q18 12 45 4q-2 22-27 28Z',p.light);path('M17 35 42 9 27 24Z',p.blue);
+   }else if(subject==='banner'||subject==='waymark'){
+    r(20,5,3,30,p.gold);path(subject==='banner'?'M23 7h22v17l-7-3-7 5-8-4Z':'M23 10h20l6 5-6 5H23Z',p.blue);cross(29,10,p.light);
+   }else if(subject==='flask'){
+    r(28,7,8,7,p.gold);path('M28 14h8l7 9-3 11H24l-3-11Z',p.green);path('M25 26q7-4 14 0v5H25Z',p.blue);
+   }else if(subject==='censer'){
+    path('M32 4v10m-8-5 4 7m12-7-4 7',p.gold);path('M22 18h20l-3 13-7 4-7-4Z',p.stone);r(25,20,14,3,p.gold);
+   }else if(subject==='regulator'){
+    path('M26 5h12l2 5 5 2v12l-5 2-2 7H26l-2-7-5-2V12l5-2Z',p.stone);r(27,13,10,10,p.gold);r(30,16,4,4,p.blue);
+   }else{
+    path('M24 6v8l8 6 8-6V6h-3v6l-5 4-5-4V6Z',p.gold);
+    path('M25 22l7-5 7 5-2 10-5 4-5-4Z',subject==='charm'?p.green:p.blue);
+    if(c.name==='Elder’s Root Pendant')path('M32 20v13m-5-9 5 4 5-4',p.gold);
+   }
+   return;
+  }
   const wards={
    'Wardroad Blade':'Long Sword','Thornwood Spear':'Spear','Sealbreaker Axe':'Halberd',
    'Riftglass Knife':'Assassin Knife','Mirefang Dagger':'Poisoned Dagger',
@@ -397,10 +811,45 @@ function sprite(c,transparent=false){
   };
   const n=wards[c.name]||c.name;
   if(c.slot==='P'){
-   if(c.name==='Briarhook Staff'){
+   if(c.name==='Wardroad Blade'){
+    path('M32 3l5 8-2 14-3 3-3-3-2-14Z',p.light);
+    path('M32 6v19l3-3 1-11Z',p.blue);path('M22 25l10 3 10-3-2 5H24Z',p.gold);
+    r(30,30,4,5,p.dark);r(30,14,4,4,p.gold);
+   }else if(c.name==='Thornwood Spear'){
+    r(30,12,4,24,'#83573d');path('M32 2l5 9-5 5-5-5Z',p.light);
+    path('M31 19l-7-5 2 7 5 3Zm2 7 7-5-2 7-5 3Z',p.green);
+   }else if(c.name==='Sealbreaker Axe'){
+    r(30,11,4,25,'#83573d');
+    path('M31 10 16 6l3 9-3 8 15-5Zm2 0 15-4-3 9 3 8-15-5Z',p.stone);
+    path('M20 9l8 3v5l-8 3 2-5Zm24 0-8 3v5l8 3-2-5Z',p.light);r(30,11,4,5,p.blue);
+   }else if(c.name==='Riftglass Knife'){
+    path('M18 9l8-2 19 13-2 6-7-1-12-11Z',p.blue);
+    path('M21 10l5-1 16 11-13-7Z',p.white);r(40,25,4,9,p.dark);
+   }else if(c.name==='Mirefang Dagger'){
+    path('M32 5l5 7-2 12-3 4-4-4-1-12Z',p.green);
+    path('M29 12l3 4 3-4-3 12Z',p.light);path('M23 25h18v3H23Z',p.gold);r(30,28,4,7,p.dark);
+    path('M41 14l3 5-3 3-3-3Z',p.green);
+   }else if(c.name==='Longwatch Bow'){
+    path('M18 5q20 13 0 30l4-10V15Z','#75513c');path('M18 5l12 15-12 15 9-15Z',p.light);
+    path('M13 18h28l7 2-7 2H13Z',p.gold);path('M18 5l-4 5 6-2Zm0 30-4-5 6 2Z',p.green);
+   }else if(c.name==='Cairnwarden Hammer'){
+    r(30,16,4,19,'#83573d');path('M15 12l6-8 13 2 5 4 10-3-4 12-9 3-17-2Z',p.stone);
+    path('M21 9l7-2 4 4-5 5-8-1Z',p.light);path('M37 12l5-2-2 6-4 1Z',p.blue);
+   }else if(c.name==='Sword of the Broken Seal'){
+    path('M32 2l6 8-3 5 4 4-5 8-2 2-2-2-5-8 4-4-3-5Z',p.blue);
+    path('M32 5l2 8-3 3 4 4-3 6-3-6 4-4-3-3Z',p.white);
+    path('M17 25l10 1 5 3 5-3 10-1-4 6H21Z',p.gold);r(30,30,4,5,p.dark);
+   }else if(c.name==='Cinderthorn Spear'){
+    r(30,12,4,24,'#83573d');path('M32 2l6 10-6 5-6-5Z',p.red);
+    path('M30 7l2-4 3 8-3 3-3-3Z',p.gold);
+    path('M30 21l-5-4 2 8 3 2Zm4 5 5-4-2 8-3 2Z',p.green);
+   }else if(c.name==='Briarhook Staff'){
     path('M29 12h4v23h-4Z','#83573d');
     path('M31 14Q20 11 22 5l5-3-1 5 5 3 5-3-1-5 5 3q2 6-9 9Z',p.green);
     path('M31 12 27 6l4 2 4-2Z',p.gold);
+   }else if(c.name==='Duskfang Twinblades'){
+    for(const x of [23,39]){path(`M${x} 4l3 6-1 14-2 3-2-3-1-14Z`,p.light);r(x-4,25,9,2,p.blue);r(x-1,27,3,8,p.dark)}
+    path('M28 8l4-4 4 4-4 4Z',p.red);
    }else if(n==='Dagger'||n==='Poisoned Dagger'){
     path('M30 7l4 4 2 12-4 5-4-5 1-12Z',n==='Poisoned Dagger'?p.green:p.light);
     path('M25 25h14v3H25Z',p.gold);r(30,28,4,7,'#83573d');r(29,34,6,2,p.gold);
@@ -442,7 +891,42 @@ function sprite(c,transparent=false){
     path('M21 25l8 3h6l8-3-3 5H24Z',p.gold);r(30,30,4,5,p.dark);r(20,10,2,2,p.blue);r(42,17,2,2,p.blue);
    }
   }else if(c.slot==='A'){
-   if(n==='Shield'){
+   if(c.name==='Wardroad Cloak'){
+    path('M24 7h16l10 28H14Z','#526d5b');path('M26 8h12l3 8-9 5-9-5Z',p.dark);
+    path('M30 20h4v11h-4Z',p.gold);path('M26 25l6-4 6 4-6 5Z',p.blue);
+   }else if(c.name==='Lanternward Robe'){
+    path('M27 5h10l4 4 9 8-4 4-5-3 5 17H18l5-17-5 3-4-4 9-8Z','#586b89');
+    path('M27 9l5 6 5-6 2 17 3 9H22l3-9Z','#93a8ba');r(28,21,8,10,p.gold);r(30,23,4,6,p.white);
+   }else if(c.name==='Shield of the Last Gate'){
+    path('M18 8l14-5 14 5v21l-14 7-14-7Z',p.stone);path('M21 10l11-4 11 4v17l-11 5-11-5Z',p.blue);
+    path('M25 27V15l7-5 7 5v12h-4v-8h-6v8Z',p.gold);path('M15 12l-4 5 4 5Zm34 0 4 5-4 5Z',p.light);
+   }else if(c.name==='Runeshell Guard'){
+    path('M24 6h16l7 8v12l-7 8H24l-7-8V14Z',p.stone);path('M25 9h14l5 7v8l-5 7H25l-5-7v-8Z',p.blue);
+    path('M32 11l5 5-2 7-6 3-4-6 2-6Z',p.gold);r(30,17,4,4,p.white);
+   }else if(c.name==='Breachwyrm Scale'){
+    path('M24 8h16l7-5 5 13-7 5v13H19V21l-7-5 5-13Z','#784e4e');
+    path('M22 18l10-5 10 5v12l-10 4-10-4Z','#a96855');for(let y=18;y<30;y+=5)for(let x=25;x<40;x+=5)path(`M${x} ${y}h4l-2 4Z`,p.gold);
+    path('M17 8l5 8-6-2Zm30 0-5 8 6-2Z',p.light);
+   }else if(c.name==='Scale of the Marsh'){
+    path('M26 6h12l10 9-5 5-2 14H23l-2-14-5-5Z','#557d67');
+    path('M24 14l8-5 8 5v16l-8 4-8-4Z','#91aa78');for(let y=17;y<30;y+=5)path(`M26 ${y}h12l-6 4Z`,p.green);
+    path('M20 20l-7-4 3 8 5 2Zm24 0 7-4-3 8-5 2Z',p.green);
+   }else if(c.name==='Thornmantle'){
+    path('M24 8h16l8 7-4 6 5 13H15l5-13-4-6Z','#56735a');
+    path('M19 16l-5-8 8 4 3-8 4 8h6l4-8 3 8 8-4-5 8Z',p.green);
+    path('M26 18l6 4 6-4-2 13h-8Z',p.stone);path('M19 27l-6-4 3 7Zm26 0 6-4-3 7Z',p.green);
+   }else if(c.name==='Cairnplate'){
+    path('M25 7h14l5-5 6 10-4 8-4-3v14l-10 5-10-5V17l-4 3-4-8 6-10Z',p.stone);
+    path('M25 14l7-5 7 5v12l-7 5-7-5Z',p.light);path('M31 11l-3 8 4 2-2 7 6-10-4-2 2-5Z',p.blue);
+   }else if(c.name==='Breachwatch Mail'){
+    path('M23 8l9-4 9 4 8 8-5 5-3-3 2 15-11 3-11-3 2-15-3 3-5-5Z',p.stone);
+    path('M27 9l5 5 5-5-1 6h-8Z',p.dark);for(let y=17;y<31;y+=4)for(let x=26;x<39;x+=4)r(x,y,2,2,p.light);
+    path('M21 27l7-3-2 3 5 1-6 3Z',p.gold);
+   }else if(c.name==='Oakbound Buckler'){
+    path('M27 8h10l7 7v11l-7 7H27l-7-7V15Z','#83573d');
+    path('M29 12h6l5 5v7l-5 5h-6l-5-5v-7Z',p.green);
+    path('M31 14h2v13h-2Zm1 5-5-4v3l5 4 5-4v-3Z',p.gold);
+   }else if(n==='Shield'){
     path('M21 9l11-4 11 4v13l-4 8-7 5-7-5-4-8Z',p.stone);path('M24 11l8-3 8 3v10l-3 6-5 4-5-4-3-6Z',col);cross(28,15,p.gold);
    }else if(n==='Buckler'){
     path('M27 10h10l6 6v9l-6 6H27l-6-6v-9Z','#9a7953');path('M29 13h6l5 5v5l-5 5h-6l-5-5v-5Z',p.stone);r(29,17,6,7,p.gold);
@@ -475,6 +959,26 @@ function sprite(c,transparent=false){
      if(spiked){for(let x=19;x<46;x+=6)path(`M${x} 15l2-8 3 8Z`,p.light);r(27,25,10,3,p.red)}
     }
    }
+  }else if(c.name==='Rootbound Charm'){
+   path('M23 4v8l9 9 9-9V4h-3v7l-6 6-6-6V4Z',p.gold);
+   path('M32 19l8 5-3 9-5 3-5-3-3-9Z',p.green);path('M32 22v11m-5-8 5 4 5-4',p.gold);
+   path('M26 20l-7-5 3 8 5 3Zm12 0 7-5-3 8-5 3Z',p.green);
+  }else if(c.name==='Riftstrider Sandals'){
+   path('M18 25l7-7 13 1 6 8-3 6H20Z','#a8784f');path('M22 23l8 5 8-6-2 7h-8Z',p.gold);
+   path('M17 18l-6-5 2 7 5 3Zm28 3 7-5-3 8-5 2Z',p.light);r(31,13,3,7,p.blue);
+  }else if(c.name==='Ring of Old Roots'){
+   path('M23 14l9-6 9 6 4 8-4 9-9 4-9-4-4-9Zm4 5-3 4 3 5 5 3 5-3 3-5-3-4-5-3Z',p.gold);
+   path('M24 15l-8-9 9 5 3-8 4 7 5-7 3 8 8-5-7 9Z',p.green);path('M20 27l-7-3 4 8 5-1Zm24 0 7-3-4 8-5-1Z',p.green);
+  }else if(c.name==='Lantern of Farseeing'){
+   r(26,5,12,3,p.gold);r(29,2,6,3,p.stone);path('M24 9h16l3 24H21Z',p.gold);
+   r(27,12,10,17,p.blue);path('M27 20l5-4 5 4-5 4Z',p.white);r(31,18,2,5,p.dark);
+  }else if(c.name==='Bellkeeper’s Token'){
+   path('M27 9h10v5l5 14H22l5-14Z',p.gold);r(30,5,4,5,p.stone);r(30,29,4,4,p.light);
+   path('M17 18l-3 3 3 3m30-6 3 3-3 3',p.blue);
+  }else if(c.name==='Emberveil Pendant'){
+   path('M23 6v8l9 7 9-7V6h-3v6l-6 5-6-5V6Z',p.gold);
+   path('M24 24l8-6 8 6-2 8-6 4-6-4Z','#984e54');
+   path('M28 30l4-9 4 9-4 3Z',p.gold);
   }else if(c.name==='Wildsong Flute'){
    path('M16 28 42 7l4 4-26 21Z','#b88b4d');
    path('M18 28 43 9l2 2-25 19Z',p.gold);

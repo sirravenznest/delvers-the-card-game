@@ -11,26 +11,26 @@ let browser;
  await page.evaluate(()=>{S.sp='done';S.tutorialMenus.stage='done';for(const c of ALL)S.col[c.name]=1;CF.normalize(S);V.v='cards';render()});
  await page.click('[data-a="fopen"]');
  const all=await page.locator('.collectionWorkspace .main .card[data-z]').evaluateAll(cards=>cards.map(c=>c.dataset.z));
- for(const [id,names] of [
-  ['first',['Squire','Red Dragon']],
-  ['broken-wards',['Wardroad Sentinel','Vhalra, the Breachwyrm']]
+ for(const [id,names,count] of [
+  ['first',['Squire','Red Dragon'],130],
+  ['broken-wards',['Wardroad Sentinel','Vhalra, the Breachwyrm'],288]
  ]){
   await page.click(`[data-a="ftog"][data-g="set"][data-k="${id}"]`);
   const found=await page.locator('.collectionWorkspace .main .card[data-z]').evaluateAll(cards=>cards.map(c=>c.dataset.z));
   assert(found.length>0&&await page.evaluate(({names,set})=>names.every(name=>DelversCards.BN[name].set===set),{names:found,set:id}),`${id} collection filter`);
   for(const name of names)assert(found.includes(name),`${id} includes ${name}`);
-  assert.equal(found.length,130);
+  assert.equal(found.length,count);
   await page.click(`[data-a="ftog"][data-g="set"][data-k="${id}"]`);
  }
- assert.equal(all.length,260,'unfiltered collection contains both sets');
+ assert.equal(all.length,418,'unfiltered collection contains both sets and event cards');
  await page.evaluate(()=>{V.v='deck';render()});
  assert.equal(await page.locator('[data-a="fopen"]').getAttribute('aria-expanded'),'true');
  await page.click('[data-a="ftog"][data-g="set"][data-k="broken-wards"]');
- assert.match(await page.locator('.deckHint').textContent(),/130 of 260 cards/);
+ assert.match(await page.locator('.deckHint').textContent(),/288 of 418 cards/);
  const filtered=await page.locator('.deckCardGrid .card[data-z]').evaluateAll(cards=>cards.map(c=>c.dataset.z));
  assert(filtered.length>0&&await page.evaluate(names=>names.every(name=>DelversCards.BN[name].set==='broken-wards'),filtered));
  await page.click('[data-a="fclr"]');
- assert.match(await page.locator('.deckHint').textContent(),/260 of 260 cards/);
+ assert.match(await page.locator('.deckHint').textContent(),/418 of 418 cards/);
  assert.deepEqual(errors,[]);
- console.log('PASS set filters isolate both 130-card sets in collection and deck builders');
+ console.log('PASS set filters isolate first-set, expansion and event cards in collection and deck builders');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{if(browser)await browser.close()});

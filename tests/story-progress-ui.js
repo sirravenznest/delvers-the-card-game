@@ -105,6 +105,24 @@ let browser;
  await p.click('#ov [data-a="quit"]');await visible(62,63);
  await p.reload();await p.click('[data-a="titlecontinue"]');await enter();
  assert.equal(await p.evaluate(()=>S.packs.wards),1,'new-story pack survives reload');
+ const originalFirstPacks=await p.evaluate(()=>({std:S.packs.std,t2:S.packs.t2,t3:S.packs.t3}));
+ for(const [tier,key,label] of [[2,'wards2','Veteran'],[3,'wards3','Legendary']]){
+  await p.evaluate(tier=>{newGame(62,tier);V.intro=null;G.over='e';render()},tier);
+  assert.equal(await p.evaluate(key=>S.packs[key],key),0,'loss grants no pack');
+  await p.click('#ov [data-a="quit"]');
+  await p.evaluate(tier=>{newGame(62,tier);V.intro=null;G.over='p';render()},tier);
+  assert.equal(await p.evaluate(key=>S.packs[key],key),1,'first higher-tier clear awards a second-set pack');
+  assert.match(await p.locator('#ov').innerText(),new RegExp('Broken Wards .*'+label+' Pack'));
+  assert.deepEqual(await p.evaluate(()=>({std:S.packs.std,t2:S.packs.t2,t3:S.packs.t3})),originalFirstPacks,'first-set pack inventory is unchanged');
+  await p.click('#ov [data-a="quit"]');
+  await p.evaluate(tier=>{newGame(62,tier);V.intro=null;G.over='p';render()},tier);
+  assert.equal(await p.evaluate(key=>S.packs[key],key),1,'replays do not duplicate the reward');
+  await p.click('#ov [data-a="quit"]');
+ }
+ await p.reload();await p.click('[data-a="titlecontinue"]');await enter();
+ assert.deepEqual(await p.evaluate(()=>({wards:S.packs.wards,wards2:S.packs.wards2,wards3:S.packs.wards3})),{wards:1,wards2:1,wards3:1},'second-set pack tiers survive reload');
+ const restoredPacks=await p.evaluate(()=>clean(JSON.parse(JSON.stringify(S))).packs);
+ assert.deepEqual({wards:restoredPacks.wards,wards2:restoredPacks.wards2,wards3:restoredPacks.wards3},{wards:1,wards2:1,wards3:1},'cloud save normalization preserves second-set pack tiers');
  await p.evaluate(()=>{S.prog=119;S.stars={118:2};newGame(119,1);V.intro=null;G.over='p';render()});
  await p.click('#ov [data-a="quit"]');
  assert.equal(await p.locator('.storyComplete').count(),1);
@@ -121,6 +139,22 @@ let browser;
  assert.match(await p.locator('.indexEntry[aria-current="location"]').textContent(),/Last played/);
  await p.reload();await p.click('[data-a="titlecontinue"]');await enter();
  assert.equal(await p.locator('.bookPages [data-a="fight"][data-i="62"]').count(),1,'second book position survives reload');
+ const matrix=await p.evaluate(()=>{
+  const saved=JSON.stringify(S),originalRender=render,issues=[];
+  try{
+   render=()=>{};
+   for(let i=60;i<CAMP.length;i++){
+    S.prog=i;S.stars={};S.packs={std:0,t2:0,t3:0,wards:0,wards2:0,wards3:0};
+    for(let tier=1;tier<=3;tier++){
+     newGame(i,tier);G.over='p';finish();
+     const expected=CAMP[i][12]?1:0,key=tier===1?'wards':'wards'+tier;
+     if(S.packs[key]!==expected||S.packs.std||S.packs.t2||S.packs.t3)issues.push(`${i+1}/${tier}`);
+    }
+   }
+  }finally{S=JSON.parse(saved);G=null;render=originalRender;sv()}
+  return issues;
+ });
+ assert.deepEqual(matrix,[],'every second-book boss awards only its matching second-set pack; skirmishes award no packs');
  assert.deepEqual(errors,[]);await browser.close();
  console.log('PASS all 120 resume positions, old-save continuation, set packs, stars, repeat rewards and cloud adoption');
 })().catch(async e=>{console.error(e);if(browser)await browser.close();process.exitCode=1});

@@ -152,16 +152,21 @@ function score(G,s,a,skill){
  }
  if(a.a=='cast'){
   const c=X.hand[a.h],t=a.t,unit=t&&t.i!=null?G.b[t.i]:null,hero=t&&t.i==null;
+  if(c.bonus?.draw&&X.deck.length<c.bonus.draw&&(c.bonus.draw-X.deck.length)*2>=X.hp)return -100;
   let v=1;
   if(c.kind=='dmg'){const damage=E.spellDamage(unit,c.n);v=unit?Math.min(damage,unit.hp)*1.5+(damage>=unit.hp?3:0):hero?Math.min(c.n,en.hp)*.8:0}
+  else if(c.kind=='push'){const damage=E.spellDamage(unit,c.n);v=unit?Math.min(damage,unit.hp)*1.5+(damage>=unit.hp?3:0)+(E.pushDestination(G,s,unit)>=0?2:0):0}
   else if(['splash','blast','col','rowl','chain'].includes(c.kind))v=2.5+G.b.filter(u=>u&&u.o==o).length*1.15;
   else if(c.kind=='aoe')v=G.b.filter(u=>u&&u.o==o).length*(1.4+c.n*.25);
+  else if(c.kind=='scatter'){const count=G.b.filter(u=>u&&u.o==o&&E.pushDestination(G,s,u)>=0).length;if(!count)return -100;v=1+count*1.5}
   else if(c.kind=='sleep')v=unit?3+unit.atk*.8:0;
+  else if(c.kind=='slow'){if(!unit||unit.init<=0||(unit.slowPending||0)>=c.n)return -100;v=2+Math.min(c.n,unit.init)+unit.atk*.3}
+  else if(c.kind=='weaken'){if(!unit||unit.atk<=0)return -100;v=2+Math.min(c.n,unit.atk)*1.5}
   else if(c.kind=='heal')v=hero?Math.min(c.n,X.mx-X.hp)*.9:unit?Math.min(c.n,unit.mhp-unit.hp)*.8:0;
   else if(c.kind=='haste'){v=unit?E.refreshValue(G,s,unit):0;if(v<=0)return -100;v+=4}
   else if(c.kind=='bless')v=unit?2+c.n*.5:0;
   else if(c.kind=='gear')v=unit?2+(c.d.atk||0)+(c.d.hp||0)*.35+(c.d.kw?1:0):0;
-  else if(c.kind=='draw'){v=E.drawValue(G,s,c);if(v<=0)return -100}
+  else if(c.kind=='draw'){v=E.drawValue(G,s,c);if(v<=0)return -100;if(unit&&c.bonus?.targetKw&&!E.has(unit,c.bonus.targetKw))v+=1}
   else if(c.kind=='mheal')v=1+G.b.filter(u=>u&&u.o==s&&u.hp<u.mhp).length;
   else if(c.kind=='turn')v=G.b.filter(u=>u&&u.o==o&&u.cls=='U').length*2;
   else if(c.kind=='mana')v=1;

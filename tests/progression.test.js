@@ -7,7 +7,7 @@ const D=require('../app/src/main/assets/dice.js');
 const B=require('../app/src/main/assets/card-backs.js');
 const PVP=require('../app/src/main/assets/pvp.js');
 const EM=require('../app/src/main/assets/emotes.js');
-const fresh=()=>({gold:150,dust:0,packs:{std:0,t2:0,t3:0,wards:0},cosmetics:{avatars:[],...D.clean(null),...B.clean(null)},progression:P.clean(null)});
+const fresh=()=>({gold:150,dust:0,packs:{std:0,t2:0,t3:0,wards:0,wards2:0,wards3:0},cosmetics:{avatars:[],...D.clean(null),...B.clean(null)},progression:P.clean(null)});
 test('15 permanent starter missions award exactly 1500 gold, never repeat and survive normalization',()=>{
  const s=fresh();
  assert.equal(P.STARTER.length,15);
@@ -35,7 +35,8 @@ test('tier XP boundaries, mission XP, all 100 tier claims and reward ownership',
  P.record(s,'fight',10000);
  assert.equal(s.progression.passes[def.id].xp,10000);
  for(const reward of def.rewards.slice(1))P.claimTier(s,def.id,reward.tier);
- assert(s.gold>250&&s.dust>0&&s.packs.wards>0&&s.packs.t2>0&&s.packs.t3>0);
+ assert(s.gold>250&&s.dust>0&&s.packs.wards>0&&s.packs.wards2>0&&s.packs.wards3>0);
+ assert.equal(s.packs.std+s.packs.t2+s.packs.t3,0,'Broken Wards pass grants no First Adventures packs');
  assert.deepEqual(s.cosmetics.avatars,['riftwarden']);
  assert.deepEqual(s.cosmetics.backs,['broken-wards']);assert.deepEqual(s.cosmetics.dice,['riftlight']);
  assert.equal(P.ownsArt(s,'Vhalra, the Breachwyrm'),true);assert.equal(P.ownsArt(s,'Sera, Warden of the Last Gate'),true);
@@ -44,6 +45,19 @@ test('tier XP boundaries, mission XP, all 100 tier claims and reward ownership',
  assert.equal(def.rewards.filter(r=>r.kind==='avatar').length,1);
  assert.throws(()=>P.claimTier(s,def.id,101),/unavailable/);
  assert.throws(()=>P.claimTier(s,'__proto__',1),/unavailable/);
+});
+test('each season pass grants its own set at every pack tier',()=>{
+ const s=fresh();
+ for(const [id,keys] of [['emberheart',['std','t2','t3']],['broken-wards',['wards','wards2','wards3']]]){
+  const pass=P.pass(id);s.progression.passes[id].xp=10000;
+  for(const reward of pass.rewards.filter(r=>r.kind==='pack')){
+   assert(keys.includes(reward.id),id+' tier '+reward.tier);
+   const before=s.packs[reward.id];P.claimTier(s,id,reward.tier);
+   assert.equal(s.packs[reward.id],before+reward.amount);
+   assert.throws(()=>P.claimTier(s,id,reward.tier),/already/);
+  }
+  for(const key of keys)assert(s.packs[key]>0,id+' missing '+key);
+ }
 });
 test('only the selected pass progresses; archived progress, claims and starter completion remain',()=>{
  const s=fresh(),first=P.pass(P.CURRENT),next={...first,id:'next-set',name:'Next set'};
@@ -66,7 +80,7 @@ test('only the selected pass progresses; archived progress, claims and starter c
   assert.throws(()=>P.select(s,'missing'),/unavailable/);
  }finally{P.PASSES.pop()}
 });
-test('permanent player levels grant battle XP and claimable gold through level 1000',()=>{
+test('permanent player levels grant battle XP and claimable gold through level 100',()=>{
  const s=fresh();
  assert.equal(P.playerLevel(s.progression.player),1);
  assert.throws(()=>P.claimLevel(s,1),/unavailable/);
@@ -77,13 +91,13 @@ test('permanent player levels grant battle XP and claimable gold through level 1
  assert(!P.levelReady(s));assert.throws(()=>P.claimLevel(s,2),/already/);
  P.record(s,'play',100);assert.equal(s.progression.player.xp,100);
  P.record(s,'fight',10000);
- assert.equal(s.progression.player.xp,99900);assert.equal(P.playerLevel(s.progression.player),1000);
- for(let n=3;n<=1000;n++)P.claimLevel(s,n);
- assert.equal(s.gold,150+9990);assert(!P.levelReady(s));
- assert.throws(()=>P.claimLevel(s,1001),/unavailable/);
+ assert.equal(s.progression.player.xp,9900);assert.equal(P.playerLevel(s.progression.player),100);
+ for(let n=3;n<=100;n++)P.claimLevel(s,n);
+ assert.equal(s.gold,150+990);assert(!P.levelReady(s));
+ assert.throws(()=>P.claimLevel(s,101),/unavailable/);
  s.progression=P.clean(JSON.parse(JSON.stringify(s.progression)));
- assert.equal(s.progression.player.claimed.length,999);
- assert.throws(()=>P.claimLevel(s,1000),/already/);
+ assert.equal(s.progression.player.claimed.length,99);
+ assert.throws(()=>P.claimLevel(s,100),/already/);
 });
 test('player level migration and normalization preserve only earned unique claims',()=>{
  const old=P.clean({version:1,passes:{[P.CURRENT]:{xp:200}}});
@@ -92,6 +106,13 @@ test('player level migration and normalization preserve only earned unique claim
  const x=P.clean({version:2,player:{xp:150,claimed:[2,2,3,1,'2',-1,1001]}});
  assert.deepEqual(x.player,{xp:150,claimed:[2]});
  assert.deepEqual(P.clean({player:{xp:-1,claimed:[2]}}).player,{xp:0,claimed:[]});
+ const legacy=fresh();
+ legacy.progression=P.clean({player:{xp:50000,claimed:[2,100,101,501]}});
+ assert.deepEqual(legacy.progression.player,{xp:50000,claimed:[2,100,101,501]});
+ assert.equal(P.playerLevel(legacy.progression.player),100);
+ P.record(legacy,'fight');
+ assert.equal(legacy.progression.player.xp,50000,'legacy XP must not decrease');
+ assert.deepEqual(P.clean(legacy.progression).player.claimed,[2,100,101,501]);
 });
 test('season cosmetics are locked until earned and cannot be purchased for zero gold',()=>{
  const s=fresh(),before=JSON.stringify(s);

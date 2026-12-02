@@ -5,6 +5,7 @@ assert.deepEqual(state.cosmetics,{backs:[],back:'classic'});
 assert.throws(()=>B.buy(state,'moon'),/Not enough gold/);
 assert.equal(state.gold,400);
 assert.throws(()=>B.equip(state,'dragon'),/Unlock/);
+assert.throws(()=>B.equip(state,'event-last-gate-vigil'),/Unlock/);
 assert.throws(()=>B.buy(state,'__proto__'),/unavailable/);
 assert.equal(B.valid('__proto__'),'classic');
 B.buy(state,'dragon');

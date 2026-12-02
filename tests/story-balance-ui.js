@@ -23,9 +23,12 @@ let browser;
     if(G.e.mx!==expected||G.e.hp!==expected)problems.push(`${i+1}/${tier}: incorrect enemy health`);
     if(G.e.max!==(G.turn==='e'?1:0))problems.push(`${i+1}/${tier}: enemy received bonus starting mana`);
     if(cards.length!==30||counts.c!==20||counts.s!==7||counts.i!==3)problems.push(`${i+1}/${tier}: unexpected enemy deck`);
-    if(cards.some(c=>c.rar>Math.min(3,CAMP[i][3]+tier-1)))problems.push(`${i+1}/${tier}: enemy rarity exceeded`);
-    if(expected<previousHealth||Math.min(3,CAMP[i][3]+tier-1)<previousRarity)problems.push(`${i+1}/${tier}: tiers are not ordered`);
-    previousHealth=expected;previousRarity=Math.min(3,CAMP[i][3]+tier-1);
+    if(cards.some(c=>c.rar>campaignRarity(i,tier)))problems.push(`${i+1}/${tier}: enemy rarity exceeded`);
+    if([71,75,107,113,119].includes(i)&&cards.some(c=>c.rar>1))problems.push(`${i+1}/${tier}: difficult encounter deck exceeds its adjusted rarity`);
+    if(i===46&&cards.some(c=>c.rar>tier-1))problems.push(`${i+1}/${tier}: difficult encounter deck exceeds its adjusted rarity`);
+    if(i===75&&G.opp.lvl!==tier)problems.push(`${i+1}/${tier}: difficult encounter AI exceeds its adjusted level`);
+    if(expected<previousHealth||campaignRarity(i,tier)<previousRarity)problems.push(`${i+1}/${tier}: tiers are not ordered`);
+    previousHealth=expected;previousRarity=campaignRarity(i,tier);
    }
   }
   return {problems,preserved:snapshot===JSON.stringify({gold:S.gold,stars:S.stars,packs:S.packs,storyLast:S.storyLast})};

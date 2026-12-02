@@ -83,7 +83,7 @@ function act(G,s,a){
  return no('Unknown action.')}
 
 function hash(G){
- const j=JSON.stringify([G.turn,G.over,G.rs,G.opening,G.b.map(u=>u&&[u.name,u.o,u.hp,u.atk,u.mv,u.ready?1:0,u.sleep]),['p','e'].map(s=>[G[s].hp,G[s].mp,G[s].max,G[s].deck.length,G[s].hand.map(c=>c.name)])]);
+ const j=JSON.stringify([G.turn,G.over,G.rs,G.opening,G.b.map(u=>u&&[u.name,u.o,u.hp,u.atk,u.mv,u.ready?1:0,u.sleep,u.k2||'',u.slowPending||0,u.slowActive||0]),['p','e'].map(s=>[G[s].hp,G[s].mp,G[s].max,G[s].deck.length,G[s].hand.map(c=>c.name)])]);
  let h=5381;for(let i=0;i<j.length;i++)h=((h<<5)+h+j.charCodeAt(i))>>>0;return h}
 
 // Manual matches also retain {manualRoll:true,rolls:{p:boolean,e:boolean}} separately from numbered actions.

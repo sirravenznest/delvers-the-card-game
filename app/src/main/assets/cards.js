@@ -3,9 +3,9 @@ const SECOND=typeof require!=='undefined'?require('./second-set.js'):root.Delver
 const COLS=4,ROWS=5,NT=COLS*ROWS,BACK=[...Array(COLS).keys()].map(i=>(ROWS-1)*COLS+i),FOEB=[...Array(COLS).keys()];
 const KW={heal:'Heals hero 1/turn',regen:'Regenerates 2',keen:'Keen aim: hits 1 easier',haste:'Haste: acts when summoned',dbl:'Two attacks per turn',poison:'Poison: save or +2 dmg',para:'Paralysis: save or lose turn',drain:'Drain: foe loses 1 attack',back:'Backstab: +ATK damage vs unhurt',mr:'Magic resistance: 25%',tough:'Tough: attack damage -1 (minimum 1)',thorns:'Thorns: attackers take 1 on hit',lifelink:'Lifelink: heals your hero 1 per hit',ward:'Warded: spell damage -1 (minimum 1)',rally:'On summon, adjacent allies gain 1 attack',scout:'On summon, draw 1 card'};
 const imm=c=>c.cls=='U'||c.cls=='K';
-const CL={F:['Fighter','#b3402a'],W:['Wizard','#3a62b8'],C:['Cleric','#b8921f'],T:['Thief','#7a4aa8'],R:['Ranger','#3b8a4a'],N:['Druid','#53843e'],J:['Bard','#ad5479'],B:['Beast','#7a6648'],U:['Undead','#5a5a7a'],G:['Giant','#8a5a2b'],D:['Dragon','#b02a4a'],E:['Elemental','#2a8aa0'],K:['Construct','#6b6b6b'],H:['Fey','#5c9a83'],M:['Monstrosity','#855d63'],P:['Weapon','#9a4a2a'],A:['Armour','#4a6a9a'],I:['Magic Item','#2f8f8f']};
+const CL={F:['Fighter','#b3402a'],W:['Wizard','#3a62b8'],C:['Cleric','#b8921f'],T:['Thief','#7a4aa8'],R:['Ranger','#3b8a4a'],N:['Druid','#53843e'],J:['Bard','#ad5479'],B:['Beast','#7a6648'],U:['Undead','#5a5a7a'],G:['Giant','#8a5a2b'],D:['Dragon','#b02a4a'],E:['Elemental','#2a8aa0'],K:['Construct','#6b6b6b'],H:['Fey','#5c9a83'],M:['Monstrosity','#855d63'],Q:['Demon','#8c3d54'],P:['Weapon','#9a4a2a'],A:['Armour','#4a6a9a'],I:['Magic Item','#2f8f8f']};
 const RN=['Common','Uncommon','Rare','Legendary'],RC=['#8a8a8a','#3b8a4a','#3a62b8','#c98a1a'];
-const CLASS={F:'Fighter',W:'Wizard',C:'Cleric',T:'Thief',R:'Ranger',N:'Druid',J:'Bard'},CTYPE={F:'Humanoid',W:'Humanoid',C:'Humanoid',T:'Humanoid',R:'Humanoid',N:'Humanoid',J:'Humanoid',B:'Beast',U:'Undead',G:'Giant',D:'Dragon',E:'Elemental',K:'Construct',H:'Fey',M:'Monstrosity'};
+const CLASS={F:'Fighter',W:'Wizard',C:'Cleric',T:'Thief',R:'Ranger',N:'Druid',J:'Bard'},CTYPE={F:'Humanoid',W:'Humanoid',C:'Humanoid',T:'Humanoid',R:'Humanoid',N:'Humanoid',J:'Humanoid',B:'Beast',U:'Undead',G:'Giant',D:'Dragon',E:'Elemental',K:'Construct',H:'Fey',M:'Monstrosity',Q:'Demon'};
 // name,class,cost,attack,health,Aim,Guard,initiative (movement),save,rarity,alignment,keyword,reach (default 1)
 const CR=[
 ['Squire','F',1,1,2,20,8,1,16,0,'LG'],['Town Guard','F',2,2,3,19,6,1,15,0,'LN','tough'],['Tusk Raider','F',2,3,1,18,6,2,16,0,'CE','haste'],['Pikeman','F',2,2,2,19,7,1,15,0,'LN','',2],['Dwarf Fighter','F',4,3,4,16,3,1,10,1,'LG','tough'],['Paladin','F',5,4,5,15,2,1,11,2,'LG','heal'],['Bladedancer','F',3,2,2,16,5,2,12,1,'CN','dbl'],['Emberguard Knight','F',4,3,4,16,3,1,11,1,'LG','tough'],
@@ -54,7 +54,7 @@ const IT=[
 ].map(a=>({t:'i',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:'allyC',kind:'gear',d:a[4],txt:GT(a[4]),sub:CL[a[1]][0],slot:a[1]}));
 for(const c of [...CR,...SP,...IT])c.set='first';
 CR.push(...SECOND.creatures.map(a=>({t:'c',name:a[0],cls:a[1],ct:CTYPE[a[1]],cost:a[2],atk:a[3],hp:a[4],thac0:a[5],ac:a[6],init:a[7],save:a[8],rar:a[9],al:a[10],kw:a[11]||'',rch:a[12]||1,...(a[13]?{k2:a[13]}:{}),set:SECOND.id})));
-SP.push(...SECOND.spells.map(a=>({t:'s',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:a[4],kind:a[5],n:a[6],txt:a[7],n2:a[8],sub:a[1]==='I'?'Magic Item':'Spell',set:SECOND.id})));
+SP.push(...SECOND.spells.map(a=>({t:'s',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:a[4],kind:a[5],n:a[6],txt:a[7],n2:a[8],...(a[9]?{bonus:a[9]}:{}),sub:a[1]==='I'?'Magic Item':'Spell',set:SECOND.id})));
 IT.push(...SECOND.gear.map(a=>({t:'i',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:'allyC',kind:'gear',d:a[4],txt:GT(a[4]),sub:CL[a[1]][0],slot:a[1],set:SECOND.id})));
 const ALL=[...CR,...SP,...IT],BN={};ALL.forEach(c=>{if(BN[c.name])throw new Error('Duplicate card: '+c.name);BN[c.name]=c});
 // Starter decks: 30 cards, Common and Uncommon only, at most 3 copies each. Choosing one after the tutorial adds these cards to your collection.

@@ -30,6 +30,10 @@ function exercise(c,side){
  else if(c.kind==='mheal')assert(g[side].hp>15&&ally.hp>1,c.name+' heals allies');
  else if(c.kind==='bless')assert(ally.atk>1&&ally.mhp>2,c.name+' buffs');
  else if(c.kind==='sleep')assert(enemy.sleep>0,c.name+' applies sleep');
+ else if(c.kind==='slow')assert(enemy.slowPending>0,c.name+' slows the next turn');
+ else if(c.kind==='weaken')assert(enemy.atk<C.BN.Squire.atk,c.name+' weakens');
+ else if(c.kind==='push')assert(enemy.hp<30&&g.b[enemyPos]!==enemy,c.name+' damages and pushes');
+ else if(c.kind==='scatter')assert(g.b[enemyPos]!==enemy,c.name+' scatters');
  else if(c.kind==='haste')assert(ally.ready&&ally.mv===ally.init,c.name+' refreshes');
  else if(c.kind==='draw')assert.equal(g[side].hand.length,c.n,c.name+' draws');
  else if(c.kind==='mana')assert.equal(g[side].mp,Math.min(10,9-c.cost+c.n),c.name+' restores mana');

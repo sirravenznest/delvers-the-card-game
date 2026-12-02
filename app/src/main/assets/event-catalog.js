@@ -2,15 +2,15 @@
 'use strict';
 // id, event, character, boss, token, artwork subject, three exclusive support-card names, premise
 const rows=[
- ['last-gate-vigil','Last Gate Vigil','Sera','First Warden','Gate Seal','Sera, Warden of the Last Gate',['Vigil Shieldbearer','Hold the Passage','Gatewatch Lantern'],'Protect the shelters while the last gate is opened.'],
+ ['last-gate-vigil','Last Gate Vigil','Sera','Gatewatch Sentinel','Gate Seal','Sera, Warden of the Last Gate',['Vigil Shieldbearer','Hold the Passage','Gatewatch Lantern'],'Protect the shelters while the last gate is opened.'],
  ['court-of-briars','Court of Briars','Ilyra','Thorncrown Trickster','Briar Mark','Thorncrown Trickster',['Briarpath Escort','Courtly Challenge','Envoy’s Thornring'],'Earn the Green Court’s trust without closing its paths.'],
- ['riftlight-survey','Riftlight Survey','Neris','Stormglass Tempest','Survey Prism','Neris, Keeper of the Broken Seal',['Marsh Surveyor','Measure the Breach','Neris’s Lens'],'Trace unstable wardlight through the marsh.'],
+ ['riftlight-survey','Riftlight Survey','Neris','Marshglass Tempest','Survey Prism','Neris, Keeper of the Broken Seal',['Marsh Surveyor','Measure the Breach','Neris’s Lens'],'Trace unstable wardlight through the marsh.'],
  ['breachwyrm-nest','Breachwyrm Nest','Vhalra','Riftwing Brood','Brood Scale','Vhalra, the Breachwyrm',['Roost Tender','Shelter the Brood','Wyrmkeeper Scale'],'Make a safe passage for a brood threatened by the breach.'],
  ['bellroad-warning','Bellroad Warning','Ravel','Cairn Giant','Bell Clapper','Ravel, the Bell Unbroken',['Bellroad Messenger','Carry the Warning','Ravel’s Handbell'],'Carry a shared warning to the isolated shelters.'],
  ['echoing-cairn','Echoing Cairn','Cairn Giant','Stonebound Watch','Cairn Echo','Cairn Giant',['Cairn Echo-Seeker','Answering Stone','Waystone Hammer'],'Discover why an ancient cairn answers the bell.'],
  ['keepers-key','Keeper’s Key','Tamsin','Ledger Sentinel','Archive Key','Tamsin, Keeper of Keys',['Keyward Scout','Open the Ledger','Tamsin’s Keyring'],'Open the Drowned Ledger without losing its names.'],
  ['drowned-ledger','Drowned Ledger','Quellon','Living Ink','Ink Seal','Hollow Seal Scribe',['Ledger Conservator','Preserve the Names','Archive Docket'],'Rescue records from the ink rising through the Archive.'],
- ['far-lantern-road','Far Lantern Road','Mara','Vaultmark Saboteur','Lantern Glass','Mara, the Far Lantern',['Lantern Caravaner','Beacon Through Fog','Mara’s Hooded Lamp'],'Guide a caravan through a road of false lights.'],
+ ['far-lantern-road','Far Lantern Road','Mara','Fogroad Saboteur','Lantern Glass','Mara, the Far Lantern',['Lantern Caravaner','Beacon Through Fog','Mara’s Hooded Lamp'],'Guide a caravan through a road of false lights.'],
  ['vaultmark-heist','Vaultmark Heist','Tamsin','Vaultmark Saboteur','Vaultmark Coin','Vaultmark Saboteur',['Vaultmark Informant','Recover the Stones','Silent Vaultblade'],'Recover stolen wardstones before they leave the vault.'],
  ['living-boundary','Living Boundary','Ilyra','Rootbound Watch','Root Knot','Ilyra, Voice of the Grove',['Boundary Gardener','Guide the Wardlight','Ilyra’s Rootstaff'],'Grow a boundary that welcomes neighbours on both sides.'],
  ['blackfen-spring','Blackfen Spring','Ilyra','Blackfen Hydra','Spring Pearl','Blackfen Hydra',['Blackfen Tender','Clear the Spring','Mirewater Flask'],'Free a spring from the surge that poisons it.'],
@@ -46,12 +46,12 @@ const rows=[
  ['mireglass-smugglers','Mireglass Smugglers','Mireglass Smuggler','Mirecoil Serpent','Mireglass Bead','Mirecoil Serpent',['Mireglass Ferrier','Cross the Mire','Smuggler’s Satchel'],'Find a safe channel through the flooded smuggling routes.'],
  ['cairnroad-medicine','Cairnroad Medicine','Cairnroad Medic','Gravelmaw Burrower','Medic’s Knot','Cairnroad Medic',['Roadside Herbalist','Reach the Wounded','Cairnroad Kit'],'Deliver medicine past burrowers blocking the road.'],
  ['wildsong-flute','Wildsong Flute','Orin','Bramblehide Herd','Wildsong Reed','Bramblehide Boar',['Wildsong Player','Calm the Herd','Reedbound Flute'],'Use a song to guide a herd toward water.'],
- ['sealflare-laboratory','Sealflare Laboratory','Neris','Sealbound Automata','Sealflare Lens','Breachseal Automaton',['Sealflare Technician','Cool the Glyphs','Researcher’s Lens'],'Protect a laboratory while its guardians follow obsolete orders.'],
+ ['sealflare-laboratory','Sealflare Laboratory','Neris','Sealbound Automata','Sealflare Lens','Sealflare Technician',['Sealflare Technician','Cool the Glyphs','Researcher’s Lens'],'Protect a laboratory while its guardians follow obsolete orders.'],
  ['gloamreef-depths','Gloamreef Depths','Mara','Gloamreef Lurker','Reef Shell','Gloamreef Lurker',['Reefway Diver','Light the Depths','Gloamreef Harpoon'],'Find a lost lantern beneath the flooded reefs.'],
  ['shardclaw-watch','Shardclaw Watch','Wildward Tracker','Shardclaw Basilisk','Basilisk Shard','Shardclaw Basilisk',['Basilisk Watcher','Guide the Crossing','Shardclaw Mantle'],'Guide travellers around a basilisk’s nesting ground.'],
  ['lantern-archive','Lantern Archive','Tamsin','Lantern Archive Scholar','Lantern Page','Riftlight Researcher',['Archive Lamplighter','Chart the Fracture','Farseeing Lens'],'Read a fragile map before its ink fades.'],
  ['groveheart-gathering','Groveheart Gathering','Ilyra','Elder of the Green Court','Groveheart Seed','Elder of the Green Court',['Groveheart Envoy','Gather the Court','Elder’s Root Pendant'],'Bring rival branches of the Court to the same table.'],
- ['roads-of-the-accord','Roads of the Accord','Sera','First Warden','Accord Ribbon','Sera, Warden of the Last Gate',['Accord Roadkeeper','Meet at the Gate','Accord Waymark'],'Celebrate an open road while its keepers face a final trial.']
+ ['roads-of-the-accord','Roads of the Accord','Sera','Waystation Guardian','Accord Ribbon','Accord Roadkeeper',['Accord Roadkeeper','Meet at the Gate','Accord Waymark'],'Celebrate an open road while its keepers face a final trial.']
 ];
 const primaryEmotes={
  'last-gate-vigil':['Vigil Shield','I’ll hold the line!'],

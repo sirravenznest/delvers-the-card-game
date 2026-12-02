@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 const URL=process.env.DELVERS_URL||'http://127.0.0.1:8765/app/src/main/assets/index.html';
 const sizes=[[568,320],[640,360],[740,360],[844,390],[915,412],[1024,600],[1280,720]];
-const tabs=['hub','duel','ranked','cards','deck','store','packs','missions','season','level','friends','profile','lore','guide'];
+const tabs=['hub','duel','ranked','cards','deck','store','packs','missions','season','events','friends','profile','lore','guide'];
 let browser;
 async function pageFor(w,h){
  const context=await browser.newContext({viewport:{width:w,height:h},hasTouch:true});
@@ -170,7 +170,7 @@ async function run(){
    }
    V.pk=null;document.getElementById('app').innerHTML=original;return bad;
   });
-  assert.deepEqual(clipping,[],`${w}x${h}: all 260 cards visible`);
+  assert.deepEqual(clipping,[],`${w}x${h}: all cards visible`);
   await p.evaluate(()=>{V.v='duel';newGame(0,1,true);V.intro=null;G.p.hand=['Squire','Archmage','Goblin Skulker','Dagger'].map(n=>mk(BN[n]));render()});
   const turnBanner=await p.locator('.turn').evaluate(e=>{
    const r=e.getBoundingClientRect(),board=document.querySelector('.board').getBoundingClientRect(),rail=document.querySelector('.battleRail').getBoundingClientRect();
@@ -493,10 +493,10 @@ async function run(){
  await p.reload();
  const migrated=await p.evaluate(()=>({gold:S.gold,prog:S.prog,deck:S.deck,stars:S.stars,packs:S.packs,avatar:S.avatar,cosmetics:S.cosmetics,sd:S.sd,col:S.col}));
  for(const key of ['gold','prog','deck','stars','avatar','sd'])assert.deepEqual(migrated[key],legacy[key],'old save retains '+key);
- assert.deepEqual(migrated.packs,{...legacy.packs,wards:0},'old pack inventory gains an empty second-set slot');
+ assert.deepEqual(migrated.packs,{...legacy.packs,wards:0,wards2:0,wards3:0},'old pack inventory gains empty second-set slots');
  for(const key of ['avatars','backgrounds','scene'])assert.deepEqual(migrated.cosmetics[key],legacy.cosmetics[key],'old cosmetic ownership retained');
  for(const [name,n] of Object.entries(legacy.col))assert.equal(migrated.col[name],n,'old collection retained '+name);
- assert.equal(Object.keys(migrated.col).length,260);
+ assert.equal(Object.keys(migrated.col).length,await p.evaluate(()=>ALL.length));
  await p.evaluate(()=>{localStorage.setItem('delvers_consent','2026-11-04')});await p.reload();
  assert(await p.evaluate(()=>!agreed()),'new ranked bot terms require renewed agreement');
  assert.equal(await p.evaluate(()=>S.gold),731,'consent renewal does not reset progress');

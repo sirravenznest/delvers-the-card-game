@@ -287,11 +287,15 @@ body.battle .mid .lg{display:none}
 .cardBack.back-green-court{background:repeating-linear-gradient(45deg,#244536,#244536 5px,#172c25 5px,#172c25 10px);border-color:#b2d38a;color:#d4eda2;box-shadow:inset 0 0 0 2px #172c25,inset 0 0 0 4px #86ad70}
 .cardBack.back-ember-oath{background:linear-gradient(145deg,#602b22,#171322);border-color:#ffba63;color:#ffba63;box-shadow:inset 0 0 0 2px #602b22,inset 0 0 0 4px #ffba63}
 .cardBack.back-broken-wards{background:radial-gradient(circle at 50% 45%,#537b58,#1a2c2d 68%);border-color:#b9dfa0;color:#d7f0a2;box-shadow:inset 0 0 0 2px #1a2c2d,inset 0 0 0 4px #b9dfa0}
+.cardBack.eventBack{overflow:hidden;background:#171c24}.cardBack.eventBack>span{display:block;width:100%}.cardBack.eventBack svg{display:block;width:100%;height:auto}
 .missionTabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .missionTabs .btn{min-height:36px}
 .missionTabs .btn[aria-pressed="true"]{border-color:#ffe28c;color:#ffe28c}
 .progressionMission>div,.seasonTier>span{flex:1;min-width:0}
 .progressionMission small,.seasonTier small,#seasonPass>small,#seasonPass>b{display:block}
+.eventHero{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:130px;padding:12px;border:1px solid #aa9565;border-radius:8px;background:#171c24}
+.eventHero>div:first-child{min-width:0;flex:1}.eventHero h2{margin:4px 0}.eventHero p{margin:4px 0}.eventHeroArt{display:flex;align-items:center;gap:6px;flex:0 1 300px;min-width:150px}.eventIllustration{flex:2;min-width:0}.eventCharacter{flex:1;min-width:0}.eventHeroArt svg{display:block;width:100%;height:auto;border-radius:5px}.eventCharacter svg{image-rendering:pixelated}
+@media(max-width:420px){.eventHero{flex-direction:column;align-items:stretch}.eventHeroArt{flex:auto;min-width:0}.eventHeroArt svg{max-height:160px}}
 .seasonBanner{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:10px 12px;border:1px solid #8a9ab8;background:#111625}
 .seasonBanner>div{min-width:0}.seasonBanner h3{margin:4px 0}.seasonBanner small{color:#ddd}
 .seasonBanner svg{width:min(28%,160px);height:auto;flex:none;image-rendering:pixelated}

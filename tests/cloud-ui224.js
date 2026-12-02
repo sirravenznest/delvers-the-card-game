@@ -81,12 +81,14 @@ async function run(){
   const [id]=CF.add(S,'Squire');CF.grantPack(S,id,1,()=>0);S.lastPack={ids:[id]};
   S.builds.push({name:'Finished deck',deck:S.deck.slice(),copyIds:S.deckCopies.slice()});
   DelversDice.buy(S,'emberheart');
+  S.packs.wards2=2;S.packs.wards3=1;
   sv();await cloudPush();
  });
  const earned=await x.page.evaluate(()=>S),writes=x.state.writes.length;
  assert.deepEqual(earned.sd,['iron'],'starter decks can be bought again after reset');
  assert.equal(earned.tutorialMenus.stage,'pack','the one-time tutorial pack marker uploads with the reward');
  assert.equal(earned.packs.std,1,'the completed account receives one tutorial pack');
+ assert.deepEqual([earned.packs.wards2,earned.packs.wards3],[2,1],'second-set Veteran and Legendary packs upload with the save');
  assert.equal(earned.dust,625,'cosmetic purchases deduct Dust before cloud upload');
  assert(earned.copies[earned.deck[0]].find(c=>c.id===earned.deckCopies[0]).purchased,'purchased-copy protection is saved');
  assert.equal(earned.lastPack.ids.length,1,'last pack receipt is saved');
