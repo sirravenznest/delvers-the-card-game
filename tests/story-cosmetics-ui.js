@@ -47,7 +47,7 @@ let browser;
  for(const [book,id] of [['first','01'],['wards','21']]){
   const group=page.locator(`[data-a="shopstorytoggle"][data-k="die-${book}"]`);await group.click();
   assert(await group.locator('..').locator('.d20').evaluateAll(elements=>elements.every(e=>{
-   const emblem=e.querySelector('svg g').getBoundingClientRect(),number=e.querySelector('strong').getBoundingClientRect();
+   const emblem=e.querySelector('.storyDieEmblem').getBoundingClientRect(),number=e.querySelector('strong').getBoundingClientRect();
    return emblem.bottom<=number.top+1;
   })),'die emblems leave rolled numbers unobscured');
   const button=page.locator(`[data-a="diebuy"][data-k="story-die-${id}"]`);

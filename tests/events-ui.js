@@ -211,6 +211,7 @@ let browser;
   const hiddenAvatar=!document.querySelector(`[data-a="avatar"][data-k="${id}"]`);
   V.v='store';V.storeTab='cosmetics';render();
   const hiddenBackground=!document.querySelector(`[data-a="buycos"][data-k="background:${id}"]`);
+  V.storeTab='sleeves';render();
   const hiddenBack=!document.querySelector(`[data-a="backequip"][data-k="${id}"]`);
   let backBlocked=false;try{DelversCardBacks.equip(S,id)}catch(e){backBlocked=/Unlock/.test(e.message)}
   const forged=document.createElement('button');forged.dataset.a='buycos';forged.dataset.k='background:'+id;document.getElementById('app').appendChild(forged);forged.click();
