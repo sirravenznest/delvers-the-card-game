@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.55
+
+Story and event cosmetics now use a full-spectrum colour palette. Each of the 40 story opponents and 50 events has its own hue across backgrounds, sleeves, avatars, boss portraits, emotes and dice, instead of clustering in gold and orange. Bosses use the contrasting side of the colour wheel.
+
 ## Version 2.2.54
 
 All 100 d20s now have their own finish (gloss, metal, marble, gem, glass, frost, void or molten), animated effect (sparkles, embers, snow, runes, orbiting motes, shine sweeps or pulses), number style (plain, foil or outline), facet weight and edge trim. Reduced-motion is respected.

@@ -96,11 +96,14 @@ const details={
  lightning:'<path d="m38 1-7 10h5l-3 8 10-12h-5l4-6Z" fill="ACC"/>',
  wing:'<path d="M36 17q4-13 10-12-1 10-10 12Zm-24 0Q8 4 2 5q1 10 10 12Z" fill="ACC"/>'
 };
-const opponents=rows.map(([name,kind,detail,skin,accent,dark],index)=>({
+const hsl=(h,s,l)=>{h=((h%360)+360)%360;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return'#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')};
+// Spread opponents around the colour wheel so neighbouring cosmetics never share a tint.
+const spread=(index,accent,dark)=>{const h=(index*137.508+20)%360;return[hsl(h,.7,.72),hsl(h,.42,.2)]};
+const opponents=rows.map(([name,kind,detail,skin,accent0,dark0],index)=>{const [accent,dark]=spread(index,accent0,dark0);return{
  name,kind,detail,skin,accent,dark,index,book:index<20?'first':'wards',
  avatarId:'story-avatar-'+String(index+1).padStart(2,'0'),
  dieId:'story-die-'+String(index+1).padStart(2,'0')
-}));
+}});
 function figure(index){
  const o=opponents[index];if(!o||!faces[o.kind]||!details[o.detail])throw new Error('Invalid story opponent artwork');
  return (faces[o.kind]+details[o.detail]).replaceAll('SKIN',o.skin).replaceAll('ACC',o.accent).replaceAll('DARK',o.dark);
@@ -114,6 +117,6 @@ function portrait(index){
  return `<svg viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="48" height="52" fill="${o.dark}"/><path d="M0 0h48v24L24 36 0 24Z" fill="${o.accent}" opacity=".18"/><circle cx="24" cy="25" r="21" fill="${o.accent}" opacity=".12"/>${figure(index)}<path d="M2 2h44v48H2Z" fill="none" stroke="${o.accent}" stroke-opacity=".65"/></svg>`;
 }
 function emblem(index){return `<g transform="translate(35.5 2) scale(.6)">${figure(index)}</g>`}
-const api={opponents,portrait,emblem,compose,faces,details};
+const api={opponents,portrait,emblem,compose,faces,details,hsl};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversStoryCosmetics=api;
 })(typeof self!=='undefined'?self:globalThis);
