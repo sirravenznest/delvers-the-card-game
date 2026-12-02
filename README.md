@@ -3,7 +3,7 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
-## Store and card cosmetic updates
+## Version 2.2.57
 
 The Store has separate Card sleeves and Card frames sections. Sleeves can be bought and equipped in the Store; the frame gallery previews treatments that are unlocked for individual card copies in Collection. Equipped frames have a more visible edge on cards and battlefield units, without changing class colours.
 
