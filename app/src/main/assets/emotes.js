@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 const Catalog=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
-const EventArt=typeof require!=='undefined'?require('./event-art.js'):root.DelversEventArt;
+const EventCosmetics=typeof require!=='undefined'?require('./event-cosmetics.js'):root.DelversEventCosmetics;
 const list=[
  {id:'hello',name:'Hello',text:'Hello, Delver!',price:0},
  {id:'goodgame',name:'Good game',text:'Good game. Well fought!',price:0},
@@ -39,8 +39,7 @@ const defaults=list.filter(e=>!e.pixels).map(e=>e.id),byId=Object.fromEntries(li
 function clean(ids){return [...new Set([...defaults,...(Array.isArray(ids)?ids:[]).filter(id=>byId[id])])]}
 function art(e){
  if(e?.eventScene){
-  const [color,shape,detail]=EventArt.scenes[e.eventScene];
-  return `<svg class="emoteArt" viewBox="64 10 112 100" role="img" aria-label="${e.name}"><circle cx="120" cy="60" r="48" fill="${e.encore?'#203c36':'#27222b'}"/><path d="${shape}" fill="${color}" stroke="#e8d6a8" stroke-width="2" fill-rule="evenodd"/><path d="${detail}" fill="none" stroke="#f3e5bd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${e.encore?'<path d="M75 26v10m-5-5h10m80 61v10m-5-5h10" stroke="#f3e5bd" stroke-width="2"/>':''}</svg>`;
+  return EventCosmetics.emote(e.eventScene,e.encore).replace('class="emoteArt"',`class="emoteArt" aria-label="${e.name}"`);
  }
  return e&&e.pixels?`<svg class="emoteArt" viewBox="0 0 16 16" role="img" aria-label="${e.name}" shape-rendering="crispEdges">${e.pixels.map(([x,y,w,h,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('')}</svg>`:'';
 }

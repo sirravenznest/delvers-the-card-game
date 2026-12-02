@@ -105,11 +105,15 @@ function figure(index){
  const o=opponents[index];if(!o||!faces[o.kind]||!details[o.detail])throw new Error('Invalid story opponent artwork');
  return (faces[o.kind]+details[o.detail]).replaceAll('SKIN',o.skin).replaceAll('ACC',o.accent).replaceAll('DARK',o.dark);
 }
+function compose(kind,detail,skin,accent,dark){
+ if(!faces[kind]||!details[detail])throw new Error('Invalid story artwork part');
+ return (faces[kind]+details[detail]).replaceAll('SKIN',skin).replaceAll('ACC',accent).replaceAll('DARK',dark);
+}
 function portrait(index){
  const o=opponents[index];if(!o)throw new Error('Invalid story opponent');
  return `<svg viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="48" height="52" fill="${o.dark}"/><path d="M0 0h48v24L24 36 0 24Z" fill="${o.accent}" opacity=".18"/><circle cx="24" cy="25" r="21" fill="${o.accent}" opacity=".12"/>${figure(index)}<path d="M2 2h44v48H2Z" fill="none" stroke="${o.accent}" stroke-opacity=".65"/></svg>`;
 }
 function emblem(index){return `<g transform="translate(35.5 2) scale(.6)">${figure(index)}</g>`}
-const api={opponents,portrait,emblem};
+const api={opponents,portrait,emblem,compose,faces,details};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversStoryCosmetics=api;
 })(typeof self!=='undefined'?self:globalThis);

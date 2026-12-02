@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.51
+
+Event rewards now have unique artwork: every event has its own avatar, boss portrait, card back, battlefield, d20 and emotes. The Ember Oath and Beyond the Broken Wards passes have dedicated sleeves and portraits.
+
 ## Version 2.2.50
 
 Event and season pass rewards now show their own art. Every event reward in the shop has a preview (cards, portraits, d20s, sleeves, battlefields, emotes, gold and dust), each event has its own token medallion, and season pass gold, dust and pack tiers use themed pixel art instead of emoji. Event illustrations gained layered skies, moons, glow and ridgelines while keeping each event's unique silhouette.
