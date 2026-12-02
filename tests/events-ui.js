@@ -74,6 +74,7 @@ let browser;
   const event=DelversEventCatalog.byId[S.event.id],before=EP?EP.balance(S.event):-1;
   newEventGame(event.id);
   if(!G.event||G.e.mx!==22||(G.e.deck.length+G.e.hand.length)!==30)problems.push('event battle setup is incorrect');
+  if(G.dice.e!=='event-'+G.event.id||G.backs.e!=='event-'+G.event.id)problems.push('event foe should use the event die and card back');
   if(V.intro.story.intro!==DelversEventStories.byId[event.id].opening)problems.push('event story is missing from battle intro');
   if(!document.querySelector('.battleIdentity.foe .eventBossPortrait'))problems.push('event opponent art missing in battle');
   G.over='p';finish();
