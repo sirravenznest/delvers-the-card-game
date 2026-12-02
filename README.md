@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.56
+
+Missions sub-tabs now show claimable counts (Daily & weekly, New player, Seasonal, Event, and each season pass), matching the dot on the Missions hub tile. The season pass showcase now previews the exclusive emotes.
+
 ## Version 2.2.55
 
 Story and event cosmetics now use a full-spectrum colour palette. Each of the 40 story opponents and 50 events has its own hue across backgrounds, sleeves, avatars, boss portraits, emotes and dice, instead of clustering in gold and orange. Bosses use the contrasting side of the colour wheel.

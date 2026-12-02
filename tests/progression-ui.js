@@ -44,7 +44,7 @@ let browser;
  assert.match(await page.locator('.seasonProgress').innerText(),/50\/100 XP toward tier 4/);
  assert.match(await page.locator('.seasonProgress .pb s').getAttribute('style'),/width:\s*50%/,'progress bar reflects XP toward the next tier');
  assert.match(await page.locator('[data-a="passpage"][data-k="0"]').getAttribute('aria-label'),/rewards ready/);
- assert(await page.locator('.seasonTier[data-tier="1"] .seasonRewardArt').innerText(),'currency has a visual reward icon');
+ assert(await page.locator('.seasonTier[data-tier="1"] .seasonRewardArt svg').count(),'currency has a visual reward icon');
  await page.locator('.seasonTrack').evaluate(el=>el.scrollLeft=el.scrollWidth);
  const scrolled=await page.locator('.seasonTrack').evaluate(el=>el.scrollLeft);
  await page.evaluate(()=>{document.querySelector('[data-a="seasonclaim"][data-k="2"]').click()});
