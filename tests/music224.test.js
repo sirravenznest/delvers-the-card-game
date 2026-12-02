@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const M=require('../app/src/main/assets/battle-music.js');
-assert.equal(M.tracks.length,4);
-assert.equal(new Set(M.tracks.map(t=>t.name)).size,4);
+assert.equal(M.tracks.length,8);
+assert.equal(new Set(M.tracks.map(t=>t.name)).size,8);
 const signatures=new Set();
 for(const track of M.tracks){
  let notes=0,duration=0;
@@ -10,5 +10,5 @@ for(const track of M.tracks){
  assert(notes>300&&duration>40&&duration<65);
  signatures.add(JSON.stringify([track.chords,track.lead,track.bass]));
 }
-assert.equal(signatures.size,4);
-console.log('PASS four distinct original battle tracks, valid notes/timings and bounded voice gains');
+assert.equal(signatures.size,8);
+console.log('PASS eight distinct original battle tracks, valid notes/timings and bounded voice gains');

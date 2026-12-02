@@ -12,4 +12,10 @@ assert(notes>500&&dur>80&&dur<100);
 const tv={...v,note:(m,d,w,g,at)=>{v.note(m,d,w,g,at);titleNotes++}};
 for(let i=0;i<256;i++){M.titleStep(i,i*M.titleTheme.d,tv);titleDur+=M.titleTheme.d}
 assert(titleNotes>500&&titleDur>80&&titleDur<100);
-console.log('PASS original hub and title themes have valid notes, bounded gains and full loops');
+assert.equal(M.journeyTheme.name,'Roads Beneath the Stars');
+assert.notDeepEqual(M.journeyTheme.lead,M.theme.lead);
+let journeyNotes=0;
+const jv={...v,note:(m,d,w,g,at)=>{v.note(m,d,w,g,at);journeyNotes++}};
+for(let i=0;i<256;i++)M.journeyStep(i,i*M.journeyTheme.d,jv);
+assert(journeyNotes>500);
+console.log('PASS original hub, title and new menu themes have valid notes and bounded gains');

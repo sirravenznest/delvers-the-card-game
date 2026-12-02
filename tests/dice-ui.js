@@ -12,7 +12,7 @@ let browser;
   await p.route(/firebaseio\.com|googleapis\.com/,route=>route.fulfill({status:403,body:'{}'}));
   await p.goto(url);await p.click('.titleActions .pri');await p.click('[data-a="tutskipmenu"]');
   await p.evaluate(()=>{S.gold=2000;sv();V.v='store';V.storeTab='dice';render()});
-  assert.equal(await p.locator('.diceItem').count(),8);
+  assert.equal(await p.locator('.diceItem').count(),48);
   assert.equal(await p.locator('.diceItem [data-a="dieequip"][disabled]').count(),1);
   await p.click('[data-a="diebuy"][data-k="veilglass"]');
   assert.equal(await p.evaluate(()=>S.gold),1450);assert.equal(await p.evaluate(()=>S.cosmetics.die),'veilglass');

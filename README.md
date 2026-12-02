@@ -3,6 +3,16 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.46
+
+Compact battles give the two stat rows slightly more room without reducing hand-card height or hiding the combat log. Storybook pages open without the brief corner twitch caused by the page-reveal animation.
+
+Story battles, introductions and book pages now use illustrated locations based on each opponent's story, with three encounter variations per opponent. Equipped battlefield backgrounds still override the story scene in battle. All 40 locations from both story books are also available as permanent selectable Store backgrounds for 450 gold each; automatic story scenes remain free.
+
+Every story opponent in both books has a unique portrait and themed die, including monster designs. Each portrait and die is available in the Store for 450 gold. Online protocol 16 keeps clients with different shared cosmetic catalogs from matching.
+
+The menus rotate between their existing theme and the new original "Roads Beneath the Stars". Four original battle tracks join the existing rotation, drawing on the intensity and energy of 1990s JRPG battle music.
+
 ## Version 2.2.45
 
 Battlefield names and stat labels use a reflowed layout without ellipses, keeping the board visible and the hand full width. Equipment uses icons on compact screens; selecting a unit shows its equipment names. The scrollable recent combat panel shows five actions.

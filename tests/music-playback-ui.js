@@ -31,6 +31,20 @@ let browser;
   await page.evaluate(mode=>{musicSet(mode);musTick()},mode);
   assert(await output()>.0001,mode+' produces actual audible samples, not merely a running timer');
  }
+ const rotation=await page.evaluate(()=>{
+  musicSet('menu');const first=MUS.menuTrack;
+  MUS.st=256;MUS.nt=AC.currentTime+.01;musTick();
+  const second=MUS.menuTrack;
+  musicSet('menu');const unchanged=MUS.menuTrack;
+  MUS.bag=[];MUS.track=0;const tracks=[];
+  for(let i=0;i<8;i++){nextBattleTrack();tracks.push(MUS.track)}
+  const last=MUS.track;nextBattleTrack();
+  return {first,second,unchanged,tracks,next:MUS.track,last};
+ });
+ assert.notEqual(rotation.first,rotation.second,'menu theme changes after a complete loop');
+ assert.equal(rotation.unchanged,rotation.second,'rerendering does not restart the menu theme');
+ assert.deepEqual([...rotation.tracks].sort((a,b)=>a-b),[0,1,2,3,4,5,6,7],'all battle songs play before the bag repeats');
+ assert.notEqual(rotation.next,rotation.last,'battle song does not repeat across bags');
  await page.evaluate(()=>musicSet('title'));
  await page.locator('[data-a="mus"]').tap();
  assert.equal(await page.evaluate(()=>MUS.mode),null,'music mute stops the scheduler');

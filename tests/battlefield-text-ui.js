@@ -28,6 +28,21 @@ let browser;
   return [...new Set(bad)];
  });
  assert.deepEqual(statusIssues,[],'player, campaign and event names and resources remain visible');
+ const spacing=await page.evaluate(()=>{
+  const u=mk(BN.Squire);u.o='e';u.gear={P:'Dagger',A:'Shield',I:'Amulet of Health'};u.sP=u.sA=u.sI=1;
+  u.atk=12;u.hp=12;u.mhp=12;u.ac=12;u.thac0=17;u.init=2;u.mv=1;u.save=12;
+  u.k2='tough thorns lifelink mr ward keen regen heal';u.sleep=true;u.slowPending=1;
+  G.b=Array(NT).fill(null);G.b[0]=u;
+  const attacker=mk(BN.Squire);attacker.o='p';attacker.ready=true;attacker.rch=99;G.b[19]=attacker;G.sel={m:'unit',c:attacker};G.turn='p';render();
+  const tile=document.querySelector('.tile.u[data-i="0"]'),cells=[...tile.querySelectorAll('.stat')];
+  const top=cells[0].getBoundingClientRect(),bottom=cells[3].getBoundingClientRect();
+  const hand=document.querySelector('.hand').getBoundingClientRect(),card=document.querySelector('.hand .card').getBoundingClientRect();
+  const art=tile.querySelector('.unitSprite').getBoundingClientRect();
+  return {top:top.height,bottom:bottom.height,gap:bottom.top-top.bottom,art:art.height,
+   handHeight:card.height,handFits:card.top>=hand.top-.5&&card.bottom<=hand.bottom+.5};
+ });
+ assert(spacing.top>=7.9&&spacing.bottom>=7.9&&spacing.gap>=.4,'crowded stat rows have a little breathing room: '+JSON.stringify(spacing));
+ assert(spacing.art>=15&&spacing.handHeight>=82&&spacing.handFits,'art and full-height hand cards remain visible: '+JSON.stringify(spacing));
  const total=await page.evaluate(()=>ALL.filter(c=>c.t==='c').length);
  for(const [width,height] of [[568,320],[568,360],[640,360],[640,480],[740,600],[844,390],[844,600],[915,412],[960,480],[1024,600],[1024,650],[1024,651],[1280,650],[1280,651],[1280,720]]){
   await page.setViewportSize({width,height});
