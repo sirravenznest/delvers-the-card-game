@@ -3,6 +3,23 @@ const assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 const url=process.env.DELVERS_URL||'http://127.0.0.1:8765/app/src/main/assets/index.html';
 let browser;
+async function assertStablePage(p){
+ const result=await p.evaluate(async()=>{
+  const page=document.querySelector('.bookPages'),positions=[],animation=getComputedStyle(page).animationName;
+  await new Promise(resolve=>{
+   let start;
+   function sample(time){
+    if(start===undefined)start=time;
+    const r=page.getBoundingClientRect();positions.push([r.right,r.bottom]);
+    if(time-start<300)requestAnimationFrame(sample);else resolve();
+   }
+   requestAnimationFrame(sample);
+  });
+  return {animation,drift:Math.max(...positions.map(([x,y])=>Math.max(Math.abs(x-positions[0][0]),Math.abs(y-positions[0][1]))))};
+ });
+ assert.equal(result.animation,'none','opening a book must not animate the page corner');
+ assert(result.drift<0.5,'the bottom-right corner stays in place');
+}
 (async()=>{
  browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox']});
  const p=await browser.newPage({viewport:{width:568,height:320},hasTouch:true}),errors=[];
@@ -13,6 +30,7 @@ let browser;
  assert.equal(await p.locator('[data-a="openbook"]').count(),2);
  assert(await p.locator('[data-a="openbook"][data-k="wards"]').isDisabled(),'second book requires the first story');
  await p.click('[data-a="openbook"][data-k="first"]');
+ await assertStablePage(p);
  const chapters=await p.evaluate(()=>storyChapters(selectedStoryBook()));
  for(const [width,height] of [[568,320],[640,360],[740,360],[844,390],[915,412],[1024,600],[1280,720]]){
   await p.setViewportSize({width,height});await p.click('[data-a="bookindex"]');
@@ -42,7 +60,9 @@ let browser;
  await p.evaluate(()=>{S.prog=120;S.stars=Object.fromEntries(CAMP.map((_,i)=>[i,3]));V.v='duel';V.storyBook=null;render()});
  assert(await p.locator('[data-a="openbook"][data-k="wards"]').isEnabled());
  await p.click('[data-a="openbook"][data-k="wards"]');
+ await assertStablePage(p);
  await p.click('[data-a="bookindex"]');
+ await assertStablePage(p);
  assert.equal(await p.locator('.indexEntry').count(),10,'new book has ten chapters');
  assert.match(await p.locator('.storyToolbar').textContent(),/180 \/ 180 stars/);
  assert.match(await p.locator('.storyToolbar').textContent(),/60 \/ 60 cleared/);

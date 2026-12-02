@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const Catalog=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
+const Story=typeof require!=='undefined'?require('./story-cosmetics.js'):root.DelversStoryCosmetics;
 const CATALOG=[
  {id:'classic',name:'Guild Ivory',price:0,body:'#dccfb0',edge:'#fff4d4',ink:'#211c28'},
  {id:'emberheart',name:'Emberheart',price:250,body:'#972f25',edge:'#ffcd73',ink:'#fff5da'},
@@ -13,6 +14,7 @@ const CATALOG=[
  {id:'ember-oath',name:'Ember Oath',price:0,pass:true,body:'#602b22',edge:'#ffba63',ink:'#fff5dc'},
  {id:'riftlight',name:'Riftlight',price:0,pass:true,body:'#314b43',edge:'#b6e4ad',ink:'#f3ffd9'}
 ];
+Story.opponents.forEach(o=>CATALOG.push({id:o.dieId,name:o.name,price:450,body:o.dark,edge:o.accent,ink:'#ffffff',storyIndex:o.index,book:o.book}));
 if(Catalog)Catalog.EVENTS.forEach(event=>CATALOG.push({id:'event-'+event.id,name:event.name+' d20',price:0,event:true,body:'#8a6b34',edge:'#f6d98d',ink:'#fff9dc'}));
 const byId=Object.fromEntries(CATALOG.map(d=>[d.id,d]));
 const valid=id=>Object.hasOwn(byId,id)?id:'classic';

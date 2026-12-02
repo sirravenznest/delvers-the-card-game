@@ -441,8 +441,6 @@ body[data-view="duel"] #app>.navbar,body[data-view="duel"] #app>.navbar+.sw{disp
 .bookChapter blockquote{font:italic 12px/1.4 Georgia,serif;background:#a77b2820;border-color:#94713e;padding:6px 8px}
 .roadMark{display:grid;place-items:center;flex:none;width:20px;height:20px;border:1px solid #a68b60;color:#8a7355;border-radius:50%;font:11px Georgia,serif}
 .roadMark.current{background:#e2c893;color:#593c22;box-shadow:0 0 0 2px #b58b4655}.roadMark.travelled{color:#43663d}
-.bookPages{transform-origin:left center;animation:pageReveal .25s ease-out}
-@keyframes pageReveal{from{transform:perspective(900px) rotateY(-7deg);opacity:.7}to{transform:none;opacity:1}}
 .storyIntro{text-align:left;max-width:740px}.storyIntro h2{margin:5px 0;font-size:22px}
 .storyIntro p,.storyBrief p{line-height:1.4}
 blockquote{margin:8px 0;padding:7px 12px;border-left:3px solid #e8b968;background:#0004;line-height:1.35}
@@ -616,6 +614,10 @@ body.battle .tileFooter .tileGear>span{font:9px/1 Arial,sans-serif}
  body.battle .tile.u .stat strong{font-size:8px}
 }
 @media(max-height:420px){
+ body.battle #app{grid-template-rows:minmax(0,1fr) calc(var(--battle-card-height) + 12px)}
+ body.battle .handLabel{flex-basis:9px;font-size:9px;line-height:9px}
+ body.battle .hand{padding-top:0;padding-bottom:1px}
+ body.battle .hw .sar.x{top:9px}
  body.battle .tile.u .stat b{font-size:6px}
  body.battle .tile.u .stat strong{font-size:7px}
 }
@@ -623,7 +625,7 @@ body.battle .tileFooter .tileGear>span{font:9px/1 Arial,sans-serif}
  body.battle #app{--battle-card-height:82px}
  body.battle .hand .card{gap:1px}
  body.battle .hand .card .stat{padding:0}
- body.battle .tile.u .stats{gap:0}
+ body.battle .tile.u .stats{column-gap:0;row-gap:.5px}
  body.battle .tile.u .stat strong{font-size:6px}
 }
 @media(min-width:600px) and (max-width:740px){body.battle .tile.u{grid-template-columns:24px minmax(0,1fr)}}

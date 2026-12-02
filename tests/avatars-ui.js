@@ -10,16 +10,17 @@ let browser;
  await page.locator('.titleActions .pri').click();await page.click('[data-a="tutskipmenu"]');
  const distinct=await page.evaluate(async()=>{
   const seen=new Set();
-  for(const avatar of AVATARS){
-   const image=new Image();image.src='data:image/svg+xml,'+encodeURIComponent(DelversArt.portrait(avatar.id,'#111625','#ffffff'));await image.decode();
+  for(const avatar of AVATARS.filter(a=>!a.event)){
+   const art=avatar.storyIndex==null?DelversArt.portrait(avatar.id,'#111625','#ffffff'):DelversStoryCosmetics.portrait(avatar.storyIndex);
+   const image=new Image();image.src='data:image/svg+xml,'+encodeURIComponent(art);await image.decode();
    const canvas=document.createElement('canvas');canvas.width=48;canvas.height=52;
    const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,48,52);seen.add(canvas.toDataURL());
   }
-  return seen.size===AVATARS.length;
+  return seen.size===AVATARS.filter(a=>!a.event).length;
  });
  assert(distinct,'every portrait has unique pixels even with identical background colours');
- const catalogue=await page.evaluate(()=>({free:AVATARS.filter(a=>!a.price&&!a.pass).length,store:AVATARS.filter(a=>a.price).length,pass:AVATARS.filter(a=>a.pass).length}));
- assert.deepEqual(catalogue,{free:10,store:12,pass:2});
+ const catalogue=await page.evaluate(()=>({free:AVATARS.filter(a=>!a.price&&!a.pass&&!a.event).length,store:AVATARS.filter(a=>a.price).length,pass:AVATARS.filter(a=>a.pass).length}));
+ assert.deepEqual(catalogue,{free:10,store:52,pass:2});
  await page.evaluate(()=>{S.gold=5000;V.v='profile';render()});
  assert.equal(await page.locator('[data-a="avatar"][data-k="gate-seer"]').count(),0,'new portrait is locked before purchase');
  await page.evaluate(()=>{V.v='store';render()});

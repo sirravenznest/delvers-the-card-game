@@ -5,7 +5,7 @@ const P=require('../app/src/main/assets/pvp.js');
 const SO=require('../app/src/main/assets/social.js');
 const {makeDb,clk}=require('./fakedb');
 const deck=C.STARTERS[0].list;
-const client=(db,uid,die='classic')=>N.create({db:'https://x',fetch:db.fetch,now:clk.now,auth:()=>({uid,tok:uid,name:uid}),die:()=>die});
+const client=(db,uid,die='classic',avatar='vanguard')=>N.create({db:'https://x',fetch:db.fetch,now:clk.now,auth:()=>({uid,tok:uid,name:uid}),die:()=>die,avatar:()=>avatar});
 const tick=async(...clients)=>{for(const t of clients)await t.tick()};
 async function pair(){
  clk.t+=100000;const db=makeDb(),a=client(db,'uA','gold-sun'),b=client(db,'uB','silver-moon');
@@ -15,13 +15,25 @@ async function pair(){
 }
 (async()=>{
  {
-  clk.t+=100000;const db=makeDb(),a=client(db,'uA','gold-sun'),b=client(db,'uB','silver-moon');
+  clk.t+=100000;const db=makeDb(),a=client(db,'uA','story-die-01','story-avatar-01'),b=client(db,'uB','story-die-40','story-avatar-40');
   const social=uid=>SO.create({db:'https://x',fetch:db.fetch,auth:()=>({uid,tok:uid,name:uid})});
   const sa=social('uA'),sb=social('uB');await sa.ensureProfile();const code=await sb.ensureProfile();
   await sa.addByCode(code);await sb.refresh(clk.t);await sb.accept('uA');
   await a.invite('uB','uB',deck);await b.acceptInvite('uA',deck);await tick(a,b);
-  assert.deepEqual(a.meta.dice,{uA:'gold-sun',uB:'silver-moon'});
+  assert.deepEqual(a.meta.dice,{uA:'story-die-01',uB:'story-die-40'});
+  assert.deepEqual(a.meta.avatars,{uA:'story-avatar-01',uB:'story-avatar-40'});
   assert.deepEqual(b.meta.dice,a.meta.dice,'friendly matches share both new dice');
+  assert.deepEqual(b.meta.avatars,a.meta.avatars,'friendly matches share both new portraits');
+  const resumed=client(db,'uA');assert(await resumed.resume(a.mid));assert.deepEqual(resumed.meta.avatars,a.meta.avatars);assert.deepEqual(resumed.meta.dice,a.meta.dice);
+ }
+ {
+  clk.t+=100000;const db=makeDb(),a=client(db,'uA','story-die-20','story-avatar-20'),b=client(db,'uB','story-die-21','story-avatar-21');
+  await a.join(deck);await b.join(deck);
+  for(let i=0;i<5&&(a.st!=='match'||b.st!=='match');i++)await tick(a,b);
+  assert.equal(a.st,'match');assert.equal(b.st,'match');
+  assert.deepEqual(a.meta.dice,{uA:'story-die-20',uB:'story-die-21'});
+  assert.deepEqual(a.meta.avatars,{uA:'story-avatar-20',uB:'story-avatar-21'});
+  const resumed=client(db,'uA');assert(await resumed.reconnect());assert.deepEqual(resumed.meta.avatars,a.meta.avatars);assert.deepEqual(resumed.meta.dice,a.meta.dice);
  }
  for(const simultaneous of [false,true]){
   const {db,a,b}=await pair();

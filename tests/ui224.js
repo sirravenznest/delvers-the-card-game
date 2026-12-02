@@ -148,7 +148,7 @@ async function run(){
   assert(await p.locator('.backgroundChoice .sceneThumb').first().evaluate(e=>getComputedStyle(e).backgroundImage.startsWith('url')),'Story scene profile preview uses current chapter art');
   await p.evaluate(()=>{V.v='store';render()});
   await p.click('[data-a="storecategory"][data-k="cosmetics"]');
-  assert.equal(await p.locator('.sceneThumb').count(),14);
+  assert.equal(await p.locator('.sceneThumb').count(),54);
   assert(await p.evaluate(()=>[...document.querySelectorAll('.sceneThumb')].every(e=>getComputedStyle(e).backgroundImage.startsWith('url'))),'store preview source');
   await p.evaluate(()=>{V.v='packs';V.rates=true;render()});
   assert.equal(await p.locator('table.rates').count(),3);

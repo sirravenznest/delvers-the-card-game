@@ -1,9 +1,10 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const StoryCosmetics=require('../app/src/main/assets/story-cosmetics');
 const Story=require('../app/src/main/assets/story'),Emotes=require('../app/src/main/assets/emotes');
 const C=require('../app/src/main/assets/cards'),P=require('../app/src/main/assets/pvp'),N=require('../app/src/main/assets/net');
 const {makeDb,clk}=require('./fakedb');
 const html=fs.readFileSync(__dirname+'/../app/src/main/assets/index.html','utf8');
-const {OP,SK}=vm.runInNewContext(html.slice(html.indexOf('const OP='),html.indexOf('const CAMP='))+';({OP,SK})');
+const {OP,SK}=vm.runInNewContext(html.slice(html.indexOf('const OP='),html.indexOf('const CAMP='))+';({OP,SK})',{DelversStoryCosmetics:StoryCosmetics});
 const story=Story.build(OP,SK);
 assert.equal(story.length,120);assert.equal(new Set(story.map(s=>s.intro)).size,120);
 for(let i=0;i<story.length;i++){

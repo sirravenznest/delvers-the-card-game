@@ -245,7 +245,7 @@ table.rates{width:100%;border-collapse:collapse;margin:4px 0;font-size:13.5px}ta
 .sar:active{transform:scale(.94);filter:brightness(1.2)}
 </style><link rel="stylesheet" href="v224.css"><link rel="stylesheet" href="card-cosmetics.css"></head>
 <body><div class="rotateHint" role="status"><strong>Turn your device sideways</strong>Delvers uses landscape for readable cards and battles.</div><div id="app"></div>
-<script src="event-catalog.js"></script><script src="event-art.js"></script><script src="second-set.js"></script><script src="cards.js"></script><script src="progression.js"></script><script src="card-cosmetics.js"></script><script src="card-backs.js"></script><script src="dice.js"></script><script src="pixel-art.js"></script><script src="battle-music.js"></script><script src="menu-music.js"></script><script src="story.js"></script><script src="emotes.js"></script><script src="engine.js"></script><script src="pvp.js"></script><script src="ranked-bots.js"></script><script src="campaign-decks.js"></script><script src="event-battles.js"></script><script src="event-progress.js"></script><script src="event-stories.js"></script><script src="net.js"></script><script src="social.js"></script>
+<script src="event-catalog.js"></script><script src="event-art.js"></script><script src="second-set.js"></script><script src="cards.js"></script><script src="progression.js"></script><script src="card-cosmetics.js"></script><script src="card-backs.js"></script><script src="story-cosmetics.js"></script><script src="dice.js"></script><script src="pixel-art.js"></script><script src="story-scenes.js"></script><script src="battle-music.js"></script><script src="menu-music.js"></script><script src="story.js"></script><script src="emotes.js"></script><script src="engine.js"></script><script src="pvp.js"></script><script src="ranked-bots.js"></script><script src="campaign-decks.js"></script><script src="event-battles.js"></script><script src="event-progress.js"></script><script src="event-stories.js"></script><script src="net.js"></script><script src="social.js"></script>
 <script>
 const PACK_SETS=[{id:'first',name:'First Adventures'},{id:'broken-wards',name:'Beyond the Broken Wards'}];
 const packKey=(set,tier)=>set==='first'?(tier===1?'std':'t'+tier):(tier===1?'wards':'wards'+tier);
@@ -280,6 +280,7 @@ const AVATARS=[
  {id:'oathkeeper',name:'Ember Oathkeeper',glyph:'🔥',bg:'#602b22',fg:'#ffba63',pass:true},
  {id:'riftwarden',name:'Riftwarden',glyph:'✧',bg:'#284b39',fg:'#c5efa2',pass:true}
 ];
+DelversStoryCosmetics.opponents.forEach(o=>AVATARS.push({id:o.avatarId,name:o.name,price:450,storyIndex:o.index,book:o.book,bg:o.dark,fg:o.accent}));
 if(typeof DelversEventCatalog!='undefined')DelversEventCatalog.EVENTS.forEach((event,index)=>AVATARS.push({id:'event-'+event.id,name:event.character+' · '+event.name,glyph:['✧','🛡','♜','🌿','🔔'][index%5],bg:'#'+['4b3424','3b3154','264c52','4b4b2c','59352f'][index%5],fg:'#f3dfad',event:true}));
 const BG_SKIN_DEFS=[
  {id:'crystal-cavern',name:'Crystal Cavern',price:350,colors:['#08141d','#2b6070','#101b2c'],shape:'<path d="M0 800V560L65 330l55 230 52-150 52 150 88-310 78 310v240Z" fill="#192c40"/><path d="M65 560l40-170 24 170m126-20 62-220 15 220" fill="none" stroke="#7eeaff" stroke-width="14" opacity=".45"/>'},
@@ -297,6 +298,7 @@ const BG_SKIN_DEFS=[
  {id:'broken-wards',name:'Beyond the Broken Wards',price:450,colors:['#0b1615','#49765d','#101b1d'],shape:'<path d="M0 620 65 540l54 45 68-200 72 220 65-150 76 170v175H0Z" fill="#1b312e"/><g fill="none" stroke="#a9d894" stroke-width="7" opacity=".58"><path d="M200 205l42 35-8 54-34 25-35-27-8-50Zm0 114v185m-42-161-78 93m160-91 74 87"/></g><circle cx="200" cy="254" r="21" fill="#d7f0a2" opacity=".55"/>'},
  {id:'riftlight-marsh',name:'Riftlight Marsh',price:600,colors:['#0a1119','#355b65','#0b1c25'],shape:'<path d="M0 590Q80 540 160 590t160 0 160 0v210H0Z" fill="#12323a"/><g fill="none" stroke="#8bd6c3" opacity=".55"><path d="M35 650v-205l35-39 35 39v205m177 0V390l40-55 40 55v260M150 800V520l50-80 50 80v280" stroke-width="9"/><path d="M25 685h350M55 510h48m175-50h58" stroke-width="4"/></g><path d="M200 120l20 78 78 20-78 20-20 78-20-78-78-20 78-20Z" fill="#c6f4ce" opacity=".48"/>'}
 ];
+DelversStoryScenes.scenes.forEach((scene,index)=>BG_SKIN_DEFS.push({id:scene.id,name:scene.name,price:450,storyIndex:index,book:scene.book}));
  if(typeof DelversEventCatalog!='undefined')DelversEventCatalog.EVENTS.forEach((event,index)=>BG_SKIN_DEFS.push({id:'event-'+event.id,name:event.name+' battlefield',price:0,event:true,colors:['#16120e',['#49765d','#4a3159','#4e5032','#5a3b2c','#245166'][index%5],'#101010'],shape:'<path d="M0 620Q100 550 200 600t200-10v210H0Z" fill="#201a16"/><circle cx="200" cy="360" r="110" fill="#f0d394" opacity=".12"/><path d="M150 800V410l50-70 50 70v390Z" fill="#3b3024" opacity=".8"/>'}));
 const {COLS,ROWS,NT,BACK,FOEB,KW,imm,CL,CLASS,CTYPE,RN,RC,CR,SP,IT,GT,ALL,BN,STARTERS,STARTER_PRICE,PACK_SIZE,PACK_PRICE,packSlots}=DelversCards;
 // name,hero health,AI level,max rarity,reward,bonus mana,favoured creature types
@@ -342,6 +344,7 @@ const OP=[
 ['The Veilwing Herald',57,3,3,440,1,['H','N','J'],'Herald Beyond the Veil','Act XIX · The Open Accord','The herald speaks for communities beyond the old boundary. They will not accept a new seal made without their consent.','The herald carries the accord across the breach. Beyond it waits the last keeper of the First Seal, still holding to its oldest command.','“If you build a door, let both sides hold the key.”'],
 ['The First Warden',58,3,3,500,1,['K','F','E'],'Warden of the First Seal','Act XIX · The Open Accord','The First Warden was made to close the breach at any cost. The recall has given it enough power to obey, and no reason to stop.','The First Warden sets down its charge. Sera opens the road, Ilyra tends the roots, Neris guides the light, and the herald brings voices from beyond. The accord is not a perfect wall; it is a promise to meet again.','“My command is to close the way. Show me what should stand in its place.”']
 ];
+if(DelversStoryCosmetics.opponents.length!==OP.length||DelversStoryCosmetics.opponents.some((o,i)=>o.name!==OP[i][0]))throw new Error('Story cosmetics do not match the campaign opponents.');
 const SK=[['Gatemarket Rats','A swarm of starving vermin and the goblins who ride them.'],['Rustfang Sentries','Goblin pickets with rusted pikes and a taste for loose coin.'],
 ['Ashen Road Pickets','Deserters in patched Emberguard tabards watch the road.'],['Deserter Patrol','Hard-eyed veterans who remember what the Throne once promised.'],
 ['Gutterband Raiders','Howling goblin raiders drunk on the Roar.'],['Wolfrider Pack','Snarling wolves and the goblins who bind them.'],
@@ -576,26 +579,31 @@ function profileHTML(){const a=AVATARS.find(x=>x.id==S.avatar)||AVATARS[0],owned
  if(V.sm)h+=`<div class="mid" role="alert">${esc(V.sm)}</div>`;
  h+=cloudHTML()+`<div class="sec"><h4>Progress on this device</h4><span class="hint">${owned} cards collected · ${S.deck.length} cards in deck · ${S.prog} encounters unlocked · ${S.gold} gold</span><small>Progress saves automatically on this device. Google cloud save lets you sync it across devices.</small></div>`;
  return h}
+function storyShopGroup(key,title,items,format){return `<details ${V.storyBgOpen?.[key]?'open':''}><summary data-a="shopstorytoggle" data-k="${key}">${title}</summary>${items.map(format).join('')}</details>`}
 function cosmeticStoreHTML(){const av=AVATARS.filter(x=>x.price),ownedA=new Set(S.cosmetics.avatars),ownedB=new Set(S.cosmetics.backgrounds);
  const item=(x,type,owned,preview)=>`<div class="op"><div class="cosmeticCard">${preview}<span><b>${x.name}</b><small>${owned?'Unlocked':'Cosmetic only · no gameplay effect'}</small></span></div><button class="btn ${owned?'':'pri'}" data-a="buycos" data-k="${type}:${x.id}" ${owned||S.gold<x.price?'disabled':''}>${owned?'Owned':'🪙 '+x.price}</button></div>`;
+ const background=x=>item(x,'background',ownedB.has(x.id),`<span class="sceneThumb" style="background-image:${x.url}"></span>`);
+ const avatar=x=>item(x,'avatar',ownedA.has(x.id),portrait(x.id));
+ const groups=(type,items,format)=>storyShopGroup(type+'-first','First Adventures',items.filter(x=>x.book==='first'),format)+storyShopGroup(type+'-wards','Beyond the Broken Wards',items.filter(x=>x.book==='wards'),format);
  return `<div class="sec currencyDisplay"><h4>Your currency</h4><b>🪙 ${S.gold} Gold · ${S.dust} Arcane Dust</b><small>Gold buys store cosmetics; Dust unlocks treatments on individual cards.</small></div>
  <div class="sec"><h4>Card backs</h4><p>Choose the back shown on your deck and to your opponent. Unlocks are permanent. Seasonal sleeves are earned in the Season pass.</p>${DelversCardBacks.CATALOG.filter(x=>!(x.pass||x.event)||S.cosmetics.backs.includes(x.id)).map(x=>{const owned=!x.price&&!x.pass&&!x.event||S.cosmetics.backs.includes(x.id),selected=S.cosmetics.back===x.id;return `<div class="op"><div class="cosmeticCard">${cardBackHTML(x.id)}<span><b>${x.name}</b><small>${selected?'Equipped':owned?'Unlocked':'Cosmetic only'}</small></span></div><button class="btn ${selected?'':'pri'}" data-a="${owned?'backequip':'backbuy'}" data-k="${x.id}" ${selected||!owned&&S.gold<x.price?'disabled':''}>${selected?'Equipped':owned?'Equip':'Buy · 🪙 '+x.price}</button></div>`}).join('')}</div>
  <div class="sec"><h4>Set-themed cosmetics</h4><span class="hint">The Green Court card back, Gate Seer portrait, Veilglass d20 and themed backgrounds are inspired by Beyond the Broken Wards. They are separate from rewards in the set's free Season pass.</span></div>
- <div class="sec"><h4>Profile pictures</h4><span class="hint">Unlock new portraits with gold; select them on your Profile page.</span>${av.map(x=>item(x,'avatar',ownedA.has(x.id),portrait(x.id))).join('')}</div>
- <div class="sec"><h4>Battlefield backgrounds</h4><span class="hint">Unlock original themes with gold; select a theme on your Profile page.</span>${BG_SKINS.filter(x=>!x.event).map(x=>item(x,'background',ownedB.has(x.id),`<span class="sceneThumb" style="background-image:${x.url}"></span>`)).join('')}</div>${V.shopMsg?`<div class="mid" role="status">${esc(V.shopMsg)}</div>`:''}`}
+ <div class="sec"><h4>Profile pictures</h4><span class="hint">Unlock new portraits with gold; select them on your Profile page.</span>${av.filter(x=>!x.book).map(avatar).join('')}${groups('avatar',av,avatar)}</div>
+ <div class="sec"><h4>Battlefield backgrounds</h4><span class="hint">Unlock themes with gold and select them on your Profile page. Story scenes remain free when following the story.</span>${BG_SKINS.filter(x=>!x.event&&!x.book).map(background).join('')}${groups('background',BG_SKINS,background)}</div>${V.shopMsg?`<div class="mid" role="status">${esc(V.shopMsg)}</div>`:''}`}
 function dieHTML(id,value,rolled=false){
  const d=DelversDice.byId[DelversDice.valid(id)];
  const scene=d.event&&DelversEventArt.scenes[d.id.slice(6)];
- const emblem=scene?`<g transform="translate(30 7) scale(.16)" fill="none" stroke="#fff4cc" stroke-width="8"><path d="${scene[1]}"/><path d="${scene[2]}"/></g>`:d.id==='gold-sun'?'<g class="dieEmblem"><circle cx="50" cy="18" r="5"/><path d="M50 8v3m0 14v3M40 18h3m14 0h3m-17-7 2 2m10 10 2 2m0-14-2 2m-10 10-2 2"/></g>':d.id==='silver-moon'?'<g class="dieEmblem"><path d="M47 10a8 8 0 1 0 9 12 7 7 0 0 1-9-12Z"/><path d="M63 11v5m-2.5-2.5h5M36 19v4m-2-2h4"/></g>':d.id==='veilglass'?'<g class="dieEmblem"><path d="M50 8 60 18 50 30 40 18Z M40 18h20 M50 8l-4 10 4 12 4-12Z"/></g>':d.id==='ember-oath'?'<g class="dieEmblem"><path d="M43 25l-2-8 5 3 4-11 5 10 4-3-3 9Z"/></g>':d.id==='riftlight'?'<g class="dieEmblem"><path d="M50 8l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2Z"/><path d="M50 15v14m-7-7h14"/></g>':'';
+ const emblem=scene?`<g transform="translate(30 7) scale(.16)" fill="none" stroke="#fff4cc" stroke-width="8"><path d="${scene[1]}"/><path d="${scene[2]}"/></g>`:d.storyIndex!=null?DelversStoryCosmetics.emblem(d.storyIndex):d.id==='gold-sun'?'<g class="dieEmblem"><circle cx="50" cy="18" r="5"/><path d="M50 8v3m0 14v3M40 18h3m14 0h3m-17-7 2 2m10 10 2 2m0-14-2 2m-10 10-2 2"/></g>':d.id==='silver-moon'?'<g class="dieEmblem"><path d="M47 10a8 8 0 1 0 9 12 7 7 0 0 1-9-12Z"/><path d="M63 11v5m-2.5-2.5h5M36 19v4m-2-2h4"/></g>':d.id==='veilglass'?'<g class="dieEmblem"><path d="M50 8 60 18 50 30 40 18Z M40 18h20 M50 8l-4 10 4 12 4-12Z"/></g>':d.id==='ember-oath'?'<g class="dieEmblem"><path d="M43 25l-2-8 5 3 4-11 5 10 4-3-3 9Z"/></g>':d.id==='riftlight'?'<g class="dieEmblem"><path d="M50 8l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2Z"/><path d="M50 15v14m-7-7h14"/></g>':'';
  const sparkles=d.id==='gold-sun'||d.id==='silver-moon'?'<g class="dieSparkles"><path class="dieSparkle" d="M19 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path class="dieSparkle" d="M81 63l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path class="dieSparkle" d="M50 88l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"/></g>':'';
  return `<span class="d20 ${rolled?'d20Rolling':''}" data-die="${d.id}" style="--die-body:${scene?scene[0]:d.body};--die-edge:${d.edge};--die-ink:${d.ink}" role="img" aria-label="${d.name} d20${Number.isInteger(value)?': '+value:''}"><svg viewBox="0 0 100 110" aria-hidden="true"><path class="dieBody" d="M50 3 94 28 94 80 50 107 6 80 6 28Z"/><path class="dieFacet" d="m50 3 24 72H26Zm-44 25 20 47-20 5m88-52L74 75l20 5M6 28h88M26 75l24 32 24-32H26"/><path class="dieShade" d="m50 3 44 25H6Zm24 72 20 5-44 27Z"/>${emblem}${sparkles}</svg><strong>${value==null?'?':value}</strong></span>`;
 }
 function cardBackHTML(id){id=DelversCardBacks.valid(id);const item=DelversCardBacks.byId[id];return `<span class="cardBack back-${id}${item.event?' eventBack':''}" role="img" aria-label="${item.name} card back"><span aria-hidden="true">${item.event?DelversEventArt.art(id.slice(6)):({classic:'◆',dragon:'🐉',moon:'☾',anvil:'⚒','green-court':'❧','ember-oath':'♜','broken-wards':'✧'}[id])}</span></span>`}
 function diceStoreHTML(){
- return `<div class="sec"><h4>Custom d20s</h4><p>Each player rolls their own d20 before Story, ranked, rated-bot and friendly battles. Highest goes first; ties reroll. Dice are cosmetic only: every face has the same chance. Buy permanent dice with gold, or earn a seasonal die in the Season pass.</p>${DelversDice.CATALOG.filter(d=>!(d.pass||d.event)||S.cosmetics.dice.includes(d.id)).map(d=>{
+ const available=DelversDice.CATALOG.filter(d=>!(d.pass||d.event)||S.cosmetics.dice.includes(d.id)),item=d=>{
   const owned=!d.price&&!d.pass&&!d.event||S.cosmetics.dice.includes(d.id),selected=S.cosmetics.die===d.id;
   return `<div class="op diceItem"><div class="cosmeticCard">${dieHTML(d.id,20)}<span><b>${d.name}</b><small>${selected?'Equipped':owned?'Unlocked':'Cosmetic only'}</small></span></div><button class="btn ${selected?'':'pri'}" data-a="${owned?'dieequip':'diebuy'}" data-k="${d.id}" ${selected||!owned&&S.gold<d.price?'disabled':''}>${selected?'Equipped':owned?'Equip':'Buy · 🪙 '+d.price}</button></div>`;
- }).join('')}${V.diceMsg?`<p role="status">${esc(V.diceMsg)}</p>`:''}</div>`;
+ };
+ return `<div class="sec"><h4>Custom d20s</h4><p>Each player rolls their own d20 before Story, ranked, rated-bot and friendly battles. Highest goes first; ties reroll. Dice are cosmetic only: every face has the same chance. Buy permanent dice with gold, or earn a seasonal die in the Season pass.</p>${available.filter(d=>!d.book).map(item).join('')}${storyShopGroup('die-first','First Adventures',available.filter(d=>d.book==='first'),item)}${storyShopGroup('die-wards','Beyond the Broken Wards',available.filter(d=>d.book==='wards'),item)}${V.diceMsg?`<p role="status">${esc(V.diceMsg)}</p>`:''}</div>`;
 }
 function monsterPreviewHTML(){return `<div class="sec"><button class="btn" data-a="storeback">← Back to Store</button><h2>Beyond the Broken Wards</h2><span class="badge">Second set</span><p>138 set cards and 150 exclusive event cards about the people, beasts and strange societies living beyond ancient protective boundaries.</p><div class="op" style="display:block"><b>Included</b><ul><li>Separate First Adventures and Broken Wards packs.</li><li>Druid and Bard classes, with creatures including Fey, Beasts and Monstrosities.</li><li>Original abilities: Rally strengthens adjacent allies on summon; Scout draws a card on summon.</li><li>150 exclusive event support cards, 50 playable rotations and permanent event rewards.</li><li>Four ranked bot deck themes use cards from the set.</li></ul></div><small>The set includes two storybooks, season-pass rewards, event battles and 150 exclusive support cards.</small></div>`}
 const own=n=>S.col[n]||0,sh=a=>a.sort(()=>Math.random()-.5),pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -612,10 +620,11 @@ const campaignHealth=(o,t)=>Math.round(o[1]*(1+.1*(t-1)));
 const campaignRarity=(i,t)=>Math.min(storyRarityCaps.has(i)?1:3,CAMP[i][3]+t-1);
 function newGame(oi,t,practice=false){t=Math.max(1,Math.min(3,t|0||1));const o=CAMP[oi].slice(),mkp=n=>({hp:n,mx:n,mp:0,max:0,deck:[],hand:[]});
  o[1]=campaignHealth(o,t);o[2]=Math.min(3,o[2]+t-1);o[3]=campaignRarity(oi,t);
- G={fx:true,oi,tier:t,opp:{n:o[0],lvl:o[2]},b:Array(NT).fill(null),p:mkp(20),e:mkp(o[1]),turn:'p',busy:false,over:null,sel:null,msg:'',log:['Battle begins!']};
+ const storyOpponent=DelversStoryCosmetics.opponents[Math.floor(oi/3)];
+ G={fx:true,oi,tier:t,opp:{n:o[0],lvl:o[2],avatar:practice?'undead':storyOpponent.avatarId},b:Array(NT).fill(null),p:mkp(20),e:mkp(o[1]),turn:'p',busy:false,over:null,sel:null,msg:'',log:['Battle begins!']};
  CF.normalize(S);DelversEngine.use(G);G.p.deck=sh(CF.deckCards(S).map(c=>mk(c)));
  G.e.deck=DelversCampaignDecks.build(oi,o[3],Math.random,{creatures:20,spells:7,gear:3}).map(name=>mk(BN[name]));
- if(!practice){G.opening=DelversEngine.rollFirst();G.turn=G.opening.winner;G.dice={p:S.cosmetics.die,e:'classic'}}
+ if(!practice){G.opening=DelversEngine.rollFirst();G.turn=G.opening.winner;G.dice={p:S.cosmetics.die,e:storyOpponent.dieId}}
  G.e.max=o[5];for(let i=0;i<3;i++){draw('p');draw('e')}draw(opp(G.turn));startTurn(G.turn);V.logOpen=false;V.emoteOpen=false;V.emoteBubble=null;V.diceMsg='';V.intro=practice?null:{mid:'campaign-'+Date.now(),label:o[8],scene:oi,story:STORY[oi],name:o[0]};if(!practice&&oi<=S.prog){S.storyLast=S.storyLast||{};const book=oi<FIRST_STORY_COUNT?'first':'wards';if(S.storyLast[book]!==oi){S.storyLast[book]=oi;sv()}}render()}
 function newEventGame(id){
  if(!EP||S.deck.length<20)throw new Error('Your deck needs at least 20 cards.');
@@ -732,51 +741,15 @@ const SCENE_ART=[
  ['Gloamwood','#09150f','#31563c','#10231a','<g fill="#0b1a12"><path d="M20 800V360l-55 110 70-210 65 210-55-110v440Zm165 0V290l-75 135 90-265 88 265-75-135v510Zm170 0V370l-55 100 70-215 65 215-55-100v430Z"/></g><path d="M0 710Q100 650 200 720t200-15v95H0Z" fill="#07110c"/>'],
  ['Starless Throne','#090b19','#363252','#171524','<path d="M0 620L60 530l48 90 55-190 50 190 63-275 74 275 50-100v280H0Z" fill="#171726"/><path d="M120 800V430h35V320h30V220l25 85 25-85v110h34v470Z" fill="#090a15"/><circle cx="200" cy="165" r="48" fill="none" stroke="#c5a45e" stroke-width="3" opacity=".42"/>']
 ].map(([act,a,b,c,shape])=>({act,url:DelversArt.illustratedScene(act,[a,b,c],shape)}));
-const BG_SKINS=BG_SKIN_DEFS.map(x=>({...x,url:x.event?`url('data:image/svg+xml,${encodeURIComponent(DelversEventArt.art(x.id.slice(6)).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')).replace(/'/g,'%27')}')`:DelversArt.illustratedScene(x.name,x.colors,x.shape)}));
-// Lore places per opponent (index into OP); blank entries use that act's story art.
-const OP_SCENE=['','ashen-road','goblin-warrens','','','ironmaw-host','deep-anvil','crystal-cavern','cogwright-foundry','hollow-seal','ember-vault','','','marrow-pits','','storm-coast','moonlit-grove','','starfall-court','','broken-wards','moonlit-grove','riftlight-marsh','broken-wards',
- 'ashen-road','deep-anvil','crystal-cavern','storm-coast','storm-coast','goblin-warrens','broken-wards','riftlight-marsh','starfall-court','hollow-seal','cogwright-foundry','deep-anvil','ember-vault','riftlight-marsh','moonlit-grove','starfall-court'];
-const STORY_ART=[
- ['Giant Rat','Goblin Skulker','Cutpurse'],['Town Guard','Ashen Road Escort','Mara, the Far Lantern'],
- ['Goblin Skulker','Dire Wolf','Ogre'],['Ghoul','Skeleton','Lich'],
- ['Acolyte','Wraith','Priest'],['Tusk Raider','Dire Wolf','Ogre'],
- ['Owlbear','Earth Elemental','Hill Giant'],['Giant Spider','Cat Burglar','Illusionist'],
- ['Gargoyle','Fire Elemental','Battle Mage'],['Zombie','Skeleton','Wight'],
- ['Pseudodragon','Evoker','Red Dragon'],['Shadow','Wyvern','Red Dragon'],
- ['Shadow','Hollow Seal Scribe','Illusionist'],['Ogre','Dire Wolf','Troll'],
- ['Gargoyle','Air Elemental','Clay Golem'],['Acolyte','Wyvern','Air Elemental'],
- ['Druid','Briar Elemental','Ancient Treant'],['Giant Rat','Elven Ranger','Ancient Treant'],
- ['Shadow','Wraith','Lich'],['Emberguard Knight','Clay Golem','Archmage'],
- ['Wardroad Sentinel','Breachwall Pikewarden','Sera, Gate Warden'],
- ['Briar Court Envoy','Bramblehide Boar','Thorncrown Trickster'],
- ['Riftlight Researcher','Breachseal Automaton','Neris, Sealkeeper'],
- ['Riftwing Drake','Gravelmaw Burrower','Vhalra, the Breachwyrm'],
- ['Wardroad Sentinel','Cairnroad Medic','Ravel, the Bell Unbroken'],
- ['Dustveil Wisp','Runeshell Guardian','Cairn Giant'],
- ['Ruinway Guide','Breachseal Automaton','Tamsin, Keeper of Keys'],
- ['Riftlight Researcher','Mirewater Elemental','Riftstone Colossus'],
- ['Breachland Pathfinder','Ruinshield Veteran','Mara, the Far Lantern'],
- ['Breachway Cutthroat','Vaultblade Sellsword','Vaultmark Saboteur'],
- ['Briar Court Envoy','Grovebind Druid','Ilyra, Voice of the Grove'],
- ['Mireback Crocodile','Mirecoil Serpent','Blackfen Hydra'],
- ['Riftway Storysinger','Gravebound Watcher','Orin, the Unforgotten Verse'],
- ['Cairn Lantern Wraith','Gravebound Watcher','Hollow Oath Revenant'],
- ['Riftlight Researcher','Breachseal Automaton','Sealkeeper Magus'],
- ['Runeshell Guardian','Stormglass Elemental','Riftstone Colossus'],
- ['Wardroad Sentinel','Breachseal Automaton','Neris, Sealkeeper'],
- ['Riftwing Drake','Stormglass Elemental','Mirewater Elemental'],
- ['Veilwing Herald','Briar Court Envoy','Elder of the Green Court'],
- ['Runeshell Guardian','Ruinshield Veteran','Riftstone Colossus']
-].flat();
-if(STORY_ART.length!==CAMP.length||STORY_ART.some(name=>!BN[name]))throw new Error('Story artwork does not match the campaign.');
+const BG_SKINS=BG_SKIN_DEFS.map(x=>({...x,url:x.event?`url('data:image/svg+xml,${encodeURIComponent(DelversEventArt.art(x.id.slice(6)).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')).replace(/'/g,'%27')}')`:x.storyIndex!=null?DelversStoryScenes.scene(x.storyIndex,1):DelversArt.illustratedScene(x.name,x.colors,x.shape)}));
+if(DelversStoryScenes.scenes.length!==OP.length||CAMP.length!==OP.length*3)throw new Error('Story artwork does not match the campaign.');
 const STORY_SCENES=[];
 const skinUrl=id=>(BG_SKINS.find(x=>x.id==id)||{}).url;
 function storySceneFor(i){if(typeof i=='string'){let h=0;for(const c of i)h=(h*31+c.charCodeAt(0))>>>0;const pool=[...SCENE_ART.map(x=>x.url),...BG_SKINS.map(x=>x.url)];return pool[h%pool.length]}
  if(i===CAMP.length)i=CAMP.length-1;
  if(!Number.isInteger(i)||i<0||i>=CAMP.length)return BGB;
  if(!STORY_SCENES[i]){
-  const lore=skinUrl(OP_SCENE[Math.floor(i/3)]),act=CAMP[i][8],background=lore||(SCENE_ART.find(x=>act.includes(x.act))||{}).url||BGB;
-  STORY_SCENES[i]=DelversArt.storyForeground(BN[STORY_ART[i]],i%3)+','+background;
+  STORY_SCENES[i]=DelversStoryScenes.scene(Math.floor(i/3),i%3);
  }
  return STORY_SCENES[i]}
 function sceneFor(i){const custom=S.cosmetics&&S.cosmetics.scene;if(custom&&custom!='story')return skinUrl(custom)||BGB;return storySceneFor(i)}
@@ -1270,7 +1243,7 @@ function matchIntroHTML(x){if(!x)return'';if(x.story)return `<div id="intro" sty
  return `<div id="intro" style="--intro-bg:${sceneFor(x.scene==null?-1:x.scene)}"><section class="introBox" role="dialog" aria-modal="true" aria-labelledby="introTitle"><div class="introScene"><div id="introTitle" class="introLabel">${esc(x.label||'Battle begins')}</div><div class="introMatch">${side(x.player)}<span class="introVs">VS</span>${side(x.opponent)}</div></div>${openingDiceHTML()}</section></div>`}
 const netOn=()=>!!(agreed()&&cloudOn()&&CLOUD.dbUrl&&AU);
 const LOCAL_UKEY='delvers_local_user',UKEY=()=>'delvers_user_'+(AU?AU.uid:''),UN=()=>{try{return AU?localStorage.getItem(UKEY())||localStorage.getItem(LOCAL_UKEY)||'':localStorage.getItem(LOCAL_UKEY)||''}catch(e){return''}},UOK=n=>/^[A-Za-z0-9_ ]{3,16}$/.test(n)&&n==n.trim();
-function portrait(id,cls=''){const boss=typeof id==='string'&&id.startsWith('event-boss-')&&DelversEventCatalog.byId[id.slice(11)];if(boss)return `<span class="portrait ${cls}" role="img" aria-label="${esc(boss.boss)} portrait">${DelversEventArt.art(boss.id)}</span>`;const a=AVATARS.find(x=>x.id==id)||AVATARS[0],event=a.event&&DelversEventCatalog.byId[a.id.slice(6)];return `<span class="portrait ${cls}" role="img" aria-label="${a.name} portrait">${event?DelversArt.art(BN[event.art],'unitSprite'):DelversArt.portrait(a.id,a.bg,a.fg)}</span>`}
+function portrait(id,cls=''){const boss=typeof id==='string'&&id.startsWith('event-boss-')&&DelversEventCatalog.byId[id.slice(11)];if(boss)return `<span class="portrait ${cls}" role="img" aria-label="${esc(boss.boss)} portrait">${DelversEventArt.art(boss.id)}</span>`;const a=AVATARS.find(x=>x.id==id)||AVATARS[0],event=a.event&&DelversEventCatalog.byId[a.id.slice(6)];return `<span class="portrait ${cls}" role="img" aria-label="${esc(a.name)} portrait">${event?DelversArt.art(BN[event.art],'unitSprite'):a.storyIndex!=null?DelversStoryCosmetics.portrait(a.storyIndex):DelversArt.portrait(a.id,a.bg,a.fg)}</span>`}
 function nameHTML(){const cur=UN();return `<div class="op" style="display:block"><b>${cur?'Change username':'Choose a username'}</b><br><small>This is the name other players see, not your Google name. 3–16 letters, numbers, spaces or underscores. Friends find you by your friend code, so names need not be unique.</small><div class="bar" style="margin-top:6px"><input id="un" maxlength="16" value="${esc(cur)}" placeholder="Username" autocomplete="off" aria-label="Username" style="flex:1;padding:8px;border-radius:8px;border:2px solid var(--ln);background:#1b140d;color:inherit"><button class="btn pri" data-a="usave">Save</button>${cur?'<button class="btn" data-a="ucancel">Cancel</button>':''}</div>${V.sm?`<small role="alert" style="display:block;margin-top:4px;color:#ff9a7a">${esc(V.sm)}</small>`:''}</div>`}
 const needName=()=>AU&&(!UN()||V.uedit);
 let NET=null,SOC=null,pvBusy=false;const PT={prof:0,soc:0,lb:0};
@@ -1497,7 +1470,7 @@ SFX.dice=()=>{for(let i=0;i<7;i++){const t=i*.065+i*i*.006;noise(.035,.12-i*.01,
 
 // ===== Original procedural music (synthesised in code, no audio files, no samples) =====
 let musOff=false;try{musOff=localStorage.getItem('delvers_mus')=='1'}catch(e){}
-let MB=null,NB=null;const MUS={mode:null,tm:null,nt:0,st:0,track:0,bag:[],battle:null},hz=m=>440*Math.pow(2,(m-69)/12);
+let MB=null,NB=null;const MUS={mode:null,tm:null,nt:0,st:0,track:0,bag:[],battle:null,menuTrack:0},hz=m=>440*Math.pow(2,(m-69)/12);
 function mbus(){const a=actx();if(!a)return null;if(!MB){MB=a.createGain();MB.gain.value=.5;MB.connect(a.destination);NB=a.createBuffer(1,a.sampleRate,a.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}return MB}
 function mn(m,d,ty,v,at,fc){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(v,at+Math.min(.03,d/3));g.gain.exponentialRampToValueAtTime(.0001,at+d);let n=o;if(fc){const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=fc;o.connect(f);n=f}n.connect(g);g.connect(MB);o.start(at);o.stop(at+d+.05)}
 function mk_(at,v){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(130,at);o.frequency.exponentialRampToValueAtTime(42,at+.14);g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.001,at+.2);o.connect(g);g.connect(MB);o.start(at);o.stop(at+.22)}
@@ -1513,12 +1486,13 @@ const SONGS={
  hub:{d:DelversMenuMusic.theme.d,p(st,t){DelversMenuMusic.step(st,t,{note:mn,kick:mk_,noise:mz})}},
  menu:{d:.4,p(st,t){const b=st>>3,i=st&7,c=MCH[b&7],pd=.4;if(i==0){c.forEach(m=>mn(m,pd*8,'sine',.05,t));mn(c[0]-12,pd*4,'sine',.13,t);mn(c[0]-12,pd*3,'sine',.1,t+pd*4)}
   mn(c[[0,1,2,1,2,1,2,1][i]]+12,pd*1.6,'triangle',.07,t);(MML[b&7]||[]).forEach(([s,m,l])=>{if(s==i&&(b>>3&1||b&1))mn(m,pd*l,'triangle',.08,t)})}},
+ menuJourney:{d:DelversMenuMusic.journeyTheme.d,p(st,t){DelversMenuMusic.journeyStep(st,t,{note:mn,kick:mk_,noise:mz})}},
  battle:{d:.2,p(st,t){const b=st>>3,i=st&7,c=BCH[b&7],d=.2;mn(c[0]-12+[0,0,12,0,0,12,0,7][i],d*.9,'sawtooth',.07,t,500);if(i==0||i==4)mk_(t,.3);if(i==2||i==6)mz(t,.12,.12,1800,1);mz(t,.04,.04,6000,1);
   if(i==0&&(b&1)==0)c.forEach(m=>mn(m+12,d*7,'sawtooth',.03,t,900));(BML[b&7]||[]).forEach(([s,m,l])=>{if(s==i)mn(m,d*l*.95,'square',.045,t,2600)})}},
  pack:{d:.15,p(st,t){const b=st>>4,i=st&15,c=PCH[b&3],d=.15,sc=[0,2,4,7,9,12,14,16];mn(c[0]+12+sc[(i*3+b)%8],d*1.6,'triangle',.06,t);mn(c[0]+24+sc[(i*5+b)%8]%12,d*.8,'sine',.035,t);if(i%4==0){mk_(t,.28);mn(c[0]-12,d*3,'sawtooth',.06,t,600)}if(i%8==4)mz(t,.15,.14,2200,1);if(i==0)c.forEach(m=>mn(m,d*14,'sine',.04,t))}}};
 function nextBattleTrack(){if(!MUS.bag.length){MUS.bag=DelversMusic.tracks.map((_,i)=>i);for(let i=MUS.bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[MUS.bag[i],MUS.bag[j]]=[MUS.bag[j],MUS.bag[i]]}if(MUS.bag[MUS.bag.length-1]===MUS.track)[MUS.bag[0],MUS.bag[MUS.bag.length-1]]=[MUS.bag[MUS.bag.length-1],MUS.bag[0]]}MUS.track=MUS.bag.pop()}
-function musTick(){const a=AC,S=SONGS[MUS.mode];if(!a||!S||!MB)return;if(a.state!='running'){MUS.nt=a.currentTime+.1;return}if(MUS.nt<a.currentTime)MUS.nt=a.currentTime+.05;while(MUS.nt<a.currentTime+.5){if(MUS.mode=='battle'){if(MUS.st&&MUS.st%256==0)nextBattleTrack();const tr=DelversMusic.tracks[MUS.track];DelversMusic.step(tr,MUS.st,MUS.nt,{note:mn,kick:mk_,noise:mz});MUS.nt+=tr.d}else{S.p(MUS.st,MUS.nt);MUS.nt+=S.d}MUS.st++}}
-function musicSet(m){if(mute||musOff)m=null;const battle=m=='battle'&&G?(G.pvp&&V.pv?V.pv.mid:(G.musicId||(G.musicId=Date.now()+'-'+Math.random()))):null;if(battle&&battle!==MUS.battle){MUS.battle=battle;nextBattleTrack();MUS.st=0}if(MUS.mode===m&&(m==null||MUS.tm))return;clearInterval(MUS.tm);MUS.tm=null;MUS.mode=m;MUS.st=0;if(MB)MB.gain.setValueAtTime(m?.5:0,AC.currentTime);if(!m)return;if(!mbus())return;MUS.nt=AC.currentTime+.1;MUS.tm=setInterval(musTick,150)}
+function musTick(){const a=AC,S=SONGS[MUS.mode];if(!a||!S||!MB)return;if(a.state!='running'){MUS.nt=a.currentTime+.1;return}if(MUS.nt<a.currentTime)MUS.nt=a.currentTime+.05;while(MUS.nt<a.currentTime+.5){if(MUS.mode=='battle'){if(MUS.st&&MUS.st%256==0)nextBattleTrack();const tr=DelversMusic.tracks[MUS.track];DelversMusic.step(tr,MUS.st,MUS.nt,{note:mn,kick:mk_,noise:mz});MUS.nt+=tr.d}else{if(MUS.mode=='menu'&&MUS.st&&MUS.st%256==0)MUS.menuTrack=1-MUS.menuTrack;const song=MUS.mode=='menu'&&MUS.menuTrack?SONGS.menuJourney:S;song.p(MUS.st,MUS.nt);MUS.nt+=song.d}MUS.st++}}
+function musicSet(m){if(mute||musOff)m=null;const battle=m=='battle'&&G?(G.pvp&&V.pv?V.pv.mid:(G.musicId||(G.musicId=Date.now()+'-'+Math.random()))):null;if(battle&&battle!==MUS.battle){MUS.battle=battle;nextBattleTrack();MUS.st=0}if(MUS.mode===m&&(m==null||MUS.tm))return;if(m=='menu'&&MUS.mode!='menu')MUS.menuTrack=1-MUS.menuTrack;clearInterval(MUS.tm);MUS.tm=null;MUS.mode=m;MUS.st=0;if(MB)MB.gain.setValueAtTime(m?.5:0,AC.currentTime);if(!m)return;if(!mbus())return;MUS.nt=AC.currentTime+.1;MUS.tm=setInterval(musTick,150)}
 document.addEventListener('visibilitychange',()=>{if(AC){if(document.hidden)AC.suspend().catch(e=>console.warn('Audio playback could not pause:',e));else audioResume()}turnNoticeSync()});
 let titleSoundPlayed=false;
 function audioGesture(){if(!mute)actx();if(V.title&&!V.priv&&!mute&&!titleSoundPlayed){titleSoundPlayed=true;snd('title')}}
@@ -1794,13 +1768,15 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
   render();return;
  }
  else if(a=='storecategory'){V.storeTab=k;V.emoteShop='';V.shopMsg='';V.stMsg='';render();$app.scrollTop=0;$app.querySelector(`[data-a="storecategory"][data-k="${k}"]`)?.focus({preventScroll:true});return}
+ else if(a=='shopstorytoggle'){V.storyBgOpen=V.storyBgOpen||{};V.storyBgOpen[k]=!b.closest('details').open;return}
  else if(a=='emoteunlock'){const e=DelversEmotes.byId[k];if(!e||!e.pixels||!(e.price>0))V.emoteShop='That emote is unavailable in the Store.';else if(S.cosmetics.emotes.includes(k))V.emoteShop='Already unlocked.';else if(S.gold<e.price)V.emoteShop='You need more gold for that graphic emote.';else{S.gold-=e.price;S.cosmetics.emotes.push(k);V.emoteShop=e.name+' unlocked! Ready in your collection and in every battle.'}}
  else if(a=='avatar'){const av=AVATARS.find(x=>x.id==k);if(av&&(!av.price&&!av.pass&&!av.event||S.cosmetics.avatars.includes(av.id))){S.avatar=k;sv();V.sm='';if(AU){netInit();onlineAction(()=>SOC.ensureProfile())}}}
- else if(a=='scene'){if(k=='story'||S.cosmetics.backgrounds.includes(k)){S.cosmetics.scene=k;sv()}}
+ else if(a=='scene'){if(k=='story'||S.cosmetics.backgrounds.includes(k)){const previous=S.cosmetics.scene;S.cosmetics.scene=k;if(!sv()){S.cosmetics.scene=previous;V.sm='Background selection was not saved. '+V.saveMsg}render();return}}
  else if(a=='buycos'){const [type,id]=String(k||'').split(':'),a2=AVATARS.find(x=>x.id==id),bg=BG_SKIN_DEFS.find(x=>x.id==id),item=type=='avatar'?a2:type=='background'?bg:null,owned=type=='avatar'?S.cosmetics.avatars.includes(id):S.cosmetics.backgrounds.includes(id);
   if(!item||item.pass||item.event||!item.price||owned)V.shopMsg=owned?'Already unlocked.':'That cosmetic is not available to buy.';
   else if(S.gold<item.price)V.shopMsg='You need more gold to unlock that cosmetic.';
-  else{S.gold-=item.price;(type=='avatar'?S.cosmetics.avatars:S.cosmetics.backgrounds).push(id);V.shopMsg=item.name+' unlocked! Select it on your Profile page.'}}
+  else{const before=JSON.stringify(S);S.gold-=item.price;(type=='avatar'?S.cosmetics.avatars:S.cosmetics.backgrounds).push(id);if(!sv()){S=JSON.parse(before);V.shopMsg='Purchase was not saved. '+V.saveMsg}else V.shopMsg=item.name+' unlocked! Select it on your Profile page.'}
+  render();return}
  else if(a=='monpreview')V.monPreview=true;else if(a=='storeback')V.monPreview=false;
  else if(a=='usave'){const n=(document.getElementById('un').value||'').trim().replace(/\s+/g,' ');if(!UOK(n)){V.sm='Use 3–16 letters, numbers, spaces or underscores.'}else{try{localStorage.setItem(LOCAL_UKEY,n);if(AU)localStorage.setItem(UKEY(),n)}catch(e){}V.uedit=false;V.sm='';PT.prof=0;PT.soc=0}}
  else if(a=='uedit'){V.uedit=true;V.sm=''}
