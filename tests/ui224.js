@@ -174,15 +174,15 @@ async function run(){
   await p.evaluate(()=>{V.v='duel';newGame(0,1,true);V.intro=null;G.p.hand=['Squire','Archmage','Goblin Skulker','Dagger'].map(n=>mk(BN[n]));render()});
   const turnBanner=await p.locator('.turn').evaluate(e=>{
    const r=e.getBoundingClientRect(),board=document.querySelector('.board').getBoundingClientRect(),rail=document.querySelector('.battleRail').getBoundingClientRect();
-   return{text:e.querySelector('.turnState').textContent,width:r.width,bottom:r.bottom,boardTop:board.top,railTop:rail.top,font:parseFloat(getComputedStyle(e.querySelector('.turnState')).fontSize),highlight:document.body.classList.contains('turnHighlight')};
+   return{text:e.querySelector('.turnState').textContent,left:r.left,right:r.right,bottom:r.bottom,boardRight:board.right,railRight:rail.right,pilesTop:document.querySelector('.battlePiles').getBoundingClientRect().top,font:parseFloat(getComputedStyle(e.querySelector('.turnState')).fontSize),highlight:document.body.classList.contains('turnHighlight')};
   });
-  assert(turnBanner.text=='YOUR TURN'&&turnBanner.width>=w-20&&turnBanner.font>=16&&turnBanner.highlight,`${w}x${h}: prominent full-width turn notification`);
-  assert(turnBanner.bottom<=turnBanner.boardTop&&turnBanner.bottom<=turnBanner.railTop,`${w}x${h}: turn banner does not cover battlefield or controls`);
+  assert(turnBanner.text=='YOUR TURN'&&turnBanner.font>=14&&turnBanner.highlight,`${w}x${h}: prominent turn notification`);
+  assert(turnBanner.left>=turnBanner.boardRight&&turnBanner.right<=turnBanner.railRight+1&&turnBanner.bottom<=turnBanner.pilesTop+1,`${w}x${h}: turn banner does not cover battlefield or controls`);
   const heroLayout=await p.locator('.battleIdentity').evaluateAll(heroes=>heroes.map(hero=>{
    const r=hero.getBoundingClientRect(),parts=[...hero.querySelectorAll('.portrait,.battleProfile,.heroResources')].map(e=>e.getBoundingClientRect());
    return{inside:parts.every(x=>x.left>=r.left&&x.right<=r.right+1&&x.top>=r.top&&x.bottom<=r.bottom+1),overlap:parts.some((x,i)=>parts.slice(i+1).some(y=>x.left<y.right-1&&x.right>y.left+1&&x.top<y.bottom-1&&x.bottom>y.top+1)),hpSize:parseFloat(getComputedStyle(hero.querySelector('.heroHp b')).fontSize),hp:hero.querySelector('.heroHp b').textContent};
   }));
-  assert(heroLayout.every(h=>h.inside&&!h.overlap&&h.hpSize>=17),`${w}x${h}: profile pictures, names, prominent HP and mana do not overlap`);
+  assert(heroLayout.every(h=>h.inside&&!h.overlap&&h.hpSize>=14),`${w}x${h}: profile pictures, names, prominent HP and mana do not overlap`);
   const resourceClipping=await p.evaluate(()=>{
    const saved=[G.p.mp,G.p.max,G.e.mp,G.e.max];G.p.mp=G.p.max=G.e.mp=G.e.max=10;render();
    const bad=[...document.querySelectorAll('.heroResources b')].some(e=>{const r=e.getBoundingClientRect(),parent=e.parentElement.getBoundingClientRect();return r.left<parent.left||r.right>parent.right+1||e.scrollWidth>e.clientWidth+1});

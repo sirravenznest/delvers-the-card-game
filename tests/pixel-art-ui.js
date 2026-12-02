@@ -9,7 +9,7 @@ let browser;
   const issues=[],seen=new Map(),silhouettes=new Map(),newShapes=[];
   for(const c of [...ALL,
    ...['Red Dragon','Lich'].map(name=>({...BN[name],look:{art:'fearsome'}})),
-   ...['Vhalra, the Breachwyrm','Sera, Warden of the Last Gate'].map(name=>({...BN[name],look:{art:'beyond'}}))
+   ...['Vhalra, the Breachwyrm','Sera, Gate Warden'].map(name=>({...BN[name],look:{art:'beyond'}}))
   ]){
    const identity=c.name+(c.look?.art?' ('+c.look.art+')':'');
    const svg=DelversArt.art(c,'unitSprite').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
@@ -54,7 +54,7 @@ let browser;
    ['Red Dragon','Red Dragon (fearsome)',.05],['Lich','Lich (fearsome)',.05],
    ['Ogre','Cyclops'],['Ring of Protection','Ring of Regeneration']
    ,['Vhalra, the Breachwyrm','Vhalra, the Breachwyrm (beyond)',.05],
-   ['Sera, Warden of the Last Gate','Sera, Warden of the Last Gate (beyond)',.05]
+   ['Sera, Gate Warden','Sera, Gate Warden (beyond)',.05]
   ]){
    const one=silhouettes.get(a),two=silhouettes.get(b);
    let different=0;for(let i=0;i<one.length;i++)if(one[i]!==two[i])different++;

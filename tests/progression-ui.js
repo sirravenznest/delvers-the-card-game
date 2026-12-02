@@ -106,7 +106,7 @@ let browser;
  for(const id of ['std','t2','t3','wards','wards2','wards3'])assert.equal(claimed.packs[id]-before.packs[id],claimed.rewards.filter(r=>r.kind==='pack'&&r.id===id).reduce((n,r)=>n+r.amount,0));
  assert(claimed.rewards.filter(r=>r.kind==='pack').every(r=>['wards','wards2','wards3'].includes(r.id)),'Broken Wards pass awards only its own set');
  assert(claimed.cosmetics.dice.includes('riftlight')&&claimed.cosmetics.backs.includes('broken-wards')&&claimed.cosmetics.avatars.includes('riftwarden'));
- for(const name of ['Vhalra, the Breachwyrm','Sera, Warden of the Last Gate']){
+ for(const name of ['Vhalra, the Breachwyrm','Sera, Gate Warden']){
   await page.evaluate(name=>{CF.add(S,name,1);V.v='cards';V.copyName=name;V.copyId=S.copies[name][0].id;render()},name);
   await page.click('[data-a="cardart"][data-k="alternate"]');
   assert.equal(await page.evaluate(name=>CF.styled(S,name).look.art,name),'beyond');
@@ -121,7 +121,7 @@ let browser;
  await page.click('[data-a="avatar"][data-k="riftwarden"]');
  assert.equal(await page.evaluate(()=>S.avatar),'riftwarden');
  await page.reload();await page.click('[data-a="titlecontinue"]');
- assert(await page.evaluate(()=>S.cosmetics.die==='riftlight'&&S.cosmetics.back==='broken-wards'&&S.avatar==='riftwarden'&&S.progression.art['Vhalra, the Breachwyrm']&&S.progression.art['Sera, Warden of the Last Gate']));
+ assert(await page.evaluate(()=>S.cosmetics.die==='riftlight'&&S.cosmetics.back==='broken-wards'&&S.avatar==='riftwarden'&&S.progression.art['Vhalra, the Breachwyrm']&&S.progression.art['Sera, Gate Warden']));
  assert(await page.evaluate(()=>['wards-seal','wards-sprout','wards-gate'].every(ownsEmote)),'claimed pass emotes survive reload');
  await page.evaluate(()=>{S.cosmetics.emotes.push('oath-lantern');newGame(0,1);V.intro=null;render()});
  await page.click('[data-a="emotetoggle"]');

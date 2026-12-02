@@ -321,9 +321,9 @@ const OP=[
 ['Ashgrove, the Antlered King',50,3,3,550,2,['B','R','G'],'Hollow Stag of the Gloamwood','Act VIII · The Gloamwood','Ashgrove is a stag the size of a cathedral, crowned with antlers of black flame. The Hollow whispers through him; the Gloamwood’s beasts follow him blindly toward Hallowspire.','Ashgrove kneels and the black flame gutters from his antlers. The beasts of the Gloamwood scatter, free at last.','“Run, little one. The herd is behind you.”'],
 ['Vael, Herald of the Starless',52,3,3,600,3,['U','W','D'],'Herald of the Starless Court','Act IX · The Starless Throne','At the bottom of the Hollow stands a palace under a sky with no stars. Vael, the Herald, is the first thing the God-King sacrificed to keep his throne alive. She serves the Throne that devoured her.','Vael’s crown falls and for a moment she is only a girl again. “He is still up there,” she whispers. “Please be kind.”','“The Starless Court welcomes you. Please do not scream.”'],
 ['Aurelian the Undying',56,3,3,800,3,['F','C','W','D'],'The God-King, Hollowed','Act IX · The Starless Throne','Aurelian has sat the Ember Throne for ten thousand years. To keep the Emberheart burning he fed it the realm’s souls, then his own, then the Hollow’s. What sits the Starless Throne now is no god and no king. You are the Guild’s last writ.','The Hollow God-King falls, and the Throne’s crown with him. The Emberheart steadies, no longer fed on souls. Vaelmark’s long night is over. Your legend is written, Delver.','“I was a god when your ancestors were mud. Kneel, spark.”'],
-['Sera, Warden of the Last Gate',38,3,3,230,1,['F','C','K'],'Warden of the Last Gate','Act X · Roads Unsealed','Sera knows that opening the gate could expose the shelters if the ward fails. She tests the volunteers herself, determined not to gamble with lives she has promised to protect.','Sera lowers her practice blade. “A wall is only as good as the people it shelters.” She opens the gate, lends you a cracked wardstone and asks you to seek the Green Court.','“Show me you can protect those behind you, not just defeat what is ahead.”'],
+['Sera, Gate Warden',38,3,3,230,1,['F','C','K'],'Warden of the Last Gate','Act X · Roads Unsealed','Sera knows that opening the gate could expose the shelters if the ward fails. She tests the volunteers herself, determined not to gamble with lives she has promised to protect.','Sera lowers her practice blade. “A wall is only as good as the people it shelters.” She opens the gate, lends you a cracked wardstone and asks you to seek the Green Court.','“Show me you can protect those behind you, not just defeat what is ahead.”'],
 ['Thorncrown Trickster',39,3,3,240,1,['H','N','B'],'Envoy of the Green Court','Act X · Roads Unsealed','The envoy hides the Court behind shifting paths. For generations the old wards kept its people from their neighbours; a stranger carrying a wardstone must earn their trust.','The envoy parts the briars. The old wards trapped whole communities away from the roads and diverted water from the marsh. The Court offers a guide, if the roads remain open to all.','“Win your path, road-walker. Then listen to the roots you have been stepping over.”'],
-['Neris, Keeper of the Broken Seal',40,3,3,250,1,['W','K','E'],'Keeper of the Broken Seal','Act XI · The Riftlight Accord','Neris can hold the seal for only a little longer. Her old guardians challenge intruders while she searches for a way to repair the breach without repeating the wardmakers’ mistakes.','Neris shares her findings: loose wardlight is gathering at an ancient roost, widening the breach. She sends word to Sera and the Court; together they may redirect it without draining the marsh.','“My instruments say the gate cannot wait. Convince them you can reach it.”'],
+['Neris, Sealkeeper',40,3,3,250,1,['W','K','E'],'Keeper of the Broken Seal','Act XI · The Riftlight Accord','Neris can hold the seal for only a little longer. Her old guardians challenge intruders while she searches for a way to repair the breach without repeating the wardmakers’ mistakes.','Neris shares her findings: loose wardlight is gathering at an ancient roost, widening the breach. She sends word to Sera and the Court; together they may redirect it without draining the marsh.','“My instruments say the gate cannot wait. Convince them you can reach it.”'],
 ['Vhalra, the Breachwyrm',42,3,3,280,1,['D','M','E'],'The Breachwyrm','Act XI · The Riftlight Accord','Vhalra drew the loose wardlight to her roost to shield her brood. Now it feeds the breach overhead. She sees another armed stranger, not the help her young need.','Vhalra yields when a safe path opens for her brood. Sera, Neris and the Green Court redirect the wardlight; the breach narrows and the marsh begins to refill. Their accord holds, though distant wardstones answer with unfamiliar voices.','“Your walls broke my sky. Do not ask me to leave my young beneath it.”'],
 ['Ravel, the Bell Unbroken',43,3,3,300,1,['C','F','K'],'Keeper of the Bellroad','Act XII · The Bellroad','Ravel keeps a warning bell whose sound carries farther than the Guild’s messengers. Refugees and road wardens dispute who should control it.','Ravel agrees to ring for every shelter, not just the gate. The answering note comes from a cairn whose keeper has never heard a human bell.','“A warning belongs to whoever needs to hear it.”'],
 ['The Cairn Giant',44,3,3,310,1,['G','K','B'],'Keeper of the High Cairn','Act XII · The Bellroad','A cairn giant guards a stone that repeats voices it was never meant to remember. The new ringing has woken its ancient charge.','The giant allows Ravel to listen. Beneath the echoes is an old command: return the borrowed light to the First Seal.','“The stone remembers. Do you?”'],
@@ -399,12 +399,19 @@ const rew=(o,i,t)=>DelversCards.campaignGold(o[4],firstClear(i,t||1)||(i>S.prog&
 
 const ST={'Squire':3,'Town Guard':3,'Tusk Raider':2,'Pikeman':2,'Apprentice':2,'Skeleton':2,'Acolyte':2,'Cutpurse':2,'Goblin Skulker':2,'Woodsman':2,'Hunter':2,'Dire Wolf':2,'Giant Rat':2,'Zombie':1,'Dwarf Fighter':1,'Ogre':1,'Magic Missile':2,'Cure Light Wounds':2,'Bless':1,'Burning Hands':1,'Dagger':2,'Spear':1,'Shield':2,'Leather Armor':1,'Potion of Healing':1};
 let S=null,G=null,V={v:'hub',title:true,rev:[],msg:'',saveMsg:''};
-const RENAME={'Orc Raider':'Tusk Raider'},rn=n=>RENAME[n]||n;
+const RENAME={'Orc Raider':'Tusk Raider','Neris, Keeper of the Broken Seal':'Neris, Sealkeeper','Sera, Warden of the Last Gate':'Sera, Gate Warden'},rn=n=>RENAME[n]||n;
 const cleanM=m=>{const o={};for(const w of['d','w']){const x=m&&m[w]||{};o[w]={k:typeof x.k=='string'?x.k.slice(0,10):'',p:{},c:{}};for(const k of Object.keys(x.p||{}))if(/^\w{1,8}$/.test(k))o[w].p[k]=Math.max(0,Math.min(9999,Math.floor(Number(x.p[k]))||0));for(const k of Object.keys(x.c||{}))if(/^\w{1,8}$/.test(k)&&x.c[k])o[w].c[k]=1}return o};
 function cleanStoryLast(value,progress){const result={};for(const [id,start,end] of [['first',0,FIRST_STORY_COUNT],['wards',FIRST_STORY_COUNT,CAMP.length]]){const i=value?.[id];if(Number.isInteger(i)&&i>=start&&i<end&&i<=progress)result[id]=i}return result}
 function clean(data){
   if(!data||typeof data!='object'||Array.isArray(data))throw new Error('Invalid save data');
   if(data.col)for(const k of Object.keys(RENAME))if(data.col[k]!=null){data.col[RENAME[k]]=(data.col[RENAME[k]]||0)+data.col[k];delete data.col[k]}
+  if(data.copies)for(const [oldName,newName] of Object.entries(RENAME))if(Array.isArray(data.copies[oldName])){
+   data.copies[newName]=[...(Array.isArray(data.copies[newName])?data.copies[newName]:[]),...data.copies[oldName]];
+   delete data.copies[oldName];
+  }
+  if(data.progression?.art)for(const [oldName,newName] of Object.entries(RENAME))if(data.progression.art[oldName]){
+   data.progression.art[newName]=true;delete data.progression.art[oldName];
+  }
   if(Array.isArray(data.deck))data.deck=data.deck.map(rn);
   if(Array.isArray(data.builds))data.builds=data.builds.map(b=>b&&Array.isArray(b.deck)?{...b,deck:b.deck.map(rn)}:b);
   const col={};
@@ -740,9 +747,9 @@ const STORY_ART=[
  ['Gargoyle','Air Elemental','Clay Golem'],['Acolyte','Wyvern','Air Elemental'],
  ['Druid','Briar Elemental','Ancient Treant'],['Giant Rat','Elven Ranger','Ancient Treant'],
  ['Shadow','Wraith','Lich'],['Emberguard Knight','Clay Golem','Archmage'],
- ['Wardroad Sentinel','Breachwall Pikewarden','Sera, Warden of the Last Gate'],
+ ['Wardroad Sentinel','Breachwall Pikewarden','Sera, Gate Warden'],
  ['Briar Court Envoy','Bramblehide Boar','Thorncrown Trickster'],
- ['Riftlight Researcher','Breachseal Automaton','Neris, Keeper of the Broken Seal'],
+ ['Riftlight Researcher','Breachseal Automaton','Neris, Sealkeeper'],
  ['Riftwing Drake','Gravelmaw Burrower','Vhalra, the Breachwyrm'],
  ['Wardroad Sentinel','Cairnroad Medic','Ravel, the Bell Unbroken'],
  ['Dustveil Wisp','Runeshell Guardian','Cairn Giant'],
@@ -756,7 +763,7 @@ const STORY_ART=[
  ['Cairn Lantern Wraith','Gravebound Watcher','Hollow Oath Revenant'],
  ['Riftlight Researcher','Breachseal Automaton','Sealkeeper Magus'],
  ['Runeshell Guardian','Stormglass Elemental','Riftstone Colossus'],
- ['Wardroad Sentinel','Breachseal Automaton','Neris, Keeper of the Broken Seal'],
+ ['Wardroad Sentinel','Breachseal Automaton','Neris, Sealkeeper'],
  ['Riftwing Drake','Stormglass Elemental','Mirewater Elemental'],
  ['Veilwing Herald','Briar Court Envoy','Elder of the Green Court'],
  ['Runeshell Guardian','Ruinshield Veteran','Riftstone Colossus']
@@ -829,7 +836,7 @@ function gameHTML(){const P=G.p,E=G.e,sel=G.sel,sp=sel&&sel.m=='spell'?sel.c:nul
   const inr=un&&u.o=='e'&&un.ready&&dist(up,i)<=un.rch,tg=hl(u.o,u)||(inr?'tgt':'');
   const cl=(u.o=='p'&&mine&&(u.mv>0||u.ready)&&!sel?'ready ':'')+(sel&&sel.c===u?'sel ':'')+(u.sleep||(u.o=='p'&&mine&&!u.ready&&u.mv<=0)?'done ':'')+tg;
   const marks=tagsHTML(u,true)+(u.sleep?'<span class="abilityTag" title="Asleep" aria-label="Asleep">💤</span>':'')+(u.slowPending?'<span class="abilityTag" title="Slowed next turn" aria-label="Slowed next turn">⏳</span>':u.slowActive?'<span class="abilityTag" title="Slowed this turn" aria-label="Slowed this turn">⏳</span>':'');
-  return `<button class="tile u ${u.o} ${cl}${lookClass(u)}" style="--k:${CL[u.cls][1]};--rar:${RC[u.rar]}" data-a="cell" data-i="${i}" data-z="${u.name}" aria-label="${u.o=='p'?'Your unit':'Opponent unit'}: ${u.name}. ${CLASS[u.cls]||CL[u.cls][0]}. ${RN[u.rar]}. Attack ${u.atk}, health ${u.hp} of ${u.mhp}, Guard ${u.ac}, Aim ${u.thac0}, movement ${u.mv} of ${u.init}, Save ${u.save}. ${esc(gearSummary(u))}.">${finishHTML(u)}<span class="unitArt" aria-hidden="true">${art(u,'unitSprite')}${sparkleHTML(u)}</span><span class="tileHeader"><span class="tileOwner">${u.o=='p'?'YOU':'FOE'}</span><b class="tileName">${u.name}</b>${gearHTML(u)}</span><i class="hit" style="${inr?'':'display:none'}">Hit ${inr?need(un,u.ac):''}+</i>${statsHTML(u)}<span class="ab">${marks}</span></button>`}).join('');
+  return `<button class="tile u ${u.o} ${cl}${lookClass(u)}" style="--k:${CL[u.cls][1]};--rar:${RC[u.rar]}" data-a="cell" data-i="${i}" data-z="${u.name}" aria-label="${u.o=='p'?'Your unit':'Opponent unit'}: ${u.name}. ${CLASS[u.cls]||CL[u.cls][0]}. ${RN[u.rar]}. Attack ${u.atk}, health ${u.hp} of ${u.mhp}, Guard ${u.ac}, Aim ${u.thac0}, movement ${u.mv} of ${u.init}, Save ${u.save}. ${esc(gearSummary(u))}.">${finishHTML(u)}<span class="unitArt" aria-hidden="true">${art(u,'unitSprite')}${sparkleHTML(u)}</span><span class="tileHeader"><b class="tileName">${u.name}</b></span>${statsHTML(u)}<span class="tileFooter"><span class="tileOwner">${u.o=='p'?'YOU':'FOE'}</span>${gearHTML(u)}<span class="ab">${marks}</span><i class="hit" style="${inr?'':'display:none'}">Hit ${inr?need(un,u.ac):''}+</i></span></button>`}).join('');
  const pr=(G.over?'':G.turn=='e'?'Foe is acting…':G.msg||(pl?'Tap a glowing tile on your back row.':sp?`Choose a target for ${sp.name}.`:un?`Tap a yellow tile to move (${un.mv} left)${un.ready?', or a red target to attack':''}.`:''))+(un&&equippedGear(un).length?`<p class="selectedGear"><b>Equipped:</b> ${esc(gearSummary(un))}. Hold unit for gear effects.</p>`:'');
  const hd=P.hand.map((c,i)=>{const playable=mine&&!G.busy&&canPlay(c),selected=sel&&sel.c===c;
   const state=G.over?'Battle over':!mine?'Foe’s turn':G.busy?'Please wait':c.cost>P.mp?`Need ${c.cost-P.mp} mana`:!playable?(c.t=='c'?'Back row full':'No valid target'):selected?'SELECTED':'PLAYABLE';
@@ -838,7 +845,7 @@ function gameHTML(){const P=G.p,E=G.e,sel=G.sel,sp=sel&&sel.m=='spell'?sel.c:nul
  const playerName=UN()||'Delver',foeName=G.opp.n;
  const identity=(side,name,avatar,X)=>`<button class="battleIdentity ${side} ${hl(side=='you'?'p':'e',null)||(side=='foe'&&hh?'tgt':'')}" data-a="${side=='you'?'p':'e'}hero" aria-label="${side=='you'?'Your':'Opponent'} hero: ${esc(name)}. Health ${X.hp} of ${X.mx}. Mana ${X.mp} of ${X.max}.">${portrait(avatar,'portraitSm')}<span class="battleProfile"><small>${side=='you'?'YOU':G.pvp&&G.opp.bot?'FOE · BOT':'FOE'}</small><strong class="battlePlayerName">${esc(name)}</strong></span><span class="heroResources"><span class="heroHp"><small>HP</small><b>${X.hp}</b></span><span class="heroMana"><small>MANA</small><b>${X.mp}/${X.max}</b></span></span></button>`;
  const tb=`<div class="turn ${G.over?'over':mine?'you':'foe'}">${identity('you',playerName,S.avatar||'vanguard',P)}<div class="turnCenter"><strong class="turnState" role="status" aria-live="polite" aria-atomic="true">${G.over?'BATTLE OVER':mine?'YOUR TURN':'FOE’S TURN'}</strong>${G.pvp?`<span class="turnClock ${G.opp.seconds<=15?'urgent':''}" aria-label="${G.opp.seconds} seconds remaining">${G.opp.seconds}s left</span>`:''}${hh?`<small>Hero hit ${need(un,10)}+</small>`:''}</div>${identity('foe',foeName,G.opp.avatar||'undead',E)}</div>`;
- const backs=G.backs||{p:S.cosmetics.back,e:'classic'},recent=(G.log||[]).map(line=>`<div>${esc(line)}</div>`).join('');
+ const backs=G.backs||{p:S.cosmetics.back,e:'classic'},recent=(G.history&&G.history.length?G.history.slice(-5).reverse().map(entry=>entry.text):G.log||[]).map(line=>`<div>${esc(line)}</div>`).join('');
  const piles=`<div class="battlePiles"><div class="deckPile" data-pile="p" aria-label="Your deck: ${P.deck.length} cards">${cardBackHTML(backs.p)}<small>You<br>${P.deck.length}</small></div><div class="deckPile" data-pile="e" aria-label="Foe deck: ${E.deck.length} cards">${cardBackHTML(backs.e)}<small>Foe<br>${E.deck.length}</small></div><div class="foeHand" role="group" aria-label="Opponent hand: ${E.hand.length} cards">${Array.from({length:E.hand.length},()=>cardBackHTML(backs.e)).join('')}<small>${E.hand.length}</small></div></div>`;
  return `<div class="${mine?'':'foeturn'}" style="display:contents">${tb}<div class="board" role="group" aria-label="Battlefield, 4 columns by 5 rows. Blue solid units are yours; red dashed units belong to your opponent.">${bd}</div><aside class="battleRail" aria-label="Battle status and controls">${piles}${tutorialObjectiveButton()}<div class="mid">${pr?`<div class="pr">${pr}</div>`:''}<div class="recentLog" aria-label="Recent combat log"><b>Recent combat</b>${recent||'<div>Battle begins.</div>'}</div>${V.saveMsg?`<div role="alert">${esc(V.saveMsg)}</div>`:''}</div><div class="bar combatActions">${!G.pvp&&!G.over&&!G.tut?`<button class="btn ${G.auto?'pri':''}" data-a="auto" aria-pressed="${!!G.auto}" aria-label="Auto-play ${G.auto?'on, tap to take over':'off'}">Auto ${G.auto?'on':'off'}</button>`:''}${G.pvp&&!G.over?`<button class="btn" data-a="resign" aria-label="${V.pv&&V.pv.rc?'Tap again to resign':'Resign'}">${V.pv&&V.pv.rc?'Sure?':'Resign'}</button>`:''}<button class="btn pri ${idle?'nudge':''} ${mine?'':'wait'}" data-a="end" ${mine?'':'disabled'}>End turn</button>${!G.pvp?`<button class="btn" data-a="quit">Leave</button>`:''}</div></aside><div class="sw x hw"><small class="handLabel">YOUR HAND · ${P.hand.length} cards · Hold a card to read</small>${SB('x','Scroll hand left')}<div class="hand sc" role="group" aria-label="Your hand">${hd||'<p class="emptyHand">Your hand is empty. Draw a card next turn.</p>'}</div>${SA('x','Scroll hand right')}</div></div>`
  +(G.over?`<div id="ov"><div>${G.res}</div>${G.event&&!G.eventRecorded?'<button class="btn pri" data-a="eventsave">Retry saving result</button>':''}${!G.pvp&&G.over!='p'&&(!G.event||(G.eventRecorded&&G.event.id===S.event.id))?'<button class="btn pri" data-a="retry">Retry battle</button>':''}${!G.pvp&&!G.tut&&!G.event&&G.over=='p'&&G.oi+1<CAMP.length&&G.oi+1<=S.prog?'<button class="btn pri" data-a="nextstory">Next encounter →</button>':''}<button class="btn" data-a="logtoggle" aria-label="Review combat log">Combat log</button><button class="btn" data-a="quit">${G.eventLeaveConfirm&&!G.eventRecorded?'Leave without saving':G.event?'Return to Events':!G.pvp&&!G.tut?'Return to Story':'Continue'}</button></div>`:'')
@@ -1361,6 +1368,17 @@ const SB=(ax,l)=>ax=='x'?`<button class="sar b x" data-a="sar" data-d="-1" aria-
 function sarUpdate(){$app.querySelectorAll('.sc').forEach(sc=>{const v=sc.classList.contains('v'),sw=v?sc:sc.parentNode,p=v?sc.scrollTop:sc.scrollLeft,sz=v?sc.clientHeight:sc.clientWidth,tot=v?sc.scrollHeight:sc.scrollWidth;
  sw.querySelectorAll('.sar').forEach(b=>{b.hidden=b.classList.contains('b')?p<4:p+sz>=tot-4})})}
 let renderedIntro=null,renderedPack=null,renderedPackStep='';
+function fitBattleProfiles(){
+ for(const identity of $app.querySelectorAll('.turn .battleIdentity')){
+  const name=identity.querySelector('.battlePlayerName'),profile=identity.querySelector('.battleProfile'),resources=identity.querySelector('.heroResources');
+  name.style.removeProperty('font-size');
+  const fits=()=>{
+   const a=identity.getBoundingClientRect(),b=profile.getBoundingClientRect(),c=resources.getBoundingClientRect();
+   return b.top>=a.top-.5&&b.bottom<=a.bottom+.5&&b.right<=c.left+.5;
+  };
+  for(let size=9.5;size>=7&&!fits();size-=.5)name.style.fontSize=size+'px';
+ }
+}
 function render(){
  if(!G&&!V.title&&S.event)syncEvent();
  musicSet(V.title&&!V.priv?'title':G?(G.over?null:'battle'):V.pk?'pack':V.v=='hub'&&!V.priv&&V.brief==null&&!V.pick?'hub':'menu');
@@ -1401,6 +1419,7 @@ function render(){
   const previous=battlefieldHeaders.get(header.parentElement.dataset.i);
   if(previous&&previous.outerHTML===header.outerHTML)header.replaceWith(previous);
  });
+ if(G)fitBattleProfiles();
  renderedIntro=G?V.intro:null;
  renderedPack=G?null:V.pk;renderedPackStep=packStep;
  turnNoticeSync();
@@ -1545,6 +1564,7 @@ function layoutBattleNotice(){
  tray.style.left=center+'px';tray.style.top=Math.max(half+8,Math.min(innerHeight-half-8,rect.top+rect.height/2))+'px';
 }
 window.addEventListener('resize',layoutBattleNotice);
+window.addEventListener('resize',fitBattleProfiles);
 function spellNotice(x){
  if(!G)return;
  let tray=document.getElementById('battleNotices');

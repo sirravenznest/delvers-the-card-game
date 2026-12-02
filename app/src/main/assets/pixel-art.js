@@ -25,12 +25,12 @@ const figures={
  'Embertrail Archer':['cap','bow','flame'],
  'Wardroad Sentinel':['helm','spear','shield'],'Breachwall Pikewarden':['crest','pike','mail'],
  'Ruinshield Veteran':['helm','axe','shield'],'Gatehold Captain':['crest','banner','mail'],
- 'Sera, Warden of the Last Gate':['crest','sword','sun'],'Vaultblade Sellsword':['hood','twins','purse'],
+ 'Sera, Gate Warden':['crest','sword','sun'],'Vaultblade Sellsword':['hood','twins','purse'],
  'Mirehold Shieldbearer':['helm','spear','robe'],'Breachland Duelist':['hair','twins','sash'],
  'Ashen Wall Recruit':['cap','spear','mail'],'Wardline Commander':['crest','banner','shield'],
  'Riftlight Researcher':['hood','orb','stars'],'Glyphbreak Apprentice':['point','wand','runes'],
  'Sealkeeper Magus':['hood','staff','runes'],'Veilglass Enchanter':['hood','mirrors','veil'],
- 'Mothfire Arcanist':['point','orb','flame'],'Neris, Keeper of the Broken Seal':['crown','staff','runes'],
+ 'Mothfire Arcanist':['point','orb','flame'],'Neris, Sealkeeper':['crown','staff','runes'],
  'Lantern Archive Scholar':['cap','book','lantern'],'Covenant Healer':['veil','candle','sun'],
  'Shrineway Protector':['helm','shield','sun'],'Vigil Bell Priest':['cap','bell','robe'],
  'Oathfire Exorcist':['hood','staff','flame'],'Ravel, the Bell Unbroken':['crown','bell','sun'],
@@ -77,7 +77,8 @@ const figures={
  'Groveheart Envoy':['crown','staff','leaves'],'Accord Roadkeeper':['helm','staff','shield']
 };
 function sprite(c,transparent=false){
- const h=hash(c.name),p=palette,col=(root.DelversCards.CL[c.cls]||['',p.blue])[1];
+ const artSeed={'Neris, Sealkeeper':'Neris, Keeper of the Broken Seal','Sera, Gate Warden':'Sera, Warden of the Last Gate'};
+ const h=hash(artSeed[c.name]||c.name),p=palette,col=(root.DelversCards.CL[c.cls]||['',p.blue])[1];
  const accent=[p.gold,p.blue,p.green,p.red,p.light][h%5],shade=['#73533e','#ad7754','#e3ae79','#c99570'][h%4];
  let a='';
  const r=(x,y,w,ht,k)=>{a+=rect(x,y,w,ht,k)};
@@ -100,7 +101,7 @@ function sprite(c,transparent=false){
   path('M26 29l-6 5-7-2 5 6 11-2Z','#8f5548');
   return a;
  }
- if(c.look?.art==='beyond'&&c.name==='Sera, Warden of the Last Gate'){
+ if(c.look?.art==='beyond'&&c.name==='Sera, Gate Warden'){
   path('M23 18 13 4l13 7 6-9 5 10 14-7-10 15Z','#496d58');
   path('M23 18h18l3 13-12 5-12-5Z','#c0a27d');
   path('M24 22h5v3h-5Zm11 0h5v3h-5Z',p.dark);
@@ -285,7 +286,7 @@ function sprite(c,transparent=false){
    case 'Ruinshield Veteran': path('M10 19l7-5 8 5-2 10-6 6-7-6Z',p.stone);path('M14 20l6 8m-6 0 6-8',p.dark);path('M26 8l5-6 3 5 5-4v6Z',p.gold);break;
    case 'Oathroad Witness': path('M10 11h7v7h-3v-4h-4Zm7 7h7v8h-4v-4h-3Zm-7 8h7v6h-7Z',p.stone);break;
    case 'Silkroad Courier': path('M10 13l8-5 7 5-2 15-5 5-6-5Z',p.light);path('M13 16l9 8m-9 0 9-8',p.blue);break;
-   case 'Sera, Warden of the Last Gate': path('M23 19 11 8l2 14 8 7Zm18 0L53 8l-2 14-8 7Z',p.stone);path('M11 13l5 8 4 1Zm42 0-5 8-4 1Z',p.gold);break;
+   case 'Sera, Gate Warden': path('M23 19 11 8l2 14 8 7Zm18 0L53 8l-2 14-8 7Z',p.stone);path('M11 13l5 8 4 1Zm42 0-5 8-4 1Z',p.gold);break;
    case 'Breachseal Automaton': path('M24 7l8-5 8 5 2 12-10 5-10-5Z',p.stone);r(26,12,4,3,p.blue);r(35,12,4,3,p.blue);path('M10 24l5-7 8 3-2 11-7 3Z',p.stone);break;
    case 'Roost Tender': path('M10 27l5-6 6 2 4 7-5 4h-8Z','#a58266');path('M12 25l-3-7 7 5 4-5 2 7Z',p.green);r(15,27,2,2,p.gold);break;
    case 'Wildward Tracker': path('M11 24l4-9 5-3 4 8-3 9-6 4Z',p.green);path('M14 21l5-4 3 5-4 5Z',p.light);break;

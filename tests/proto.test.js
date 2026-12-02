@@ -10,7 +10,7 @@ const deck = () => { const d = [], cnt = {}; for (const c of C.ALL.filter(c => c
 const auth = (uid, name) => () => ({ uid, tok: uid, name });
 const mkNet = (db, uid, name) => N.create({ db: 'https://x', fetch: db.fetch, now: clk.now, auth: auth(uid, name) });
 (async () => {
-  assert.strictEqual(N.PROTO, 14, 'the new card set requires a fresh online protocol');
+  assert.strictEqual(N.PROTO, 15, 'renamed cards require a fresh online protocol');
   // ranked: a v2.0 queue entry is never paired
   let db = makeDb(); const a = mkNet(db, 'uA', 'Ann'), d = deck();
   await db.fetch('https://x/queue/uOld.json?auth=uOld', { method: 'PUT', body: JSON.stringify({ n: 'Old', r: 1000, d, pv: 2, t: { '.sv': 'timestamp' }, j: { '.sv': 'timestamp' } }) });
@@ -39,6 +39,8 @@ const mkNet = (db, uid, name) => N.create({ db: 'https://x', fetch: db.fetch, no
   await a.tick(); assert.strictEqual(a.st, 'queue', 'clients without purple and sparkle appearances are not paired');
   await db.fetch('https://x/queue/uV13.json?auth=uV13', { method: 'PUT', body: JSON.stringify({ n: 'Before demons', r: 1000, d, pv: 13, t: { '.sv': 'timestamp' }, j: { '.sv': 'timestamp' } }) });
   await a.tick(); assert.strictEqual(a.st, 'queue', 'clients without the new demon cards are not paired');
+  await db.fetch('https://x/queue/uV14.json?auth=uV14', { method: 'PUT', body: JSON.stringify({ n: 'Before card renames', r: 1000, d, pv: 14, t: { '.sv': 'timestamp' }, j: { '.sv': 'timestamp' } }) });
+  await a.tick(); assert.strictEqual(a.st, 'queue', 'clients with old card names are not paired');
   // A v2.0 client pairs with us and writes a match: we refuse it politely.
   await db.fetch('https://x/queue/uA/m.json?auth=uOld', { method: 'PUT', body: JSON.stringify('mOld') });
   await db.fetch('https://x/matches/mOld/meta.json?auth=uOld', { method: 'PUT', body: JSON.stringify({ p: 'uOld', e: 'uA', seed: 1, rk: 1, tl: 75, pv: 2, deckP: d, deckE: d, r: {}, names: {} }) });

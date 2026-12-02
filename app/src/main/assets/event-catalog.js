@@ -2,9 +2,9 @@
 'use strict';
 // id, event, character, boss, token, artwork subject, three exclusive support-card names, premise
 const rows=[
- ['last-gate-vigil','Last Gate Vigil','Sera','Gatewatch Sentinel','Gate Seal','Sera, Warden of the Last Gate',['Vigil Shieldbearer','Hold the Passage','Gatewatch Lantern'],'Protect the shelters while the last gate is opened.'],
+ ['last-gate-vigil','Last Gate Vigil','Sera','Gatewatch Sentinel','Gate Seal','Sera, Gate Warden',['Vigil Shieldbearer','Hold the Passage','Gatewatch Lantern'],'Protect the shelters while the last gate is opened.'],
  ['court-of-briars','Court of Briars','Ilyra','Thorncrown Trickster','Briar Mark','Thorncrown Trickster',['Briarpath Escort','Courtly Challenge','Envoy’s Thornring'],'Earn the Green Court’s trust without closing its paths.'],
- ['riftlight-survey','Riftlight Survey','Neris','Marshglass Tempest','Survey Prism','Neris, Keeper of the Broken Seal',['Marsh Surveyor','Measure the Breach','Neris’s Lens'],'Trace unstable wardlight through the marsh.'],
+ ['riftlight-survey','Riftlight Survey','Neris','Marshglass Tempest','Survey Prism','Neris, Sealkeeper',['Marsh Surveyor','Measure the Breach','Neris’s Lens'],'Trace unstable wardlight through the marsh.'],
  ['breachwyrm-nest','Breachwyrm Nest','Vhalra','Riftwing Brood','Brood Scale','Vhalra, the Breachwyrm',['Roost Tender','Shelter the Brood','Wyrmkeeper Scale'],'Make a safe passage for a brood threatened by the breach.'],
  ['bellroad-warning','Bellroad Warning','Ravel','Cairn Giant','Bell Clapper','Ravel, the Bell Unbroken',['Bellroad Messenger','Carry the Warning','Ravel’s Handbell'],'Carry a shared warning to the isolated shelters.'],
  ['echoing-cairn','Echoing Cairn','Cairn Giant','Stonebound Watch','Cairn Echo','Cairn Giant',['Cairn Echo-Seeker','Answering Stone','Waystone Hammer'],'Discover why an ancient cairn answers the bell.'],
