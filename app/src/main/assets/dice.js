@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const Catalog=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
+const EventCosmetics=typeof require!=='undefined'?require('./event-cosmetics.js'):root.DelversEventCosmetics;
 const Story=typeof require!=='undefined'?require('./story-cosmetics.js'):root.DelversStoryCosmetics;
 const CATALOG=[
  {id:'classic',name:'Guild Ivory',price:0,body:'#dccfb0',edge:'#fff4d4',ink:'#211c28'},
@@ -15,7 +16,7 @@ const CATALOG=[
  {id:'riftlight',name:'Riftlight',price:0,pass:true,body:'#314b43',edge:'#b6e4ad',ink:'#f3ffd9'}
 ];
 Story.opponents.forEach(o=>CATALOG.push({id:o.dieId,name:o.name,price:450,body:o.dark,edge:o.accent,ink:'#ffffff',storyIndex:o.index,book:o.book}));
-if(Catalog)Catalog.EVENTS.forEach(event=>CATALOG.push({id:'event-'+event.id,name:event.name+' d20',price:0,event:true,body:'#8a6b34',edge:'#f6d98d',ink:'#fff9dc'}));
+if(Catalog)Catalog.EVENTS.forEach(event=>{const look=EventCosmetics.die(event.id);CATALOG.push({id:'event-'+event.id,name:event.name+' d20',price:0,event:true,body:look.body,edge:look.edge,ink:look.ink})});
 const byId=Object.fromEntries(CATALOG.map(d=>[d.id,d]));
 const valid=id=>Object.hasOwn(byId,id)?id:'classic';
 function clean(value){

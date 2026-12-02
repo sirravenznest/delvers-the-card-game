@@ -75,7 +75,7 @@ let browser;
   newEventGame(event.id);
   if(!G.event||G.e.mx!==22||(G.e.deck.length+G.e.hand.length)!==30)problems.push('event battle setup is incorrect');
   if(V.intro.story.intro!==DelversEventStories.byId[event.id].opening)problems.push('event story is missing from battle intro');
-  if(!document.querySelector('.battleIdentity.foe .eventScene'))problems.push('event opponent art missing in battle');
+  if(!document.querySelector('.battleIdentity.foe .eventBossPortrait'))problems.push('event opponent art missing in battle');
   G.over='p';finish();
   if(EP&&EP.balance(S.event)<=before)problems.push('winning event battle did not grant tokens');
   const card=event.cards[0],owned=S.col[card]||0;
