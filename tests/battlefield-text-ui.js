@@ -71,6 +71,11 @@ let browser;
      for(const cell of tile.querySelectorAll('.stat'))if(!within(cell.getBoundingClientRect(),stats))bad.push(name.textContent+': stats');
      for(const x of tile.querySelectorAll('.stat b,.stat strong'))if(!within(x.getBoundingClientRect(),x.parentElement.getBoundingClientRect())||x.scrollWidth>x.clientWidth+1||getComputedStyle(x).textOverflow==='ellipsis')bad.push(name.textContent+': stat text '+x.textContent);
      for(const cell of tile.querySelectorAll('.stat'))if(overlap(cell.querySelector('b').getBoundingClientRect(),cell.querySelector('strong').getBoundingClientRect()))bad.push(name.textContent+': stat overlap');
+     const lower=[...tile.querySelectorAll('.stat')].slice(3);
+     for(let i=0;i<lower.length-1;i++){
+      const current=lower[i].querySelector('strong').getBoundingClientRect(),next=lower[i+1].querySelector('b').getBoundingClientRect();
+      if(next.left-current.right<1.5)bad.push(name.textContent+': Aim/Move/Save spacing');
+     }
      const items=[...tile.querySelectorAll('.tileOwner,.tileGear>span,.abilityTag,.hit')].filter(x=>getComputedStyle(x).display!=='none');
      for(const x of items)if(!within(x.getBoundingClientRect(),footer)||!within(x.getBoundingClientRect(),r))bad.push(name.textContent+': indicator '+x.textContent);
      const parts=items.map(x=>x.getBoundingClientRect());

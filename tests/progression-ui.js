@@ -20,8 +20,44 @@ let browser;
  const emberBanner=await page.locator('.seasonBanner').evaluate(el=>({background:getComputedStyle(el).backgroundImage,art:el.querySelector('svg').innerHTML}));
  assert.notEqual(wardsBanner.background,emberBanner.background,'each pass has its own palette');
  assert.notEqual(wardsBanner.art,emberBanner.art,'each pass has its own illustration');
+ await page.click('[data-a="seasonmissions"]');
+ assert.match(await page.locator('#seasonMissions').innerText(),/Emberheart/,'pass shortcut opens the selected pass missions');
+ await page.click('.nav [data-a="nav"][data-v="season"]');
  await page.click('[data-a="passview"][data-k="broken-wards"]');
  assert.equal(await page.locator('.seasonShowcase .emoteArt').count(),3,'second pass previews its three exclusive emotes');
+ await page.evaluate(()=>{window.passFixture=JSON.stringify(S);const t=S.progression.passes[DP.CURRENT];t.xp=350;t.tiers=[1];V.passPage=0;render()});
+ for(const [width,height] of [[568,320],[844,390],[320,568]]){
+  await page.setViewportSize({width,height});
+  const layout=await page.evaluate(()=>{
+   document.querySelector('#app').scrollTop=0;
+   const rect=s=>document.querySelector(s).getBoundingClientRect();
+   const progress=rect('.seasonProgress'),button=rect('.seasonTier .btn'),banner=rect('.seasonBanner');
+   const clipped=[...document.querySelectorAll('.seasonReward small')].some(el=>el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1);
+   return {visible:progress.top>=0&&button.bottom<=innerHeight+.5&&banner.top>=0,clipped};
+  });
+  assert(layout.visible&&!layout.clipped,`pass progress and a full reward are visible at ${width}x${height}`);
+ }
+ await page.setViewportSize({width:568,height:320});
+ assert.equal(await page.locator('.seasonTier.claimed[data-tier="1"]').count(),1);
+ assert.equal(await page.locator('.seasonTier.claimable[data-tier="2"]').count(),1);
+ assert.equal(await page.locator('.seasonTier.locked[data-tier="4"]').count(),1);
+ assert.match(await page.locator('.seasonProgress').innerText(),/50\/100 XP toward tier 4/);
+ assert.match(await page.locator('.seasonProgress .pb s').getAttribute('style'),/width:\s*50%/,'progress bar reflects XP toward the next tier');
+ assert.match(await page.locator('[data-a="passpage"][data-k="0"]').getAttribute('aria-label'),/rewards ready/);
+ assert(await page.locator('.seasonTier[data-tier="1"] .seasonRewardArt').innerText(),'currency has a visual reward icon');
+ await page.locator('.seasonTrack').evaluate(el=>el.scrollLeft=el.scrollWidth);
+ const scrolled=await page.locator('.seasonTrack').evaluate(el=>el.scrollLeft);
+ await page.evaluate(()=>{document.querySelector('[data-a="seasonclaim"][data-k="2"]').click()});
+ assert.equal(await page.locator('.seasonTrack').evaluate(el=>el.scrollLeft),scrolled,'claiming preserves the reward track position');
+ assert.equal(await page.locator('.seasonTier.claimed[data-tier="2"]').count(),1);
+ await page.click('[data-a="passpage"][data-k="1"]');
+ assert.equal(await page.locator('.seasonTrack').evaluate(el=>el.scrollLeft),0,'changing range returns to its first reward');
+ await page.evaluate(()=>{const t=S.progression.passes[DP.CURRENT];t.xp=2500;t.tiers=Array.from({length:14},(_,i)=>i+1);V.passPage=null;render()});
+ assert.equal(await page.locator('.seasonTier').first().getAttribute('data-tier'),'11','the first unclaimed earned reward chooses the initial range');
+ await page.evaluate(()=>{const t=S.progression.passes[DP.CURRENT];t.xp=1100;t.tiers=Array.from({length:9},(_,i)=>i+1);V.passPage=null;render();const el=document.querySelector('.seasonTrack');el.scrollLeft=el.scrollWidth;document.querySelector('[data-a="seasonclaim"][data-k="10"]').click()});
+ assert.equal(await page.locator('.seasonTier').first().getAttribute('data-tier'),'11');
+ assert.equal(await page.locator('.seasonTrack').evaluate(el=>el.scrollLeft),0,'an automatic range change starts at its first reward');
+ await page.evaluate(()=>{S=JSON.parse(window.passFixture);delete window.passFixture;V.passPage=null;sv();render()});
  assert.equal(await page.locator('.nav [data-v="season"]').getAttribute('aria-selected'),'true');
  await page.click('.homeLink');
  await page.click('.hubGrid [data-a="nav"][data-v="missions"]');
@@ -35,6 +71,33 @@ let browser;
  assert.equal(await page.evaluate(()=>S.gold),777,'migration preserves existing currency');
  assert.equal(await page.locator('#starterMissions [data-a="starterclaim"]:enabled').count(),0);
  assert.equal(await page.evaluate(()=>S.cosmetics.avatars.includes('oathkeeper')),false);
+ const ordering=await page.evaluate(()=>{
+  const saved=JSON.stringify(S),host=document.createElement('div'),ids=(html,selector)=>{host.innerHTML=html;return [...host.querySelectorAll(selector)].map(e=>e.dataset.id||e.dataset.k)};
+  const stable=(items,ready)=>items.filter(ready).concat(items.filter(m=>!ready(m)));
+  S.ms=cleanM(null);const ms=msnSync();
+  for(const [w,list] of [['d',MD],['w',MW]]){ms[w].p[list[1][0]]=list[1][2];ms[w].p[list[2][0]]=list[2][2];ms[w].c[list[2][0]]=1}
+  const recurring=recurringMissionsHTML(),result={};
+  for(const [w,list] of [['d',MD],['w',MW]]){
+   result[w]=ids(recurring,`[data-a="mclaim"][data-w="${w}"]`);
+   result[w+'Expected']=stable([...list.map(m=>m[0]),'all'],id=>id===list[1][0]);
+   for(const m of list)ms[w].c[m[0]]=1;
+  }
+  result.all=ids(recurringMissionsHTML(),'[data-a="mclaim"][data-w="d"]')[0];
+  const starter=S.progression.starter;starter.p[DP.STARTER[1].id]=DP.STARTER[1].target;starter.p[DP.STARTER[3].id]=DP.STARTER[3].target;starter.c=[DP.STARTER[3].id];
+  result.starter=ids(starterMissionsHTML(),'[data-a="starterclaim"]');
+  result.starterExpected=stable(DP.STARTER,m=>progressionMissionReady(m,starter)).map(m=>m.id);
+  const def=DP.pass(DP.CURRENT),track=S.progression.passes[def.id];track.p[def.missions[1].id]=def.missions[1].target;track.p[def.missions[3].id]=def.missions[3].target;track.c=[def.missions[3].id];
+  V.missionPass=def.id;V.missionTab='season';
+  result.season=ids(missionsHTML(),'[data-a="seasonmission"]');
+  result.seasonExpected=stable(def.missions,m=>progressionMissionReady(m,track)).map(m=>m.id);
+  S.event=EP.clean(null,eventWeek());const event=S.event;
+  event.progress.win=1;event.progress.play=20;event.missions=['play-20'];
+  result.event=ids(eventMissionsHTML(),'[data-a="eventmission"]');
+  result.eventExpected=stable(EP.MISSIONS,m=>event.progress[m.event]>=m.target&&!event.missions.includes(m.id)).map(m=>m.id);
+  S=JSON.parse(saved);V.missionTab='starter';V.missionPass=null;render();return result;
+ });
+ for(const name of ['d','w','starter','season','event'])assert.deepEqual(ordering[name],ordering[name+'Expected'],name+' missions keep stable claimable-first order');
+ assert.equal(ordering.all,'all','claimable complete-all bonus moves to the top');
  const events=await page.evaluate(()=>{
   newGame(0,1);V.intro=null;G.ev=[];G.b=Array(NT).fill(null);G.p.mp=10;G.p.hand=[];
   const u=mk(BN.Squire);play('p',u,null,16);
