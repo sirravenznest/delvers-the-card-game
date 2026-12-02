@@ -335,7 +335,8 @@ body.battle .mid .lg{display:none}
 .seasonTier.claimable .seasonReward{border:2px solid #e1b658;background:#332b21}
 .seasonTier.claimed .seasonReward{border-color:#6eae8b;background:#1a302b}
 .seasonRewardArt{display:flex;align-items:center;justify-content:center;gap:3px;height:60px;width:100%}
-.seasonRewardIcon{font:32px/1 Arial,sans-serif;color:#f5d378}
+.rewardArt{display:block}.seasonRewardArt svg.rewardArt{height:100%;width:auto;aspect-ratio:1;max-width:none;max-height:none}
+.eventRewardArt{flex:0 0 52px;width:52px;height:52px;display:flex;align-items:center;justify-content:center}.eventRewardArt svg,.eventRewardArt .portrait,.eventRewardArt .eventRewardCard,.eventRewardArt .emoteArt,.eventRewardArt .sceneThumb{max-width:52px;max-height:52px}.eventRewardArt .sceneThumb{display:block;width:52px;height:36px;background-size:cover;border-radius:4px}.eventRewardArt svg.rewardArt{width:52px;height:52px}.eventRewardArt .eventRewardCard{display:block;width:64px;max-width:64px}.eventRewardArt .eventRewardCard svg{display:block;width:64px;height:40px;image-rendering:pixelated;border:1px solid #6a5a3c;border-radius:3px}.eventReward>span:not(.eventRewardArt) small{display:block}.eventRewardArt:has(.eventRewardCard){flex-basis:64px;width:64px}.eventTokenArt{flex:0 0 44px;width:44px;height:44px}
 .seasonRewardArt svg,.seasonRewardArt .portrait,.seasonRewardArt .seasonArt,.seasonRewardArt .emoteArt{max-width:56px;max-height:58px}
 .seasonReward small{flex:1;line-height:1.2;overflow-wrap:anywhere}
 .seasonReward .btn{width:100%;padding:5px}
@@ -385,7 +386,6 @@ body.battle .mid .lg{display:none}
  .seasonReward{min-height:125px;gap:2px;padding:4px}
  .seasonRewardArt{height:30px}
  .seasonRewardArt svg,.seasonRewardArt .portrait,.seasonRewardArt .seasonArt,.seasonRewardArt .emoteArt{max-height:30px}
- .seasonRewardIcon{font-size:26px}
  .seasonReward .btn{min-height:28px;padding:3px}
 }
 .seasonShowcase .portrait{width:48px;height:52px}
