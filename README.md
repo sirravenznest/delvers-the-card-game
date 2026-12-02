@@ -3,7 +3,7 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
-## Version 2.2.43
+## Version 2.2.44
 
 **Second set.** Beyond the Broken Wards has 138 set cards plus 150 exclusive event support cards, including Ashrift Imp and Veilbound Demon, pixel art, Rally and Scout, separate Standard, Veteran and Legendary packs, four new ranked bot deck themes, a free 100-tier Season pass with two alternate-art cards, and themed Store cosmetics. Each season pass awards packs from its own set. Existing First Adventures packs retain their original pool. Online protocol 14 separates clients with the new cards, rules and shared cosmetics from older clients.
 
