@@ -25,7 +25,7 @@ function buy(s,id){
  s.gold-=item.price;s.cosmetics.backs.push(id);s.cosmetics.back=id;return item;
 }
 function equip(s,id){
- const item=Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;if(!item||(item.price||item.pass)&&!s.cosmetics.backs.includes(id))throw new Error('Unlock that card back first.');
+ const item=Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;if(!item||(item.price||item.pass||item.event)&&!s.cosmetics.backs.includes(id))throw new Error('Unlock that card back first.');
  s.cosmetics.back=id;return item;
 }
 const api={CATALOG,byId,valid,clean,buy,equip};

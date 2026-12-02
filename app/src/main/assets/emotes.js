@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const Catalog=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
+const EventArt=typeof require!=='undefined'?require('./event-art.js'):root.DelversEventArt;
 const list=[
  {id:'hello',name:'Hello',text:'Hello, Delver!',price:0},
  {id:'goodgame',name:'Good game',text:'Good game. Well fought!',price:0},
@@ -31,12 +32,18 @@ const list=[
 ];
 if(Catalog)Catalog.EVENTS.forEach(event=>{
  const primary=Catalog.primaryEmotes[event.id],extra=Catalog.extraEmotes[event.id];
- list.push({id:'event-'+event.id,name:primary[0],text:primary[1],event:true,pass:true,pixels:[[6,2,4,2,'#d8ba70'],[4,4,8,2,'#d8ba70'],[4,6,2,6,'#d8ba70'],[10,6,2,6,'#d8ba70'],[6,6,4,6,'#f4c76b'],[7,7,2,4,'#fff0a3'],[4,12,8,2,'#8d704c']]});
- list.push({id:'event-'+event.id+'-encore',name:extra[0],text:extra[1],event:true,pass:true,pixels:[[4,3,8,10,'#9bd2b5'],[6,2,4,12,'#6eac8e'],[7,5,2,2,'#fff0a3'],[3,6,10,4,'#89bea6']]});
+ list.push({id:'event-'+event.id,name:primary[0],text:primary[1],event:true,pass:true,eventScene:event.id,pixels:[]});
+ list.push({id:'event-'+event.id+'-encore',name:extra[0],text:extra[1],event:true,pass:true,eventScene:event.id,encore:true,pixels:[]});
 });
 const defaults=list.filter(e=>!e.pixels).map(e=>e.id),byId=Object.fromEntries(list.map(e=>[e.id,e]));
 function clean(ids){return [...new Set([...defaults,...(Array.isArray(ids)?ids:[]).filter(id=>byId[id])])]}
-function art(e){return e&&e.pixels?`<svg class="emoteArt" viewBox="0 0 16 16" role="img" aria-label="${e.name}" shape-rendering="crispEdges">${e.pixels.map(([x,y,w,h,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('')}</svg>`:''}
+function art(e){
+ if(e?.eventScene){
+  const [color,shape,detail]=EventArt.scenes[e.eventScene];
+  return `<svg class="emoteArt" viewBox="64 10 112 100" role="img" aria-label="${e.name}"><circle cx="120" cy="60" r="48" fill="${e.encore?'#203c36':'#27222b'}"/><path d="${shape}" fill="${color}" stroke="#e8d6a8" stroke-width="2" fill-rule="evenodd"/><path d="${detail}" fill="none" stroke="#f3e5bd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${e.encore?'<path d="M75 26v10m-5-5h10m80 61v10m-5-5h10" stroke="#f3e5bd" stroke-width="2"/>':''}</svg>`;
+ }
+ return e&&e.pixels?`<svg class="emoteArt" viewBox="0 0 16 16" role="img" aria-label="${e.name}" shape-rendering="crispEdges">${e.pixels.map(([x,y,w,h,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('')}</svg>`:'';
+}
 const api={list,defaults,byId,clean,art,COOLDOWN_MS:3000};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversEmotes=api;
 })(typeof self!=='undefined'?self:globalThis);

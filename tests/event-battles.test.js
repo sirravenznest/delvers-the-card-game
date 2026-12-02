@@ -9,6 +9,7 @@ const {lcg}=require('./bot');
 test('all event battles have unique thematic deck profiles with valid playable cards',()=>{
  const profiles=Catalog.EVENTS.map(event=>Battles.definition(event.id));
  assert.equal(new Set(profiles.map(p=>p.encounter)).size,50);
+ assert.equal(new Set(profiles.map(p=>p.opponent)).size,50,'each event has its own opponent');
  for(const profile of profiles){
   const event=Catalog.byId[profile.id],theme=Decks.THEMES[Math.floor(profile.encounter/3)];
   assert.equal(profile.opponent,event.boss);
@@ -22,7 +23,7 @@ test('all event battles have unique thematic deck profiles with valid playable c
   for(let seed=1;seed<=10;seed++){
    const deck=Battles.build(profile.id,lcg(seed)).deck;
    assert.equal(deck.length,30);
-   assert.equal(deck.filter(name=>Cards.BN[name].t==='c').length,20,profile.id+' seed '+seed);
+   assert.equal(deck.filter(name=>Cards.BN[name].t==='c').length,profile.composition.creatures,profile.id+' seed '+seed);
   }
  }
  for(const id of ['missing','__proto__',null])assert.throws(()=>Battles.build(id),/unavailable/);

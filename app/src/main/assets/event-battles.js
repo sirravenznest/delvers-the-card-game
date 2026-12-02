@@ -18,11 +18,16 @@ const encounters={
  'sealflare-laboratory':102,'gloamreef-depths':45,'shardclaw-watch':93,'lantern-archive':81,
  'groveheart-gathering':63,'roads-of-the-accord':117
 };
+// Targeted profiles address consistent outliers in multi-deck live-AI samples.
+const novice=new Set(['tidecaller-conch','gloamreef-depths']);
+const gentler=new Set(['deep-anvil-oath','blackfen-spring','cairnroad-medicine']);
+const lowerHealth=new Set(['deep-anvil-oath','blackfen-spring']);
+const pressure=new Set(['keepers-key','broken-oath-road','ashen-company','mireglass-smugglers','gloomwoven-names','starless-herald']);
 function definition(id){
  if(!Object.prototype.hasOwnProperty.call(encounters,id)||!Object.prototype.hasOwnProperty.call(Catalog.byId,id))throw new Error('That event battle is unavailable.');
  const event=Catalog.byId[id];
- const composition={creatures:20,spells:7,gear:3};
- return {id,event:event.name,opponent:event.boss,encounter:encounters[id],health:22,level:2,rarity:1,bonusMana:0,composition};
+ const composition=pressure.has(id)?{creatures:24,spells:4,gear:2}:{creatures:20,spells:7,gear:3};
+ return {id,event:event.name,opponent:event.boss,encounter:encounters[id],health:lowerHealth.has(id)?18:pressure.has(id)?24:22,level:novice.has(id)?0:gentler.has(id)?1:2,rarity:1,bonusMana:0,composition};
 }
 function build(id,random=Math.random){
  const def=definition(id);

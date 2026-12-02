@@ -6,7 +6,7 @@ let browser;
  const page=await browser.newPage();
  await page.goto(process.env.DELVERS_URL||'http://127.0.0.1:8765/app/src/main/assets/index.html');
  const issues=await page.evaluate(async()=>{
-  const issues=[],seen=new Map(),silhouettes=new Map();
+  const issues=[],seen=new Map(),silhouettes=new Map(),newShapes=[];
   for(const c of [...ALL,
    ...['Red Dragon','Lich'].map(name=>({...BN[name],look:{art:'fearsome'}})),
    ...['Vhalra, the Breachwyrm','Sera, Warden of the Last Gate'].map(name=>({...BN[name],look:{art:'beyond'}}))
@@ -24,6 +24,19 @@ let browser;
    }
    if(c.name==='Mithril Shirt'&&!(pixel(23,31)[3]>200&&pixel(32,33)[3]===0))issues.push('Mithril Shirt needs its distinct split hem');
    silhouettes.set(identity,Uint8Array.from({length:pixels.length/4},(_,i)=>pixels[i*4+3]>64?1:0));
+   if(!c.look?.art){
+    const small=document.createElement('canvas');small.width=64;small.height=40;
+    const smallCtx=small.getContext('2d');smallCtx.drawImage(image,0,0,64,40);
+    const rgba=smallCtx.getImageData(0,0,64,40).data;
+    const mask=Uint8Array.from({length:rgba.length/4},(_,i)=>rgba[i*4+3]>64?1:0);
+    for(const previous of newShapes){
+     if(c.set!=='broken-wards'&&previous.set!=='broken-wards')continue;
+     let different=0,union=0;
+     for(let i=0;i<mask.length;i++){different+=mask[i]!==previous.mask[i];union+=mask[i]||previous.mask[i]}
+     if(union&&different/union<.08)issues.push(identity+' and '+previous.name+' have nearly identical silhouettes');
+    }
+    newShapes.push({name:identity,set:c.set,mask});
+   }
    for(let i=3;i<pixels.length;i+=4){if(pixels[i])painted++;else clear++}
    if(painted<100||clear<pixels.length/4*.3)issues.push(c.name+' missing sprite or transparent background');
    for(const [x,y] of [[0,0],[95,0],[0,75],[95,75]])if(pixels[(y*96+x)*4+3])issues.push(c.name+' opaque corner');

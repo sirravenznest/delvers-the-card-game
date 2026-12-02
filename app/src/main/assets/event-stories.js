@@ -1,11 +1,11 @@
 (function(root){
 'use strict';
-// Draft stories; these are not yet connected to an event screen or battles.
+// Four narrative beats for each event.
 const rows=[
  ['last-gate-vigil',
   'Rain has found its way through the Last Gate’s roof. Sera is moving families from the flooded shelter when the old alarm sounds on its own.',
   'The gate seals are answering a call from the First Warden. A shieldbearer holds the passage while you carry a lantern into the machinery beneath the wall.',
-  'The Warden appears in the light, testing the gate’s defenses as if the shelters were empty. Sera stands between its seal and the people behind her. “A wall is only a promise if someone keeps it.”',
+  'The Gatewatch Sentinel appears in the light, testing the gate’s defenses as if the shelters were empty. Sera stands between its seal and the people behind her. “A wall is only a promise if someone keeps it.”',
   'The alarm quiets. Sera leaves the lantern by the repaired entrance, where both sides of the gate can see that the passage is open.'],
  ['court-of-briars',
   'Ilyra receives an invitation woven from thorn and white blossom. By morning, the Court has moved the road that would have taken you to its meeting place.',
@@ -15,7 +15,7 @@ const rows=[
  ['riftlight-survey',
   'Neris’s instruments show a bright line across the marsh where no wardstone stands. Her surveyors follow it and return with empty lenses and wet boots.',
   'At dusk, you find the light beneath the water, moving against the current. Neris marks each change while a marsh surveyor keeps the reeds from closing over the trail.',
-  'The readings gather into a Stormglass Tempest. Neris refuses to break the borrowed lens, even when the storm turns toward it: the trapped light is the only record of where the breach began.',
+  'The readings gather into a Marshglass Tempest. Neris refuses to break the borrowed lens, even when the storm turns toward it: the trapped light is the only record of where the breach began.',
   'Once the storm settles, the prism reveals a branching map rather than a single crack. Neris labels the unknown routes in pencil, leaving room for the marsh to surprise her.'],
  ['breachwyrm-nest',
   'Vhalra’s brood has taken shelter beneath a fractured ridge. Every tremor sends stones tumbling toward the nest, yet the young drakes will not leave.',
@@ -45,7 +45,7 @@ const rows=[
  ['far-lantern-road',
   'Mara’s caravan has stopped in fog thick enough to hide the lead wagon from the last. A second lantern is visible ahead, though no scout was sent that way.',
   'You find a caravaner tending a false beacon beside a fork. The light is real, but its hood has been turned toward the marsh instead of the road.',
-  'The Vaultmark Saboteur waits beyond the fork, hoping the stranded wagons will make an easy bargain. Mara refuses to trade the caravan’s wardstone for directions home.',
+  'The Fogroad Saboteur waits beyond the fork, hoping the stranded wagons will make an easy bargain. Mara refuses to trade the caravan’s wardstone for directions home.',
   'The true lantern is hung high on the rearmost wagon, where everyone can see it. Mara walks beside the last family until the road is clear.'],
  ['vaultmark-heist',
   'Three wardstones vanish from a vault without a broken lock. Tamsin finds a coin on the floor, freshly stamped with a mark the vault’s old owners used for paid escorts.',
@@ -250,7 +250,7 @@ const rows=[
  ['roads-of-the-accord',
   'Sera marks the first anniversary of the accord by walking the road instead of holding a ceremony at the gate. Along the way she finds a ribbon tied to every shelter door.',
   'An accord roadkeeper explains that each ribbon marks someone who helped keep the passage open. One ribbon hangs alone at a ruined waystation, with no name attached.',
-  'The First Warden appears beside the waystation as its old defenses stir. Sera invites it to walk with the roadkeepers, even as you face the guardians protecting the empty building.',
+  'The First Warden appears beside the waystation as its old defenses stir. Sera invites it to walk with the roadkeepers, even as you face the Waystation Guardian protecting the empty building.',
   'The waystation becomes a resting place for travelers from both sides. Sera leaves the unnamed ribbon above its door: there is room on the road for help that has not yet arrived.']
 ];
 const byId=Object.fromEntries(rows.map(([id,opening,trail,confrontation,resolution])=>[id,{opening,trail,confrontation,resolution}]));
