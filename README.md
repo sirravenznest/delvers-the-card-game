@@ -3,6 +3,12 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.47
+
+Battlefield stat columns have more separation while retaining their full labels and values. Claimable missions appear first within each daily, weekly, new-player, seasonal and event list, including the complete-all bonus.
+
+The free season pass now puts tier progress, featured artwork and a swipeable, paginated reward track together, with locked, claimable and claimed states. Ranges with unclaimed rewards are marked, and a shortcut opens the selected pass's missions. Archived passes, rewards and progression rules are unchanged.
+
 ## Version 2.2.46
 
 Compact battles give the two stat rows slightly more room without reducing hand-card height or hiding the combat log. Storybook pages open without the brief corner twitch caused by the page-reveal animation.
