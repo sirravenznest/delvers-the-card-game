@@ -64,14 +64,17 @@ const bossMood={ // bosses are drawn with cooler, heavier palettes than their al
 const clamp=n=>Math.max(0,Math.min(255,Math.round(n)));
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const hex=a=>'#'+a.map(n=>clamp(n).toString(16).padStart(2,'0')).join('');
+const rgbHue=c=>{const[r,g,b]=rgb(c).map(n=>n/255),m=Math.max(r,g,b),d=m-Math.min(r,g,b);if(!d)return 0;return 60*(m===r?((g-b)/d+6)%6:m===g?(b-r)/d+2:(r-g)/d+4)};
 const mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return hex(x.map((n,i)=>n+(y[i]-n)*t))};
 function hash(text){let h=2166136261;for(const c of text){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function scene(id){const s=EventArt.scenes[id];if(!s||!rows[id])throw new Error('Missing event cosmetics: '+id);return s}
 function palette(id,boss){
- const color=scene(id)[0],h=hash(id),kind=rows[id][boss?2:0],list=skins[kind];
- const accent=mix(color,'#fff0c4',boss?.38:.5),dark=mix(color,'#10141b',boss?.8:.72);
+ const color0=scene(id)[0],idx=ids.indexOf(id),kind=rows[id][boss?2:0],list=skins[kind],h=hash(id);
+ // Hue is spread around the wheel by event order; bosses use the contrasting side of the wheel.
+ const hue=(idx*137.508+(boss?150:0)+(rgbHue(color0)*.15))%360;
+ const color=Story.hsl(hue,.5,boss?.34:.42),accent=Story.hsl(hue,.74,boss?.68:.74),dark=Story.hsl(hue,.4,boss?.13:.19),second=Story.hsl(hue+150,.7,.72);
  const skin=mix(list[(h>>>(boss?5:2))%list.length],boss?bossMood.mix:color,boss?bossMood.t:.12);
- return{skin,accent,dark,color};
+ return{skin,accent,dark,color,second};
 }
 function figure(id,boss){
  const [ck,cd,bk,bd]=rows[id],p=palette(id,boss);
@@ -93,7 +96,7 @@ function emote(id,encore){
 const motifs=['M0 0h10v10H0z','M5 0l5 5-5 5-5-5z','M5 0a5 5 0 1 0 .01 0z','M5 0l1.5 3.5L10 5 6.5 6.5 5 10 3.5 6.5 0 5l3.5-1.5z'];
 function sleeve(id,spec){
  const p=spec||palette(id,false),s=spec?spec.scene:scene(id),h=hash(id),gap=5+h%4,pip=motifs[h%4];
- const lattice=Array.from({length:16},(_,i)=>`<path d="M${-10+i*gap*2} 0l${35} 70" stroke="${p.accent}" stroke-width=".8" opacity=".2"/><path d="M${60-i*gap*2} 0l${-35} 70" stroke="${p.accent}" stroke-width=".8" opacity=".2"/>`).join('');
+ const lattice=Array.from({length:16},(_,i)=>`<path d="M${-10+i*gap*2} 0l${35} 70" stroke="${p.accent}" stroke-width=".8" opacity=".2"/><path d="M${60-i*gap*2} 0l${-35} 70" stroke="${p.second||p.accent}" stroke-width=".8" opacity=".2"/>`).join('');
  const pips=[[4,4],[36,4],[4,56],[36,56]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="${pip}" fill="${p.accent}" opacity=".9"/>`).join('');
  return `<svg viewBox="0 0 50 70" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true"><rect width="50" height="70" fill="${p.dark}"/>${lattice}<rect x="2.5" y="2.5" width="45" height="65" fill="none" stroke="${p.accent}" stroke-width="1.5"/><rect x="5" y="5" width="40" height="60" fill="none" stroke="${p.color}" stroke-width="1"/>${pips}<circle cx="25" cy="35" r="17" fill="${p.dark}" stroke="${p.accent}" stroke-width="1.5"/><circle cx="25" cy="35" r="14" fill="${p.color}" opacity=".55"/><svg x="10" y="21" width="30" height="28" viewBox="64 20 112 100"><path d="${s[1]}" fill="${p.dark}" stroke="${p.accent}" stroke-width="5" stroke-linejoin="round" fill-rule="evenodd"/><path d="${s[2]}" fill="none" stroke="${p.accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><path d="M13 62h24" stroke="${p.accent}" stroke-width="1" opacity=".7"/></svg>`;
 }
