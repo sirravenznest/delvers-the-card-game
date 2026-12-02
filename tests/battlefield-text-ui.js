@@ -71,14 +71,20 @@ let browser;
      for(const cell of tile.querySelectorAll('.stat'))if(!within(cell.getBoundingClientRect(),stats))bad.push(name.textContent+': stats');
      for(const x of tile.querySelectorAll('.stat b,.stat strong'))if(!within(x.getBoundingClientRect(),x.parentElement.getBoundingClientRect())||x.scrollWidth>x.clientWidth+1||getComputedStyle(x).textOverflow==='ellipsis')bad.push(name.textContent+': stat text '+x.textContent);
      for(const cell of tile.querySelectorAll('.stat'))if(overlap(cell.querySelector('b').getBoundingClientRect(),cell.querySelector('strong').getBoundingClientRect()))bad.push(name.textContent+': stat overlap');
-     const aim=tile.querySelector('.stat:nth-child(4)'),aimLabel=aim.querySelector('b'),aimValue=aim.querySelector('strong');
-     const aimRange=document.createRange();aimRange.selectNodeContents(aimLabel);
-     const aimText=aimRange.getBoundingClientRect(),aimCell=aim.getBoundingClientRect(),aimNumber=aimValue.getBoundingClientRect();
-     if(aimText.left<aimCell.left-.05||aimNumber.right>aimCell.right+.05||aimNumber.left-aimText.right<1.5)bad.push(name.textContent+': Aim label and value spacing');
-     const lower=[...tile.querySelectorAll('.stat')].slice(3);
-     for(let i=0;i<lower.length-1;i++){
-      const current=lower[i].querySelector('strong').getBoundingClientRect(),next=lower[i+1].querySelector('b').getBoundingClientRect();
-      if(next.left-current.right<1.5)bad.push(name.textContent+': Aim/Move/Save spacing');
+     for(const cell of tile.querySelectorAll('.stat')){
+      const label=cell.querySelector('b'),value=cell.querySelector('strong'),range=document.createRange();
+      range.selectNodeContents(label);
+      const text=range.getBoundingClientRect(),bounds=cell.getBoundingClientRect(),valueRange=document.createRange();
+      valueRange.selectNodeContents(value);
+      const number=valueRange.getBoundingClientRect(),clearance=number.left-text.right;
+      if(text.left<bounds.left-.05||text.right>bounds.right+.05||number.left<bounds.left-.05||number.right>bounds.right+.05||clearance<1.5)bad.push(name.textContent+': '+label.textContent+' label and value spacing ('+clearance.toFixed(2)+'px; label cell bounds '+(text.left-bounds.left).toFixed(2)+'/'+(bounds.right-text.right).toFixed(2)+'px; value cell bounds '+(number.left-bounds.left).toFixed(2)+'/'+(bounds.right-number.right).toFixed(2)+'px)');
+     }
+     const cells=[...tile.querySelectorAll('.stat')];
+     for(let i=0;i<cells.length;i++)if(i%3<2){
+      const currentRange=document.createRange(),nextRange=document.createRange();
+      currentRange.selectNodeContents(cells[i].querySelector('strong'));nextRange.selectNodeContents(cells[i+1].querySelector('b'));
+      const current=currentRange.getBoundingClientRect(),next=nextRange.getBoundingClientRect();
+      if(next.left-current.right<1.5)bad.push(name.textContent+': '+cells[i].querySelector('b').textContent+'/'+cells[i+1].querySelector('b').textContent+' spacing');
      }
      const items=[...tile.querySelectorAll('.tileOwner,.tileGear>span,.abilityTag,.hit')].filter(x=>getComputedStyle(x).display!=='none');
      for(const x of items)if(!within(x.getBoundingClientRect(),footer)||!within(x.getBoundingClientRect(),r))bad.push(name.textContent+': indicator '+x.textContent);
