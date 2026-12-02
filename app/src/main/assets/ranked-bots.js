@@ -44,7 +44,7 @@ const THEMES={
   ],
   upgrades:[
    ['Town Guard','Ruinshield Veteran'],['Pikeman','Gatehold Captain'],['Shield','Breachwatch Mail'],
-   ['Long Sword','Sealbreaker Axe'],['Ogre','Cairn Giant'],['Emberguard Knight','Sera, Warden of the Last Gate']
+   ['Long Sword','Sealbreaker Axe'],['Ogre','Cairn Giant'],['Emberguard Knight','Sera, Gate Warden']
   ]
  },
  wildcourt:{
@@ -80,7 +80,7 @@ const THEMES={
   ],
   upgrades:[
    ['Illusionist','Sealkeeper Magus'],['Evoker','Mothfire Arcanist'],['Priest','Shrineway Protector'],
-   ['Lightning Bolt','Glass Lightning'],['Fire Elemental','Stormglass Elemental'],['Pseudodragon','Neris, Keeper of the Broken Seal']
+   ['Lightning Bolt','Glass Lightning'],['Fire Elemental','Stormglass Elemental'],['Pseudodragon','Neris, Sealkeeper']
   ]
  }
 };

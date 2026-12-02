@@ -30,3 +30,13 @@ test('class and creature type remain independent in live units and future art',(
   assert(c.ct,'creature type is explicit on '+c.name);
  }
 });
+test('renamed cards retain their original artwork',()=>{
+ for(const [name,style,expected] of [
+  ['Neris, Sealkeeper',null,'b11f22f198264618bd9fa562a1c1204b3d81c2c7fac35cd2c13eb19a49c042f5'],
+  ['Sera, Gate Warden',null,'549f658cf554366a0d23258d7145f681542adcc19f8dc4693986d915db4baa3d'],
+  ['Sera, Gate Warden','beyond','52d0f8263e506f513a054441416fcc6ae138c7764550a5d4d1d327d3fab13923']
+ ]){
+  const c={...C.BN[name],...(style?{look:{art:style}}:{})};
+  assert.equal(createHash('sha256').update(foreground(A.art(c,'unitSprite'))).digest('hex'),expected,name);
+ }
+});

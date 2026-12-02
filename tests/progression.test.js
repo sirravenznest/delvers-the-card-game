@@ -39,7 +39,7 @@ test('tier XP boundaries, mission XP, all 100 tier claims and reward ownership',
  assert.equal(s.packs.std+s.packs.t2+s.packs.t3,0,'Broken Wards pass grants no First Adventures packs');
  assert.deepEqual(s.cosmetics.avatars,['riftwarden']);
  assert.deepEqual(s.cosmetics.backs,['broken-wards']);assert.deepEqual(s.cosmetics.dice,['riftlight']);
- assert.equal(P.ownsArt(s,'Vhalra, the Breachwyrm'),true);assert.equal(P.ownsArt(s,'Sera, Warden of the Last Gate'),true);
+ assert.equal(P.ownsArt(s,'Vhalra, the Breachwyrm'),true);assert.equal(P.ownsArt(s,'Sera, Gate Warden'),true);
  assert.equal(def.rewards.filter(r=>r.kind==='back').length,1);
  assert.equal(def.rewards.filter(r=>r.kind==='die').length,1);
  assert.equal(def.rewards.filter(r=>r.kind==='avatar').length,1);
@@ -151,11 +151,11 @@ test('season emotes are bonuses, earned through tier claims including existing s
  assert.equal(P.ownsEmote(s,'missing'),false);assert.equal(P.ownsEmote(s,undefined),false);
 });
 test('art selection is name-specific, cosmetic-only and transmitted in sanitized looks',()=>{
- const s=fresh();s.col=Object.fromEntries(C.ALL.map(c=>[c.name,1]));s.deck=['Vhalra, the Breachwyrm','Sera, Warden of the Last Gate'];s.builds=[];
+ const s=fresh();s.col=Object.fromEntries(C.ALL.map(c=>[c.name,1]));s.deck=['Vhalra, the Breachwyrm','Sera, Gate Warden'];s.builds=[];
  F.normalize(s);P.record(s,'fight',1000);
  P.claimTier(s,P.CURRENT,80);P.equipArt(s,'Vhalra, the Breachwyrm',true);
  assert.equal(F.styled(s,'Vhalra, the Breachwyrm').look.art,'beyond');
- assert.equal(F.styled(s,'Sera, Warden of the Last Gate').look.art,undefined);
+ assert.equal(F.styled(s,'Sera, Gate Warden').look.art,undefined);
  assert.deepEqual(F.cleanLook({art:'beyond',frame:'gold',invalid:'x'}),{frame:'gold',art:'beyond'});
  assert.deepEqual(F.cleanLook({art:'unknown'}),{});
  const card=F.styled(s,'Vhalra, the Breachwyrm');

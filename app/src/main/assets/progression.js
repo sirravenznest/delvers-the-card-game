@@ -34,7 +34,7 @@ const wardsSpecial={
  40:{kind:'die',id:'riftlight',name:'Riftlight d20'},
  60:{kind:'avatar',id:'riftwarden',name:'Riftwarden portrait'},
  80:{kind:'art',id:'Vhalra, the Breachwyrm',style:'beyond',name:'Breachwyrm alternate art'},
- 100:{kind:'art',id:'Sera, Warden of the Last Gate',style:'beyond',name:'Last Gate alternate art'}
+ 100:{kind:'art',id:'Sera, Gate Warden',style:'beyond',name:'Last Gate alternate art'}
 };
 const PASSES=[
  {id:'emberheart',name:'Emberheart Oath',set:'The Emberheart',missions:MISSIONS,rewards:makeRewards(special,['std','t2','t3'],{25:'oath-lantern',50:'oath-crown',75:'oath-dragon'})},
