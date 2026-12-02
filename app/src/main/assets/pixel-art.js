@@ -472,8 +472,21 @@ function sprite(c,transparent=false){
     path('M25 17l-7 5-4 12h6l6-9 2 5-4 6h7l3-7 4 7h7l-4-8 2-6-5-5Z',k);
     path('M25 6l5 2 3-4 3 4 5-2-2 12H27Z',k);
    }else if(n==='Clay Golem'){
-    path('M20 18l5-3h14l5 3 3 14-7 4h-7l-1-5-1 5h-7l-7-4Z',k);
-    path('M26 5h12l3 5-2 9H25l-2-9Z',k);r(16,20,5,11,k);r(43,20,5,11,k);
+    const lt='#cf9468',dk='#8a5a3e',cr='#4e301f';
+    r(23,30,8,7,dk);r(34,30,8,7,dk);r(22,35,10,3,k);r(33,35,10,3,k);
+    path('M20 16h25l3 6-2 10H19l-2-10Z',k);r(19,28,27,3,dk);r(22,18,9,6,lt);r(34,18,9,6,lt);r(22,24,9,3,dk);r(34,24,9,3,dk);
+    r(31,19,3,10,cr);r(30,21,1,2,cr);r(34,25,1,2,cr);r(25,19,1,4,cr);r(40,27,1,2,cr);
+    r(26,6,13,10,k);r(25,5,15,3,lt);r(26,9,13,2,cr);r(30,14,5,2,dk);
+    r(15,15,8,5,lt);r(42,15,8,5,lt);r(13,19,6,12,k);r(46,19,6,12,k);r(11,29,10,8,lt);r(44,29,10,8,lt);r(12,32,8,2,cr);r(45,32,8,2,cr);
+   }else if(n==='Gargoyle'){
+    path('M24 21 4 6l2 13-4 6 9 1-2 7 11-3Z',p.dark);path('M41 21 61 6l-2 13 4 6-9 1 2 7-11-3Z',p.dark);
+    path('M24 21 7 9l1 3 16 10Zm-1 4-17 2 1 2 16-1Zm-1 5-9 5 2 1 8-3Z',p.light);path('M41 21 58 9l-1 3-16 10Zm1 4 17 2-1 2-16-1Zm1 5 9 5-2 1-8-3Z',p.light);
+    r(16,36,34,3,p.dark);r(19,34,28,3,p.stone);
+    path('M24 20h17l4 11-4 4H24l-4-4Z',k);path('M27 22h11l2 8H25Z',p.light);
+    r(25,8,15,12,k);path('M25 9l-5-8 8 4Zm15 0 5-8-8 4Z',p.dark);path('M25 13l-4 3 4 1Zm15 0 4 3-4 1Z',k);
+    r(26,11,5,3,p.dark);r(34,11,5,3,p.dark);path('M30 18h5l-1 4h-3Z',p.dark);
+    r(17,23,7,5,k);r(41,23,7,5,k);r(19,27,4,8,k);r(43,27,4,8,k);r(18,34,6,2,p.white);r(42,34,6,2,p.white);
+    r(24,35,8,3,k);r(34,35,8,3,k);
    }else{
     path('M23 18h19l4 13H19Z',k);r(25,7,15,13,k);r(17,21,6,12,k);r(42,21,6,12,k);r(23,31,7,5,k);r(36,31,7,5,k);
    }
@@ -481,8 +494,8 @@ function sprite(c,transparent=false){
    if(n==='Ogre'){tool('hammer');r(28,18,2,4,p.light)}
    if(n==='Hill Giant'){r(12,23,12,10,p.stone);r(14,21,8,2,p.stone)}
    if(n==='Troll'){r(29,17,7,5,p.light);r(15,30,10,2,p.light)}
-   if(n==='Gargoyle'){path('M24 20 12 6v18l12 6Zm17 0L53 6v18l-12 6Z',p.stone);r(25,4,3,6,p.stone);r(37,4,3,6,p.stone)}
-   if(n==='Clay Golem'){r(27,23,12,2,p.gold);r(30,10,6,3,p.red)}
+   if(n==='Gargoyle'){r(27,12,3,2,p.red);r(35,12,3,2,p.red);r(28,13,1,1,p.white);r(36,13,1,1,p.white);r(30,18,1,3,p.white);r(34,18,1,3,p.white)}
+   if(n==='Clay Golem'){r(27,12,4,2,p.gold);r(34,12,4,2,p.gold);r(29,21,2,1,p.gold);r(35,21,2,1,p.gold);r(32,22,1,3,p.gold)}
   }
  }
  function magic(){
@@ -1017,7 +1030,7 @@ function sprite(c,transparent=false){
   case 'Ogre': path('M20 24l5-4 6 5 8-5 5 4-3 10H23Z','#765342');r(28,28,8,2,p.gold);break;
   case 'Hill Giant': path('M20 20l5 4 7-3 7 3 5-4-2 15H22Z','#806344');path('M12 23l4-4 9 2-2 11-9 1-3-5Z',p.stone);break;
   case 'Cyclops': path('M24 20h17l4 14H20Z','#806344');r(30,12,5,4,p.white);r(32,13,2,2,p.ink);path('M25 25l7 4 7-4-2 7H27Z',p.stone);break;
-  case 'Gargoyle': path('M24 21 11 8l2 13-4 4 14 6Zm17 0L54 8l-2 13 4 4-14 6Z',p.stone);path('M26 5l2-4 4 4 4-4 3 4Z',p.dark);break;
+  case 'Gargoyle': break;
   case 'Magic Missile': path('M15 12l6-3-2 5Zm9 7 6-3-2 5Zm9 7 6-3-2 5Z',p.white);break;
   case 'Burning Hands': path('M17 31v-9l2-5 2 1-1 5 2-7 2 1-1 7 2-4 2 2-3 9Zm30 0v-9l-2-5-2 1 1 5-2-7-2 1 1 7-2-4-2 2 3 9Z',shade);break;
   case 'Lightning Bolt': path('M32 5l-4 12h5l-6 18 15-21h-6l3-9Z',p.white);break;
