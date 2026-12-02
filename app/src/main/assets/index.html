@@ -580,14 +580,20 @@ function profileHTML(){const a=AVATARS.find(x=>x.id==S.avatar)||AVATARS[0],owned
  h+=cloudHTML()+`<div class="sec"><h4>Progress on this device</h4><span class="hint">${owned} cards collected · ${S.deck.length} cards in deck · ${S.prog} encounters unlocked · ${S.gold} gold</span><small>Progress saves automatically on this device. Google cloud save lets you sync it across devices.</small></div>`;
  return h}
 function storyShopGroup(key,title,items,format){return `<details ${V.storyBgOpen?.[key]?'open':''}><summary data-a="shopstorytoggle" data-k="${key}">${title}</summary>${items.map(format).join('')}</details>`}
+function sleeveStoreHTML(){
+ const backItem=x=>{const owned=!x.price&&!x.pass&&!x.event||S.cosmetics.backs.includes(x.id),selected=S.cosmetics.back===x.id;return `<div class="op"><div class="cosmeticCard">${cardBackHTML(x.id)}<span><b>${x.name}</b><small>${selected?'Equipped':owned?'Unlocked':'Cosmetic only'}</small></span></div><button class="btn ${selected?'':'pri'}" data-a="${owned?'backequip':'backbuy'}" data-k="${x.id}" ${selected||!owned&&S.gold<x.price?'disabled':''}>${selected?'Equipped':owned?'Equip':'Buy · 🪙 '+x.price}</button></div>`};
+ const list=DelversCardBacks.CATALOG.filter(x=>!(x.pass||x.event)||S.cosmetics.backs.includes(x.id));
+ return `<section class="sec"><h4>Card sleeves</h4><p>Choose the card back shown on your deck and to your opponent. Unlocks are permanent; seasonal sleeves are earned in the Season pass.</p>${V.shopMsg?`<div class="mid" role="status">${esc(V.shopMsg)}</div>`:''}${list.filter(x=>!x.book).map(backItem).join('')}${storyShopGroup('back-first','First Adventures',list.filter(x=>x.book==='first'),backItem)}${storyShopGroup('back-wards','Beyond the Broken Wards',list.filter(x=>x.book==='wards'),backItem)}</section>`;
+}
+function frameStoreHTML(){
+ return `<section class="sec frameShowcase"><h4>Card frames</h4><p>Preview the frames below. Frames are unlocked with Arcane Dust for individual card copies, not bought for your whole collection. They appear on that copy in your deck and battles, without changing its class colour.</p><p>Open a card's <b>Copies &amp; cosmetics</b> in Collection to preview, unlock and equip a frame. Cosmetic drops can also come from packs.</p><button class="btn pri" data-a="nav" data-v="cards">Go to Collection</button><div class="frameGallery" aria-label="Card frame previews">${CF.CATALOG.frame.map(x=>`<div class="frameSample">${card({...BN.Squire,look:{frame:x.id}},'','')}<b>${x.name}</b><small>${x.cost} Dust per copy</small></div>`).join('')}</div></section>`;
+}
 function cosmeticStoreHTML(){const av=AVATARS.filter(x=>x.price),ownedA=new Set(S.cosmetics.avatars),ownedB=new Set(S.cosmetics.backgrounds);
  const item=(x,type,owned,preview)=>`<div class="op"><div class="cosmeticCard">${preview}<span><b>${x.name}</b><small>${owned?'Unlocked':'Cosmetic only · no gameplay effect'}</small></span></div><button class="btn ${owned?'':'pri'}" data-a="buycos" data-k="${type}:${x.id}" ${owned||S.gold<x.price?'disabled':''}>${owned?'Owned':'🪙 '+x.price}</button></div>`;
  const background=x=>item(x,'background',ownedB.has(x.id),`<span class="sceneThumb" style="background-image:${x.url}"></span>`);
  const avatar=x=>item(x,'avatar',ownedA.has(x.id),portrait(x.id));
  const groups=(type,items,format)=>storyShopGroup(type+'-first','First Adventures',items.filter(x=>x.book==='first'),format)+storyShopGroup(type+'-wards','Beyond the Broken Wards',items.filter(x=>x.book==='wards'),format);
- return `<div class="sec currencyDisplay"><h4>Your currency</h4><b>🪙 ${S.gold} Gold · ${S.dust} Arcane Dust</b><small>Gold buys store cosmetics; Dust unlocks treatments on individual cards.</small></div>
- <div class="sec"><h4>Card backs</h4><p>Choose the back shown on your deck and to your opponent. Unlocks are permanent. Seasonal sleeves are earned in the Season pass.</p>${(()=>{const backItem=x=>{const owned=!x.price&&!x.pass&&!x.event||S.cosmetics.backs.includes(x.id),selected=S.cosmetics.back===x.id;return `<div class="op"><div class="cosmeticCard">${cardBackHTML(x.id)}<span><b>${x.name}</b><small>${selected?'Equipped':owned?'Unlocked':'Cosmetic only'}</small></span></div><button class="btn ${selected?'':'pri'}" data-a="${owned?'backequip':'backbuy'}" data-k="${x.id}" ${selected||!owned&&S.gold<x.price?'disabled':''}>${selected?'Equipped':owned?'Equip':'Buy · 🪙 '+x.price}</button></div>`},list=DelversCardBacks.CATALOG.filter(x=>!(x.pass||x.event)||S.cosmetics.backs.includes(x.id));return list.filter(x=>!x.book).map(backItem).join('')+storyShopGroup('back-first','First Adventures',list.filter(x=>x.book==='first'),backItem)+storyShopGroup('back-wards','Beyond the Broken Wards',list.filter(x=>x.book==='wards'),backItem)})()}</div>
- <div class="sec"><h4>Set-themed cosmetics</h4><span class="hint">The Green Court card back, Gate Seer portrait, Veilglass d20 and themed backgrounds are inspired by Beyond the Broken Wards. They are separate from rewards in the set's free Season pass.</span></div>
+ return `
  <div class="sec"><h4>Profile pictures</h4><span class="hint">Unlock new portraits with gold; select them on your Profile page.</span>${av.filter(x=>!x.book).map(avatar).join('')}${groups('avatar',av,avatar)}</div>
  <div class="sec"><h4>Battlefield backgrounds</h4><span class="hint">Unlock themes with gold and select them on your Profile page. Story scenes remain free when following the story.</span>${BG_SKINS.filter(x=>!x.event&&!x.book).map(background).join('')}${groups('background',BG_SKINS,background)}</div>${V.shopMsg?`<div class="mid" role="status">${esc(V.shopMsg)}</div>`:''}`}
 function dieHTML(id,value,rolled=false){
@@ -1249,10 +1255,12 @@ function menuHTML(){if(V.priv)return privHTML();if(V.title)return titleHTML();if
  else if(V.v=='cards')h+=cardsHTML('coll');
  else if(V.v=='deck')h+=cardsHTML('deck');
  else if(V.v=='store'&&V.monPreview)h+=monsterPreviewHTML();
- else if(V.v=='store'){const categories=[['packs','Card packs'],['starters','Starter decks'],['dice','Custom d20s'],['emotes','Graphic emotes'],['cosmetics','Avatars & backgrounds']],tab=categories.some(([k])=>k==V.storeTab)?V.storeTab:'packs';
-  h+=`<nav class="storeSections" aria-label="Store categories">${categories.map(([k,n])=>`<button class="btn ${tab==k?'pri':''}" data-a="storecategory" data-k="${k}" aria-pressed="${tab==k}" aria-controls="storeContent">${n}</button>`).join('')}</nav><div id="storeContent">`;
+ else if(V.v=='store'){const categories=[['packs','Card packs'],['starters','Starter decks'],['sleeves','Card sleeves'],['frames','Card frames'],['dice','Custom d20s'],['emotes','Graphic emotes'],['cosmetics','Avatars & backgrounds']],tab=categories.some(([k])=>k==V.storeTab)?V.storeTab:'packs';
+  h+=`<div class="currencyDisplay storeCurrency"><b>🪙 ${S.gold} Gold · ${S.dust} Arcane Dust</b><small>Gold buys store items; Dust unlocks treatments on individual cards.</small></div><nav class="storeSections" aria-label="Store categories">${categories.map(([k,n])=>`<button class="btn ${tab==k?'pri':''}" data-a="storecategory" data-k="${k}" aria-pressed="${tab==k}" aria-controls="storeContent">${n}</button>`).join('')}</nav><div id="storeContent">`;
   if(tab=='emotes')h+=emoteStoreHTML();
   else if(tab=='starters')h+=startersStoreHTML();
+  else if(tab=='sleeves')h+=sleeveStoreHTML();
+  else if(tab=='frames')h+=frameStoreHTML();
   else if(tab=='cosmetics')h+=cosmeticStoreHTML();
   else if(tab=='dice')h+=diceStoreHTML();
   else{const PR=PACK_PRICE,mx=Math.max(1,Math.floor(S.gold/PR)),q=Math.min(Math.max(1,V.qty||1),mx);V.qty=q;
