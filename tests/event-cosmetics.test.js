@@ -36,3 +36,11 @@ test('story opponents have purchasable, unique card backs',()=>{
  assert.equal(save.gold,50);
  assert.deepEqual(backs.clean(save.cosmetics).backs,['story-back-01']);
 });
+
+test('every die has its own finish, effect and number style',()=>{
+ const D=require('../app/src/main/assets/dice.js');
+ assert.equal(new Set(D.CATALOG.map(d=>JSON.stringify(D.look(d))+d.body+d.edge)).size,D.CATALOG.length);
+ assert.ok(new Set(D.CATALOG.map(d=>D.look(d).finish)).size>=8);
+ assert.ok(new Set(D.CATALOG.map(d=>D.look(d).fx)).size>=8);
+ assert.match(D.layers(D.byId.emberheart).classes,/finish-molten fx-ember num-foil/);
+});

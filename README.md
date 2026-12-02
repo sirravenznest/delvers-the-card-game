@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.54
+
+All 100 d20s now have their own finish (gloss, metal, marble, gem, glass, frost, void or molten), animated effect (sparkles, embers, snow, runes, orbiting motes, shine sweeps or pulses), number style (plain, foil or outline), facet weight and edge trim. Reduced-motion is respected.
+
 ## Version 2.2.53
 
 Event battles now give the event foe its own d20 and card back for the opening roll and deck. The Gargoyle (bat-winged stone sentinel with glowing eyes) and Clay Golem (segmented brick plates, cracks and rune eyes) have new pixel art.

@@ -754,3 +754,23 @@ body.hubbg .welcome{background:#2a2118e6}
 @keyframes titleEmber{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:.8}100%{transform:translateY(-54px);opacity:0}}
 @media(max-height:360px){.titlePanel{padding:8px 18px}.titleArt{height:50px}.titleDelver{height:48px;width:42px;left:calc(50% - 21px)}.titleStory{margin:4px auto 6px}.titleActions .btn{min-height:30px;padding:5px 12px}.titleAudio{margin-top:4px}.titlePrivacy{margin-top:5px}}
 @media(prefers-reduced-motion:reduce){.titleDelver,.titleHearth,.titleSpark{animation:none!important}.titleSpark{opacity:.5}}
+
+.d20 .dieShine{animation:dieShine 3.2s ease-in-out infinite}
+@keyframes dieShine{0%,55%{transform:translateX(-30px);opacity:0}70%{opacity:.7}100%{transform:translateX(150px);opacity:0}}
+.dieMotes circle{fill:var(--die-edge);animation:dieRise 2.6s ease-in infinite}
+.dieMotes circle:nth-child(2){animation-delay:-.7s}.dieMotes circle:nth-child(3){animation-delay:-1.4s}.dieMotes circle:nth-child(4){animation-delay:-2s}
+.dieEmber circle{fill:#ffb36b}.dieSnow circle{fill:#fff;animation-name:dieFall}
+@keyframes dieRise{0%{transform:translateY(8px);opacity:0}30%{opacity:.95}100%{transform:translateY(-22px);opacity:0}}
+@keyframes dieFall{0%{transform:translateY(-8px);opacity:0}30%{opacity:.95}100%{transform:translateY(22px);opacity:0}}
+.dieRune{animation:dieGlitter 2.2s ease-in-out infinite}
+.dieOrbit{transform-origin:50px 55px;animation:dieOrbit 7s linear infinite}
+@keyframes dieOrbit{to{transform:rotate(360deg)}}
+.dieCrack{animation:dieGlitter 1.8s ease-in-out infinite}
+.finish-molten .dieBody{filter:drop-shadow(0 0 4px var(--die-edge))}.finish-glass .dieBody,.finish-gem .dieBody{filter:drop-shadow(0 0 3px var(--die-edge))}
+.finish-void .dieBody{filter:drop-shadow(0 0 5px var(--die-edge))}.fx-pulse .dieBody{animation:diePulse 2.4s ease-in-out infinite}
+@keyframes diePulse{50%{filter:drop-shadow(0 0 6px var(--die-edge))}}
+.facet-1 .dieFacet{stroke-width:2.4;opacity:.5}.facet-2 .dieFacet{stroke-width:1;opacity:.9}
+.num-foil strong{background:linear-gradient(180deg,#fff,var(--die-edge) 60%,#fff8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #0008)}
+.num-outline strong{-webkit-text-stroke:1px #000a;paint-order:stroke fill;text-shadow:0 0 6px var(--die-edge)}
+.num-plain strong{text-shadow:0 1px 2px #000a}
+@media(prefers-reduced-motion:reduce){.dieShine,.dieMotes circle,.dieRune,.dieOrbit,.dieCrack,.fx-pulse .dieBody{animation:none}}
