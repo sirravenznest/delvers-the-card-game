@@ -11,6 +11,24 @@ const MISSIONS=[
  {id:'play-50',event:'play',target:50,tokens:20}
 ];
 const BATTLE_TOKENS={win:10,loss:5};
+const BONUS_RULES=[
+ {key:'crits',label:'Critical hits',each:1,max:4},
+ {key:'kills',label:'Foes defeated',each:1,max:5},
+ {key:'spells',label:'Spells cast',each:1,max:3}
+];
+const WIN_BONUSES=[
+ {key:'untouched',label:'Untouched hero',tokens:5,test:s=>s.mx>0&&s.hp>=s.mx},
+ {key:'swift',label:'Swift victory',tokens:3,test:s=>s.turns>0&&s.turns<=10},
+ {key:'comeback',label:'Comeback win',tokens:3,test:s=>s.hp>0&&s.hp<=5}
+];
+const MAX_BONUS=BONUS_RULES.reduce((n,r)=>n+r.each*r.max,0)+WIN_BONUSES.reduce((n,b)=>n+b.tokens,0);
+const num=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+function bonusFor(stats,outcome){
+ const st=stats||{},items=[];
+ for(const r of BONUS_RULES){const tokens=Math.min(r.max,num(st[r.key]))*r.each;if(tokens)items.push({key:r.key,label:r.label,count:Math.min(r.max,num(st[r.key])),tokens})}
+ if(outcome==='win')for(const b of WIN_BONUSES)if(b.test({hp:num(st.hp),mx:num(st.mx),turns:num(st.turns)}))items.push({key:b.key,label:b.label,count:1,tokens:b.tokens});
+ return {items,total:items.reduce((n,i)=>n+i.tokens,0)};
+}
 const MISSION_TOTAL=MISSIONS.reduce((sum,m)=>sum+m.tokens,0);
 const FARM_LIMIT=Number.MAX_SAFE_INTEGER-MISSION_TOTAL;
 const count=(n,max)=>Number.isSafeInteger(n)&&n>=0?Math.min(n,max):0;
@@ -45,9 +63,9 @@ function clean(value,week){
  const battles=[],seen=new Set();let farmed=0,wins=0;
  for(const result of Array.isArray(saved.battles)?saved.battles:[]){
   if(!result||!validBattleId(result.id)||seen.has(result.id)||!Object.prototype.hasOwnProperty.call(BATTLE_TOKENS,result.outcome))continue;
-  const tokens=BATTLE_TOKENS[result.outcome];
+  const bonus=Math.min(MAX_BONUS,num(result.bonus)),tokens=BATTLE_TOKENS[result.outcome]+bonus;
   if(farmed>FARM_LIMIT-tokens)break;
-  battles.push({id:result.id,outcome:result.outcome});seen.add(result.id);farmed+=tokens;
+  battles.push(bonus?{id:result.id,outcome:result.outcome,bonus}:{id:result.id,outcome:result.outcome});seen.add(result.id);farmed+=tokens;
   if(result.outcome==='win')wins++;
  }
  const progress={fight:Math.min(battles.length,6),win:Math.min(wins,3),play:count(saved.progress?.play,50)};
@@ -67,18 +85,18 @@ function record(state,event,n=1){
  const next=Math.min(max,state.progress[event]+n);
  state.progress[event]=next;
 }
-function recordBattle(state,id,outcome){
+function recordBattle(state,id,outcome,stats){
  eventRewards(state);
  if(!validBattleId(id))throw new Error('A valid event battle ID is required.');
  if(!Object.prototype.hasOwnProperty.call(BATTLE_TOKENS,outcome))throw new Error('Invalid event battle outcome.');
  if(state.battles.some(result=>result.id===id))throw new Error('That event battle was already recorded.');
- const tokens=BATTLE_TOKENS[outcome];
+ const bonus=bonusFor(stats,outcome),tokens=BATTLE_TOKENS[outcome]+bonus.total;
  if(state.farmed>FARM_LIMIT-tokens)throw new Error('Event token balance is too large to record this battle.');
- state.battles.push({id,outcome});
+ state.battles.push(bonus.total?{id,outcome,bonus:bonus.total}:{id,outcome});
  state.progress.fight=Math.min(6,state.progress.fight+1);
  if(outcome==='win')state.progress.win=Math.min(3,state.progress.win+1);
  state.farmed+=tokens;
- return tokens;
+ return {tokens,base:BATTLE_TOKENS[outcome],bonus:bonus.total,items:bonus.items};
 }
 function claimMission(state,id){
  const mission=MISSIONS.find(m=>m.id===id);
@@ -100,6 +118,6 @@ function rewardProgress(state,key,owned){
  const tokens=balance(state),status=redemptionStatus(state,reward,owned);
  return {tokens,cost:reward.cost,percent:Math.floor(100*Math.min(tokens,reward.cost)/reward.cost),...status};
 }
-const api={MISSIONS,BATTLE_TOKENS,earned,balance,clean,record,recordBattle,claimMission,claimReward,rewardProgress};
+const api={MISSIONS,BATTLE_TOKENS,BONUS_RULES,WIN_BONUSES,MAX_BONUS,bonusFor,earned,balance,clean,record,recordBattle,claimMission,claimReward,rewardProgress};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversEventProgress=api;
 })(typeof self!=='undefined'?self:globalThis);

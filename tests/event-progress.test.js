@@ -26,8 +26,8 @@ test('missions award bonus tokens once, while redemptions spend the balance',()=
 test('completed battles keep earning tokens after missions and update the reward bar',()=>{
  const state=E.clean(null,0),reward=C.EVENTS[0].rewards[2];
  assert.deepEqual(E.rewardProgress(state,reward.key,0),{tokens:0,cost:30,percent:0,purchases:0,limit:3,remaining:3});
- assert.equal(E.recordBattle(state,'loss-1','loss'),5);
- assert.equal(E.recordBattle(state,'win-1','win'),10);
+ assert.equal(E.recordBattle(state,'loss-1','loss').tokens,5);
+ assert.equal(E.recordBattle(state,'win-1','win').tokens,10);
  assert.deepEqual(E.rewardProgress(state,reward.key,0),{tokens:15,cost:30,percent:50,purchases:0,limit:3,remaining:3});
  for(let i=0;i<100;i++)E.recordBattle(state,'win-'+(i+2),'win');
  assert.equal(E.balance(state),1015);
@@ -130,4 +130,17 @@ test('all fifty events can redeem their complete reward catalog and reset on ret
   assert.deepEqual(returning.missions,[]);
   assert.deepEqual(returning.rewards,[]);
  }
+});
+
+test('in-battle actions earn capped bonus tokens that survive a reload',()=>{
+ const state=E.clean(null,0);
+ const r=E.recordBattle(state,'b1','win',{crits:9,kills:2,spells:1,hp:20,mx:20,turns:8});
+ assert.deepEqual(r.items.map(i=>i.key),['crits','kills','spells','untouched','swift']);
+ assert.equal(r.bonus,4+2+1+5+3);assert.equal(r.tokens,10+r.bonus);
+ assert.equal(E.recordBattle(state,'b2','loss',{crits:1,hp:0,mx:20,turns:30}).tokens,5+1);
+ assert.equal(E.recordBattle(state,'b3','win',{hp:3,mx:20,turns:30}).bonus,3);
+ const again=E.clean(JSON.parse(JSON.stringify(state)),0);
+ assert.equal(again.farmed,state.farmed);
+ const forged=E.clean({week:0,id:C.EVENTS[0].id,battles:[{id:'x',outcome:'win',bonus:1e9}]},0);
+ assert.equal(forged.farmed,10+E.MAX_BONUS);
 });

@@ -97,16 +97,16 @@ let browser;
   G.over='p';render();
  });
  assert.equal(await page.evaluate(()=>S.event.progress.play),3,'actual cards played count on battle completion');
- assert.equal(await page.evaluate(()=>EP.balance(S.event)),10);
+ assert.equal(await page.evaluate(()=>EP.balance(S.event)),18,'win + untouched hero + swift victory bonuses');
  await page.evaluate(()=>{render();render()});
  assert.equal(await page.evaluate(()=>S.event.progress.play),3,'rerender cannot duplicate battle progress');
  await page.click('#ov [data-a="quit"]');
  await page.click('[data-a="eventmissions"]');
  assert.match(await page.locator('#eventMissions').innerText(),/3 \/ 20/);
  await page.click('[data-a="eventmission"][data-k="fight-1"]');
- assert.equal(await page.evaluate(()=>EP.balance(S.event)),20,'mission claim grants tokens');
+ assert.equal(await page.evaluate(()=>EP.balance(S.event)),28,'mission claim grants tokens');
  await page.reload();await page.click('[data-a="titlecontinue"]');
- assert.deepEqual(await page.evaluate(()=>({play:S.event.progress.play,missions:S.event.missions,balance:EP.balance(S.event)})),{play:3,missions:['fight-1'],balance:20});
+ assert.deepEqual(await page.evaluate(()=>({play:S.event.progress.play,missions:S.event.missions,balance:EP.balance(S.event)})),{play:3,missions:['fight-1'],balance:28});
 
  await page.evaluate(()=>{
   window.eventSnapshot=JSON.stringify(S);window.eventRealNow=Date.now;
@@ -152,7 +152,7 @@ let browser;
  assert.equal(await page.evaluate(()=>S.event.week),await page.evaluate(()=>window.oldWeek),'failed rollover save rolls back');
  await page.evaluate(()=>{Storage.prototype.setItem=window.realSet;delete window.realSet});
  await page.click('[data-a="eventsave"]');
- assert.deepEqual(await page.evaluate(()=>({week:S.event.week,play:S.event.progress.play,balance:EP.balance(S.event),recorded:G.eventRecorded})),{week:await page.evaluate(()=>window.oldWeek+1),play:1,balance:10,recorded:true});
+ assert.deepEqual(await page.evaluate(()=>({week:S.event.week,play:S.event.progress.play,balance:EP.balance(S.event),recorded:G.eventRecorded})),{week:await page.evaluate(()=>window.oldWeek+1),play:1,balance:18,recorded:true});
  assert.match(await page.locator('#ov').innerText(),/new event after the weekly rotation/);
  await page.click('#ov [data-a="quit"]');
  assert.equal(await page.evaluate(()=>S.event.week),await page.evaluate(()=>window.oldWeek+1));
@@ -179,7 +179,7 @@ let browser;
  assert(await page.evaluate(()=>G&&G.event&&!G.eventRecorded),'first leave attempt preserves the unsaved result');
  await page.evaluate(()=>{AU=window.savedAuth;V.cloud=window.savedCloud});
  await page.click('[data-a="eventsave"]');
- assert.equal(await page.evaluate(()=>EP.balance(S.event)),30,'retry records the result once after conflict resolves');
+ assert.equal(await page.evaluate(()=>EP.balance(S.event)),46,'retry records the result once after conflict resolves');
  assert.match(await page.locator('#ov [data-a="quit"]').innerText(),/Return to Events/);
  await page.click('#ov [data-a="quit"]');
  await page.evaluate(()=>{

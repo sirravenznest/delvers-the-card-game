@@ -7,6 +7,10 @@ Progress is saved in the WebView's `localStorage` (key `delvers2`, with older sa
 
 The Store has separate Card sleeves and Card frames sections. Sleeves can be bought and equipped in the Store; the frame gallery previews treatments that are unlocked for individual card copies in Collection. Equipped frames have a more visible edge on cards and battlefield units, without changing class colours.
 
+## Version 2.2.57
+
+Event battles now award bonus tokens on top of the 10 (win) / 5 (loss) base: +1 per critical hit (max 4), +1 per foe defeated (max 5), +1 per spell cast (max 3), and on a win +5 for an untouched hero, +3 for a swift victory (10 turns or fewer) and +3 for a comeback win (5 HP or less). The result screen itemises the bonus, and the Event missions tab lists the rules.
+
 ## Version 2.2.56
 
 Missions sub-tabs now show claimable counts (Daily & weekly, New player, Seasonal, Event, and each season pass), matching the dot on the Missions hub tile. The season pass showcase now previews the exclusive emotes.
