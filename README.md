@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.58
+
+Player level rewards are now automatic: the 10 gold for each level (2 to 100) is paid the moment you level up, and any levels you had already earned are paid on load. The 25-level pages and claim buttons are gone; the level panel shows the XP bar, a level-up message and the total gold received.
+
 ## Version 2.2.57
 
 The Store has separate Card sleeves and Card frames sections. Sleeves can be bought and equipped in the Store; the frame gallery previews treatments that are unlocked for individual card copies in Collection. Equipped frames have a more visible edge on cards and battlefield units, without changing class colours.

@@ -104,6 +104,11 @@ function claimLevel(s,number){
  if(number>playerLevel(player))throw new Error('Earn more player XP to unlock that level.');
  player.claimed.push(number);s.gold+=LEVEL_GOLD;
 }
+function autoClaimLevels(s){
+ const player=state(s).player,level=playerLevel(player);let n=0;
+ for(let i=2;i<=level;i++)if(!player.claimed.includes(i)){player.claimed.push(i);n++}
+ s.gold+=n*LEVEL_GOLD;return {levels:n,gold:n*LEVEL_GOLD};
+}
 function claimMission(s,id,missionId){
  const def=pass(id),track=state(s).passes[id],m=def?.missions.find(x=>x.id===missionId);
  if(!m||!track)throw new Error('That seasonal mission is unavailable.');
@@ -141,6 +146,6 @@ function seasonReady(s){
 }
 const levelReady=s=>{const player=state(s).player;return Array.from({length:playerLevel(player)-1},(_,i)=>i+2).some(n=>!player.claimed.includes(n))};
 const ready=s=>starterReady(s)||seasonReady(s)||levelReady(s);
-const api={XP_PER_TIER,TIERS,CURRENT,LEVEL_XP,MAX_LEVEL,LEVEL_GOLD,STARTER,PASSES,pass,tier,playerLevel,clean,record,select,claimStarter,claimLevel,claimMission,claimTier,ownsArt,ownsEmote,artStyle,equipArt,starterReady,seasonReady,levelReady,ready};
+const api={XP_PER_TIER,TIERS,CURRENT,LEVEL_XP,MAX_LEVEL,LEVEL_GOLD,STARTER,PASSES,pass,tier,playerLevel,clean,record,select,claimStarter,claimLevel,autoClaimLevels,claimMission,claimTier,ownsArt,ownsEmote,artStyle,equipArt,starterReady,seasonReady,levelReady,ready};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversProgression=api;
 })(typeof self!=='undefined'?self:globalThis);
