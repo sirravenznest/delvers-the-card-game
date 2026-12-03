@@ -19,7 +19,7 @@ function state(seed,side,ward=false,mr=false){
  E.use(g);return g;
 }
 test('eight class-based additions keep all cards, rarities, starter decks and acquisition gates',()=>{
- assert.equal(C.ALL.filter(c=>c.set==='first').length,130);
+ assert.equal(C.ALL.filter(c=>c.set==='first'&&!c.promo).length,130);
  const cards=cases.map(([n])=>C.BN[n]),units=cards.filter(c=>c.t==='c');
  assert.equal(cards.length,8);assert.equal(units.length,5);
  assert.deepEqual(units.map(c=>c.cls).sort(),['C','F','R','T','W']);
@@ -27,7 +27,7 @@ test('eight class-based additions keep all cards, rarities, starter decks and ac
  assert.equal(cards.filter(c=>c.t==='s').length,3);
  assert.deepEqual([0,1,2,3].map(r=>cards.filter(c=>c.rar===r).length),[3,3,2,0]);
  assert.deepEqual(C.PACK_W,{1:[70,22,7,1],2:[50,30,16,4],3:[30,32,28,10]});
- assert.equal(C.ALL.filter(c=>c.set==='first'&&c.rar===3).length,10,'do not dilute first-set Legendary odds');
+ assert.equal(C.ALL.filter(c=>c.set==='first'&&!c.promo&&c.rar===3).length,10,'do not dilute first-set Legendary odds');
  assert(C.STARTERS.every(s=>s.list.every(n=>!cases.some(([name])=>name===n))),'no automatic starter unlocks');
  for(const c of cards)assert(C.packSlots(1).some(w=>w[c.rar]>0),'all eight can be obtained from ordinary packs');
 });
@@ -39,7 +39,7 @@ test('Warded applies once after saves to every damaging spell, for both seats an
   const warded=state(seed,side,true,mr);E.cast(side,spell,{...target,c:warded.b[4]});
   for(const i of [4,5,6]){
    const before=100-normal.b[i].hp,after=100-warded.b[i].hp;
-   assert.equal(after,before>1?before-1:before,spell.name+' seed '+seed+' seat '+side);
+   assert.equal(after,before>1?Math.max(1,before-2):before,spell.name+' seed '+seed+' seat '+side);
   }
   assert.equal(warded.rs,normal.rs,'Warded introduces no extra randomness');
  }
@@ -50,7 +50,7 @@ test('Warded does not alter physical damage, sleep, healing, heroes or zero dama
  E.heal('e',u,2);assert.equal(u.hp,98);
  E.cast('p',C.BN['Magic Missile'],{side:'e',c:null});assert.equal(g.e.hp,17,'heroes are not warded');
  u.save=21;u.cls='F';E.cast('p',C.BN.Sleep,{side:'e',c:u});assert.equal(u.sleep,1,'no immunity to control');
- assert.equal(E.spellDamage(u,0),0);assert.equal(E.spellDamage(u,1),1);assert.equal(E.spellDamage(u,3),2);
+ assert.equal(E.spellDamage(u,0),0);assert.equal(E.spellDamage(u,1),1);assert.equal(E.spellDamage(u,3),1);assert.equal(E.spellDamage(u,5),3);
 });
 test('one- and three-copy starter substitutions against every starter stay inside 12pp power bounds',()=>{
  for(const [name,starter,replacements] of cases)for(const copies of [1,3]){

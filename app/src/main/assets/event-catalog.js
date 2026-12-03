@@ -1,5 +1,6 @@
 (function(root){
 'use strict';
+const FirstSet=typeof require==='function'&&typeof module!=='undefined'?require('./first-set-events.js'):root.DelversFirstSetEvents;
 // id, event, character, boss, token, artwork subject, three exclusive support-card names, premise
 const rows=[
  ['last-gate-vigil','Last Gate Vigil','Sera','Gatewatch Sentinel','Gate Seal','Sera, Gate Warden',['Vigil Shieldbearer','Hold the Passage','Gatewatch Lantern'],'Protect the shelters while the last gate is opened.'],
@@ -157,8 +158,11 @@ const extraEmotes={
  'groveheart-gathering':['Groveheart Seed','Good things begin together.'],
  'roads-of-the-accord':['Accord Ribbon','May every road stay open.']
 };
-const EVENTS=rows.map(([id,name,character,boss,token,art,cards,premise])=>({
- id,name,character,boss,token,tokenId:id+'-token',art,cards,premise,
+const firstRows=FirstSet.events.map(e=>[e.id,e.name,e.character,e.boss,e.token,e.art,e.cards,e.premise]);
+FirstSet.events.forEach(e=>{primaryEmotes[e.id]=e.emotes[0];extraEmotes[e.id]=e.emotes[1]});
+const eventSets={};rows.forEach(r=>eventSets[r[0]]='broken-wards');firstRows.forEach(r=>eventSets[r[0]]='first');
+const EVENTS=[...rows,...firstRows].map(([id,name,character,boss,token,art,cards,premise])=>({
+ id,name,character,boss,token,tokenId:id+'-token',art,cards,premise,set:eventSets[id],
  rewards:[
   {cost:10,kind:'gold',amount:100},
   ...cards.map((card,i)=>({cost:20+i*10,kind:'card',id:card,name:card})),
@@ -172,10 +176,19 @@ const EVENTS=rows.map(([id,name,character,boss,token,art,cards,premise])=>({
  ].map(reward=>({...reward,key:reward.kind+':'+(reward.id||reward.kind)}))
 }));
 const byId=Object.fromEntries(EVENTS.map(e=>[e.id,e]));
+const bySet={'broken-wards':EVENTS.filter(e=>e.set==='broken-wards'),first:EVENTS.filter(e=>e.set==='first')};
+// 26 events per set alternate one-for-one, so 52 weeks never repeat inside a year; the rest stay defined so owned rewards still resolve.
+const PER_SET=26,weakScenes=new Set(['moonrun-howl','cogspire-gutters','ashen-clutch','drakehide-fitting','frostfall-roost','stitchstone-bridge']);
+const rotation={'broken-wards':bySet['broken-wards'].slice(0,PER_SET),first:[]};
+// Active events never share character art; Set 1 events are taken in order and skip repeats and unfinished scenes.
+const artTaken=new Set(rotation['broken-wards'].map(e=>e.art));
+for(const e of bySet.first){if(rotation.first.length<PER_SET&&!weakScenes.has(e.id)&&!artTaken.has(e.art)){artTaken.add(e.art);rotation.first.push(e)}}
+EVENTS.forEach(e=>{e.retired=!rotation[e.set].includes(e)});
 function eventForWeek(week){
  if(!Number.isSafeInteger(week)||week<0)throw new Error('Invalid event week.');
- return EVENTS[week%EVENTS.length];
+ const list=rotation[week%2?'first':'broken-wards'];
+ return list[Math.floor(week/2)%list.length];
 }
-const api={EVENTS,byId,eventForWeek,primaryEmotes,extraEmotes};
+const api={EVENTS,byId,bySet,rotation,PER_SET,eventForWeek,primaryEmotes,extraEmotes};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversEventCatalog=api;
 })(typeof self!=='undefined'?self:globalThis);

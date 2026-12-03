@@ -1,7 +1,8 @@
 (function(root){
 const SECOND=typeof require!=='undefined'?require('./second-set.js'):root.DelversSecondSet;
+const PROMO=typeof require!=='undefined'?require('./first-promos.js'):root.DelversFirstPromos;
 const COLS=4,ROWS=5,NT=COLS*ROWS,BACK=[...Array(COLS).keys()].map(i=>(ROWS-1)*COLS+i),FOEB=[...Array(COLS).keys()];
-const KW={heal:'Heals hero 1/turn',regen:'Regenerates 2',keen:'Keen aim: hits 1 easier',haste:'Haste: acts when summoned',dbl:'Two attacks per turn',poison:'Poison: save or +2 dmg',para:'Paralysis: save or lose turn',drain:'Drain: foe loses 1 attack',back:'Backstab: +ATK damage vs unhurt',mr:'Magic resistance: 25%',tough:'Tough: attack damage -1 (minimum 1)',thorns:'Thorns: attackers take 1 on hit',lifelink:'Lifelink: heals your hero 1 per hit',ward:'Warded: spell damage -1 (minimum 1)',rally:'On summon, adjacent allies gain 1 attack',scout:'On summon, draw 1 card'};
+const KW={heal:'Heals hero 1/turn',regen:'Regenerates 2',keen:'Keen aim: hits 1 easier',haste:'Haste: acts when summoned',dbl:'Two attacks per turn',poison:'Poison: save or +2 dmg',para:'Paralysis: save or lose turn',drain:'Drain: foe loses 1 attack',back:'Backstab: +ATK damage vs unhurt',mr:'Magic resistance: 25%',tough:'Tough: attack damage -1 (minimum 1)',thorns:'Thorns: attackers take 1 on hit',lifelink:'Lifelink: heals your hero 1 per hit',ward:'Warded: spell damage -2 (minimum 1)',rally:'On summon, adjacent allies gain 1 attack',scout:'On summon, draw 1 card',cleave:'Cleave: a kill earns one extra attack each turn',evasion:'Evasion: a successful Save against a spell means no damage',dread:'Dread: on summon, adjacent foes lose 1 movement next turn',blink:'Blink: the first attack against it each turn is 3 harder to land',charge:'Charge: +1 damage after it has moved this turn',sunder:'Sunder: a hit worsens the foe Guard by 1',wither:'Wither: a hit permanently cuts the foe max health by 1',hide:'Stonehide: ignores the first damage it takes each battle',rites:'Last Rites: when it falls, your hero heals 2',smite:'Smite: +2 damage against Undead and Demons'};
 const imm=c=>c.cls=='U'||c.cls=='K';
 const CL={F:['Fighter','#b3402a'],W:['Wizard','#3a62b8'],C:['Cleric','#b8921f'],T:['Thief','#7a4aa8'],R:['Ranger','#3b8a4a'],N:['Druid','#53843e'],J:['Bard','#ad5479'],B:['Beast','#7a6648'],U:['Undead','#5a5a7a'],G:['Giant','#8a5a2b'],D:['Dragon','#b02a4a'],E:['Elemental','#2a8aa0'],K:['Construct','#6b6b6b'],H:['Fey','#5c9a83'],M:['Monstrosity','#855d63'],Q:['Demon','#8c3d54'],P:['Weapon','#9a4a2a'],A:['Armour','#4a6a9a'],I:['Magic Item','#2f8f8f']};
 const RN=['Common','Uncommon','Rare','Legendary'],RC=['#8a8a8a','#3b8a4a','#3a62b8','#c98a1a'];
@@ -53,10 +54,15 @@ const IT=[
 ,['Deep Anvil Charm','I',2,1,{hp:1,save:-2,kw:'ward'}]
 ].map(a=>({t:'i',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:'allyC',kind:'gear',d:a[4],txt:GT(a[4]),sub:CL[a[1]][0],slot:a[1]}));
 for(const c of [...CR,...SP,...IT])c.set='first';
+CR.push(...PROMO.creatures.map(a=>({t:'c',name:a[0],cls:a[1],ct:CTYPE[a[1]],cost:a[2],atk:a[3],hp:a[4],thac0:a[5],ac:a[6],init:a[7],save:a[8],rar:a[9],al:a[10],kw:a[11]||'',rch:a[12]||1,...(a[13]?{k2:a[13]}:{}),set:'first'})));
+SP.push(...PROMO.spells.map(a=>({t:'s',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:a[4],kind:a[5],n:a[6],txt:a[7],n2:a[8],...(a[9]&&Object.keys(a[9]).length?{bonus:a[9]}:{}),sub:a[1]==='I'?'Magic Item':'Spell',set:'first'})));
+IT.push(...PROMO.gear.map(a=>({t:'i',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:'allyC',kind:'gear',d:a[4],txt:GT(a[4]),sub:CL[a[1]][0],slot:a[1],set:'first'})));
 CR.push(...SECOND.creatures.map(a=>({t:'c',name:a[0],cls:a[1],ct:CTYPE[a[1]],cost:a[2],atk:a[3],hp:a[4],thac0:a[5],ac:a[6],init:a[7],save:a[8],rar:a[9],al:a[10],kw:a[11]||'',rch:a[12]||1,...(a[13]?{k2:a[13]}:{}),set:SECOND.id})));
 SP.push(...SECOND.spells.map(a=>({t:'s',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:a[4],kind:a[5],n:a[6],txt:a[7],n2:a[8],...(a[9]?{bonus:a[9]}:{}),sub:a[1]==='I'?'Magic Item':'Spell',set:SECOND.id})));
 IT.push(...SECOND.gear.map(a=>({t:'i',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:'allyC',kind:'gear',d:a[4],txt:GT(a[4]),sub:CL[a[1]][0],slot:a[1],set:SECOND.id})));
-const ALL=[...CR,...SP,...IT],BN={};ALL.forEach(c=>{if(BN[c.name])throw new Error('Duplicate card: '+c.name);BN[c.name]=c});
+const EV=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
+const PROMOS=new Set(Object.values(EV.rotation).flatMap(r=>r.flatMap(e=>e.cards)));
+const ALL=[...CR,...SP,...IT],BN={};ALL.forEach(c=>{if(BN[c.name])throw new Error('Duplicate card: '+c.name);BN[c.name]=c;if(PROMOS.has(c.name))c.promo=true});
 // Starter decks: 30 cards, Common and Uncommon only, at most 3 copies each. Choosing one after the tutorial adds these cards to your collection.
 const STARTERS=[
 {id:'iron',name:'Ironwall Vanguard',icon:'🛡️',tag:'Tough fighters and armour. Easy to learn.',cards:{'Squire':3,'Town Guard':3,'Pikeman':3,'Tusk Raider':2,'Bladedancer':2,'Dwarf Fighter':2,'Emberguard Knight':2,'Ogre':1,'Gargoyle':1,'Shield':2,'Leather Armor':1,'Long Sword':2,'Chain Mail':1,'Spear':1,'Tower Shield':1,'Potion of Healing':2,'Bless':1}},

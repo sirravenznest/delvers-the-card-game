@@ -5,7 +5,7 @@ const art=require('../app/src/main/assets/reward-art.js');
 
 test('every event has its own token art',()=>{
  const tokens=EVENTS.map(e=>art.token(e.id,e.token));
- assert.equal(new Set(tokens).size,50);
+ assert.equal(new Set(tokens).size,100);
  tokens.forEach((image,i)=>assert.match(image,new RegExp('aria-label="'+EVENTS[i].token+' token"')));
  assert.throws(()=>art.token('missing'),/Missing event token art/);
 });

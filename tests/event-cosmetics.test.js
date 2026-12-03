@@ -6,11 +6,11 @@ const dice=require('../app/src/main/assets/dice.js');
 const emotes=require('../app/src/main/assets/emotes.js');
 
 test('every event reward cosmetic has its own artwork',()=>{
- assert.equal(EVENTS.length,50);
- for(const kind of ['avatar','boss','sleeve','background'])assert.equal(new Set(EVENTS.map(e=>cosmetics[kind](e.id))).size,50,kind);
- for(const encore of [false,true])assert.equal(new Set(EVENTS.map(e=>cosmetics.emote(e.id,encore))).size,50,'emote '+encore);
- assert.equal(new Set(EVENTS.map(e=>JSON.stringify(cosmetics.die(e.id)))).size,50);
- assert.equal(new Set(EVENTS.map(e=>dice.byId['event-'+e.id].body+dice.byId['event-'+e.id].edge)).size,50);
+ assert.equal(EVENTS.length,100);
+ for(const kind of ['avatar','boss','sleeve','background'])assert.equal(new Set(EVENTS.map(e=>cosmetics[kind](e.id))).size,100,kind);
+ for(const encore of [false,true])assert.equal(new Set(EVENTS.map(e=>cosmetics.emote(e.id,encore))).size,100,'emote '+encore);
+ assert.equal(new Set(EVENTS.map(e=>JSON.stringify(cosmetics.die(e.id)))).size,100);
+ assert.equal(new Set(EVENTS.map(e=>dice.byId['event-'+e.id].body+dice.byId['event-'+e.id].edge)).size,100);
  for(const e of EVENTS){
   assert.notEqual(cosmetics.emote(e.id,false),cosmetics.emote(e.id,true));
   assert.match(emotes.art(emotes.byId['event-'+e.id]),/<svg class="emoteArt"/);

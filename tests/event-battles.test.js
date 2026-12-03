@@ -8,8 +8,8 @@ const {lcg}=require('./bot');
 
 test('all event battles have unique thematic deck profiles with valid playable cards',()=>{
  const profiles=Catalog.EVENTS.map(event=>Battles.definition(event.id));
- assert.equal(new Set(profiles.map(p=>p.encounter)).size,50);
- assert.equal(new Set(profiles.map(p=>p.opponent)).size,50,'each event has its own opponent');
+ assert.equal(new Set(profiles.map(p=>p.encounter)).size,100);
+ assert.equal(new Set(profiles.map(p=>p.opponent)).size,100,'each event has its own opponent');
  for(const profile of profiles){
   const event=Catalog.byId[profile.id],theme=Decks.THEMES[Math.floor(profile.encounter/3)];
   assert.equal(profile.opponent,event.boss);

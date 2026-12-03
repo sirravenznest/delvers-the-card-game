@@ -1,5 +1,6 @@
 // Local browser fixtures only; never contacts production services.
 const assert=require('node:assert/strict');
+async function swipeSeam(p){const b=await p.locator('.seamZone').boundingBox(),y=b.y+b.height/2;await p.mouse.move(b.x+8,y);await p.mouse.down();for(let i=1;i<=12;i++)await p.mouse.move(b.x+8+(b.width-16)*i/12,y);await p.mouse.up()}
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 const url=process.env.DELVERS_URL||'http://127.0.0.1:8765/app/src/main/assets/index.html';
 let browser;
@@ -117,7 +118,7 @@ async function restoreStorage(page){await page.evaluate(()=>{Storage.prototype.s
  const beforeDemo=await p.evaluate(()=>JSON.stringify({packs:S.packs,col:S.col,gold:S.gold,dust:S.dust,ms:S.ms,tutorialMenus:S.tutorialMenus,lastPack:S.lastPack}));
  await p.click('[data-a="tutorialmenus"]');
  assert.match(await p.locator('.packReady').innerText(),/practice pack.*no reward/i);
- await p.click('.pkpack',{force:true});await p.waitForSelector('.pkback');await p.click('.pkback',{force:true});
+ await swipeSeam(p);await p.waitForSelector('.pkback');await p.click('.pkback',{force:true});
  assert.match(await p.locator('.packIndex').innerText(),/PRACTICE.*NO REWARD/);
  await p.click('[data-a="pks"]',{force:true});
  assert.match(await p.locator('#packReview').innerText(),/Practice pack · no reward/);

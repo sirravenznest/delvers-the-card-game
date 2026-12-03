@@ -4,17 +4,17 @@ const EventCatalog=typeof require!=='undefined'?require('./event-catalog.js'):ro
 // name, class, cost, attack, health, aim, guard, movement, save, rarity, alignment, ability, reach, second ability
 const creatures=[
  ['Wardroad Sentinel','F',2,1,3,19,6,1,14,0,'LG','tough',1,'ward'],
- ['Breachwall Pikewarden','F',3,2,3,19,7,1,14,0,'LN','rally',2],
+ ['Breachwall Pikewarden','F',3,2,3,19,7,1,14,0,'LN','thorns',2],
  ['Ruinshield Veteran','F',5,3,5,17,4,1,12,1,'LN','tough',1,'thorns'],
  ['Gatehold Captain','F',5,4,5,15,3,1,11,2,'LG','rally'],
  ['Sera, Gate Warden','F',6,4,7,14,2,1,9,3,'LG','rally',1,'tough'],
  ['Vaultblade Sellsword','F',3,3,3,17,6,2,14,0,'N','back'],
  ['Mirehold Shieldbearer','F',5,2,6,18,4,1,12,1,'NG','tough',1,'regen'],
- ['Breachland Duelist','F',5,3,3,15,5,2,12,1,'CN','dbl',1,'ward'],
- ['Ashen Wall Recruit','F',1,1,1,20,8,1,16,0,'LG','ward'],
+ ['Breachland Duelist','F',5,3,3,15,5,2,12,1,'CN','dbl',1,'keen'],
+ ['Ashen Wall Recruit','F',1,1,1,20,8,1,16,0,'LG','thorns',1],
  ['Wardline Commander','F',7,4,6,15,3,1,10,2,'LN','rally',2,'keen'],
  ['Riftlight Researcher','W',2,1,2,19,8,1,12,0,'N','scout'],
- ['Glyphbreak Apprentice','W',2,1,1,20,9,1,14,0,'N','ward',1,'scout'],
+ ['Glyphbreak Apprentice','W',2,1,1,20,9,1,14,0,'N','mr',1,'keen'],
  ['Sealkeeper Magus','W',4,2,4,17,6,1,9,1,'LG','ward',2],
  ['Veilglass Enchanter','W',4,2,3,17,6,1,10,1,'N','para',2],
  ['Mothfire Arcanist','W',6,4,3,16,7,1,10,2,'CN','keen',2,'ward'],
@@ -24,17 +24,17 @@ const creatures=[
  ['Shrineway Protector','C',3,2,4,18,5,1,11,1,'LG','ward',1,'mr'],
  ['Vigil Bell Priest','C',5,2,5,18,5,1,10,1,'NG','rally',1,'heal'],
  ['Oathfire Exorcist','C',6,4,4,16,4,1,9,2,'LG','lifelink',1,'ward'],
- ['Ravel, the Bell Unbroken','C',6,2,7,15,3,1,8,3,'LG','heal',1,'ward'],
+ ['Ravel, the Bell Unbroken','C',6,2,8,15,3,1,8,3,'LG','heal',1,'ward'],
  ['Cairnroad Medic','C',3,1,4,19,6,1,12,0,'NG','heal',1,'tough'],
  ['Breachway Cutthroat','T',3,2,2,18,7,2,14,0,'CN','back',1,'poison'],
  ['Ruinway Guide','T',2,1,2,19,7,3,14,0,'N','scout'],
  ['Cloister Shadow','T',3,3,2,17,6,3,12,1,'N','back',1,'ward'],
  ['Mireglass Smuggler','T',3,2,3,18,6,3,13,1,'CN','haste',1,'poison'],
  ['Vaultmark Saboteur','T',5,4,2,16,5,3,11,2,'CN','back',1,'keen'],
- ['Tamsin, Keeper of Keys','T',5,3,4,15,5,3,10,3,'CG','scout',1,'back'],
- ['Wildward Tracker','R',3,1,2,18,7,2,14,0,'NG','keen',2,'ward'],
+ ['Tamsin, Keeper of Keys','T',5,4,5,15,5,3,10,3,'CG','scout',1,'back'],
+ ['Wildward Tracker','R',3,1,2,18,7,2,14,0,'NG','keen',2,'mr'],
  ['Thornpath Stalker','R',3,3,2,17,6,2,13,1,'N','back',2],
- ['Hollowwood Beastfriend','R',5,2,5,18,6,2,12,1,'NG','rally',1,'heal'],
+ ['Hollowwood Beastfriend','R',5,2,5,18,6,2,12,1,'NG','regen',1,'heal'],
  ['Breachland Pathfinder','R',3,2,3,18,6,2,13,0,'N','scout',2],
  ['Mara, the Far Lantern','R',6,4,5,14,3,2,9,3,'CG','keen',2,'scout'],
  ['Thorncircle Tender','N',3,1,3,19,7,1,13,0,'N','heal',1,'thorns'],
@@ -42,28 +42,28 @@ const creatures=[
  ['Oldroot Shaper','N',6,3,6,17,5,1,10,2,'N','regen',1,'mr'],
  ['Ilyra, Voice of the Grove','N',6,3,7,15,4,1,8,3,'N','regen',1,'rally'],
  ['Hearthsong Wanderer','J',2,1,2,19,7,2,13,0,'CG','rally'],
- ['Riftway Storysinger','J',3,2,3,18,6,2,12,1,'CN','scout'],
+ ['Riftway Storysinger','J',3,2,3,18,6,2,12,1,'CN','heal'],
  ['Bellcourt Minstrel','J',4,2,4,17,5,2,11,1,'NG','rally',2],
- ['Orin, the Unforgotten Verse','J',6,3,5,15,4,2,9,3,'CG','rally',2,'ward'],
+ ['Orin, the Unforgotten Verse','J',6,4,6,15,4,2,9,3,'CG','rally',2,'ward'],
  ['Bramblehide Boar','B',2,2,3,19,7,2,15,0,'N','thorns'],
  ['Hollowfang Wolf','B',4,3,2,17,6,3,14,0,'N','haste',1,'back'],
  ['Mireback Crocodile','B',5,4,4,17,5,1,13,1,'N','back'],
  ['Ridgehorn Stag','B',5,3,4,17,5,3,13,1,'N','haste',1,'tough'],
- ['Gloomwing Moth','B',2,1,3,19,7,3,13,0,'N','ward'],
+ ['Gloomwing Moth','B',2,1,3,19,7,3,13,0,'N','para',1],
  ['Shardclaw Basilisk','M',5,4,5,16,4,1,11,2,'N','para'],
  ['Gravelmaw Burrower','M',4,4,4,17,5,1,13,1,'N','tough'],
  ['Mirecoil Serpent','M',3,2,3,18,6,2,13,0,'N','poison'],
- ['Cairnback Manticore','M',6,5,5,15,4,2,10,2,'CE','',2],
+ ['Cairnback Manticore','M',6,5,5,15,4,2,10,2,'CE','poison',2],
  ['Blackfen Hydra','M',7,5,8,15,4,1,10,3,'N','regen',1,'dbl'],
  ['Gloamreef Lurker','M',3,3,3,18,6,2,13,1,'N','back'],
- ['Dustveil Wisp','H',2,1,2,19,5,3,11,0,'N','ward'],
- ['Briar Court Envoy','H',4,2,3,18,6,2,11,1,'N','rally',1,'thorns'],
+ ['Dustveil Wisp','H',2,1,2,19,5,3,11,0,'N','mr',1],
+ ['Briar Court Envoy','H',4,2,3,18,6,2,11,1,'N','thorns',1,'para'],
  ['Thorncrown Trickster','H',4,2,4,17,5,3,10,1,'CN','para'],
  ['Elder of the Green Court','H',6,3,6,15,3,2,8,2,'N','mr',2],
  ['Veilwing Herald','H',5,3,4,16,5,3,9,2,'CG','scout',2],
- ['Gravebound Watcher','U',2,2,2,19,7,1,15,0,'NE','ward'],
- ['Cairn Lantern Wraith','U',5,3,3,17,5,2,11,1,'NE','lifelink',1,'ward'],
- ['Hollow Oath Revenant','U',6,4,5,16,4,1,10,2,'LE','drain',1,'ward'],
+ ['Gravebound Watcher','U',2,2,2,19,7,1,15,0,'NE','thorns',1],
+ ['Cairn Lantern Wraith','U',5,3,3,17,5,2,11,1,'NE','lifelink',1,'drain'],
+ ['Hollow Oath Revenant','U',6,4,5,16,4,1,10,2,'LE','drain',1,'regen'],
  ['Cryptjaw Bonecaller','U',6,4,6,15,4,1,9,2,'NE','rally'],
  ['Riftstone Colossus','K',8,6,8,15,2,1,9,3,'N','tough',1,'thorns'],
  ['Breachseal Automaton','K',3,2,4,18,5,1,12,1,'N','ward'],
@@ -71,11 +71,11 @@ const creatures=[
  ['Stormglass Elemental','E',4,3,4,17,5,2,11,1,'N','keen',2],
  ['Mirewater Elemental','E',5,4,6,16,4,1,11,2,'N','regen'],
  ['Cairn Giant','G',6,5,7,16,4,1,11,2,'N','tough'],
- ['Riftwing Drake','D',6,3,5,16,4,2,10,2,'N','mr',2,'scout'],
- ['Vhalra, the Breachwyrm','D',8,6,9,12,0,2,7,3,'CE','mr',2,'rally'],
+ ['Riftwing Drake','D',6,3,5,16,4,2,10,2,'N','mr',2,'haste'],
+ ['Vhalra, the Breachwyrm','D',8,6,9,12,0,2,7,3,'CE','mr',2,'dbl'],
  ['Ashrift Imp','Q',2,1,2,19,7,2,15,0,'CE','haste',1,'poison'],
- ['Veilbound Demon','Q',5,4,5,16,4,2,11,2,'CE','drain',1,'ward'],
- ['Cinderveil Temptress','Q',4,3,4,17,5,2,12,1,'CE','lifelink',1,'thorns'],
+ ['Veilbound Demon','Q',5,4,5,16,4,2,11,2,'CE','drain',1,'thorns'],
+ ['Cinderveil Temptress','Q',4,3,4,17,5,2,12,1,'CE','lifelink',1,'para'],
  ['Emberroad Warden','F',3,2,3,18,5,1,13,1,'LG','rally',1,'ward']
 ];
 // name, class, cost, rarity, target, effect, amount, description, secondary amount
@@ -151,11 +151,11 @@ const gear=[
 if(EventCatalog){
  const profiles={
   'last-gate-vigil':['F','ward','I',2,{ac:-1,hp:1}],
-  'court-of-briars':['N','rally','I',4,{hp:1,save:-1,kw:'thorns'}],
+  'court-of-briars':['N','rally','I',4,{hp:1,save:-1,kw:'blink'}],
   'riftlight-survey':['W','keen','I',4,{thac0:-1,save:-1,kw:'mr'}],
-  'breachwyrm-nest':['N','heal','A',4,{ac:-2,save:-1,kw:'heal'}],
-  'bellroad-warning':['J','rally','I',3,{hp:1,ac:-1,kw:'heal'}],
-  'echoing-cairn':['R','ward','P',4,{atk:2,save:-1,kw:'ward'}],
+  'breachwyrm-nest':['N','heal','A',4,{ac:-2,save:-1,kw:'hide'}],
+  'bellroad-warning':['J','rally','I',3,{hp:1,ac:-1,kw:'rites'}],
+  'echoing-cairn':['R','ward','P',4,{atk:2,save:-1,kw:'sunder'}],
   'keepers-key':['T','scout','I',2,{init:1,save:-1}],
   'drowned-ledger':['W','ward','I',2,{hp:1,save:-2}],
   'far-lantern-road':['F','rally','I',5,{hp:1,init:1,save:-1,kw:'mr'}],
@@ -163,22 +163,22 @@ if(EventCatalog){
   'living-boundary':['N','regen','P',3,{atk:1,hp:1,kw:'thorns'}],
   'blackfen-spring':['N','regen','I',4,{hp:1,init:1,save:-2,kw:'heal'}],
   'unforgotten-verse':['J','rally','I',4,{hp:1,save:-1,kw:'keen'}],
-  'broken-oath-road':['C','rally','P',4,{atk:2,hp:1,kw:'lifelink'}],
-  'reforged-foundry':['W','keen','P',4,{atk:1,thac0:-1,save:-1,kw:'tough'}],
+  'broken-oath-road':['C','rally','P',4,{atk:2,hp:1,kw:'smite'}],
+  'reforged-foundry':['W','keen','P',4,{atk:1,thac0:-1,save:-1,kw:'hide'}],
   'colossus-march':['R','keen','P',3,{atk:2,ac:-1}],
-  'first-seal-key':['J','ward','I',3,{hp:1,kw:'mr'}],
-  'stormglass-tempest':['R','keen','I',4,{init:1,save:-2,kw:'mr'}],
-  'veilwing-crossing':['H','scout','I',2,{init:1,kw:'ward'}],
+  'first-seal-key':['J','ward','I',3,{hp:1,kw:'evasion'}],
+  'stormglass-tempest':['R','keen','I',4,{init:1,save:-2,kw:'dread'}],
+  'veilwing-crossing':['H','scout','I',2,{init:1,kw:'evasion'}],
   'first-warden':['K','tough','I',3,{ac:-1,kw:'tough'}],
   'gatemarket-toll':['T','back','I',2,{thac0:-1,init:1}],
   'ashen-company':['F','rally','I',3,{atk:1,hp:1}],
   'gutterband-drums':['R','scout','I',3,{atk:1,init:1}],
-  'pale-apprentice':['C','ward','I',4,{thac0:-1,save:-2,kw:'ward'}],
-  'chapel-of-embers':['C','heal','I',3,{ac:-1,save:-1,kw:'heal'}],
-  'ironmaw-crossing':['F','rally','I',4,{hp:2,save:-2,kw:'tough'}],
-  'deep-anvil-oath':['F','tough','P',5,{atk:3,ac:-1,kw:'tough'}],
+  'pale-apprentice':['C','ward','I',4,{thac0:-1,save:-2,kw:'wither'}],
+  'chapel-of-embers':['C','heal','I',3,{ac:-1,save:-1,kw:'smite'}],
+  'ironmaw-crossing':['F','rally','I',4,{hp:2,save:-2,kw:'charge'}],
+  'deep-anvil-oath':['F','tough','P',5,{atk:3,ac:-1,kw:'cleave'}],
   'spiderthrone-bargain':['T','scout','I',3,{init:1,kw:'poison'}],
-  'cogwright-furnace':['W','ward','I',4,{hp:1,ac:-2,kw:'ward'}],
+  'cogwright-furnace':['W','ward','I',4,{hp:1,ac:-2,kw:'hide'}],
   'marshal-last-watch':['C','rally','A',4,{ac:-2,hp:1,thac0:-1}],
   'cinder-brood':['R','heal','A',4,{atk:1,ac:-1,hp:1,kw:'ward'}],
   'ancient-shadow':['F','ward','A',3,{ac:-2,thac0:-1}],
@@ -189,14 +189,14 @@ if(EventCatalog){
   'thorn-queen-memory':['N','heal','I',3,{save:-1,kw:'thorns'}],
   'antlered-herd':['R','rally','I',3,{hp:1,init:1,save:-1}],
   'starless-herald':['J','ward','I',4,{hp:1,save:-2,kw:'mr'}],
-  'throne-without-dawn':['C','ward','I',5,{hp:2,ac:-1,save:-1,kw:'ward'}],
+  'throne-without-dawn':['C','ward','I',5,{hp:2,ac:-1,save:-1,kw:'rites'}],
   'mothfire-lights':['W','scout','I',3,{thac0:-1,kw:'keen'}],
   'mireglass-smugglers':['T','haste','I',2,{hp:1,init:1}],
   'cairnroad-medicine':['N','heal','I',4,{hp:1,ac:-1,save:-1,kw:'heal'}],
   'wildsong-flute':['J','rally','I',3,{hp:1,init:1,kw:'heal'}],
   'sealflare-laboratory':['W','ward','I',3,{thac0:-1,hp:1}],
   'gloamreef-depths':['R','scout','P',5,{atk:2,rch:1,save:-1,kw:'poison'}],
-  'shardclaw-watch':['R','keen','A',5,{ac:-1,hp:2,init:1,kw:'thorns'}],
+  'shardclaw-watch':['R','keen','A',5,{ac:-1,hp:2,init:1,kw:'hide'}],
   'lantern-archive':['W','scout','I',3,{thac0:-1,save:-2}],
   'groveheart-gathering':['H','rally','I',5,{hp:1,init:1,kw:'regen'}],
   'roads-of-the-accord':['F','rally','I',3,{ac:-1,save:-1,kw:'ward'}]
@@ -206,10 +206,10 @@ if(EventCatalog){
   'last-gate-vigil':['slow',1,3,{mana:1}],
   'court-of-briars':['draw',1,3,{mana:1}],
   'riftlight-survey':['draw',1,3,{targetKw:'keen'}],
-  'breachwyrm-nest':['bless',1,3,{targetKw:'ward'}],
-  'bellroad-warning':['draw',1,3,{targetKw:'ward'}],
+  'breachwyrm-nest':['bless',1,3,{targetKw:'hide'}],
+  'bellroad-warning':['draw',1,3,{targetKw:'evasion'}],
   'echoing-cairn':['chain',4,5,{heroHeal:1}],
-  'keepers-key':['draw',1,3,{targetKw:'back'}],
+  'keepers-key':['draw',1,3,{targetKw:'blink'}],
   'drowned-ledger':['draw',1,4,{targetKw:'regen'}],
   'far-lantern-road':['mana',1,1,{heroHeal:1}],
   'vaultmark-heist':['push',1,4,{draw:1}],
@@ -217,17 +217,17 @@ if(EventCatalog){
   'blackfen-spring':['heal',4,3,{guard:1}],
   'unforgotten-verse':['mheal',2,5,{heroHeal:1,draw:1}],
   'broken-oath-road':['bless',1,3,{guard:1}],
-  'reforged-foundry':['bless',1,4,{targetKw:'mr'}],
+  'reforged-foundry':['bless',1,4,{targetKw:'sunder'}],
   'colossus-march':['weaken',2,5,{mana:1}],
   'first-seal-key':['dmg',3,3,{draw:1}],
   'stormglass-tempest':['aoe',3,5,{heroHeal:1}],
   'veilwing-crossing':['draw',2,3,{heroHeal:1}],
-  'first-warden':['bless',2,4,{targetKw:'tough'}],
+  'first-warden':['bless',2,4,{targetKw:'blink'}],
   'gatemarket-toll':['slow',1,3,{draw:1}],
   'ashen-company':['heal',4,4,{targetKw:'heal'}],
   'gutterband-drums':['sleep',2,5,{heroHeal:2}],
   'pale-apprentice':['push',1,3,{mana:1}],
-  'chapel-of-embers':['bless',1,4,{targetKw:'heal'}],
+  'chapel-of-embers':['bless',1,4,{targetKw:'rites'}],
   'ironmaw-crossing':['weaken',1,2,{}],
   'deep-anvil-oath':['blast',3,5,{draw:1},1],
   'spiderthrone-bargain':['aoe',2,5,{draw:1}],
@@ -241,18 +241,18 @@ if(EventCatalog){
   'tidecaller-conch':['chain',4,5,{mana:1}],
   'thorn-queen-memory':['heal',4,4,{targetKw:'ward'}],
   'antlered-herd':['scatter',0,5,{}],
-  'starless-herald':['heal',3,4,{targetKw:'lifelink'}],
+  'starless-herald':['heal',3,4,{targetKw:'rites'}],
   'throne-without-dawn':['dmg',4,6,{heroHeal:1,mana:1}],
   'mothfire-lights':['dmg',2,4,{heroHeal:1,draw:1}],
-  'mireglass-smugglers':['draw',2,4,{targetKw:'tough'}],
-  'cairnroad-medicine':['heal',3,4,{targetKw:'thorns'}],
+  'mireglass-smugglers':['draw',2,4,{targetKw:'charge'}],
+  'cairnroad-medicine':['heal',3,4,{targetKw:'evasion'}],
   'wildsong-flute':['slow',1,3,{heroHeal:1}],
   'sealflare-laboratory':['sleep',2,4,{mana:1}],
   'gloamreef-depths':['chain',3,5,{draw:1}],
   'shardclaw-watch':['bless',1,4,{targetKw:'haste'}],
   'lantern-archive':['draw',1,3,{guard:1}],
   'groveheart-gathering':['bless',2,6,{targetKw:'regen'}],
-  'roads-of-the-accord':['bless',1,5,{targetKw:'lifelink'}]
+  'roads-of-the-accord':['bless',1,5,{targetKw:'smite'}]
  };
  const eventCreatureSupport={
   'last-gate-vigil':'thorns',
@@ -300,20 +300,34 @@ if(EventCatalog){
   'groveheart-gathering':'regen',
   'roads-of-the-accord':'mr'
  };
+ // Overrides keep each event creature's abilities matched to its name and role.
+ const eventCreatureKw={
+  'court-of-briars':['tough'],'echoing-cairn':['keen'],
+  'broken-oath-road':['lifelink','heal'],'first-seal-key':['scout','mr'],
+  'ancient-shadow':['tough','scout'],'cogwright-furnace':['tough','regen'],
+  'archive-silence':['scout','mr'],'ironmaw-crossing':['heal','tough'],
+  'groveheart-gathering':['regen','mr'],
+  'gloamreef-depths':['haste','thorns'],'mireglass-smugglers':['haste','mr'],'bellroad-warning':['haste','scout']
+ };
+ // Rarity follows power: cost sets the creature's tier and only a few finale events are Legendary.
+ const legendaryEvents=new Set(['first-warden','throne-without-dawn','breachwyrm-nest','marshal-last-watch','starless-herald']);
+ const tierFor=(id,cost)=>legendaryEvents.has(id)?3:cost<=3?0:cost<=5?1:2;
+ const supportRarity=(tier,cost)=>Math.max(0,Math.min(tier===3&&cost>=5?3:2,tier+(cost>=5?1:cost<=2?-1:0)));
  const eventCreatureTuning={
   'chapel-of-embers':{atk:3},
   'deep-anvil-oath':{cost:3}
  };
- EventCatalog.EVENTS.forEach((event,index)=>{
+ EventCatalog.bySet['broken-wards'].forEach((event,index)=>{
   const [creatureName,spellName,gearName]=event.cards;
   const [cls,keyword,slot,gearCost,effects]=profiles[event.id];
-  const baseCost=2+(index%5),support=eventCreatureSupport[event.id];
+  const baseCost=2+(index%5),override=eventCreatureKw[event.id],support=override?override[1]:eventCreatureSupport[event.id];
   const tuning=eventCreatureTuning[event.id]||{};
   const cost=tuning.cost??baseCost+(support?1:0),scale=Math.floor(baseCost/2),movement=cls==='R'||cls==='T'?2:1;
+  const tier=tierFor(event.id,cost),boost=tier===3?1:0;
   creatures.push([
-   creatureName,cls,cost,tuning.atk??Math.min(4,baseCost-1),baseCost+1,20-scale,
-   7-scale,movement,16-scale,index%4,'N',
-   keyword,1,support
+   creatureName,cls,cost,(tuning.atk??Math.min(4,baseCost-1))+boost,baseCost+1+boost,20-scale,
+   7-scale,movement,16-scale,tier,'N',
+   override?override[0]:keyword,1,support
   ]);
   const [kind,amount,spellCost,bonus,secondary]=eventSpells[event.id];
   const target=bonus.guard||bonus.targetKw?'allyC':['dmg','splash','blast','chain'].includes(kind)?'any':['mana','draw','mheal','aoe','scatter'].includes(kind)?'none':['bless','heal','haste'].includes(kind)?'allyC':'enemyC';
@@ -339,11 +353,44 @@ if(EventCatalog){
   if(bonus.mana)text+=` Gain ${bonus.mana} Mana this turn.`;
   if(bonus.draw)text+=` Draw ${bonus.draw} card${bonus.draw===1?'':'s'}.`;
   if(bonus.guard)text+=` The creature's Guard improves by ${bonus.guard}.`;
-  if(bonus.targetKw)text+=` An allied creature gains ${({ward:'Warded',thorns:'Thorns',tough:'Tough',keen:'Keen',back:'Backstab',heal:'Healing (heals your hero for 1 each turn)',haste:'Haste (can act when summoned)',regen:'Regeneration (restores 2 health each turn)',mr:'Magic Resistance (25% chance to block hostile spells)',lifelink:'Lifelink (heals your hero on a hit)'})[bonus.targetKw]}.`;
-  spells.push([spellName,cls,spellCost,index%4,target,kind,amount,text,secondary,bonus]);
-  gear.push([gearName,slot,gearCost,index%4,effects]);
+  if(bonus.targetKw)text+=` An allied creature gains ${({ward:'Warded',thorns:'Thorns',tough:'Tough',keen:'Keen',back:'Backstab',heal:'Healing (heals your hero for 1 each turn)',haste:'Haste (can act when summoned)',regen:'Regeneration (restores 2 health each turn)',mr:'Magic Resistance (25% chance to block hostile spells)',lifelink:'Lifelink (heals your hero on a hit)',cleave:'Cleave (a kill earns an extra attack)',evasion:'Evasion (a successful Save means no spell damage)',dread:'Dread (adjacent foes lose movement when it is summoned)',blink:'Blink (the first attack against it each turn is harder to land)',charge:'Charge (+1 damage after moving)',sunder:'Sunder (a hit worsens the foe Guard)',wither:'Wither (a hit cuts the foe max health)',hide:'Stonehide (ignores the first damage it takes)',rites:'Last Rites (heals your hero when it falls)',smite:'Smite (+2 damage against Undead and Demons)'})[bonus.targetKw]}.`;
+  spells.push([spellName,cls,spellCost,supportRarity(tier,spellCost),target,kind,amount,text,secondary,bonus]);
+  gear.push([gearName,slot,gearCost,supportRarity(tier,gearCost),effects]);
  });
 }
+// Second-set creatures swap some shared abilities for new rules, chosen to fit each creature's role.
+const newAbilities={
+ 'Vaultblade Sellsword':['cleave'],'Mireback Crocodile':['cleave'],'Cairn Giant':['cleave'],'Gravelmaw Burrower':['cleave'],
+ 'Pitgate Liberator':['cleave','lifelink'],'Wardline Commander':['rally','cleave'],
+ 'Cloister Shadow':['back','evasion'],'Thornpath Stalker':['evasion'],'Mireglass Ferrier':['haste','evasion'],
+ 'Wildward Tracker':['keen','evasion'],'Gatemarket Lookout':['evasion','rally'],'Gloamreef Lurker':['evasion'],
+ 'Gravebound Watcher':['dread'],'Cryptjaw Bonecaller':['wither'],
+ 'Riftwing Drake':['dread','haste'],'Cairn Lantern Wraith':['dread','drain'],'Cairnback Manticore':['dread'],
+ 'Dustveil Wisp':['blink'],'Veilwing Herald':['blink'],'Veilwing Courier':['blink','scout'],'Elder of the Green Court':['mr','blink'],
+ 'Ridgehorn Stag':['haste','charge'],'Hollowfang Wolf':['charge','back'],
+ 'Emberroad Warden':['charge','ward'],'Herdway Ranger':['charge','tough'],'Accord Roadkeeper':['charge','mr'],
+ 'Vaultmark Saboteur':['sunder','keen'],'Vaultmark Informant':['sunder','tough'],'Gloomthread Cutter':['sunder','drain'],
+ 'Furnace Mechanic':['sunder','regen'],'Riftstone Colossus':['sunder','thorns'],'Stormglass Elemental':['sunder'],
+ 'Hollow Oath Revenant':['wither','regen'],'Gloomwing Moth':['wither'],'Veilglass Enchanter':['wither'],
+ 'Breachway Cutthroat':['back','wither'],'Mirecoil Serpent':['wither'],
+ 'Breachseal Automaton':['hide'],'Runeshell Guardian':['hide','ward'],'Accord Guardian':['hide','rally'],
+ 'Mirehold Shieldbearer':['hide','regen'],'Wardroad Sentinel':['hide','ward'],'Ashen Wall Recruit':['hide'],
+ 'Vigil Bell Priest':['rites','heal'],'Covenant Healer':['rites'],'Candlelit Acolyte':['rites','tough'],
+ 'Oathroad Witness':['rites','lifelink'],'Chapel Lamplighter':['rites','scout'],'Shrineway Protector':['rites','mr'],
+ 'Oathfire Exorcist':['smite','ward'],'Anvil Oathkeeper':['smite','keen'],'Ironmaw Peacemaker':['smite','tough'],
+ 'Basilisk Watcher':['smite','para'],
+ 'Vigil Shieldbearer':['hide','thorns'],'Marsh Surveyor':['blink'],'Roost Tender':['heal','hide'],'Cairn Echo-Seeker':['evasion'],
+ 'Keyward Scout':['blink','haste'],'Ledger Conservator':['hide','mr'],'Lantern Caravaner':['rally','charge'],
+ 'Boundary Gardener':['evasion','thorns'],'Blackfen Tender':['regen','hide'],'Versekeeper':['rally','rites'],
+ 'Foundry Apprentice':['hide','keen'],'Colossus Pathfinder':['keen','sunder'],'Sealway Negotiator':['scout','blink'],
+ 'Ashen Quartermaster':['hide','scout'],'Sera, Gate Warden':['rally','hide'],'Vhalra, the Breachwyrm':['dread','dbl'],'Silkroad Courier':['blink','poison'],
+ 'Legion Remembrancer':['rites','rally'],'Cinder Nestkeeper':['dread'],'Duskbridge Sentinel':['dread','scout'],
+ 'Archive Pagekeeper':['scout','evasion'],'Tidewatch Diver':['blink'],'Thornwood Healer':['regen','evasion'],
+ 'Starless Witness':['dread','mr'],'Dawnward Witness':['smite','rally'],'Mothlight Keeper':['blink','haste'],
+ 'Roadside Herbalist':['heal','evasion'],'Wildsong Player':['rally','evasion'],'Sealflare Technician':['keen','sunder'],
+ 'Reefway Diver':['haste','evasion'],'Archive Lamplighter':['scout','wither'],'Groveheart Envoy':['regen','blink'],'Tempest Guide':['smite','mr'],'Briarpath Escort':['smite']
+};
+for(const row of creatures){const kw=newAbilities[row[0]];if(!kw)continue;row[11]=kw[0];row[12]=row[12]||1;row[13]=kw[1]}
 const api={id:'broken-wards',name:'Beyond the Broken Wards',creatures,spells,gear};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversSecondSet=api;
 })(typeof self!=='undefined'?self:globalThis);

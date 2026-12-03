@@ -1,5 +1,6 @@
 // Serve the repository locally; uses browser fixtures only, never production online services.
 const assert=require('node:assert/strict');
+async function swipeSeam(p){const b=await p.locator('.seamZone').boundingBox(),y=b.y+b.height/2;await p.mouse.move(b.x+8,y);await p.mouse.down();for(let i=1;i<=12;i++)await p.mouse.move(b.x+8+(b.width-16)*i/12,y);await p.mouse.up()}
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 const URL=process.env.DELVERS_URL||'http://127.0.0.1:8765/app/src/main/assets/index.html';
 let browser;
@@ -37,7 +38,7 @@ let browser;
  assert.deepEqual(await p.locator('.copyControls fieldset legend').allTextContents(),['Frame','Lettering','Finishes']);
  const finishes=p.locator('.copyControls fieldset').filter({has:p.locator('legend', {hasText:'Finishes'})});
  assert.equal(await finishes.locator('.cosmeticChoices').count(),1,'foil and holographic options share one visual group');
- assert.equal(await finishes.locator('[data-a="lookpreview"]').count(),5,'all finishes share one section');
+ assert.equal(await finishes.locator('[data-a="lookpreview"]').count(),9,'all finishes share one section');
  assert.equal(await finishes.locator('[data-a="lookdefault"]').count(),1,'one default clears all finishes');
  assert.equal(await finishes.locator('[data-a="lookdefault"]').innerText(),'No finishes');
  const treatments=[['frame','gold',75],['lettering','blue',25],['background','gold-holographic',1200],['foil','foil',300],['sparkle','sparkle',600]];
@@ -237,7 +238,7 @@ let browser;
   CF.grantPack=(s,id,t)=>{const copy=CF.find(s,id).copy;copy.unlocked.foil=['foil'];copy.earned.foil=['foil'];copy.look.foil='foil';CF.grantPack=()=>null;return CF.option('foil','foil')};
   render();return{gold:S.gold,dust:S.dust,oldIds:S.copies.Squire.map(c=>c.id)};
  });
- await p.click('[data-a="open"]');await p.click('.pkpack',{force:true});
+ await p.click('[data-a="open"]');await swipeSeam(p);
  assert.equal(await p.locator('.pkflash').count(),0,'opening never paints the full-screen white flash');
  await p.waitForSelector('.pkback');
  await p.click('.pkback',{force:true});
@@ -369,7 +370,7 @@ let browser;
  await p.evaluate(()=>{V.pk={c:[{...BN.Squire,look:{foil:'foil'}}],i:0,ph:0,sh:0,n:1};render()});
  assert.equal(await p.locator('.packSkip').count(),1,'initial pack can always be skipped');
  assert.equal(await p.locator('.packSkip').innerText(),'Open all','quick reveal is labelled Open all, not Skip');
- await p.click('.pkpack',{force:true});
+ await swipeSeam(p);
  await p.waitForSelector('.pkback');
  await p.click('.pkback',{force:true});
  const animations=await p.locator('.pkov').evaluate(e=>[...e.querySelectorAll('*')].flatMap(x=>[getComputedStyle(x).animationName,getComputedStyle(x,'::before').animationName,getComputedStyle(x,'::after').animationName]).filter(x=>x!=='none'));

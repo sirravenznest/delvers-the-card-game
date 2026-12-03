@@ -148,7 +148,8 @@ function score(G,s,a,skill){
   if(E.has(c,'scout')&&!X.deck.length&&X.hp<=2)return -100;
   const rally=E.has(c,'rally')?G.b.filter((u,i)=>u&&u.o===s&&E.dist(a.pos,i)===1).length:0;
   const scout=E.has(c,'scout')?(X.deck.length&&X.hand.length<=7?1.5:-1):0;
-  return 3+c.cost*(.35+skill*.2)+c.atk*.8+c.hp*.45+(c.kw?1:0)+rally+scout;
+  const dread=E.has(c,'dread')?G.b.filter((u,i)=>u&&u.o!==s&&E.dist(a.pos,i)===1).length*.6:0;
+  return 3+c.cost*(.35+skill*.2)+c.atk*.8+c.hp*.45+(c.kw?1:0)+rally+scout+dread;
  }
  if(a.a=='cast'){
   const c=X.hand[a.h],t=a.t,unit=t&&t.i!=null?G.b[t.i]:null,hero=t&&t.i==null;

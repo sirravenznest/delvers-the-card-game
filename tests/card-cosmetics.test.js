@@ -95,6 +95,9 @@ assert.equal(poor.dust,24);assert.equal(F.protectedCopy(F.find(poor,poorId).copy
  x.cardCosmeticsVersion=1;
  assert.equal(F.normalize(x).cardCosmeticsVersion,2,'normalization detects new cosmetics even in a mislabeled save');
 }
+for(const [slot,id] of [['frame','ember'],['frame','obsidian'],['background','cosmos'],['background','diamond'],['foil','etched'],['foil','enchanted']])assert.equal(F.option(slot,id).id,id);
+assert.equal(F.packTreatments(0,3).some(x=>['ember','cosmos','diamond','enchanted'].includes(x.id)),false,'new finishes need a rarer card');
+assert.equal(F.packTreatments(3,3).some(x=>x.id==='diamond'),true);
 assert.deepEqual(F.cleanLook({frame:'<script>',lettering:'red',background:'holographic',foil:'invalid'}),{lettering:'red',background:'holographic'});
 assert.deepEqual(F.PACK_CHANCE,[0,.0025,.0075,.015]);
 for(let tier=1;tier<=3;tier++)for(let rarity=0;rarity<=3;rarity++){

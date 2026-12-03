@@ -12,7 +12,7 @@ let browser;
  await page.click('[data-a="fopen"]');
  const all=await page.locator('.collectionWorkspace .main .card[data-z]').evaluateAll(cards=>cards.map(c=>c.dataset.z));
  for(const [id,names,count] of [
-  ['first',['Squire','Red Dragon'],130],
+  ['first',['Squire','Red Dragon'],208],
   ['broken-wards',['Wardroad Sentinel','Vhalra, the Breachwyrm'],288]
  ]){
   await page.click(`[data-a="ftog"][data-g="set"][data-k="${id}"]`);
@@ -22,15 +22,21 @@ let browser;
   assert.equal(found.length,count);
   await page.click(`[data-a="ftog"][data-g="set"][data-k="${id}"]`);
  }
- assert.equal(all.length,418,'unfiltered collection contains both sets and event cards');
+ assert.equal(await page.locator('[data-a="ftog"][data-g="set"] svg.setEmblem').count(),2,'each Set chip shows its emblem');
+ assert(await page.locator('.collectionWorkspace .cc .stp svg.setEmblem').count()>0,'collection tiles show the set emblem');
+ await page.click('[data-a="ftog"][data-g="p"][data-k="1"]');
+ const promos=await page.locator('.collectionWorkspace .main .card[data-z]').evaluateAll(cards=>cards.map(c=>c.dataset.z));
+ assert(promos.length>0&&promos.length<496&&await page.evaluate(names=>names.every(n=>Object.values(DelversEventCatalog.rotation).some(r=>r.some(e=>e.cards.includes(n)))||DelversProgression.PASSES.some(p=>p.rewards.some(r=>r.kind=='art'&&r.id==n))),promos)&&['Vhalra, the Breachwyrm','Red Dragon'].every(n=>promos.includes(n)),'Promos filter shows event and season-pass cards');
+ await page.click('[data-a="fclr"]');
+ assert.equal(all.length,496,'unfiltered collection contains both sets and event cards');
  await page.evaluate(()=>{V.v='deck';render()});
  assert.equal(await page.locator('[data-a="fopen"]').getAttribute('aria-expanded'),'true');
  await page.click('[data-a="ftog"][data-g="set"][data-k="broken-wards"]');
- assert.match(await page.locator('.deckHint').textContent(),/288 of 418 cards/);
+ assert.match(await page.locator('.deckHint').textContent(),/288 of 496 cards/);
  const filtered=await page.locator('.deckCardGrid .card[data-z]').evaluateAll(cards=>cards.map(c=>c.dataset.z));
  assert(filtered.length>0&&await page.evaluate(names=>names.every(name=>DelversCards.BN[name].set==='broken-wards'),filtered));
  await page.click('[data-a="fclr"]');
- assert.match(await page.locator('.deckHint').textContent(),/418 of 418 cards/);
+ assert.match(await page.locator('.deckHint').textContent(),/496 of 496 cards/);
  assert.deepEqual(errors,[]);
  console.log('PASS set filters isolate first-set, expansion and event cards in collection and deck builders');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{if(browser)await browser.close()});

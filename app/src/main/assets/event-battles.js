@@ -1,5 +1,6 @@
 (function(root){
 'use strict';
+const FirstSet=typeof require==='function'&&typeof module!=='undefined'?require('./first-set-events.js'):root.DelversFirstSetEvents;
 const Catalog=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
 const Decks=typeof require!=='undefined'?require('./campaign-decks.js'):root.DelversCampaignDecks;
 // Each event uses a thematic campaign faction and a different deck-building arm.
@@ -18,6 +19,7 @@ const encounters={
  'sealflare-laboratory':102,'gloamreef-depths':45,'shardclaw-watch':93,'lantern-archive':81,
  'groveheart-gathering':63,'roads-of-the-accord':117
 };
+FirstSet.events.forEach(e=>{encounters[e.id]=e.encounter});
 // Targeted profiles address consistent outliers in multi-deck live-AI samples.
 const novice=new Set(['tidecaller-conch','gloamreef-depths']);
 const gentler=new Set(['deep-anvil-oath','blackfen-spring','cairnroad-medicine']);

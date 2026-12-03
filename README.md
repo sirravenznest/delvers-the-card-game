@@ -3,6 +3,17 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.59
+
+- Ten new keywords and about 90 Set 2 creature ability changes, with Warded reduced by 2.
+- Booster packs now look like real set-themed packs and open with a seam swipe.
+- Promos: every event and season-pass card is a promo, with a Promos filter and set emblems on packs, filters, collection, deck editor and card zoom.
+- 78 new exclusive Set 1 event promos (3 per event) with their own art, abilities and rarity curve; Set 1 is 130 pack cards + 78 promos.
+- Art pass: redrawn Cinder Brood, Ancient Shadow and Breachwyrm Nest scenes, and distinct props for near-duplicate Set 2 sprites.
+- New card finishes: Ember and Obsidian frames, Cosmos and Diamond holographic backgrounds, Etched and Enchanted foils.
+- Campaign deck tuning, new art-uniqueness tests, and the Story library keeps its Back to Hub button.
+- Not tested on a device.
+
 ## Version 2.2.58
 
 Player level rewards are now automatic: the 10 gold for each level (2 to 100) is paid the moment you level up, and any levels you had already earned are paid on load. The 25-level pages and claim buttons are gone; the level panel shows the XP bar, a level-up message and the total gold received.
@@ -85,7 +96,7 @@ The Store offers a Gate Seer portrait, Green Court card back, Veilglass d20 and 
 
 Use sparkle effects sparingly for select future rewards.
 
-`node tests/all-card-playtest.js 40` exercises all 418 cards in both seats and compares one- and three-copy starter substitutions against all three starters, using 40 seeds and both seats (240 matches per substitution). These are limited heuristic bot samples, not human or optimal-play balance. Riftwing Drake, Untie the Bargain and Breachstorm were adjusted after initial outlier samples. Meteor Swarm remains unchanged in the first set; Veilglass Enchanter and Thorncrown Trickster also warrant further investigation. Human play and broader deck testing remain necessary.
+`node tests/all-card-playtest.js 40` exercises all 496 cards in both seats and compares one- and three-copy starter substitutions against all three starters, using 40 seeds and both seats (240 matches per substitution). These are limited heuristic bot samples, not human or optimal-play balance. Riftwing Drake, Untie the Bargain and Breachstorm were adjusted after initial outlier samples. Meteor Swarm remains unchanged in the first set; Veilglass Enchanter and Thorncrown Trickster also warrant further investigation. Human play and broader deck testing remain necessary.
 
 Story opponents use a 20-creature/7-spell/3-gear deck, lower rarity limits from encounter 11, no bonus starting mana, and 10% lower health from encounter 31; each higher tier adds 10% health. Briefings show the selected tier's actual health. Rewards and progress remain unchanged. Live-AI samples revealed some particularly difficult battles; encounters 47, 72, 76, 108, 114 and 120 received targeted rarity or AI adjustments. `node tests/story-live-playtest.js 8` runs the full sample; `DELVERS_STORY_FILTER=72,108,114,120` selects encounters. Automated AI samples are not human playtests, and further balance work remains.
 
@@ -400,7 +411,7 @@ Requires `aapt`, `apksigner`, `zipalign`, `smali`, `zip`, a JDK, and the Android
 
 Output: `app/build/outputs/apk/debug/app-debug.apk` (debug-signed with a locally generated keystore).
 
-## First Adventures (Set 1, 130 cards)
+## First Adventures (Set 1, 130 pack cards + 78 event promos)
 Creatures, spells, weapons, armour and magic items. Play on a 4×5 grid, use abilities like haste, poison, paralysis and backstab, move with **initiative**, and use **reach** to hit foes from range. Reach the enemy's side to attack their hero.
 Download the latest APK from the [android-latest release](../../releases/tag/android-latest).
 

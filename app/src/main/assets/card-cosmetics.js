@@ -6,9 +6,9 @@ const DUST=[5,15,50,150],SLOTS=['frame','lettering','background','foil','sparkle
 const colors=[['silver','Silver',25],['red','Red',25],['blue','Blue',25],['gold','Gold',75],['purple','Purple',25]];
 const options=rows=>rows.map(([id,name,cost])=>({id,name,cost}));
 const CATALOG={
- frame:options([...colors,['green','Green',25]]),lettering:options([...colors,['green','Green',25]]),
- background:options([['holographic','Holographic',600],['gold-holographic','Gold holographic',1200]]),
- foil:options([['foil','Foil shine',300],['silver','Silver foil',300]]),
+ frame:options([...colors,['green','Green',25],['ember','Ember',150],['obsidian','Obsidian',150]]),lettering:options([...colors,['green','Green',25]]),
+ background:options([['holographic','Holographic',600],['gold-holographic','Gold holographic',1200],['cosmos','Cosmos holographic',900],['diamond','Diamond holographic',1800]]),
+ foil:options([['foil','Foil shine',300],['silver','Silver foil',300],['etched','Etched foil',450],['enchanted','Enchanted foil',700]]),
  sparkle:options([['sparkle','Sparkle',600]])
 };
 const PACK_CHANCE=[0,.0025,.0075,.015];
@@ -126,6 +126,9 @@ function packTreatments(rarity,tier){
   if(slot==='foil')weight=[10,30,35,50][rarity]*tier;
   if(item.id==='holographic')weight=[0,0,5,11][rarity]*tier;
   if(item.id==='gold-holographic')weight=rarity===3?tier:0;
+  const rare={ember:[0,0,4,8],obsidian:[0,0,4,8],cosmos:[0,0,2,6],etched:[0,3,10,20],enchanted:[0,0,6,14]}[item.id];
+  if(rare)weight=rare[rarity]*tier;
+  if(item.id==='diamond')weight=rarity===3?tier:0;
   if(weight)result.push({slot,...item,weight});
  }
  return result;
