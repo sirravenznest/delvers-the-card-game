@@ -500,7 +500,7 @@ function loadSave(){
  }catch(e){V.saveMsg='Saved progress could not be loaded. A new game was started.';return null}
 }
 let lastSig='';const sig=()=>JSON.stringify({...S,ts:0});
-const sv=keepLoadWarning=>{const previousTs=S.ts;try{CF.normalize(S);S.progression=DP.clean(S.progression);const sg=sig(),ch=sg!==lastSig;if(ch)S.ts=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));lastSig=sg;if(ch)cloudQueue();if(!keepLoadWarning)V.saveMsg='';return true}catch(e){S.ts=previousTs;V.saveMsg='Progress could not be saved. Check device storage and try again. '+e.message;return false}};
+const sv=keepLoadWarning=>{const previousTs=S.ts;try{CF.normalize(S);S.progression=DP.clean(S.progression);const lv=DP.autoClaimLevels(S);if(lv.levels)V.levelMsg=`Level up! +${lv.gold} gold`;const sg=sig(),ch=sg!==lastSig;if(ch)S.ts=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));lastSig=sg;if(ch)cloudQueue();if(!keepLoadWarning)V.saveMsg='';return true}catch(e){S.ts=previousTs;V.saveMsg='Progress could not be saved. Check device storage and try again. '+e.message;return false}};
 // ===== Cloud save: Google sign-in (native Android) -> Firebase Auth + Firestore over REST =====
 // Fill these three public identifiers from your Firebase project (see CLOUD_SETUP.md). Empty = cloud save off.
 const CLOUD={apiKey:'AIzaSyAG1SVkMdRVLsqTHTiLfL8TT80GKGgmsEU',projectId:'delvers-3f05b',webClientId:'394076237098-i6b01fpbjcq30946ahkf1dapp6r11bhs.apps.googleusercontent.com',dbUrl:'https://delvers-3f05b-default-rtdb.firebaseio.com'};
@@ -1140,14 +1140,8 @@ function missionsHTML(){
  return `<div class="missionTabs" aria-label="Mission categories">${[['recurring','Daily & weekly'],['starter','New player'],['season','Seasonal'],['event','Event']].map(([id,title])=>`<button class="btn" data-a="missiontab" data-k="${id}" aria-pressed="${tab===id}">${title}${readyDot(RC[id])}</button>`).join('')}</div>${V.progressMsg?`<p role="status">${esc(V.progressMsg)}</p>`:''}${tab==='starter'?starterMissionsHTML():tab==='season'?seasonal:tab==='event'?eventMissionsHTML():recurringMissionsHTML()}`;
 }
 function levelHTML(){
- const player=S.progression.player,level=DP.playerLevel(player),size=25,pages=Math.ceil(DP.MAX_LEVEL/size);
- const first=Array.from({length:level-1},(_,i)=>i+2).find(n=>!player.claimed.includes(n));
- const requested=Number(V.levelPage),page=Number.isInteger(requested)&&requested>=0&&requested<pages?requested:Math.floor(((first||level)-1)/size);
- const start=page*size+1,end=Math.min(DP.MAX_LEVEL,start+size-1),progress=level===DP.MAX_LEVEL?DP.LEVEL_XP:player.xp%DP.LEVEL_XP;
- return `<section id="playerLevel"><h3>Player level ${level} / ${DP.MAX_LEVEL}</h3><p>${level===DP.MAX_LEVEL?'Maximum level reached':progress+' / '+DP.LEVEL_XP+' XP to level '+(level+1)}</p><i class="pb"><s style="width:${100*progress/DP.LEVEL_XP}%"></s></i><p>Finish a battle for 25 XP; a win gives another 25 XP. Lessons and practice do not count. Existing players start at level 1; progress begins with this update.</p><p>Claim 10 gold for each level from 2 to ${DP.MAX_LEVEL}. Player XP is permanent and separate from the season pass.</p>${V.progressMsg?`<p role="status">${esc(V.progressMsg)}</p>`:''}<label for="levelPage">Reward levels</label> <select id="levelPage" data-f="levelPage">${Array.from({length:pages},(_,i)=>`<option value="${i}" ${i===page?'selected':''}>${i*size+1}–${Math.min(DP.MAX_LEVEL,(i+1)*size)}</option>`).join('')}</select> <small>${player.claimed.filter(n=>n<=DP.MAX_LEVEL).length} / ${DP.MAX_LEVEL-1} rewards claimed</small>${Array.from({length:end-start+1},(_,i)=>start+i).map(n=>{
-  const claimed=player.claimed.includes(n),unlocked=n<=level;
-  return `<div class="op seasonTier"><span><b>Level ${n}</b><small>${n===1?'Starting level':DP.LEVEL_GOLD+' gold'}</small></span>${n===1?'':`<button class="btn ${unlocked&&!claimed?'pri':''}" data-a="levelclaim" data-k="${n}" ${unlocked&&!claimed?'':'disabled'}>${claimed?'Claimed':unlocked?'Claim':'Locked'}</button>`}</div>`;
- }).join('')}</section>`;
+ const player=S.progression.player,level=DP.playerLevel(player),progress=level===DP.MAX_LEVEL?DP.LEVEL_XP:player.xp%DP.LEVEL_XP,claimed=player.claimed.length,total=DP.MAX_LEVEL-1;
+ return `<section id="playerLevel"><h3>Player level ${level} / ${DP.MAX_LEVEL}</h3><p>${level===DP.MAX_LEVEL?'Maximum level reached':progress+' / '+DP.LEVEL_XP+' XP to level '+(level+1)+' · +'+DP.LEVEL_GOLD+' gold'}</p><i class="pb" role="progressbar" aria-label="Player XP" aria-valuemin="0" aria-valuemax="${DP.LEVEL_XP}" aria-valuenow="${progress}"><s style="width:${100*progress/DP.LEVEL_XP}%"></s></i><p>Finish a battle for 25 XP; a win gives another 25 XP. Lessons and practice do not count. Player XP is permanent and separate from the season pass.</p><p role="status"><b>Level rewards are paid automatically.</b> Every level from 2 to ${DP.MAX_LEVEL} gives ${DP.LEVEL_GOLD} gold.</p>${V.levelMsg?`<p role="status">${esc(V.levelMsg)}</p>`:''}<small>${claimed}/${total} levels paid · ${claimed*DP.LEVEL_GOLD} gold received</small>${V.progressMsg?`<p role="status">${esc(V.progressMsg)}</p>`:''}</section>`;
 }
 const DESTINATIONS=[['duel','Story','Your adventure in Vaelmark'],['events','Events','Weekly farmable token battles'],['ranked','Ranked','Players and rated bots'],['cards','Collection','Browse your cards'],['deck','Deck','Build and save decks'],['store','Store','Packs and cosmetics'],['packs','Packs','Open packs and odds'],['missions','Missions','Daily, weekly, seasonal and event goals'],['season','Season pass','Seasonal rewards'],['friends','Social','Friends and private duels'],['profile','Profile','Level rewards, cloud save and settings'],['lore','Lore','World of Vaelmark'],['guide','Guide','Rules and lessons']];
 function welcomeHTML(){return `<main class="titleScreen"><section class="titlePanel" aria-labelledby="welcomeName"><small class="titleEyebrow">WELCOME TO VAELMARK</small><h2 id="welcomeName">Your first adventure</h2><p class="titleStory">Learn battles, then earn a free starter deck and one free pack. Open your pack, learn gold and Arcane Dust, and try the deck builder.</p><div class="titleActions"><button class="btn pri" data-a="tutstart">Learn to play</button><button class="btn" data-a="tutskipmenu">Skip for now</button></div><small class="titlePrivacy">No account needed. You can start or replay the tutorial from the Guide.</small></section></main>`}
@@ -1722,7 +1716,7 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
   }
   if(!G&&a==='eventmissions'){V.v='missions';V.missionTab='event';V.progressMsg='';render();return}
   if(!G&&a==='seasonmissions'){V.v='missions';V.missionTab='season';V.missionPass=k;V.progressMsg='';render();return}
-  if(!G&&a==='levelopen'){V.levelOpen=!V.levelOpen;V.progressMsg='';render();return}
+  if(!G&&a==='levelopen'){V.levelOpen=!V.levelOpen;V.progressMsg='';V.levelMsg='';render();return}
   if(!G&&a==='cardart'&&V.copyName){
    if(k!=='original'&&k!=='alternate')return;
    const ok=progressionAction(()=>DP.equipArt(S,V.copyName,k==='alternate'));
@@ -1750,7 +1744,7 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
    }catch(e){S=JSON.parse(before);V.progressMsg=e.message}
    render();return;
   }
- if(!G&&['missiontab','missionpass','passview','passpage','passselect','starterclaim','levelclaim','seasonmission','seasonclaim'].includes(a)){
+ if(!G&&['missiontab','missionpass','passview','passpage','passselect','starterclaim','seasonmission','seasonclaim'].includes(a)){
   if(a==='missiontab'){V.missionTab=k;V.progressMsg=''}
   else if(a==='missionpass'){V.missionPass=k;V.progressMsg=''}
   else if(a==='passview'){V.passView=k;V.passPage=null;V.progressMsg=''}
@@ -1758,7 +1752,7 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
   else progressionAction(()=>{
    if(a==='passselect')DP.select(S,k);
    else if(a==='starterclaim')DP.claimStarter(S,k);
-   else if(a==='levelclaim')DP.claimLevel(S,Number(k));
+   
    else if(a==='seasonmission')DP.claimMission(S,b.dataset.pass,k);
    else if(a==='seasonclaim')DP.claimTier(S,b.dataset.pass,Number(k));
   });

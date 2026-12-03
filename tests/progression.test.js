@@ -174,3 +174,14 @@ test('normalization rejects impossible claims and invalid event amounts',()=>{
  assert.equal(JSON.stringify(s),before);
  assert.throws(()=>P.clean({version:3}),/newer app/);
 });
+
+test('levels are paid automatically exactly once',()=>{
+ const s=fresh();s.gold=10;
+ assert.deepEqual(P.autoClaimLevels(s),{levels:0,gold:0});
+ s.progression.player.xp=P.LEVEL_XP*4;
+ assert.deepEqual(P.autoClaimLevels(s),{levels:4,gold:4*P.LEVEL_GOLD});
+ assert.equal(s.gold,10+4*P.LEVEL_GOLD);assert(!P.levelReady(s));
+ assert.equal(P.autoClaimLevels(s).levels,0);assert.equal(s.gold,10+4*P.LEVEL_GOLD);
+ s.progression.player.xp=P.LEVEL_XP*99;
+ assert.equal(P.autoClaimLevels(s).levels,95);assert.equal(s.progression.player.claimed.length,99);
+});
