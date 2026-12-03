@@ -638,7 +638,7 @@ function newEventGame(id){
  if(AU&&agreed()&&cloudOn()&&(!V.cloud.ready||V.cloud.conf))throw new Error('Sync your cloud save before starting an event battle.');
  if(!S.event||S.event.id!==id||S.event.week!==eventWeek())throw new Error('This event has rotated. Open the Events tab again.');
  const def=DelversEventBattles.definition(id),oi=def.encounter,mkp=n=>({hp:n,mx:n,mp:0,max:0,deck:[],hand:[]});
- G={fx:true,event:{id,battleId:id+':'+eventWeek()+':'+Date.now()+':'+Math.random().toString(36).slice(2),plays:0},oi,tier:1,opp:{n:def.opponent,lvl:def.level,avatar:'event-boss-'+id},b:Array(NT).fill(null),p:mkp(20),e:mkp(def.health),turn:'p',busy:false,over:null,sel:null,msg:'',log:['Event battle begins!']};
+ G={fx:true,event:{id,battleId:id+':'+eventWeek()+':'+Date.now()+':'+Math.random().toString(36).slice(2),plays:0,st:{crits:0,kills:0,spells:0}},oi,tier:1,opp:{n:def.opponent,lvl:def.level,avatar:'event-boss-'+id},b:Array(NT).fill(null),p:mkp(20),e:mkp(def.health),turn:'p',busy:false,over:null,sel:null,msg:'',log:['Event battle begins!']};
  CF.normalize(S);DelversEngine.use(G);G.p.deck=sh(CF.deckCards(S).map(c=>mk(c)));
  G.e.deck=DelversEventBattles.build(id,Math.random).deck.map(name=>mk(BN[name]));
  G.opening=DelversEngine.rollFirst();G.turn=G.opening.winner;G.dice={p:S.cosmetics.die,e:'event-'+id};G.backs={p:S.cosmetics.back,e:'event-'+id};
@@ -717,11 +717,11 @@ function saveEventResult(){
   const week=eventWeek(),rotated=S.event.week!==week;
   if(rotated)S.event=EP.clean(S.event,week);
   const outcome=G.over==='p'?'win':'loss';
-  EP.recordBattle(S.event,G.event.battleId,outcome);
+  const won=EP.recordBattle(S.event,G.event.battleId,outcome,{...G.event.st,hp:G.p.hp,mx:G.p.mx,turns:G.turnNo});
   if(G.event.plays)EP.record(S.event,'play',G.event.plays);
   if(!sv())throw new Error(V.saveMsg);
   G.eventRecorded=true;
-  G.res=(outcome==='win'?'Victory':'Defeated')+`! +${EP.BATTLE_TOKENS[outcome]} event tokens`+(rotated?' for the new event after the weekly rotation.':'');
+  G.res=(outcome==='win'?'Victory':'Defeated')+`! +${won.tokens} event tokens`+(won.bonus?` (${won.base} + ${won.bonus} bonus: ${won.items.map(i=>i.label+(i.count>1?' ×'+i.count:'')+' +'+i.tokens).join(', ')})`:'')+(rotated?' for the new event after the weekly rotation.':'');
  }catch(e){S=JSON.parse(before);G.res='Event result was not saved: '+esc(e.message)+' Retry saving before leaving.'}
 }
 function finish(){G.fin=1;if(G.tut){if(G.over=='p'){if(S.sp=='tut'||S.sp=='none')S.sp='ptut';if(S.tutorialMenus.stage==='locked')S.tutorialMenus.stage='claim';grantTutorialPack();G.res='Tutorial complete! '+(S.sp=='ptut'?'Now choose your free starter deck, then open your free pack.':'Well done.')}else G.res='Defeated. That is fine: start the tutorial again from the Duel tab or the Guide.';sv();return}
@@ -1222,7 +1222,7 @@ function eventMissionsHTML(){
  if(!EP||!S.event)return '<p>Event missions are unavailable.</p>';
  if(V.eventError)return `<p role="alert">${esc(V.eventError)}</p>`;
  const state=S.event,event=DelversEventCatalog.byId[state.id];
- return `<section id="eventMissions"><h3>Event missions · ${esc(event.name)}</h3><p>Earn ${esc(event.token)} tokens during this event. Missions reset with the event rotation. Cards played count when an event battle is completed.</p>${claimableFirst(EP.MISSIONS,m=>state.progress[m.event]>=m.target&&!state.missions.includes(m.id)).map(m=>{const done=state.progress[m.event]>=m.target,claimed=state.missions.includes(m.id);return `<div class="op progressionMission"><div><b>${m.target} ${m.event==='fight'?'battle completions':m.event==='win'?'wins':'cards played'}</b><small>${Math.min(state.progress[m.event],m.target)} / ${m.target} · ${m.tokens} tokens</small><i class="pb"><s style="width:${100*Math.min(state.progress[m.event],m.target)/m.target}%"></s></i></div><button class="btn ${done&&!claimed?'pri':''}" data-a="eventmission" data-k="${m.id}" ${done&&!claimed?'':'disabled'}>${claimed?'Claimed':done?'Claim':'Keep going'}</button></div>`}).join('')}</section>`;
+ return `<section id="eventMissions"><h3>Event missions · ${esc(event.name)}</h3><p>Earn ${esc(event.token)} tokens during this event. Missions reset with the event rotation. Cards played count when an event battle is completed.</p><p><b>Battle bonus tokens:</b> ${EP.BONUS_RULES.map(r=>`${r.label} +${r.each} each (max ${r.max})`).concat(EP.WIN_BONUSES.map(b=>`${b.label} +${b.tokens} on a win`)).join(' · ')}.</p>${claimableFirst(EP.MISSIONS,m=>state.progress[m.event]>=m.target&&!state.missions.includes(m.id)).map(m=>{const done=state.progress[m.event]>=m.target,claimed=state.missions.includes(m.id);return `<div class="op progressionMission"><div><b>${m.target} ${m.event==='fight'?'battle completions':m.event==='win'?'wins':'cards played'}</b><small>${Math.min(state.progress[m.event],m.target)} / ${m.target} · ${m.tokens} tokens</small><i class="pb"><s style="width:${100*Math.min(state.progress[m.event],m.target)/m.target}%"></s></i></div><button class="btn ${done&&!claimed?'pri':''}" data-a="eventmission" data-k="${m.id}" ${done&&!claimed?'':'disabled'}>${claimed?'Claimed':done?'Claim':'Keep going'}</button></div>`}).join('')}</section>`;
 }
 function eventsHTML(){
  if(!EP)return '<div class="sec"><h2>Events unavailable</h2></div>';

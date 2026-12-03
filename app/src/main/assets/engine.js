@@ -6,6 +6,7 @@ let G=null;const use=g=>{G=g};
 function rnd(){if(G&&G.rs!=null){let t=G.rs=(G.rs+0x6D2B79F5)>>>0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}return Math.random()}
 const d20=()=>1+Math.floor(rnd()*20),opp=s=>s=='p'?'e':'p';
 const row=i=>Math.floor(i/COLS),dist=(a,b)=>Math.abs(row(a)-row(b))+Math.abs(a%COLS-b%COLS);
+const stat=k=>{const st=G&&G.event&&G.event.st;if(st)st[k]++};
 const ev=e=>{if(G&&G.fx)(G.ev||(G.ev=[])).push(e)},ix=c=>c?G.b.indexOf(c):-1;
 const has=(c,k)=>!!c&&(c.kw==k||(c.k2||'').split(' ').includes(k));
 const mk=d=>d.t=='c'?{...d,mhp:d.hp,mv:0,ready:false,sleep:0}:{...d};
@@ -24,7 +25,7 @@ function rollFirst(){
 }
 function draw(s){const X=G[s];if(!X.deck.length){X.hp-=2;log('Hero takes 2 fatigue damage (empty deck).','damage',s);if(X.hp<=0)G.over=opp(s);return}const c=X.deck.pop();if(X.hand.length<7)X.hand.push(c)}
 function startTurn(s){const X=G[s];G.turnNo=(G.turnNo||0)+1;G.activeTurn=s;X.max=Math.min(X.cap||10,X.max+1);X.mp=X.max;log(`Turn ${G.turnNo}: ${X.mp}/${X.max} mana, hero ${X.hp}/${X.mx} HP.`,'turn',s);draw(s);units(opp(s)).forEach(c=>{c.slowActive=0});units(s).forEach(c=>{if(has(c,'regen')){const n=Math.min(2,c.mhp-c.hp);c.hp+=n;if(n)log(`${c.name} regenerates ${n} HP (${c.hp}/${c.mhp}).`,'heal',s)}if(has(c,'heal')){const n=Math.min(1,X.mx-X.hp);X.hp+=n;if(n)log(`${c.name} heals the hero for ${n} (${X.hp}/${X.mx} HP).`,'heal',s)}c.fresh=0;c.u2=0;c.slowActive=c.slowPending||0;c.slowPending=0;if(c.sleep>0){c.sleep--;c.mv=0;c.ready=false;log(`${c.name} cannot act this turn (${c.sleep} turns of sleep remaining).`,'status',s)}else{c.mv=Math.max(0,c.init-c.slowActive);c.ready=true;if(c.slowActive)log(`${c.name} is slowed this turn (${c.mv}/${c.init} movement).`,'status',s)}})}
-function dmg(s,c,n,cr){if(c){if(n>1&&has(c,'tough')&&G.hit)n--;ev({k:'dmg',i:ix(c),s,n,cr});c.hp-=n;log(`${c.name} takes ${n} damage (${Math.max(0,c.hp)}/${c.mhp} HP).`,'damage',s);if(c.hp<=0){ev({k:'die',i:ix(c),s});G.b[G.b.indexOf(c)]=null;log(c.name+' falls.','status',s)}}else{ev({k:'dmg',i:-1,s,n,cr});G[s].hp-=n;log(`Hero takes ${n} damage (${Math.max(0,G[s].hp)}/${G[s].mx} HP).`,'damage',s);if(G[s].hp<=0)G.over=opp(s)}}
+function dmg(s,c,n,cr){if(s=='e'&&cr)stat('crits');if(c){if(n>1&&has(c,'tough')&&G.hit)n--;ev({k:'dmg',i:ix(c),s,n,cr});c.hp-=n;log(`${c.name} takes ${n} damage (${Math.max(0,c.hp)}/${c.mhp} HP).`,'damage',s);if(c.hp<=0){ev({k:'die',i:ix(c),s});if(s=='e')stat('kills');G.b[G.b.indexOf(c)]=null;log(c.name+' falls.','status',s)}}else{ev({k:'dmg',i:-1,s,n,cr});G[s].hp-=n;log(`Hero takes ${n} damage (${Math.max(0,G[s].hp)}/${G[s].mx} HP).`,'damage',s);if(G[s].hp<=0)G.over=opp(s)}}
 function heal(s,c,n){ev({k:'heal',i:ix(c),s,n});const before=c?c.hp:G[s].hp;if(c)c.hp=Math.min(c.mhp,c.hp+n);else G[s].hp=Math.min(G[s].mx,G[s].hp+n);const after=c?c.hp:G[s].hp;log(`${c?c.name:'Hero'} heals ${after-before} HP (${after}/${c?c.mhp:G[s].mx}).`,'heal',s)}
 const spellDamage=(c,n)=>c&&has(c,'ward')&&n>1?n-1:n;
 function spellDmg(s,c,n){const amount=spellDamage(c,n);if(amount<n)log(`${c.name}'s Warded reduces spell damage by 1.`,'status',s);dmg(s,c,amount)}
@@ -70,7 +71,7 @@ function hits(s,c,tc){const o=opp(s),E=units(o),i=ix(tc),k=c.kind,n2=c.n2==null?
  else if(k=='rowl')rest.forEach(x=>row(ix(x))==row(i)&&r.push([x,c.n]));
  else if(k=='chain'){let cur=tc,n=c.n;const seen=[tc];for(let h=0;h<2;h++){n-=c.d||2;if(n<1)break;const nx=rest.filter(x=>!seen.includes(x)&&dist(ix(x),ix(cur))<=2).sort((a,b)=>dist(ix(a),ix(cur))-dist(ix(b),ix(cur))||ix(a)-ix(b))[0];if(!nx)break;seen.push(nx);r.push([nx,n]);cur=nx}}
  return r}
-function cast(s,c,t){const o=opp(s);ev({k:'spell',kind:c.kind,name:c.name,look:{...c.look},caster:s,target:t?(t.c?t.c.name:t.side==s?'own hero':'opposing hero'):c.kind=='draw'||c.kind=='mana'?'self':c.kind=='mheal'?'all allies':'all foes',i:t&&t.c?ix(t.c):-1,s:t?t.side:c.kind=='draw'||c.kind=='mana'||c.kind=='mheal'?s:o,all:c.kind=='aoe'||c.kind=='turn'||c.kind=='mheal'||c.kind=='scatter'});log((s=='p'?'You use ':'Foe uses ')+c.name+(t?' on '+(t.side==s?'allied ':'opposing ')+(t.c?t.c.name:'hero'):'')+'.','spell',s);
+function cast(s,c,t){const o=opp(s);if(s=='p')stat('spells');ev({k:'spell',kind:c.kind,name:c.name,look:{...c.look},caster:s,target:t?(t.c?t.c.name:t.side==s?'own hero':'opposing hero'):c.kind=='draw'||c.kind=='mana'?'self':c.kind=='mheal'?'all allies':'all foes',i:t&&t.c?ix(t.c):-1,s:t?t.side:c.kind=='draw'||c.kind=='mana'||c.kind=='mheal'?s:o,all:c.kind=='aoe'||c.kind=='turn'||c.kind=='mheal'||c.kind=='scatter'});log((s=='p'?'You use ':'Foe uses ')+c.name+(t?' on '+(t.side==s?'allied ':'opposing ')+(t.c?t.c.name:'hero'):'')+'.','spell',s);
  resolveSpell(s,c,t);
  if(!G.over&&c.bonus){
   const b=c.bonus;
