@@ -1,5 +1,6 @@
 (function(root){
 'use strict';
+const FirstSet=typeof require==='function'&&typeof module!=='undefined'?require('./first-set-events.js'):root.DelversFirstSetEvents;
 // Four narrative beats for each event.
 const rows=[
  ['last-gate-vigil',
@@ -253,6 +254,7 @@ const rows=[
   'The First Warden appears beside the waystation as its old defenses stir. Sera invites it to walk with the roadkeepers, even as you face the Waystation Guardian protecting the empty building.',
   'The waystation becomes a resting place for travelers from both sides. Sera leaves the unnamed ribbon above its door: there is room on the road for help that has not yet arrived.']
 ];
+FirstSet.events.forEach(e=>rows.push([e.id,...e.story]));
 const byId=Object.fromEntries(rows.map(([id,opening,trail,confrontation,resolution])=>[id,{opening,trail,confrontation,resolution}]));
 const api={byId};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversEventStories=api;

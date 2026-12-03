@@ -26,7 +26,7 @@ const figures={
  'Wardroad Sentinel':['helm','spear','shield'],'Breachwall Pikewarden':['crest','pike','mail'],
  'Ruinshield Veteran':['helm','axe','shield'],'Gatehold Captain':['crest','banner','mail'],
  'Sera, Gate Warden':['crest','sword','sun'],'Vaultblade Sellsword':['hood','twins','purse'],
- 'Mirehold Shieldbearer':['helm','spear','robe'],'Breachland Duelist':['hair','twins','sash'],
+ 'Mirehold Shieldbearer':['cap','shield','mail'],'Breachland Duelist':['hair','twins','sash'],
  'Ashen Wall Recruit':['cap','spear','mail'],'Wardline Commander':['crest','banner','shield'],
  'Riftlight Researcher':['hood','orb','stars'],'Glyphbreak Apprentice':['point','wand','runes'],
  'Sealkeeper Magus':['hood','staff','runes'],'Veilglass Enchanter':['hood','mirrors','veil'],
@@ -36,32 +36,32 @@ const figures={
  'Oathfire Exorcist':['hood','staff','flame'],'Ravel, the Bell Unbroken':['crown','bell','sun'],
  'Cairnroad Medic':['hood','herbs','robe'],'Breachway Cutthroat':['hood','knife','mask'],
  'Ruinway Guide':['cap','map','lantern'],'Cloister Shadow':['hood','twins','mask'],
- 'Mireglass Smuggler':['hood','purse','sash'],'Vaultmark Saboteur':['hood','bomb','mask'],
+ 'Mireglass Smuggler':['hood','purse','sash'],'Vaultmark Saboteur':['cap','bomb','mask'],
  'Tamsin, Keeper of Keys':['hood','key','map'],'Wildward Tracker':['hood','bow','leaves'],
  'Thornpath Stalker':['hood','knife','leaves'],'Hollowwood Beastfriend':['hair','paw','leaves'],
  'Breachland Pathfinder':['cap','bow','map'],'Mara, the Far Lantern':['hood','bow','lantern'],
  'Thorncircle Tender':['antlers','leaves','herbs'],'Grovebind Druid':['antlers','staff','leaves'],
  'Oldroot Shaper':['antlers','staff','runes'],'Ilyra, Voice of the Grove':['crown','staff','leaves'],
- 'Hearthsong Wanderer':['hair','flute','sash'],'Riftway Storysinger':['hood','flute','stars'],
+ 'Hearthsong Wanderer':['hair','flute','sash'],'Riftway Storysinger':['cap','book','stars'],
  'Bellcourt Minstrel':['cap','flute','bell'],'Orin, the Unforgotten Verse':['crown','flute','runes'],
  'Briar Court Envoy':['crown','staff','leaves'],'Thorncrown Trickster':['antlers','orb','leaves'],
  'Elder of the Green Court':['crown','staff','leaves'],'Veilwing Herald':['hair','bow','wings'],
  'Gravebound Watcher':['hood','spear','runes'],'Cairn Lantern Wraith':['hood','lantern','veil'],
  'Hollow Oath Revenant':['helm','sword','runes'],'Cryptjaw Bonecaller':['hood','staff','tusks'],
  'Breachseal Automaton':['helm','spear','runes'],'Runeshell Guardian':['crest','shield','runes'],
- 'Emberroad Warden':['helm','spear','shield'],
+ 'Emberroad Warden':['crest','hammer','flame'],
  'Vigil Shieldbearer':['helm','sword','shield'],'Briarpath Escort':['hood','staff','leaves'],
  'Marsh Surveyor':['point','orb','map'],'Roost Tender':['hair','staff','paw'],
  'Bellroad Messenger':['hood','banner','sash'],'Cairn Echo-Seeker':['hood','hammer','runes'],
- 'Keyward Scout':['hood','key','purse'],'Ledger Conservator':['point','book','runes'],
+ 'Keyward Scout':['cap','key','purse'],'Ledger Conservator':['point','book','runes'],
  'Lantern Caravaner':['helm','lantern','shield'],'Vaultmark Informant':['hood','map','purse'],
  'Boundary Gardener':['hair','staff','leaves'],'Blackfen Tender':['hood','staff','paw'],
- 'Versekeeper':['hair','book','sash'],'Oathroad Witness':['veil','candle','sun'],
+ 'Versekeeper':['hair','book','sash'],'Oathroad Witness':['cap','lantern','veil'],
  'Foundry Apprentice':['cap','hammer','runes'],'Colossus Pathfinder':['hood','spear','map'],
  'Sealway Negotiator':['hair','book','sash'],'Tempest Guide':['hood','staff','map'],
  'Veilwing Courier':['hair','banner','ears'],'Accord Guardian':['crest','spear','shield'],
  'Gatemarket Lookout':['hood','knife','purse'],'Ashen Quartermaster':['helm','banner','purse'],
- 'Drumtrail Scout':['hood','bow','quiver'],'Candlelit Acolyte':['veil','candle','sun'],
+ 'Drumtrail Scout':['hood','bow','quiver'],'Candlelit Acolyte':['hood','candle','bell'],
  'Chapel Lamplighter':['veil','lantern','sun'],'Ironmaw Peacemaker':['helm','banner','shield'],
  'Anvil Oathkeeper':['helm','hammer','beard'],'Silkroad Courier':['hood','rope','mask'],
  'Furnace Mechanic':['cap','hammer','runes'],'Legion Remembrancer':['veil','banner','sun'],
@@ -69,12 +69,12 @@ const figures={
  'Gloomthread Cutter':['hood','shears','mask'],'Pitgate Liberator':['helm','key','shield'],
  'Archive Pagekeeper':['point','book','book'],'Tidewatch Diver':['hood','spear','map'],
  'Thornwood Healer':['hood','staff','herbs'],'Herdway Ranger':['hood','bow','quiver'],
- 'Starless Witness':['veil','book','stars'],'Dawnward Witness':['veil','candle','sun'],
+ 'Starless Witness':['veil','book','stars'],'Dawnward Witness':['hair','candle','sun'],
  'Mothlight Keeper':['point','lantern','stars'],'Mireglass Ferrier':['hood','staff','map'],
- 'Roadside Herbalist':['hood','staff','leaves'],'Wildsong Player':['hair','staff','leaves'],
+ 'Roadside Herbalist':['cap','shears','herbs'],'Wildsong Player':['hair','staff','leaves'],
  'Sealflare Technician':['cap','wand','runes'],'Reefway Diver':['hood','spear','map'],
  'Basilisk Watcher':['hood','bow','quiver'],'Archive Lamplighter':['point','lantern','book'],
- 'Groveheart Envoy':['crown','staff','leaves'],'Accord Roadkeeper':['helm','staff','shield']
+ 'Groveheart Envoy':['antlers','staff','leaves'],'Accord Roadkeeper':['helm','staff','shield']
 };
 function sprite(c,transparent=false){
  const artSeed={'Neris, Sealkeeper':'Neris, Keeper of the Broken Seal','Sera, Gate Warden':'Sera, Warden of the Last Gate'};
@@ -90,6 +90,8 @@ function sprite(c,transparent=false){
   for(let i=0;i<9;i++)r((h+i*17)%64,(h+i*11)%24,1,1,p.light);
   r(18,36,29,2,p.stone);
  }
+ const promoArt=root.DelversFirstPromoArt||(typeof require==='function'?require('./first-promo-art.js'):null);
+ if(promoArt&&promoArt.handles(c.name))return a+promoArt.draw(c);
  if(c.look?.art==='beyond'&&c.name==='Vhalra, the Breachwyrm'){
   path('M29 19 5 3l5 18-7 6 22 2Zm6 0L59 3l-5 18 7 6-22 2Z','#304d3e');
   path('M29 18 13 9l8 13 7 5Zm6 0 16-9-8 13-7 5Z','#8eb07a');

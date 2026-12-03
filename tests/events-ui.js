@@ -10,6 +10,7 @@ let browser;
  await page.goto(url);await page.locator('.titleActions .pri').click();await page.click('[data-a="tutskipmenu"]');
  await page.locator('[data-a="nav"][data-v="events"]:visible').click();
  assert(await page.locator('.eventPage').isVisible(),'event page renders');
+ assert.match(await page.locator('.eventPage').innerText(),/Ends in/,'event page shows expiry timer');
  assert.equal(await page.locator('.eventHeroArt svg').count(),2);
  for(const [width,height] of [[320,568],[568,320],[844,390]]){
   await page.setViewportSize({width,height});
@@ -41,9 +42,9 @@ let browser;
  const result=await page.evaluate(()=>{
   const catalog=DelversEventCatalog.EVENTS;
   const problems=[];
-  if(catalog.length!==50)problems.push('catalog must contain 50 events');
+  if(DelversEventCatalog.rotation['broken-wards'].length!==26||DelversEventCatalog.rotation.first.length!==26)problems.push('a year needs 26 events per set');
   const sprites=new Set(),bosses=new Set(),backgrounds=new Set(),dice=new Set(),backs=new Set(),emotes=new Set(),beforeEvent=S.event;
-  for(let week=0;week<catalog.length;week++){
+  for(let week=0;week<52;week++){
    S.event=EP.clean(null,week);
    const event=DelversEventCatalog.byId[S.event.id],host=document.createElement('div');
    host.innerHTML=eventsHTML();
@@ -61,14 +62,14 @@ let browser;
    emotes.add(svg(DelversEmotes.art(DelversEmotes.byId[id])));
    emotes.add(svg(DelversEmotes.art(DelversEmotes.byId[id+'-encore'])));
   }
-  if(backgrounds.size!==50||dice.size!==50||backs.size!==50||emotes.size!==100)problems.push('event cosmetic artwork is repeated');
+  if(backgrounds.size!==52||dice.size!==52||backs.size!==52||emotes.size!==104)problems.push('event cosmetic artwork is repeated');
   S.event=beforeEvent;
   if(ALL.filter(c=>c.set==='broken-wards').length!==288)problems.push('second set support count changed');
-  for(const event of catalog)for(const name of event.cards){
+  for(const event of DelversEventCatalog.rotation['broken-wards'])for(const name of event.cards){
    if(!BN[name]||BN[name].set!=='broken-wards')problems.push('missing support card '+name);
    if(packPool('broken-wards').some(c=>c.name===name))problems.push('event card appears in a pack '+name);
   }
-  if(packPool('broken-wards').length!==138)problems.push('incorrect expansion pack pool');
+  if(packPool('broken-wards').length!==210)problems.push('incorrect expansion pack pool');
   S.deck=STARTERS[0].list.slice();
   CF.normalize(S);
   const event=DelversEventCatalog.byId[S.event.id],before=EP?EP.balance(S.event):-1;
@@ -100,6 +101,10 @@ let browser;
  assert.equal(await page.evaluate(()=>EP.balance(S.event)),18,'win + untouched hero + swift victory bonuses');
  await page.evaluate(()=>{render();render()});
  assert.equal(await page.evaluate(()=>S.event.progress.play),3,'rerender cannot duplicate battle progress');
+ assert.match(await page.locator('#ov [data-a="retry"]').innerText(),/Play again/,'event victory offers another battle');
+ await page.click('#ov [data-a="retry"]');
+ assert(await page.evaluate(()=>!!G&&!G.over&&G.event&&!G.eventRecorded),'retry starts a fresh event battle');
+ await page.evaluate(()=>{G.fin=1;G.eventRecorded=true;G.res='Victory';G.over='p';render()});
  await page.click('#ov [data-a="quit"]');
  await page.click('[data-a="eventmissions"]');
  assert.match(await page.locator('#eventMissions').innerText(),/3 \/ 20/);
@@ -222,5 +227,5 @@ let browser;
  assert(Object.values(cosmetic).every(Boolean),JSON.stringify(cosmetic));
  assert.deepEqual(errors,[]);
  assert(result.balance>=0);
- console.log(`PASS event hub, 50 rotations, 150 support cards, battle setup and reward redemption`);
+ console.log(`PASS event hub, 52-week rotation, 78 pack-excluded support cards, battle setup and reward redemption`);
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{if(browser)await browser.close()});

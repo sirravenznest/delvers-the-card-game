@@ -37,7 +37,7 @@ function substitute(deck, old, name, count = 1) {
 }
 
 test('130 unique cards; all 114 original mechanical definitions and starters unchanged', () => {
-  const first = C.ALL.filter(c => c.set === 'first');
+  const first = C.ALL.filter(c => c.set === 'first' && !c.promo);
   assert.equal(first.length, 130);
   assert.equal(new Set(C.ALL.map(c => c.name)).size, C.ALL.length);
   const original = first.filter(c => ![...names,...finalNames].includes(c.name));

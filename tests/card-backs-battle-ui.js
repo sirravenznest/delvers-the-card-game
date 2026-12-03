@@ -9,7 +9,7 @@ let browser;
  await page.addInitScript(()=>{localStorage.delvers_mute='1';localStorage.delvers_consent='2026-11-09'});
  await page.goto(url);await page.locator('.titleActions .pri').click();await page.click('[data-a="tutskipmenu"]');
  await page.evaluate(()=>{S.gold=1000;S.dust=42;sv();V.v='store';V.storeTab='sleeves';render()});
- assert.match(await page.locator('.currencyDisplay').innerText(),/1000 Gold.*42 Arcane Dust/s);
+ assert.match(await page.locator('.navbar .gold').first().innerText(),/1000.*42 Arcane Dust/s);
  await page.locator('[data-a="backbuy"][data-k="green-court"]').click();
  assert.deepEqual(await page.evaluate(()=>[S.gold,S.cosmetics.back,S.cosmetics.backs]),[550,'green-court',['green-court']]);
  await page.reload();

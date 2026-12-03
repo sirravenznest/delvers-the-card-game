@@ -35,7 +35,7 @@ function exercise(c,side){
  else if(c.kind==='push')assert(enemy.hp<30&&g.b[enemyPos]!==enemy,c.name+' damages and pushes');
  else if(c.kind==='scatter')assert(g.b[enemyPos]!==enemy,c.name+' scatters');
  else if(c.kind==='haste')assert(ally.ready&&ally.mv===ally.init,c.name+' refreshes');
- else if(c.kind==='draw')assert.equal(g[side].hand.length,c.n,c.name+' draws');
+ else if(c.kind==='draw')assert.equal(g[side].hand.length,c.n+((c.bonus&&c.bonus.draw)||0),c.name+' draws');
  else if(c.kind==='mana')assert.equal(g[side].mp,Math.min(10,9-c.cost+c.n),c.name+' restores mana');
  else assert.fail('Unhandled card effect: '+c.name+' '+c.kind);
  for(let i=0;i<4&&!g.over;i++)turn(g,g.turn);

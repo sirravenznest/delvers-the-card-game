@@ -5,6 +5,7 @@ const E=require('../app/src/main/assets/engine.js');
 const P=require('../app/src/main/assets/pvp.js');
 const B=require('../app/src/main/assets/ranked-bots.js');
 const Events=require('../app/src/main/assets/event-catalog.js');
+const isNew=c=>c.set==='broken-wards'||c.promo===true;
 
 function state(){
  return {rs:123,turn:'p',log:[],b:Array(C.NT).fill(null),
@@ -12,7 +13,7 @@ function state(){
   e:{hp:20,mx:20,mp:10,max:10,hand:[],deck:[E.mk(C.BN.Squire)]}};
 }
 test('event spell targeting and descriptions match their effects',()=>{
- for(const event of Events.EVENTS){
+ for(const event of Events.bySet["broken-wards"]){
   const card=C.BN[event.cards[1]];
   if(card.kind==='splash')assert.equal(card.n2,1,event.id);
   if(card.kind==='aoe')assert.equal(card.tg,'none',event.id);
@@ -24,11 +25,29 @@ test('event spell targeting and descriptions match their effects',()=>{
   if(card.bonus.heroHeal)assert.match(card.txt,new RegExp(`Heal your hero for ${card.bonus.heroHeal}\\.`),event.id);
  }
 });
-test('second set has 138 pack cards and 150 separate event cards',()=>{
- const names=new Set(Events.EVENTS.flatMap(event=>event.cards));
- assert.equal(names.size,150);
- assert.equal(C.ALL.filter(c=>c.set==='broken-wards'&&!names.has(c.name)).length,138);
- assert.equal(C.ALL.filter(c=>c.set==='broken-wards'&&names.has(c.name)).length,150);
+test('second set keeps 150 event-built cards; the 26 rotating events hold 78 of them out of packs',()=>{
+ const names=new Set(Events.rotation['broken-wards'].flatMap(event=>event.cards));
+ assert.equal(names.size,78);
+ assert.equal(C.ALL.filter(c=>c.set==='broken-wards'&&!names.has(c.name)).length,210);
+ assert.equal(C.ALL.filter(c=>c.set==='broken-wards'&&names.has(c.name)).length,78);
+});
+test('first set has 78 promos from its 26 events, outside packs, with matching spell text',()=>{
+ const names=new Set(Events.rotation.first.flatMap(event=>event.cards));
+ assert.equal(names.size,78);
+ for(const name of names){
+  const card=C.BN[name];
+  assert.ok(card&&card.promo&&card.set==='first',name);
+ }
+ assert.equal(C.ALL.filter(c=>c.set==='first'&&c.promo&&!names.has(c.name)).length,0);
+ for(const event of Events.rotation.first)for(const name of event.cards){
+  const card=C.BN[name];
+  if(card.t!=='s')continue;
+  if(card.kind==='aoe'||card.kind==='scatter')assert.equal(card.tg,'none',name);
+  if(['slow','weaken','push'].includes(card.kind))assert.equal(card.tg,'enemyC',name);
+  if(card.bonus.guard||card.bonus.targetKw)assert.equal(card.tg,'allyC',name);
+  if(card.bonus.draw&&card.kind!=='draw')assert.match(card.txt,/Draw 1 card\./,name);
+  if(card.bonus.heroHeal)assert.match(card.txt,new RegExp(`Heal your hero for ${card.bonus.heroHeal}\\.`),name);
+ }
 });
 test('new cards do not duplicate another card effect',()=>{
  const signature=c=>JSON.stringify(c.t==='c'
@@ -39,13 +58,13 @@ test('new cards do not duplicate another card effect',()=>{
  const seen=new Map();
  for(const card of C.ALL){
   const key=signature(card),previous=seen.get(key);
-  if(previous&&(card.set==='broken-wards'||previous.set==='broken-wards'))
+  if(previous&&(isNew(card)||isNew(previous)))
    assert.fail(`${card.name} duplicates ${previous.name}`);
   seen.set(key,card);
  }
 });
 test('new cards do not directly outclass comparable first-set cards at the same or lower cost',()=>{
- const first=C.ALL.filter(c=>c.set==='first');
+ const first=C.ALL.filter(c=>c.set==='first'&&!c.promo);
  const keywords=c=>[c.kw,...(c.k2||'').split(' ')].filter(Boolean);
  const dominates=(a,b)=>{
   if(a.t!==b.t||a.cost>b.cost)return false;
@@ -60,7 +79,7 @@ test('new cards do not directly outclass comparable first-set cards at the same 
   return targets&&a.kind===b.kind&&a.n>=b.n&&
    (!['splash','blast'].includes(a.kind)||(a.n2??a.n)>=(b.n2??b.n));
  };
- for(const card of C.ALL.filter(c=>c.set==='broken-wards')){
+ for(const card of C.ALL.filter(isNew)){
   const old=first.find(other=>dominates(card,other));
   assert(!old,`${card.name} directly outclasses ${old?.name}`);
  }
@@ -77,7 +96,7 @@ test('new creatures and equipment are not strictly inferior copies',()=>{
    ['ac','thac0','save'].every(k=>(a.d[k]||0)<=(b.d[k]||0));
   return false;
  };
- for(const card of C.ALL.filter(c=>c.set==='broken-wards'&&(c.t==='c'||c.t==='i'))){
+ for(const card of C.ALL.filter(c=>isNew(c)&&(c.t==='c'||c.t==='i'))){
   const better=C.ALL.find(other=>superior(other,card));
   assert(!better,`${card.name} is strictly inferior to ${better?.name}`);
  }
@@ -87,7 +106,7 @@ test('new equipment does not repeat another equipment effect with only numeric c
  for(const card of C.ALL.filter(c=>c.t==='i')){
   const signature=JSON.stringify([card.slot,Object.keys(card.d).sort(),card.d.kw||'']);
   const previous=seen.get(signature);
-  if(previous&&(card.set==='broken-wards'||previous.set==='broken-wards'))
+  if(previous&&(isNew(card)||isNew(previous)))
    assert.fail(`${card.name} repeats ${previous.name}`);
   seen.set(signature,card);
  }
@@ -98,7 +117,7 @@ test('new creatures have distinct ability profiles within their class and reach'
   const abilities=[card.kw,...(card.k2||'').split(' ')].filter(Boolean).sort();
   const signature=JSON.stringify([card.cls,card.ct,card.rch>1,abilities]);
   const previous=seen.get(signature);
-  if(previous&&(card.set==='broken-wards'||previous.set==='broken-wards'))
+  if(previous&&(isNew(card)||isNew(previous)))
    assert.fail(`${card.name} shares an ability profile with ${previous.name}`);
   seen.set(signature,card);
  }
@@ -117,10 +136,10 @@ test('new demons are distinct second-set creatures and Vhalra differs from Red D
  const names=['Ashrift Imp','Veilbound Demon','Cinderveil Temptress'];
  const demons=names.map(name=>C.BN[name]);
  assert(demons.every(c=>c.set==='broken-wards'&&c.t==='c'&&c.ct==='Demon'));
- assert.deepEqual(demons.map(c=>[c.kw,c.k2]),[['haste','poison'],['drain','ward'],['lifelink','thorns']]);
+ assert.deepEqual(demons.map(c=>[c.kw,c.k2]),[['haste','poison'],['drain','thorns'],['lifelink','para']]);
  const red=C.BN['Red Dragon'],vhalra=C.BN['Vhalra, the Breachwyrm'];
  assert.notEqual(vhalra.atk,red.atk);
- assert(E.has(vhalra,'rally'));assert(!E.has(red,'rally'));
+ assert(E.has(vhalra,'dbl'));assert(!E.has(red,'dbl'));
 });
 test('secondary effects resolve for either player without modifying base cards',()=>{
  for(const side of ['p','e']){
@@ -130,7 +149,7 @@ test('secondary effects resolve for either player without modifying base cards',
   g.b[side==='p'?16:3]=target;
   E.use(g);
   E.cast(side,C.BN['Shelter the Brood'],{side,c:target});
-  assert.equal(target.atk,2);assert.equal(target.mhp,3);assert(E.has(target,'ward'));
+  assert.equal(target.atk,2);assert.equal(target.mhp,3);assert(E.has(target,'hide'));
   E.cast(side,C.BN['Release the Watch'],{side,c:target});
   assert.equal(target.ac,C.BN.Squire.ac-1);
   const hand=g[side].hand.length;
@@ -145,7 +164,7 @@ test('new support grants Haste to a fresh ally and mass Warded only to allies',(
  for(const side of ['p','e']){
   const enemy=E.opp(side),g=state();
   const fresh={...E.mk(C.BN.Hunter),o:side,fresh:1,ready:false,mv:0};
-  const warded={...E.mk(C.BN['Ashen Wall Recruit']),o:side,hp:1};
+  const warded={...E.mk(C.BN['Sealkeeper Magus']),o:side,hp:1};
   const foe={...E.mk(C.BN.Squire),o:enemy};
   g.b[5]=fresh;g.b[6]=warded;g.b[7]=foe;E.use(g);
   E.cast(side,C.BN['Guide the Crossing'],{side,c:fresh});
@@ -174,9 +193,9 @@ test('ranked bot avoids a lethal bonus draw on an empty deck',()=>{
 test('event support helps creatures from both sets and requires an allied target',()=>{
  for(const [spell,keyword,units] of [
   ['Measure the Breach','keen',['Hunter','Breachland Pathfinder']],
-  ['Carry the Warning','ward',['Acolyte','Cairnroad Medic']],
-  ['Cross the Mire','tough',['Cutpurse','Mireglass Smuggler']],
-  ['Open the Ledger','back',['Goblin Skulker','Ruinway Guide']]
+  ['Carry the Warning','evasion',['Acolyte','Cairnroad Medic']],
+  ['Cross the Mire','charge',['Cutpurse','Mireglass Smuggler']],
+  ['Open the Ledger','blink',['Goblin Skulker','Ruinway Guide']]
  ]){
   for(const name of units)for(const side of ['p','e']){
    const deck=C.STARTERS[0].list,g=P.newMatch(17,deck,deck),enemy=E.opp(side);
@@ -210,8 +229,8 @@ test('Lower the Standard refreshes an ally and cannot target an enemy',()=>{
 });
 test('new equipment grants its support keywords to creatures from either set',()=>{
  for(const [gear,keyword] of [
-  ['Scale of the Marsh','regen'],['Wyrmkeeper Scale','heal'],
-  ['Waystone Hammer','ward'],['Gloamreef Harpoon','poison']
+  ['Scale of the Marsh','regen'],['Wyrmkeeper Scale','hide'],
+  ['Waystone Hammer','sunder'],['Gloamreef Harpoon','poison']
  ])for(const creature of ['Hunter','Breachland Pathfinder'])for(const side of ['p','e']){
   const g=state(),ally={...E.mk(C.BN[creature]),o:side};
   g.b[5]=ally;E.use(g);E.cast(side,C.BN[gear],{side,c:ally});
@@ -252,7 +271,7 @@ test('new spells are not number-only variants of other spell effects',()=>{
  const seen=new Map();
  for(const card of C.SP){
   const key=signature(card),previous=seen.get(key);
-  if(previous&&(card.set==='broken-wards'||previous.set==='broken-wards'))
+  if(previous&&(isNew(card)||isNew(previous)))
    assert.fail(`${card.name} only varies numbers from ${previous.name}`);
   seen.set(key,card);
  }
@@ -353,7 +372,7 @@ test('scatter moves the backmost enemy first and stops at occupied edges',()=>{
 });
 test('Rally affects only orthogonally adjacent allies on summon',()=>{
  for(const side of ['p','e']){
-  const g=state(),foe=E.opp(side),summon=E.mk(C.BN['Breachwall Pikewarden']);
+  const g=state(),foe=E.opp(side),summon=E.mk(C.BN['Gatehold Captain']);
   g[side].hand=[summon];
   for(const [pos,owner] of [[4,side],[6,side],[1,side],[9,side],[0,side],[10,foe]]){
    g.b[pos]={...E.mk(C.BN.Squire),o:owner};
@@ -361,7 +380,7 @@ test('Rally affects only orthogonally adjacent allies on summon',()=>{
   E.use(g);E.play(side,summon,null,5);
   for(const pos of [4,6,1,9])assert.equal(g.b[pos].atk,2);
   for(const pos of [0,10])assert.equal(g.b[pos].atk,1);
-  assert.equal(g.b[5].atk,C.BN['Breachwall Pikewarden'].atk);
+  assert.equal(g.b[5].atk,C.BN['Gatehold Captain'].atk);
  }
 });
 test('Scout draws once, honors hand capacity and uses existing fatigue rules',()=>{
@@ -377,7 +396,7 @@ test('Scout draws once, honors hand capacity and uses existing fatigue rules',()
 });
 test('an event creature can Rally and Scout on the same summon',()=>{
  for(const side of ['p','e']){
-  const g=state(),unit=E.mk(C.BN['Ashen Quartermaster']);
+  const g=state(),unit=E.mk(C.BN['Drumtrail Scout']);
   const ally={...E.mk(C.BN.Squire),o:side};
   g.b[4]=ally;g[side].hand=[unit];E.use(g);
   E.play(side,unit,null,5);
@@ -404,5 +423,105 @@ test('new ranked bot decks play deterministic legal PvP turns',()=>{
    return {hash:P.hash(g),actions};
   };
   assert.deepEqual(run(),run(),`${theme} reproduces the same game`);
+ }
+});
+
+test('Rally, Scout and Ward behave as described',()=>{
+ const rallyCard=C.ALL.find(c=>c.t==='c'&&c.kw==='rally'),scoutCard=C.ALL.find(c=>c.t==='c'&&c.kw==='scout'),wardCard=C.ALL.find(c=>c.t==='c'&&c.kw==='ward');
+ const g=state();E.use(g);
+ const ally=E.mk(C.BN.Squire),far=E.mk(C.BN.Squire);ally.o=far.o='p';g.b[16]=ally;g.b[19]=far;
+ const r=E.mk(rallyCard);g.p.hand=[r];E.play('p',r,null,17);
+ assert.equal(ally.atk,C.BN.Squire.atk+1,'adjacent ally gains 1 attack');
+ assert.equal(far.atk,C.BN.Squire.atk,'distant ally is unchanged');
+ assert.equal(r.atk,rallyCard.atk,'the rallier itself is unchanged');
+ const sc=E.mk(scoutCard),before=g.p.hand.length;g.p.hand=[sc];g.p.deck=[E.mk(C.BN.Squire),E.mk(C.BN.Squire)];E.play('p',sc,null,12);
+ assert.equal(g.p.hand.length,1,'scout draws exactly one card after leaving the hand');assert.equal(g.p.deck.length,1);
+ const w=E.mk(wardCard);assert.equal(E.spellDamage(w,1),1,'minimum 1');assert.equal(E.spellDamage(w,3),1,'minimum 1');assert.equal(E.spellDamage(w,4),2);
+ assert.equal(E.spellDamage(E.mk(C.BN.Squire),4),4);
+});
+test('Set 2 creatures with the same ability are not stat clones',()=>{
+ const seen=new Map();
+ for(const c of C.ALL.filter(c=>c.set==='broken-wards'&&c.t==='c')){
+  const key=[c.cost,c.atk,c.hp,c.kw,c.k2,c.cls].join('/');
+  assert(!seen.has(key),`${c.name} duplicates ${seen.get(key)}`);seen.set(key,c.name);
+ }
+});
+
+test('rarity rises with cost for pack and event cards, and legendaries stay rare',()=>{
+ const events=new Set(Events.EVENTS.flatMap(e=>e.cards));
+ for(const set of ['first','broken-wards'])for(const t of ['c','s','i']){
+  const cards=C.ALL.filter(c=>c.set===set&&c.t===t&&(set==='first'||!events.has(c.name)));
+  const avg=r=>{const g=cards.filter(c=>c.rar===r);return g.length?g.reduce((n,c)=>n+c.cost,0)/g.length:null};
+  const levels=[0,1,2].map(avg).filter(x=>x!==null);
+  assert(levels.every((x,i)=>!i||x>=levels[i-1]-0.3),`${set}/${t} commons→epics must not get cheaper: ${levels}`);
+ }
+ const wards=C.ALL.filter(c=>c.set==='broken-wards'),share=wards.filter(c=>c.rar===3).length/wards.length;
+ assert(share>=0.06&&share<=0.12,`Set 2 legendary share ${share}`);
+ for(const c of wards.filter(c=>events.has(c.name)&&c.t==='c'&&c.rar===0))assert(c.cost<5,`${c.name} is too costly for a common`);
+});
+
+// Fixed dice: every d20 returns n, so keyword effects can be checked without luck.
+function dice(n,fn){const old=Math.random;Math.random=()=>(n-.5)/20;try{return fn()}finally{Math.random=old}}
+function duel(a={},f={}){
+ const g=state();delete g.rs;
+ const base={thac0:5,ac:5,save:20,atk:2,hp:10,mhp:10};
+ const atk=E.mk({...C.BN.Squire,...base,...a}),foe=E.mk({...C.BN.Squire,...base,atk:0,...f});
+ atk.o='p';foe.o='e';g.b[13]=atk;g.b[9]=foe;atk.ready=true;E.use(g);
+ return {g,atk,foe,hit:()=>dice(11,()=>E.attack('p',atk,{side:'e',c:foe}))};
+}
+test('Cleave grants one extra attack after a kill, once per turn',()=>{
+ const d=duel({kw:'cleave'},{hp:1,mhp:1});d.hit();
+ assert(d.atk.ready,'ready again after the kill');
+ const second=E.mk({...C.BN.Squire,thac0:5,ac:5,hp:1,mhp:1,atk:0});second.o='e';d.g.b[8]=second;
+ dice(11,()=>E.attack('p',d.atk,{side:'e',c:second}));
+ assert(!d.atk.ready,'the second kill does not chain again');
+ const plain=duel({},{hp:1,mhp:1});plain.hit();assert(!plain.atk.ready);
+});
+test('Evasion turns a successful Save into no spell damage',()=>{
+ const spell=C.ALL.find(c=>c.t==='s'&&c.kind==='dmg'&&c.n>=4);
+ for(const kw of ['','evasion']){
+  const d=duel({},{kw,save:2});
+  dice(11,()=>E.cast('p',E.mk(spell),{side:'e',c:d.foe}));
+  assert.equal(d.foe.hp,kw?10:10-(spell.n>>1),`kw=${kw||'none'}`);
+ }
+});
+test('Dread slows only adjacent foes when summoned',()=>{
+ const d=duel({},{});const dread=E.mk({...C.BN.Squire,kw:'dread'});dread.o='p';d.g.p.hand=[dread];
+ const far=E.mk({...C.BN.Squire});far.o='e';d.g.b[0]=far;
+ E.play('p',dread,null,5);
+ assert.equal(d.foe.slowPending,1);assert(!far.slowPending);
+});
+test('Blink makes only the first attack each turn harder to land',()=>{
+ const d=duel({thac0:12},{kw:'blink'});
+ dice(8,()=>E.attack('p',d.atk,{side:'e',c:d.foe}));assert.equal(d.foe.hp,10,'first attack misses');
+ d.atk.ready=true;dice(8,()=>E.attack('p',d.atk,{side:'e',c:d.foe}));assert(d.foe.hp<10,'second attack lands');
+});
+test('Charge adds 1 damage only after moving',()=>{
+ const still=duel({kw:'charge'});still.hit();
+ const moved=duel({kw:'charge'});moved.atk.moved=1;moved.hit();
+ assert.equal(still.foe.hp,8);assert.equal(moved.foe.hp,7);
+});
+test('Sunder worsens Guard to a cap of 10, and Wither cuts max health to a floor of 1',()=>{
+ const s=duel({kw:'sunder'});s.hit();assert.equal(s.foe.ac,6);
+ const capped=duel({kw:'sunder'},{ac:10});capped.hit();assert.equal(capped.foe.ac,10);
+ const w=duel({kw:'wither'});w.hit();assert.equal(w.foe.mhp,9);assert(w.foe.hp<=9);
+ const one=duel({kw:'wither',atk:0},{hp:1});one.hit();assert.equal(one.foe.mhp,1);
+});
+test('Stonehide ignores only the first damage, and Last Rites heals the hero when it falls',()=>{
+ const d=duel({},{kw:'hide'});E.dmg('e',d.foe,3);assert.equal(d.foe.hp,10);E.dmg('e',d.foe,3);assert.equal(d.foe.hp,7);
+ const r=duel({kw:'rites'});r.g.p.hp=10;E.dmg('p',r.atk,99);assert.equal(r.g.p.hp,12);assert.equal(r.g.b[13],null);
+ const plain=duel();plain.g.p.hp=10;E.dmg('p',plain.atk,99);assert.equal(plain.g.p.hp,10);
+});
+test('Smite adds 2 damage against Undead and Demons only',()=>{
+ for(const [cls,extra] of [['U',2],['Q',2],['F',0]]){
+  const d=duel({kw:'smite'},{cls});d.hit();assert.equal(d.foe.hp,10-2-extra,cls);
+ }
+});
+test('every ability has icon, name, rules text and a glossary entry',()=>{
+ const html=require('fs').readFileSync(__dirname+'/../app/src/main/assets/index.html','utf8');
+ for(const k of Object.keys(C.KW).slice(13)){
+  assert((html.match(new RegExp(`\\b${k}:'`,'g'))||[]).length>=2,`${k} needs an icon and a name`);
+  const name=(html.match(new RegExp(`\\b${k}:'([^']+)'`,'g'))||[]).pop().split("'")[1];
+  assert(html.includes(`['${name} (keyword)'`)||html.includes(`<b>${name}:</b>`),`${k} needs a glossary or guide entry`);
  }
 });

@@ -22,6 +22,20 @@ let browser;
  });
  await p.click('[data-a="openall"]');await p.click('[data-a="pks"]');
  assert.deepEqual(await p.evaluate(()=>window.openedTiers),[3,2,1],'Open all includes every available tier');
+ {
+  const seam=async(frac)=>{const z=await p.locator('.seamZone').boundingBox(),y=z.y+z.height/2;await p.mouse.move(z.x+8,y);await p.mouse.down();for(let i=1;i<=10;i++)await p.mouse.move(z.x+8+(z.width-16)*frac*i/10,y);await p.mouse.up()};
+  await p.evaluate(()=>{window.keepReview=V.packReview;V.packReview=false;V.pk={c:[{...BN.Squire,look:{}}],i:0,ph:0,sh:0,n:1,set:'broken-wards',tier:3};render()});
+  assert.match(await p.locator('.pkArt').getAttribute('aria-label'),/Broken Wards Legendary pack, featuring Vhalra/);
+  assert.equal(await p.locator('.packTier').innerText(),'LEGENDARY ★★★ PACK');
+  await p.mouse.click(...await p.locator('.pkpack').boundingBox().then(b=>[b.x+b.width/2,b.y+b.height/2]));
+  assert.equal(await p.evaluate(()=>V.pk.ph),0,'tapping the pack body does not open it');
+  await seam(.5);assert.equal(await p.evaluate(()=>V.pk.ph),0,'a half swipe springs back');
+  await seam(1);assert.equal(await p.evaluate(()=>V.pk.ph),1,'a full swipe along the seam tears it open');
+  await p.evaluate(()=>{V.pk={c:[{...BN.Squire,look:{}}],i:0,ph:0,sh:0,n:1,set:'first',tier:2};render()});
+  await p.locator('.seamZone').focus();await p.keyboard.press('Enter');
+  assert.equal(await p.evaluate(()=>V.pk.ph),1,'keyboard activation tears the pack');
+  await p.evaluate(()=>{V.pk=null;V.packReview=window.keepReview;render()});
+ }
  assert.equal(await p.locator('.packReviewCards .card').count(),15);
  await p.click('[data-a="packextrasask"]');
  const quote=await p.evaluate(()=>V.packQuote);

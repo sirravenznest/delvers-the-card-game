@@ -48,18 +48,18 @@ const THEMES=rows.map(([name,classes,signature,spells,gear])=>({name,classes,sig
 function build(encounter,rarity,random=Math.random,composition={creatures:24,spells:4,gear:2}){
  if(!Number.isInteger(encounter)||encounter<0||encounter>=THEMES.length*3||!Number.isInteger(rarity)||rarity<0||rarity>3)throw new Error('Invalid campaign deck parameters.');
  if(!composition||!['creatures','spells','gear'].every(k=>Number.isInteger(composition[k])&&composition[k]>=0)||composition.creatures<18||composition.creatures+composition.spells+composition.gear!==30)throw new Error('Invalid campaign deck composition.');
- const theme=THEMES[Math.floor(encounter/3)],arm=encounter%3,pool=C.CR.filter(c=>c.rar<=rarity&&(theme.classes.includes(c.cls)||theme.signature.includes(c.name)));
+ const theme=THEMES[Math.floor(encounter/3)],arm=encounter%3,pool=C.CR.filter(c=>!c.promo&&c.rar<=rarity&&(theme.classes.includes(c.cls)||theme.signature.includes(c.name)));
  const deck=[],counts={};
  function choose(list){
   if(!list.length)throw new Error('Campaign theme has no eligible cards: '+theme.name);
-  const weights=list.map(c=>(theme.signature.includes(c.name)?2:1)*(arm<2&&c.cls===theme.classes[arm]?2:1)/(1+(counts[c.name]||0)));
+  const weights=list.map(c=>(theme.signature.includes(c.name)?2:1)*(arm<2&&c.cls===theme.classes[arm]?2:1)*(1+1.2*(c.rar||0))/(1+(counts[c.name]||0)));
   let roll=random()*weights.reduce((n,w)=>n+w,0),selected=list[list.length-1];
   for(let i=0;i<list.length;i++)if((roll-=weights[i])<0){selected=list[i];break}
   deck.push(selected.name);counts[selected.name]=(counts[selected.name]||0)+1;
  }
  // Keep the previous ~80% creature mix, but guarantee early plays and limit top-heavy hands.
  for(let i=0;i<composition.creatures;i++){
-  const cheap=encounter<10?14:10;
+  const cheap=encounter<10?10:10;
   const band=pool.filter(c=>i<cheap?c.cost<=2:i<composition.creatures-4?c.cost>=3&&c.cost<=4:c.cost>=5);
   choose(band.length?band:pool);
  }

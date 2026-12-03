@@ -43,8 +43,8 @@ test('completed battles keep earning tokens after missions and update the reward
 test('new rotations reset tokens and missions, including when an event returns',()=>{
  const old=E.clean(null,0);
  E.recordBattle(old,'battle-1','win');E.claimMission(old,'fight-1');E.claimReward(old,C.EVENTS[0].rewards[0].key);
- const next=E.clean(old,1),returning=E.clean(old,50);
- assert.equal(next.id,C.EVENTS[1].id);
+ const next=E.clean(old,1),returning=E.clean(old,52);
+ assert.equal(next.id,C.eventForWeek(1).id);
  assert.equal(returning.id,old.id);
  for(const state of [next,returning]){
   assert.equal(E.earned(state),0);assert.equal(E.balance(state),0);
@@ -101,7 +101,7 @@ test('cards allow three copies in a week but never exceed the owned limit',()=>{
  assert.equal(E.balance(state),140);
  E.claimReward(state,cosmetic.key,false);
  assert.throws(()=>E.claimReward(state,cosmetic.key,false),/weekly limit/);
- const returning=E.clean(state,50);
+ const returning=E.clean(state,52);
  for(let i=0;i<10;i++)E.recordBattle(returning,'battle-'+i,'win');
  assert.throws(()=>E.claimReward(returning,card.key,3),/already owned/);
  E.claimReward(returning,card.key,1);
@@ -110,20 +110,20 @@ test('cards allow three copies in a week but never exceed the owned limit',()=>{
  assert.throws(()=>E.claimReward(returning,cosmetic.key,true),/already owned/);
 });
 
-test('all fifty events can redeem their complete reward catalog and reset on return',()=>{
- for(let week=0;week<C.EVENTS.length;week++){
+test('every active event can redeem their complete reward catalog and reset on return',()=>{
+ for(let week=0;week<52;week++){
   const state=E.clean(null,week);
   for(let i=0;i<72;i++)E.recordBattle(state,'battle-'+i,'win');
   E.record(state,'play',50);
   for(const mission of E.MISSIONS)E.claimMission(state,mission.id);
   assert.equal(E.balance(state),820);
-  for(const reward of C.EVENTS[week].rewards){
+  for(const reward of C.eventForWeek(week).rewards){
    if(reward.kind==='card')for(let owned=0;owned<3;owned++)E.claimReward(state,reward.key,owned);
    else E.claimReward(state,reward.key,false);
   }
   assert.equal(E.balance(state),0);
   assert.deepEqual(E.clean(JSON.parse(JSON.stringify(state)),week),state);
-  const returning=E.clean(state,week+C.EVENTS.length);
+  const returning=E.clean(state,week+52);
   assert.equal(returning.id,state.id);
   assert.equal(E.earned(returning),0);assert.equal(E.balance(returning),0);
   assert.deepEqual(returning.progress,{fight:0,win:0,play:0});

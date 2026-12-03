@@ -7,7 +7,7 @@ const {lcg,turn}=require('./bot.js');
 const originalClasses=[['T','R'],['T','F','R'],['T','F','B'],['W','U'],['C','U'],['F','G','B'],['G','B'],['T','W','B'],['E','W','K'],['U','F'],['D','F','W'],['D','G','E'],['W','T','U'],['G','B','F'],['W','K','E'],['E','B','D'],['R','B','E'],['B','R','G'],['U','W','D'],['F','C','W','D']];
 const cap=(i,t)=>Math.min(3,Math.min(3,(i<10?0:i<20?1:2)+(i%3===2&&i>=29?1:0))+t-1);
 function legacy(i,rarity,random){
- const pool=C.ALL.filter(c=>c.rar<=rarity&&c.kind!=='haste'),units=pool.filter(c=>c.t==='c'),fav=units.filter(c=>originalClasses[Math.floor(i/3)].includes(c.cls));
+ const pool=C.ALL.filter(c=>!c.promo&&c.rar<=rarity&&c.kind!=='haste'),units=pool.filter(c=>c.t==='c'),fav=units.filter(c=>originalClasses[Math.floor(i/3)].includes(c.cls));
  const pick=list=>list[Math.floor(random()*list.length)];
  return Array.from({length:30},()=>random()<.6?pick(fav.length?fav:units).name:pick(pool).name);
 }

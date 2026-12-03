@@ -49,7 +49,7 @@ let browser;
  await page.click('[data-a="openall"]');
  assert.deepEqual(await page.evaluate(()=>window.packTiers),[{tier:3,set:'broken-wards'},{tier:2,set:'broken-wards'},{tier:1,set:'broken-wards'}]);
  assert.deepEqual(await page.evaluate(()=>window.cosmeticTiers),[...Array(5).fill(3),...Array(5).fill(2),...Array(5).fill(1)]);
- assert(await page.evaluate(()=>V.rev.length===15&&V.rev.every(c=>c.set==='broken-wards'&&!eventCardNames.has(c.name))));
+ assert(await page.evaluate(()=>V.rev.length===15&&V.rev.every(c=>c.set==='broken-wards'&&!promoNames.has(c.name))));
  assert.deepEqual(await page.evaluate(()=>S.packs),{std:2,t2:1,t3:0,wards:0,wards2:0,wards3:0});
  await page.evaluate(()=>{packRoll=window.originalRoll;CF.grantPack=window.originalGrant});
  await page.click('[data-a="pks"]');await page.click('[data-a="packreviewclose"]');

@@ -3,6 +3,7 @@
 const req=typeof require==='function'&&typeof module!=='undefined';
 const Catalog=req?require('./event-catalog.js'):root.DelversEventCatalog;
 const EventArt=req?require('./event-art.js'):root.DelversEventArt;
+const FirstSet=req?require('./first-set-events.js'):root.DelversFirstSetEvents;
 const Story=req?require('./story-cosmetics.js'):root.DelversStoryCosmetics;
 // id, character face/prop, boss face/prop. Faces and props come from the story art library.
 const rows={
@@ -61,6 +62,7 @@ const skins={human:['#c79c77','#b9876a','#be967f','#a98372','#d1a98a'],elf:['#d0
 const bossMood={ // bosses are drawn with cooler, heavier palettes than their allies
  mix:'#241f2e',t:.32
 };
+FirstSet.events.forEach(e=>{rows[e.id]=e.cosmetics});
 const clamp=n=>Math.max(0,Math.min(255,Math.round(n)));
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const hex=a=>'#'+a.map(n=>clamp(n).toString(16).padStart(2,'0')).join('');
@@ -110,7 +112,7 @@ const emblem=id=>{
  const p=palette(id,false),s=scene(id);
  return `<g transform="translate(30 6) scale(.13)" fill="none" stroke="${p.accent}" stroke-width="9" stroke-linejoin="round"><path d="${s[1]}"/><path d="${s[2]}"/></g><g transform="translate(17 66) scale(.55)">${figure(id,false)}</g>`;
 };
-function die(id){const p=palette(id,false);return{body:p.dark,edge:p.accent,ink:'#ffffff',emblem:emblem(id)}}
+function die(id){const p=palette(id,false),idx=ids.indexOf(id);return{body:Story.hsl((idx*137.508+rgbHue(scene(id)[0])*.15)%360,.4,.15+(idx%4)*.02),edge:p.accent,ink:'#ffffff',emblem:emblem(id)}}
 const ids=Catalog.EVENTS.map(e=>e.id);
 const passes={
  'ember-oath':{color:'#a84a28',accent:'#ffcf80',dark:'#2a1410',skin:'#c18a62',scene:['','M120 22c-20 22-33 36-33 56a33 33 0 0 0 66 0c0-13-8-22-15-33-2 9-6 13-11 13 5-15-1-27-7-36z','M120 100q-11-7-11-19 7 2 11-9 4 11 11 9 0 12-11 19'],face:['knight','flame']},

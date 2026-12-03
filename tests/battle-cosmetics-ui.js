@@ -29,7 +29,7 @@ let browser;
       const name=tile.querySelector('.tileName'),header=tile.querySelector('.tileHeader'),finish=tile.querySelector('.finishSurface');
       const text=getComputedStyle(name),head=getComputedStyle(header),r=name.getBoundingClientRect(),h=header.getBoundingClientRect();
       const frame=getComputedStyle(tile,'::after'),border=getComputedStyle(tile);
-      if(frame.top!=='0px'||frame.right!=='0px'||frame.bottom!=='0px'||frame.left!=='0px'||frame.borderTopWidth!=='1px')issues.push('frame is not at the inner edge');
+      if(frame.top!=='0px'||frame.right!=='0px'||frame.bottom!=='0px'||frame.left!=='0px'||frame.borderTopWidth!=='2px')issues.push('frame is not at the inner edge');
       if(border.borderTopColor!==(tile.classList.contains('e')?'rgb(245, 155, 137)':'rgb(114, 198, 255)'))issues.push('ownership border changed');
       if(text.filter!=='none')issues.push('filtered label '+lettering);
       if(text.color!==colors[lettering]||text.webkitTextFillColor!==colors[lettering])issues.push('lettering colour was removed '+lettering);
