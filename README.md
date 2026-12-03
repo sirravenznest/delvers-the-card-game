@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.61
+
+- The event page no longer shows the week number, only the countdown. Weekly rotation is unchanged. Not device-tested.
+
 ## Version 2.2.60
 
 - **Alternate art for event cards.** Every weekly event now has an alternate-art reward (95 event tokens) for its last support card. It paints that event's own scene behind the card on all your copies, and can be switched on and off in the card's Card art settings. Each event's backdrop is unique, and the battlefield is unchanged.
