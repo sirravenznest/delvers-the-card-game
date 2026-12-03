@@ -172,6 +172,7 @@ const EVENTS=[...rows,...firstRows].map(([id,name,character,boss,token,art,cards
   {cost:80,kind:'background',id:'event-'+id,name:name+' battlefield'},
   {cost:90,kind:'emote',id:'event-'+id,name:primaryEmotes[id][0],text:primaryEmotes[id][1]},
   {cost:90,kind:'emote',id:'event-'+id+'-encore',name:extraEmotes[id][0],text:extraEmotes[id][1]},
+  {cost:95,kind:'altart',id:cards[cards.length-1],name:cards[cards.length-1]+' · '+name+' alternate art'},
   {cost:100,kind:'dust',amount:100}
  ].map(reward=>({...reward,key:reward.kind+':'+(reward.id||reward.kind)}))
 }));

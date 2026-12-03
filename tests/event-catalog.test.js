@@ -19,8 +19,8 @@ test('one hundred events have distinct identities, tokens and valid support card
    assert(C.BN[name],name+' must be defined as an event support card');
    assert.equal(C.BN[name].set,event.set,name+' must belong to the event\'s set');
   }
-  assert.deepEqual(event.rewards.map(r=>r.kind),['gold','card','card','card','avatar','die','back','background','emote','emote','dust']);
-  assert.deepEqual(event.rewards.map(r=>r.cost),[10,20,30,40,50,60,70,80,90,90,100]);
+  assert.deepEqual(event.rewards.map(r=>r.kind),['gold','card','card','card','avatar','die','back','background','emote','emote','altart','dust']);
+  assert.deepEqual(event.rewards.map(r=>r.cost),[10,20,30,40,50,60,70,80,90,90,95,100]);
   assert.equal(new Set(event.rewards.map(r=>r.key)).size,event.rewards.length);
   assert.deepEqual(event.rewards.filter(r=>r.kind==='card').map(r=>r.id),event.cards);
  }

@@ -433,7 +433,7 @@ function clean(data){
    avatar:av&&(!av.price&&!av.pass&&!av.event||cosmetics.avatars.includes(av.id))?av.id:'vanguard',
    cosmetics,emotesMuted:!!data.emotesMuted,lastOnlineMatch:typeof data.lastOnlineMatch=='string'?data.lastOnlineMatch.slice(0,80):'',sp:['tut','none','ptut','pacct','done'].includes(data.sp)?data.sp:'pacct',sd:(Array.isArray(data.sd)?data.sd:[]).filter(x=>STARTERS.some(d=>d.id==x)),ms:cleanM(data.ms),
    cardCosmeticsVersion:data.cardCosmeticsVersion,dust:data.dust,copies:data.copies,nextCopy:data.nextCopy,deckCopies:data.deckCopies,lastPack:data.lastPack,
-   tutorialMenus:cleanTutorialMenus(data.tutorialMenus,data.sp),progression:DP.clean(data.progression),
+   tutorialMenus:cleanTutorialMenus(data.tutorialMenus,data.sp),progression:DP.clean(data.progression,data.cosmetics?.eventArt),
    event:EP?EP.clean(data.event,Math.max(eventWeek(),Number.isSafeInteger(data.event?.week)?data.event.week:0)):null
   });
 }
@@ -491,7 +491,8 @@ const EP=typeof DelversEventProgress!='undefined'?DelversEventProgress:null;
 const eventWeek=()=>Math.floor(Date.now()/604800000);
 const eventEndsIn=()=>{const ms=Math.max(0,(eventWeek()+1)*604800000-Date.now()),m=Math.floor(ms/60000),d=Math.floor(m/1440),hr=Math.floor(m%1440/60),mi=m%60;return d?`${d}d ${hr}h`:hr?`${hr}h ${mi}m`:`${mi}m`};
 const cleanCosmetics=x=>{const avatars=AVATARS.filter(a=>(a.price||a.pass||a.event)&&Array.isArray(x&&x.avatars)&&x.avatars.includes(a.id)).map(a=>a.id),backgrounds=BG_SKIN_DEFS.filter(a=>(a.price||a.event)&&Array.isArray(x&&x.backgrounds)&&x.backgrounds.includes(a.id)).map(a=>a.id),scene=x&&x.scene;
- return{avatars,backgrounds,scene:scene=='story'||backgrounds.includes(scene)?scene:'story',emotes:DelversEmotes.clean(x&&x.emotes),...DelversDice.clean(x),...DelversCardBacks.clean(x)}};
+ const eventArt={};if(x&&x.eventArt&&typeof x.eventArt=='object')for(const [n,id] of Object.entries(x.eventArt)){const ev=DelversEventCatalog.byId[id];if(BN[n]&&ev&&ev.rewards.some(r=>r.kind=='altart'&&r.id==n))eventArt[n]=id}
+ return{avatars,backgrounds,eventArt,scene:scene=='story'||backgrounds.includes(scene)?scene:'story',emotes:DelversEmotes.clean(x&&x.emotes),...DelversDice.clean(x),...DelversCardBacks.clean(x)}};
 const cleanStars=o=>{const r={};if(o&&typeof o=='object')for(const k of Object.keys(o)){const i=+k,v=Math.floor(Number(o[k]));if(Number.isInteger(i)&&i>=0&&i<CAMP.length&&v>=1)r[i]=Math.min(3,v)}return r};
 function loadSave(){
  try{
@@ -501,7 +502,7 @@ function loadSave(){
  }catch(e){V.saveMsg='Saved progress could not be loaded. A new game was started.';return null}
 }
 let lastSig='';const sig=()=>JSON.stringify({...S,ts:0});
-const sv=keepLoadWarning=>{const previousTs=S.ts;try{CF.normalize(S);S.progression=DP.clean(S.progression);const lv=DP.autoClaimLevels(S);if(lv.levels)V.levelMsg=`Level up! +${lv.gold} gold`;const sg=sig(),ch=sg!==lastSig;if(ch)S.ts=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));lastSig=sg;if(ch)cloudQueue();if(!keepLoadWarning)V.saveMsg='';return true}catch(e){S.ts=previousTs;V.saveMsg='Progress could not be saved. Check device storage and try again. '+e.message;return false}};
+const sv=keepLoadWarning=>{const previousTs=S.ts;try{CF.normalize(S);S.progression=DP.clean(S.progression,S.cosmetics?.eventArt);const lv=DP.autoClaimLevels(S);if(lv.levels)V.levelMsg=`Level up! +${lv.gold} gold`;const sg=sig(),ch=sg!==lastSig;if(ch)S.ts=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));lastSig=sg;if(ch)cloudQueue();if(!keepLoadWarning)V.saveMsg='';return true}catch(e){S.ts=previousTs;V.saveMsg='Progress could not be saved. Check device storage and try again. '+e.message;return false}};
 // ===== Cloud save: Google sign-in (native Android) -> Firebase Auth + Firestore over REST =====
 // Fill these three public identifiers from your Firebase project (see CLOUD_SETUP.md). Empty = cloud save off.
 const CLOUD={apiKey:'AIzaSyAG1SVkMdRVLsqTHTiLfL8TT80GKGgmsEU',projectId:'delvers-3f05b',webClientId:'394076237098-i6b01fpbjcq30946ahkf1dapp6r11bhs.apps.googleusercontent.com',dbUrl:'https://delvers-3f05b-default-rtdb.firebaseio.com'};
@@ -1197,6 +1198,7 @@ function eventRewardPreview(reward){
  if(reward.kind==='gold')return DelversRewardArt.gold(reward.amount);
  if(reward.kind==='dust')return DelversRewardArt.dust(reward.amount);
  if(reward.kind==='card')return BN[reward.name]?`<span class="eventRewardCard">${art(BN[reward.name])}</span>`:'';
+ if(reward.kind==='altart')return BN[reward.id]?`<span class="eventRewardCard">${art({...BN[reward.id],look:{art:'event:'+S.event.id}})}</span>`:'';
  if(reward.kind==='avatar')return portrait(reward.id);
  if(reward.kind==='die')return dieHTML(reward.id,20);
  if(reward.kind==='back')return cardBackHTML(reward.id);
@@ -1212,6 +1214,7 @@ function eventRewardOwned(reward){
  if(reward.kind==='back')return S.cosmetics.backs.includes(reward.id);
  if(reward.kind==='background')return S.cosmetics.backgrounds.includes(reward.id);
  if(reward.kind==='emote')return S.cosmetics.emotes.includes(reward.id);
+ if(reward.kind==='altart')return !!(S.cosmetics.eventArt&&S.cosmetics.eventArt[reward.id]);
  return false;
 }
 function eventMissionsHTML(){
@@ -1749,6 +1752,7 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
     else if(reward.kind==='die'){S.cosmetics.dice=[...new Set([...(S.cosmetics.dice||[]),reward.id])];S.cosmetics.die=reward.id}
     else if(reward.kind==='back'){S.cosmetics.backs=[...new Set([...(S.cosmetics.backs||[]),reward.id])];S.cosmetics.back=reward.id}
     else if(reward.kind==='background'){S.cosmetics.backgrounds=[...new Set([...(S.cosmetics.backgrounds||[]),reward.id])];S.cosmetics.scene=reward.id}
+    else if(reward.kind==='altart'){S.cosmetics.eventArt={...(S.cosmetics.eventArt||{}),[reward.id]:event.id};DP.equipArt(S,reward.id,true)}
     else if(reward.kind==='emote')S.cosmetics.emotes=[...new Set([...(S.cosmetics.emotes||[]),reward.id])];
     if(!sv()){S=JSON.parse(before);throw new Error(V.saveMsg)}
     V.progressMsg=reward.name+' redeemed.';
