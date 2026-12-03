@@ -1072,7 +1072,12 @@ function sprite(c,transparent=false){
   }
  return a;
 }
-function art(c,cls='art'){const unit=cls==='unitSprite';return `<svg class="${cls}" viewBox="${unit?'8 0 48 38':'0 0 64 40'}" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${c.name.replace(/["&<>]/g,'')} fantasy illustration">${sprite(c,unit)}</svg>`}
+function eventBackdrop(id){
+ const E=root.DelversEventArt||(typeof require==='function'?require('./event-art.js'):null),s=E&&E.scenes[id];
+ if(!s)return '';
+ return `<rect width="64" height="40" fill="#10141c"/><ellipse cx="32" cy="26" rx="30" ry="18" fill="${s[0]}" opacity=".4"/><g transform="translate(2 1) scale(.25)"><path d="${s[1]}" fill="${s[0]}" opacity=".6"/><path d="${s[2]}" fill="none" stroke="#f3e5bd" stroke-width="2.4" opacity=".8"/></g>`;
+}
+function art(c,cls='art'){const unit=cls==='unitSprite';const ev=!unit&&/^event:/.test(c.look?.art||'')?eventBackdrop(c.look.art.slice(6)):'';return `<svg class="${cls}" viewBox="${unit?'8 0 48 38':'0 0 64 40'}" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${c.name.replace(/["&<>]/g,'')} fantasy illustration">${ev?ev+sprite(c,true):sprite(c,unit)}</svg>`}
 function scene(seed,colors){
  const h=hash(String(seed)),p=palette,a=colors||[p.ink,p.dark,p.stone];let s=rect(0,0,128,64,a[0])+rect(0,28,128,36,a[1]);
  for(let i=0;i<20;i++)s+=rect((h+i*23)%128,(h+i*7)%26,1,1,p.light);

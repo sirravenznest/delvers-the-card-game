@@ -48,3 +48,22 @@ test('new card finishes have their own look, price and drop rules',()=>{
   assert.equal(F.packTreatments(3,tier).some(x=>x.id==='diamond'),true);
  }
 });
+
+test('every event offers one alternate art whose backdrop is unique and plain art is unchanged',()=>{
+ const P=require(A+'progression.js');
+ const seen=new Set();
+ for(const e of Events.EVENTS){
+  const alt=e.rewards.filter(r=>r.kind==='altart');
+  assert.equal(alt.length,1,e.id);
+  assert.equal(alt[0].id,e.cards[e.cards.length-1]);
+  const card={...C.BN[alt[0].id],look:{art:'event:'+e.id}},html=art(card);
+  assert.notEqual(html,art(C.BN[alt[0].id]),e.id+' alt art differs from the base art');
+  seen.add(html);
+  assert.equal(art(card,'unitSprite'),art(C.BN[alt[0].id],'unitSprite'),'battlefield sprite is unchanged');
+ }
+ assert.equal(seen.size,Events.EVENTS.length,'alt art is unique per event');
+ assert.equal(F.cleanLook({art:'event:cinder-brood'}).art,'event:cinder-brood');
+ assert.notEqual(F.cleanLook({art:'event:<bad>'}).art,'event:<bad>');
+ const s={cosmetics:{eventArt:{Foo:'cinder-brood'}}};
+ assert.equal(P.ownsArt(s,'Foo'),true);
+});

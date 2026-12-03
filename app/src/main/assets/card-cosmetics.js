@@ -13,7 +13,7 @@ const CATALOG={
 };
 const PACK_CHANCE=[0,.0025,.0075,.015];
 const option=(slot,id)=>CATALOG[slot]?.find(x=>x.id===id);
-function cleanLook(x){const r={};for(const slot of SLOTS)if(option(slot,x?.[slot]))r[slot]=x[slot];if(['fearsome','beyond'].includes(x?.art))r.art=x.art;return r}
+function cleanLook(x){const r={};for(const slot of SLOTS)if(option(slot,x?.[slot]))r[slot]=x[slot];if(['fearsome','beyond'].includes(x?.art)||/^event:[a-z0-9-]{1,40}$/.test(x?.art||''))r.art=x.art;return r}
 function cleanCopy(c,id){
  const unlocked={};for(const slot of SLOTS)unlocked[slot]=CATALOG[slot].filter(x=>Array.isArray(c?.unlocked?.[slot])&&c.unlocked[slot].includes(x.id)).map(x=>x.id);
  const earned={};for(const slot of SLOTS)earned[slot]=unlocked[slot].filter(x=>Array.isArray(c?.earned?.[slot])&&c.earned[slot].includes(x));

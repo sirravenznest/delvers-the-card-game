@@ -50,7 +50,7 @@ function cleanTrack(value,missions){
  for(const m of missions)if(p[m.id]>=m.target&&Array.isArray(value?.c)&&value.c.includes(m.id))c.push(m.id);
  return {p,c};
 }
-function clean(value){
+function clean(value,eventArt){
  if(value?.version>2)throw new Error('This progression requires a newer app version.');
  const player={xp:count(value?.player?.xp,(LEGACY_MAX_LEVEL-1)*LEVEL_XP),claimed:[]},claimed=new Set(Array.isArray(value?.player?.claimed)?value.player.claimed:[]);
  // Preserve earned legacy XP and receipts even though the displayed level is capped.
@@ -64,18 +64,19 @@ function clean(value){
   result.passes[def.id]=track;
  }
  for(const def of PASSES)for(const reward of def.rewards)if(reward.kind==='art'&&value?.art?.[reward.id]&&ownsArt({progression:result},reward.id))result.art[reward.id]=true;
+ for(const name of Object.keys(eventArt||{}))if(value?.art?.[name])result.art[name]=true;
  return result;
 }
 const state=s=>s.progression||(s.progression=clean(null));
 function ownsArt(s,name){
- return PASSES.some(def=>def.rewards.some(r=>r.kind==='art'&&r.id===name&&s.progression?.passes?.[def.id]?.tiers.includes(r.tier)));
+ return !!s.cosmetics?.eventArt?.[name]||PASSES.some(def=>def.rewards.some(r=>r.kind==='art'&&r.id===name&&s.progression?.passes?.[def.id]?.tiers.includes(r.tier)));
 }
 function ownsEmote(s,id){
  return typeof id==='string'&&PASSES.some(def=>def.rewards.some(r=>r.emote===id&&s.progression?.passes?.[def.id]?.tiers.includes(r.tier)));
 }
 function artStyle(s,name){
  for(const def of PASSES)for(const r of def.rewards)if(r.kind==='art'&&r.id===name&&s.progression?.passes?.[def.id]?.tiers.includes(r.tier))return r.style||'fearsome';
- return null;
+ return s.cosmetics?.eventArt?.[name]?'event:'+s.cosmetics.eventArt[name]:null;
 }
 function record(s,event,n=1){
  if(!['fight','win','play','open','creature','spell','gear'].includes(event)||!Number.isSafeInteger(n)||n<1)throw new Error('Invalid progression event.');

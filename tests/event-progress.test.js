@@ -113,15 +113,15 @@ test('cards allow three copies in a week but never exceed the owned limit',()=>{
 test('every active event can redeem their complete reward catalog and reset on return',()=>{
  for(let week=0;week<52;week++){
   const state=E.clean(null,week);
-  for(let i=0;i<72;i++)E.recordBattle(state,'battle-'+i,'win');
+  for(let i=0;i<82;i++)E.recordBattle(state,'battle-'+i,'win');
   E.record(state,'play',50);
   for(const mission of E.MISSIONS)E.claimMission(state,mission.id);
-  assert.equal(E.balance(state),820);
+  assert.equal(E.balance(state),920);
   for(const reward of C.eventForWeek(week).rewards){
    if(reward.kind==='card')for(let owned=0;owned<3;owned++)E.claimReward(state,reward.key,owned);
    else E.claimReward(state,reward.key,false);
   }
-  assert.equal(E.balance(state),0);
+  assert.equal(E.balance(state),5);
   assert.deepEqual(E.clean(JSON.parse(JSON.stringify(state)),week),state);
   const returning=E.clean(state,week+52);
   assert.equal(returning.id,state.id);
