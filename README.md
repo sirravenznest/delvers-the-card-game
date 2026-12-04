@@ -3,6 +3,12 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.66
+
+- Profile now has inline pickers to equip owned d20s and card sleeves without visiting the Store.
+- Redrew Fire, Air and Earth Elemental art.
+- Dice roll animation drops SVG glow filters while tumbling, to avoid black frames on some devices.
+
 ## Version 2.2.65
 
 - **Tag plus number.** Stacking effects now read like gear: "It gets +2 Guard", "gets -1 movement next turn", "gets -2 attack for the battle", "+2 attack, +2 health, Keen". Not device-tested.

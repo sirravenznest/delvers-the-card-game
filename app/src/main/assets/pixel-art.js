@@ -378,9 +378,27 @@ function sprite(c,transparent=false){
    for(let i=0;i<5;i++)r(18+i*6,7+(i%2)*4,8,5,p.green);
    r(29,17,2,2,p.gold);r(35,17,2,2,p.gold);
   }else if(/Elemental/.test(n)){
-   if(n.startsWith('Fire')){path('M20 33l-4-10 8 3-2-12 7 5 5-16 5 17 7-7-1 12 6-2-6 10Z',p.red);path('M26 33l2-13 5 6 3-10 5 17Z',p.gold)}
-   if(n.startsWith('Air')){for(let i=0;i<5;i++){r(16+i*3,9+i*5,31-i*5,2,p.light);r(42-i*2,11+i*5,3,3,p.blue)}}
-   if(n.startsWith('Earth')){path('M21 34l-4-12 5-5-2-8 12-5 13 7-2 11 5 12Z',p.stone);r(24,13,8,5,'#8e8067');r(33,22,7,8,'#ad9870')}
+   if(n.startsWith('Fire')){
+    path('M18 35l-5-11 7 3-3-13 9 6 4-15 6 14 8-9-1 14 7-3-5 14Z','#a8281f');
+    path('M22 35l-2-9 6 3 0-11 6 7 3-12 4 12 5-4-1 9 3 5Z',p.red);
+    path('M26 35l1-8 5 4 2-9 4 8 4-4-1 9Z','#f08a2a');
+    path('M30 35l2-6 3 3 2-5 2 8Z',p.gold);
+    r(24,6,2,3,p.gold);r(41,9,2,2,p.gold);r(15,14,2,2,'#f08a2a');
+   }
+   if(n.startsWith('Air')){
+    path('M17 31q-6-4 0-9t12-3q-6-6 1-11t13 2q-5 1-4 5t8 3q3 5-2 9t-9 2q-3 4-8 3t-11-1Z','#8fb7d6');
+    path('M20 28q-4-3 1-6t9-2q-4-4 1-7t9 1q-3 1-2 4t6 2q1 3-2 6t-7 1q-3 3-7 3t-8-1Z','#d4ebf7');
+    for(let i=0;i<4;i++){r(15+i*4,36+(i%2)*2,12-i*2,1,p.light)}
+    path('M12 17h9v2h-9Zm30 17h9v2h-9Z',p.white);r(24,11,2,2,p.white);r(40,14,2,2,p.white);
+   }
+   if(n.startsWith('Earth')){
+    path('M17 35l-4-13 6-6-2-9 11-4 6 3 8-2 6 9-2 8 6 11-4 3Z','#5f5a52');
+    path('M20 33l-3-10 5-5-1-7 9-3 5 3 6-2 4 7-2 7 5 9Z',p.stone);
+    path('M24 13l7-3 4 3-5 4Zm10 11 7-2 3 6-8 2Z','#a99d86');
+    path('M22 26l4-2 2 5-5 2Zm-5-6 3-1 1 3-3 1Z','#7d7566');
+    path('M21 34l3-6 4 3 5-4 5 5 5-5 3 7Z','#454139');
+    r(46,9,3,3,p.light);r(14,29,3,3,'#454139');
+   }
    if(n==='Stormglass Elemental'){
     path('M17 33l4-13-5-5 10 1 6-13 5 10 10-2-5 10 5 12-11-3-4 6-5-6Z','#668aa7');
     path('M24 28l4-8-4-4 7 1 3-9 4 9 6-2-5 8 2 6-8-3-4 6Z','#a7d6dd');
