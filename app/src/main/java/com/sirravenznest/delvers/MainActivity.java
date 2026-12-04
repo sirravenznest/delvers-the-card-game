@@ -2,8 +2,11 @@ package com.sirravenznest.delvers;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebSettings;
+import android.webkit.WebViewClient;
 import android.webkit.WebView;
 
 import androidx.core.content.ContextCompat;
@@ -39,6 +42,22 @@ public final class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         // The page is bundled local content; it must reach Firebase over REST from a file:// origin.
         settings.setAllowUniversalAccessFromFileURLs(true);
+        // If the renderer dies (for example low memory), reload the game instead of crashing the app.
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                runOnUiThread(() -> {
+                    ViewGroup parent = (ViewGroup) view.getParent();
+                    if (parent != null) {
+                        parent.removeView(view);
+                    }
+                    view.destroy();
+                    webView = null;
+                    recreate();
+                });
+                return true;
+            }
+        });
         webView.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         webView.addJavascriptInterface(new NativeBridge(), "DelversNative");
         setContentView(webView);
@@ -78,7 +97,7 @@ public final class MainActivity extends Activity {
         final String js = "window.onNativeGoogle&&window.onNativeGoogle("
                 + (token == null ? "null" : JSONObject.quote(token)) + ","
                 + (error == null ? "null" : JSONObject.quote(error)) + ")";
-        runOnUiThread(() -> webView.evaluateJavascript(js, null));
+        runOnUiThread(() -> { if (webView != null) webView.evaluateJavascript(js, null); });
     }
 
     private final class NativeBridge {

@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.69
+
+- If the game's WebView renderer is killed (white screen, for example from low memory), the app now reloads itself from the last save instead of crashing.
+
 ## Version 2.2.68
 
 - Buying a d20 or card sleeve no longer equips it automatically; equip from Profile.
