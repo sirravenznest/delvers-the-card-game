@@ -111,7 +111,7 @@ let browser;
  await p.evaluate(()=>{DelversEngine.use(G);DelversEngine.cast('e',BN['Mana Potion'],null);render()});
  await p.waitForSelector('#battleNotices');
  assert.equal(await p.locator('.battleNotice').evaluate(e=>getComputedStyle(e).animationName),'none','reduced motion presents a static card');
- await p.click('[data-a="quit"]',{force:true});
+ await p.click('[data-a="quit"]',{force:true});await p.click('[data-a="quit"]',{force:true});
  assert.equal(await p.locator('#battleNotices').count(),0,'leaving clears the presentation');
  await p.evaluate(()=>{newGame(0,1);V.intro=null;G.ev=[{k:'spell',kind:'mana',name:'Mana Potion',caster:'e',target:'self',s:'e',i:-1}];render();G=null;render()});
  await p.waitForTimeout(300);
