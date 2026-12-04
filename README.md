@@ -3,6 +3,11 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.73
+
+- Leaving a battle now asks "Sure?" first; tap Leave twice to confirm.
+- Profile has a Battle emotes section: equip up to 6 owned emotes. Only equipped emotes appear in the battle picker (the 6 text emotes are equipped by default).
+
 ## Version 2.2.72
 
 - Battle tile stats no longer crowd or overlap on phones: Android was enlarging the small stat labels to 8px, so the WebView now allows 6px text.
