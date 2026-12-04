@@ -43,6 +43,8 @@ public final class MainActivity extends Activity {
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        // The layout is sized in fixed pixels; system font scaling makes stat labels overlap their numbers.
+        settings.setTextZoom(100);
         // The page is bundled local content; it must reach Firebase over REST from a file:// origin.
         settings.setAllowUniversalAccessFromFileURLs(true);
         // If the renderer dies (for example low memory), reload the game instead of crashing the app.
