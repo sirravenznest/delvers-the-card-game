@@ -161,9 +161,6 @@ button{cursor:pointer}button:disabled{cursor:default}
 .welcome>div:first-child{min-width:0}.welcome small{display:block;font-size:11px;margin-top:3px}
 .welcome .bar{flex:none;flex-wrap:nowrap;margin:0;gap:5px}.welcome .btn{font-size:12px;padding:5px 8px;min-height:32px}
 
-.hubGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.hubTile{display:flex;flex-direction:column;gap:4px;padding:12px;background:#171e30c4;border:2px solid #8a9ab8;color:#fff;text-align:left;min-height:76px;border-radius:4px}
-.hubTile strong{font-size:17px}.hubTile small{font-size:12px;color:#c5d3e6}.hubTile:first-child{border-color:#f3ca69}
 .book{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(300px,1.3fr);border:7px solid #6c432b;outline:2px solid #b88d55;border-radius:7px;background:#e8d4a9;color:#2c231b;margin:6px 2px;box-shadow:0 8px 20px #0008}
 .bookChapter{padding:12px 20px;background:#d9bd87;border-right:4px double #887050}
 .bookChapter h2{font:700 23px/1.1 Georgia,serif}.bookChapter p{line-height:1.4}.bookArt{height:110px;background-position:center;background-size:cover;image-rendering:pixelated;border:3px solid #806141}
@@ -618,11 +615,9 @@ body.battle .emoteBubble.p{top:auto;bottom:calc(var(--battle-card-height) + 32px
  .card .cardName,.card.zoom .cardName{font-size:12px}
  .card.creature .abilityTag{font-size:10px;padding:1px 3px}
  .card .cardHead{min-height:28px}.card .stat{min-height:27px}
- .hubTile{padding:9px;min-height:66px}.hubGrid{gap:6px}
  .bookArt{height:80px}.pkov{gap:3px}
 }
 @media(max-height:360px){:root{--card-height:234px;--card-width:170px}.card .cardHead{min-height:26px}.card .art,.card.zoom .art,.pkface .card.zoom .art{height:28px;min-height:28px}.card .identity{min-height:24px}.card .stat{min-height:25px}.abilityTag{font-size:10px}
- .hubTile{min-height:58px;padding:7px}.hubTile strong{font-size:15px}.hubTile small{font-size:11px;line-height:1.15}
  body.battle #app{gap:3px;padding:4px 8px}
  body.battle .battleRail{gap:3px}
  body.battle .turn{padding:0;font-size:16px;line-height:1}
@@ -853,3 +848,4 @@ body.battle .tile .stat b{flex:0 1 auto;min-width:0;overflow:hidden}
 .homeRanked .homeVs .homeSprite.l{left:calc(50% - 52px)}.homeRanked .homeVs .homeSprite.r{left:calc(50% + 18px)}
 .homeRanked .homeVs .homeSprite.l{left:calc(50% - 42px)}.homeRanked .homeVs .homeSprite.r{left:calc(50% + 6px)}.homeRanked .homeSwords{z-index:3}
 .deckWorkspace .dkbar .autoMsg{grid-column:1/-1;font-size:10px;line-height:1.2;color:#b9e7a6}
+@media (max-width:700px){.homeRanked .homeLabel small{display:none}.homeRanked .homeLabel strong{font-size:13px}.homeRanked .homeVs .homeSprite.l{left:calc(50% - 36px)}.homeRanked .homeVs .homeSprite.r{left:calc(50% + 4px)}.homeEvent .homeLabel small{font-size:9px}}
