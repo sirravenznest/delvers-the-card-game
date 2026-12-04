@@ -10,7 +10,7 @@ assert.throws(()=>B.buy(state,'__proto__'),/unavailable/);
 assert.equal(B.valid('__proto__'),'classic');
 B.buy(state,'dragon');
 assert.equal(state.gold,50);
-assert.deepEqual(B.clean(JSON.parse(JSON.stringify(state.cosmetics))),{backs:['dragon'],back:'dragon'});
+assert.deepEqual(B.clean(JSON.parse(JSON.stringify(state.cosmetics))),{backs:['dragon'],back:'classic'});
 assert.throws(()=>B.buy(state,'dragon'),/already unlocked/);
 B.equip(state,'classic');B.equip(state,'dragon');
 assert.deepEqual(B.clean({backs:['moon','bad','moon'],back:'anvil'}),{backs:['moon'],back:'classic'});

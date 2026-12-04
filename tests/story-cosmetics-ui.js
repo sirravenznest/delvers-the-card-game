@@ -59,7 +59,7 @@ let browser;
  await page.locator('[data-a="avatar"][data-k="story-avatar-21"]').click();
  await page.locator('[data-a="scene"][data-k="story-place-21"]').click();
  await page.reload();await page.locator('[data-a="titlecontinue"]').click();
- assert.deepEqual(await page.evaluate(()=>({avatar:S.avatar,scene:S.cosmetics.scene,die:S.cosmetics.die,avatars:S.cosmetics.avatars.filter(x=>x.startsWith('story-')),backgrounds:S.cosmetics.backgrounds.filter(x=>x.startsWith('story-')),dice:S.cosmetics.dice.filter(x=>x.startsWith('story-'))})),{avatar:'story-avatar-21',scene:'story-place-21',die:'story-die-21',avatars:['story-avatar-01','story-avatar-21'],backgrounds:['story-place-01','story-place-21'],dice:['story-die-01','story-die-21']});
+ assert.deepEqual(await page.evaluate(()=>({avatar:S.avatar,scene:S.cosmetics.scene,die:S.cosmetics.die,avatars:S.cosmetics.avatars.filter(x=>x.startsWith('story-')),backgrounds:S.cosmetics.backgrounds.filter(x=>x.startsWith('story-')),dice:S.cosmetics.dice.filter(x=>x.startsWith('story-'))})),{avatar:'story-avatar-21',scene:'story-place-21',die:'classic',avatars:['story-avatar-01','story-avatar-21'],backgrounds:['story-place-01','story-place-21'],dice:['story-die-01','story-die-21']});
  const rollback=await page.evaluate(()=>{
   const results=[];
   for(const [tab,selector] of [['cosmetics','[data-k="avatar:story-avatar-02"]'],['cosmetics','[data-k="background:story-place-02"]'],['dice','[data-k="story-die-02"]']]){

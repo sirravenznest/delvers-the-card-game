@@ -1809,7 +1809,7 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
   const before=JSON.stringify(S);
   try{
    const item=a==='backbuy'?DelversCardBacks.buy(S,k):DelversCardBacks.equip(S,k);
-   V.shopMsg=item.name+' card back equipped.';
+   V.shopMsg=item.name+(a==='backbuy'?' unlocked. Equip it from Profile.':' card back equipped.');
    if(!sv()){S=JSON.parse(before);V.shopMsg='Card back change was not saved. '+V.saveMsg}
   }catch(err){S=JSON.parse(before);V.shopMsg=err.message}
   render();return;
@@ -1817,7 +1817,7 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
  else if(a==='diebuy'||a==='dieequip'){
   const before=JSON.stringify(S);
   try{
-   if(a==='diebuy'){const d=DelversDice.buy(S,k);V.diceMsg=d.name+' unlocked and equipped.'}
+   if(a==='diebuy'){const d=DelversDice.buy(S,k);V.diceMsg=d.name+' unlocked. Equip it from Profile.'}
    else{DelversDice.equip(S,k);V.diceMsg=DelversDice.byId[k].name+' equipped.'}
    if(!sv()){S=JSON.parse(before);V.diceMsg='Die change was not saved. '+V.saveMsg}
   }catch(err){S=JSON.parse(before);V.diceMsg=err.message}

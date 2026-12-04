@@ -24,7 +24,7 @@ function buy(s,id){
  const item=Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;if(!item||!item.price)throw new Error('That card back is unavailable.');
  if(s.cosmetics.backs.includes(id))throw new Error('That card back is already unlocked.');
  if(s.gold<item.price)throw new Error('Not enough gold.');
- s.gold-=item.price;s.cosmetics.backs.push(id);s.cosmetics.back=id;return item;
+ s.gold-=item.price;s.cosmetics.backs.push(id);return item;
 }
 function equip(s,id){
  const item=Object.prototype.hasOwnProperty.call(byId,id)?byId[id]:null;if(!item||(item.price||item.pass||item.event)&&!s.cosmetics.backs.includes(id))throw new Error('Unlock that card back first.');

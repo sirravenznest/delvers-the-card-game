@@ -15,7 +15,7 @@ let browser;
   assert.equal(await p.locator('.diceItem').count(),48);
   assert.equal(await p.locator('.diceItem [data-a="dieequip"][disabled]').count(),1);
   await p.click('[data-a="diebuy"][data-k="veilglass"]');
-  assert.equal(await p.evaluate(()=>S.gold),1450);assert.equal(await p.evaluate(()=>S.cosmetics.die),'veilglass');
+  assert.equal(await p.evaluate(()=>S.gold),1450);assert.notEqual(await p.evaluate(()=>S.cosmetics.die),'veilglass');await p.click('[data-a="dieequip"][data-k="veilglass"]');assert.equal(await p.evaluate(()=>S.cosmetics.die),'veilglass');
   await p.reload();await p.click('[data-a="titlecontinue"]');
   assert.deepEqual(await p.evaluate(()=>({owned:S.cosmetics.dice,equipped:S.cosmetics.die})),{owned:['veilglass'],equipped:'veilglass'});
   await p.evaluate(()=>{
