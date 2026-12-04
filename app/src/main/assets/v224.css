@@ -578,8 +578,6 @@ blockquote{margin:8px 0;padding:7px 12px;border-left:3px solid #e8b968;backgroun
 }
 .d20Rolling{animation:d20Tumble .85s cubic-bezier(.2,.7,.35,1) both}
 .d20Rolling strong{animation:d20Reveal .85s step-end both}
-.d20.d20Rolling .dieBody,.d20.d20Rolling .dieSparkle,.d20.d20Rolling .dieEmblem{filter:none;animation:none}
-.d20Rolling{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 @keyframes d20Tumble{0%{transform:translate(-14px,-8px) rotate(-150deg) scale(.8)}35%{transform:translate(12px,4px) rotate(110deg)}65%{transform:translate(-5px,-4px) rotate(-35deg)}85%{transform:translate(2px,0) rotate(8deg)}100%{transform:none}}
 @keyframes d20Reveal{0%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.d20Rolling,.d20Rolling strong,.dieEmblem,.dieSparkle{animation:none}}

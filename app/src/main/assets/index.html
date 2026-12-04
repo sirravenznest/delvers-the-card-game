@@ -1751,10 +1751,10 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
     if(reward.kind==='gold')S.gold+=reward.amount;
     else if(reward.kind==='dust')S.dust=(S.dust||0)+reward.amount;
     else if(reward.kind==='card')CF.add(S,reward.name,1);
-    else if(reward.kind==='avatar'){S.cosmetics.avatars=[...new Set([...(S.cosmetics.avatars||[]),reward.id])];S.avatar=reward.id}
-    else if(reward.kind==='die'){S.cosmetics.dice=[...new Set([...(S.cosmetics.dice||[]),reward.id])];S.cosmetics.die=reward.id}
-    else if(reward.kind==='back'){S.cosmetics.backs=[...new Set([...(S.cosmetics.backs||[]),reward.id])];S.cosmetics.back=reward.id}
-    else if(reward.kind==='background'){S.cosmetics.backgrounds=[...new Set([...(S.cosmetics.backgrounds||[]),reward.id])];S.cosmetics.scene=reward.id}
+    else if(reward.kind==='avatar'){S.cosmetics.avatars=[...new Set([...(S.cosmetics.avatars||[]),reward.id])]}
+    else if(reward.kind==='die'){S.cosmetics.dice=[...new Set([...(S.cosmetics.dice||[]),reward.id])]}
+    else if(reward.kind==='back'){S.cosmetics.backs=[...new Set([...(S.cosmetics.backs||[]),reward.id])]}
+    else if(reward.kind==='background'){S.cosmetics.backgrounds=[...new Set([...(S.cosmetics.backgrounds||[]),reward.id])]}
     else if(reward.kind==='altart'){S.cosmetics.eventArt={...(S.cosmetics.eventArt||{}),[reward.id]:event.id};DP.equipArt(S,reward.id,true)}
     else if(reward.kind==='emote')S.cosmetics.emotes=[...new Set([...(S.cosmetics.emotes||[]),reward.id])];
     if(!sv()){S=JSON.parse(before);throw new Error(V.saveMsg)}

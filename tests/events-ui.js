@@ -135,10 +135,10 @@ let browser;
  for(const key of cosmeticKeys)await page.click(`[data-a="eventreward"][data-k="${key}"]`);
  assert(await page.evaluate(()=>{
   const saved=clean(JSON.parse(localStorage.getItem(SAVE_KEY))),id='event-'+saved.event.id;
-  return saved.cosmetics.avatars.includes(id)&&saved.avatar===id&&saved.cosmetics.dice.includes(id)&&saved.cosmetics.die===id&&
-   saved.cosmetics.backs.includes(id)&&saved.cosmetics.back===id&&saved.cosmetics.backgrounds.includes(id)&&saved.cosmetics.scene===id&&
+  return saved.cosmetics.avatars.includes(id)&&saved.avatar!==id&&saved.cosmetics.dice.includes(id)&&saved.cosmetics.die!==id&&
+   saved.cosmetics.backs.includes(id)&&saved.cosmetics.back!==id&&saved.cosmetics.backgrounds.includes(id)&&saved.cosmetics.scene!==id&&
    saved.cosmetics.emotes.includes(id)&&saved.cosmetics.emotes.includes(id+'-encore');
- }),'redeemed cosmetics survive normalization');
+ }),'redeemed cosmetics are owned but not auto-equipped');
 
  await page.evaluate(()=>{
   S=JSON.parse(window.eventSnapshot);V.v='events';newEventGame(S.event.id);V.intro=null;
