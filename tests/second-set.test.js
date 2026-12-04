@@ -136,7 +136,7 @@ test('new demons are distinct second-set creatures and Vhalra differs from Red D
  const names=['Ashrift Imp','Veilbound Demon','Cinderveil Temptress'];
  const demons=names.map(name=>C.BN[name]);
  assert(demons.every(c=>c.set==='broken-wards'&&c.t==='c'&&c.ct==='Demon'));
- assert.deepEqual(demons.map(c=>[c.kw,c.k2]),[['haste','poison'],['drain','thorns'],['lifelink','para']]);
+ assert.deepEqual(demons.map(c=>[c.kw,c.k2]),[['haste',undefined],['drain','thorns'],['lifelink',undefined]]);
  const red=C.BN['Red Dragon'],vhalra=C.BN['Vhalra, the Breachwyrm'];
  assert.notEqual(vhalra.atk,red.atk);
  assert(E.has(vhalra,'dbl'));assert(!E.has(red,'dbl'));
@@ -396,7 +396,7 @@ test('Scout draws once, honors hand capacity and uses existing fatigue rules',()
 });
 test('an event creature can Rally and Scout on the same summon',()=>{
  for(const side of ['p','e']){
-  const g=state(),unit=E.mk(C.BN['Drumtrail Scout']);
+  const g=state(),unit=E.mk({...C.BN['Drumtrail Scout'],kw:'rally',k2:'scout'});
   const ally={...E.mk(C.BN.Squire),o:side};
   g.b[4]=ally;g[side].hand=[unit];E.use(g);
   E.play(side,unit,null,5);

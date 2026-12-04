@@ -3,6 +3,12 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.62
+
+- **Set 2 balance.** Commons and most uncommons now carry one keyword, like Set 1. A second keyword stays on rares and above, and on a few uncommons that would otherwise copy another creature. Legendary event creatures lose 1 attack, and the Sera lookalikes (Accord Guardian, Legion Remembrancer, Dawnward Witness) now have their own abilities.
+- **Shorter card text.** Keyword wording is tighter in both sets, and promo spell text no longer repeats the keyword explanation.
+- Not device-tested.
+
 ## Version 2.2.61
 
 - The event page no longer shows the week number, only the countdown. Weekly rotation is unchanged. Not device-tested.
