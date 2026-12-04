@@ -103,7 +103,7 @@ const spells=[
  ['Song of the Far Road','J',3,0,'none','draw',1,'Draw 1 card. Heal your hero for 1 and gain 1 Mana this turn.',undefined,{heroHeal:1,mana:1}],
  ['Courage in Chorus','J',4,1,'allyC','bless',1,'An allied creature gets +1 attack and +1 health and gains Keen aim.',undefined,{targetKw:'keen'}],
  ['Ballad of Awakening','J',3,1,'allyC','haste',0,'Refresh an allied creature so it can move and attack again. Heal your hero for 1.',undefined,{heroHeal:1}],
- ['Echo of the Bell','J',4,2,'allyC','draw',1,'Draw 1 card. An allied creature heals your hero for 1 at the start of each turn.',undefined,{targetKw:'heal'}],
+ ['Echo of the Bell','J',4,2,'allyC','draw',1,'Draw 1 card. An allied creature gains Healing.',undefined,{targetKw:'heal'}],
  ['Last Verse of Dawn','J',6,2,'none','mheal',3,'Heal 3 to your hero and all your creatures. Draw 1 card.',undefined,{draw:1}],
  ['Flask of Mirefire','I',2,0,'any','dmg',3,'3 damage. Save halves. Heal your hero for 2.',undefined,{heroHeal:2}],
  ['Tonic of the Watch','I',3,1,'allyC','bless',2,'An allied creature gets +2 attack and +2 health. Heal your hero for 2.',undefined,{heroHeal:2}],
@@ -111,7 +111,7 @@ const spells=[
  ['Bottled Riftlight','I',3,1,'none','mana',1,'Gain 1 Mana this turn. Heal your hero for 1 and draw 1 card.',undefined,{heroHeal:1,draw:1}],
  ['Mender’s Draught','I',2,0,'allyC','heal',5,'Heal an allied creature for 5. Heal your hero for 1.',undefined,{heroHeal:1}],
  ['Cinderwake','W',3,1,'enemyC','push',2,'2 damage to an enemy creature. A failed Save also pushes it one tile toward its own side if empty; a successful Save halves damage.'],
- ['Mireward Renewal','N',5,1,'allyC','heal',5,'Heal an allied creature for 5. The creature regenerates 2 health at the start of each turn.',undefined,{targetKw:'regen'}]
+ ['Mireward Renewal','N',5,1,'allyC','heal',5,'Heal an allied creature for 5. It gains Regeneration.',undefined,{targetKw:'regen'}]
 ];
 // name, slot, cost, rarity, effects
 const gear=[

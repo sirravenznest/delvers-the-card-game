@@ -45,7 +45,8 @@ const SP=[
 ['Hearthward Prayer','C',2,1,'allyC','heal',6,'Heal an allied creature for 6.'],
 ['Ashen Reprisal','W',4,2,'any','chain',5,'5 dmg to a creature, then leaps to the nearest foe within 2 tiles for 3, then 1. Save halves.']
 ].map(a=>({t:'s',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:a[4],kind:a[5],n:a[6],n2:a[8],txt:a[7],sub:a[1]=='I'?'Magic Item':'Spell'}));
-const GT=d=>[d.atk&&`+${d.atk} attack`,d.thac0&&(d.thac0<0?`+${-d.thac0} to hit`:`${-d.thac0} to hit`),d.ac&&`Guard ${d.ac}`,d.hp&&`+${d.hp} health`,d.init&&`+${d.init} initiative`,d.rch&&`+${d.rch} reach`,d.save&&`Save ${d.save}`,d.kw&&KW[d.kw]].filter(Boolean).join(', ');
+const KN=k=>({keen:'Keen',heal:'Healing',regen:'Regeneration',dbl:'Double attack',mr:'Magic Resistance',ward:'Warded',hide:'Stonehide'})[k]||KW[k].split(':')[0];
+const GT=d=>[d.atk&&`+${d.atk} attack`,d.thac0&&(d.thac0<0?`+${-d.thac0} to hit`:`${-d.thac0} to hit`),d.ac&&`Guard ${d.ac}`,d.hp&&`+${d.hp} health`,d.init&&`+${d.init} initiative`,d.rch&&`+${d.rch} reach`,d.save&&`Save ${d.save}`,d.kw&&KN(d.kw)].filter(Boolean).join(', ');
 // name,class (P weapon, A armour, I magic),cost,rarity,effects. A creature carries one weapon and one armour.
 const IT=[
 ['Dagger','P',1,0,{atk:1}],['Club','P',1,0,{atk:2,thac0:1}],['Spear','P',2,0,{atk:1,rch:1}],['Poisoned Dagger','P',2,1,{atk:1,kw:'poison'}],['Assassin Knife','P',2,1,{atk:1,kw:'back'}],['Rapier','P',2,1,{atk:1,thac0:-1,init:1}],['Long Sword','P',2,1,{atk:2,thac0:-1}],['Halberd','P',3,1,{atk:2,rch:1}],['Longbow','P',3,1,{atk:1,thac0:-2,rch:1}],['War Hammer','P',3,2,{atk:3}],['Twin Axes','P',3,2,{atk:1,kw:'dbl'}],['Vampiric Blade','P',3,2,{atk:2,kw:'lifelink'}],['Flame Tongue','P',4,2,{atk:3,thac0:-2}],['Vorpal Blade','P',5,3,{atk:4,thac0:-3}],
