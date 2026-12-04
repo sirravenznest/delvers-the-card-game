@@ -2,7 +2,9 @@ package com.sirravenznest.delvers;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.os.Build;
 import android.view.ViewGroup;
+import android.widget.Toast;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebSettings;
@@ -30,6 +32,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
+    private static String lastCrash;
     private WebView webView;
 
     @Override
@@ -46,6 +49,8 @@ public final class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                lastCrash = (detail.didCrash() ? "Display crashed" : "Display killed (low memory)")
+                        + " · " + Build.MODEL + " · Android " + Build.VERSION.RELEASE;
                 runOnUiThread(() -> {
                     ViewGroup parent = (ViewGroup) view.getParent();
                     if (parent != null) {
@@ -63,6 +68,10 @@ public final class MainActivity extends Activity {
         setContentView(webView);
         restoreGameWindow();
         webView.loadUrl("file:///android_asset/index.html");
+        if (lastCrash != null) {
+            Toast.makeText(this, lastCrash + ". Game reloaded from your last save.", Toast.LENGTH_LONG).show();
+            lastCrash = null;
+        }
     }
 
     @Override
