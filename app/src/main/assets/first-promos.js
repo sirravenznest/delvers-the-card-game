@@ -2,7 +2,7 @@
 'use strict';
 // Set 1 promos: 78 cards earned only from the 26 Set 1 events (a creature, a spell and a piece of gear per event).
 // They use Set 1 keywords only, never appear in packs, and each event's cards match its story.
-const kwText={ward:'Warded',thorns:'Thorns',tough:'Tough',keen:'Keen',back:'Backstab',heal:'Healing (heals your hero for 1 each turn)',haste:'Haste (can act when summoned)',regen:'Regeneration (restores 2 health each turn)',mr:'Magic Resistance'};
+const kwText={ward:'Warded',thorns:'Thorns',tough:'Tough',keen:'Keen',back:'Backstab',heal:'Healing',haste:'Haste',regen:'Regeneration',mr:'Magic Resistance'};
 // id: creature row, spell row, gear row.
 // creature: name,class,cost,attack,health,keyword,second keyword,reach
 // spell: name,class,cost,target,kind,amount,text,secondary,bonus

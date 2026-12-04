@@ -325,7 +325,7 @@ if(EventCatalog){
   const cost=tuning.cost??baseCost+(support?1:0),scale=Math.floor(baseCost/2),movement=cls==='R'||cls==='T'?2:1;
   const tier=tierFor(event.id,cost),boost=tier===3?1:0;
   creatures.push([
-   creatureName,cls,cost,(tuning.atk??Math.min(4,baseCost-1))+boost,baseCost+1+boost,20-scale,
+   creatureName,cls,cost,tuning.atk??Math.min(4,baseCost-1),baseCost+1+boost,20-scale,
    7-scale,movement,16-scale,tier,'N',
    override?override[0]:keyword,1,support
   ]);
@@ -353,7 +353,7 @@ if(EventCatalog){
   if(bonus.mana)text+=` Gain ${bonus.mana} Mana this turn.`;
   if(bonus.draw)text+=` Draw ${bonus.draw} card${bonus.draw===1?'':'s'}.`;
   if(bonus.guard)text+=` The creature's Guard improves by ${bonus.guard}.`;
-  if(bonus.targetKw)text+=` An allied creature gains ${({ward:'Warded',thorns:'Thorns',tough:'Tough',keen:'Keen',back:'Backstab',heal:'Healing (heals your hero for 1 each turn)',haste:'Haste (can act when summoned)',regen:'Regeneration (restores 2 health each turn)',mr:'Magic Resistance (25% chance to block hostile spells)',lifelink:'Lifelink (heals your hero on a hit)',cleave:'Cleave (a kill earns an extra attack)',evasion:'Evasion (a successful Save means no spell damage)',dread:'Dread (adjacent foes lose movement when it is summoned)',blink:'Blink (the first attack against it each turn is harder to land)',charge:'Charge (+1 damage after moving)',sunder:'Sunder (a hit worsens the foe Guard)',wither:'Wither (a hit cuts the foe max health)',hide:'Stonehide (ignores the first damage it takes)',rites:'Last Rites (heals your hero when it falls)',smite:'Smite (+2 damage against Undead and Demons)'})[bonus.targetKw]}.`;
+  if(bonus.targetKw)text+=` An allied creature gains ${({ward:'Warded',thorns:'Thorns',tough:'Tough',keen:'Keen',back:'Backstab',heal:'Healing',haste:'Haste',regen:'Regeneration',mr:'Magic Resistance',lifelink:'Lifelink',cleave:'Cleave',evasion:'Evasion',dread:'Dread',blink:'Blink',charge:'Charge',sunder:'Sunder',wither:'Wither',hide:'Stonehide',rites:'Last Rites',smite:'Smite'})[bonus.targetKw]}.`;
   spells.push([spellName,cls,spellCost,supportRarity(tier,spellCost),target,kind,amount,text,secondary,bonus]);
   gear.push([gearName,slot,gearCost,supportRarity(tier,gearCost),effects]);
  });
@@ -363,7 +363,7 @@ const newAbilities={
  'Vaultblade Sellsword':['cleave'],'Mireback Crocodile':['cleave'],'Cairn Giant':['cleave'],'Gravelmaw Burrower':['cleave'],
  'Pitgate Liberator':['cleave','lifelink'],'Wardline Commander':['rally','cleave'],
  'Cloister Shadow':['back','evasion'],'Thornpath Stalker':['evasion'],'Mireglass Ferrier':['haste','evasion'],
- 'Wildward Tracker':['keen','evasion'],'Gatemarket Lookout':['evasion','rally'],'Gloamreef Lurker':['evasion'],
+ 'Wildward Tracker':['haste'],'Gatemarket Lookout':['evasion','rally'],'Gloamreef Lurker':['evasion'],
  'Gravebound Watcher':['dread'],'Cryptjaw Bonecaller':['wither'],
  'Riftwing Drake':['dread','haste'],'Cairn Lantern Wraith':['dread','drain'],'Cairnback Manticore':['dread'],
  'Dustveil Wisp':['blink'],'Veilwing Herald':['blink'],'Veilwing Courier':['blink','scout'],'Elder of the Green Court':['mr','blink'],
@@ -372,25 +372,30 @@ const newAbilities={
  'Vaultmark Saboteur':['sunder','keen'],'Vaultmark Informant':['sunder','tough'],'Gloomthread Cutter':['sunder','drain'],
  'Furnace Mechanic':['sunder','regen'],'Riftstone Colossus':['sunder','thorns'],'Stormglass Elemental':['sunder'],
  'Hollow Oath Revenant':['wither','regen'],'Gloomwing Moth':['wither'],'Veilglass Enchanter':['wither'],
- 'Breachway Cutthroat':['back','wither'],'Mirecoil Serpent':['wither'],
- 'Breachseal Automaton':['hide'],'Runeshell Guardian':['hide','ward'],'Accord Guardian':['hide','rally'],
- 'Mirehold Shieldbearer':['hide','regen'],'Wardroad Sentinel':['hide','ward'],'Ashen Wall Recruit':['hide'],
+ 'Breachway Cutthroat':['wither'],'Mirecoil Serpent':['wither'],
+ 'Breachseal Automaton':['hide'],'Runeshell Guardian':['hide','ward'],'Accord Guardian':['ward','thorns'],
+ 'Mirehold Shieldbearer':['regen'],'Wardroad Sentinel':['hide','ward'],'Ashen Wall Recruit':['hide'],
  'Vigil Bell Priest':['rites','heal'],'Covenant Healer':['rites'],'Candlelit Acolyte':['rites','tough'],
  'Oathroad Witness':['rites','lifelink'],'Chapel Lamplighter':['rites','scout'],'Shrineway Protector':['rites','mr'],
- 'Oathfire Exorcist':['smite','ward'],'Anvil Oathkeeper':['smite','keen'],'Ironmaw Peacemaker':['smite','tough'],
+ 'Oathfire Exorcist':['smite','ward'],'Anvil Oathkeeper':['keen'],'Ironmaw Peacemaker':['smite','tough'],
  'Basilisk Watcher':['smite','para'],
  'Vigil Shieldbearer':['hide','thorns'],'Marsh Surveyor':['blink'],'Roost Tender':['heal','hide'],'Cairn Echo-Seeker':['evasion'],
  'Keyward Scout':['blink','haste'],'Ledger Conservator':['hide','mr'],'Lantern Caravaner':['rally','charge'],
  'Boundary Gardener':['evasion','thorns'],'Blackfen Tender':['regen','hide'],'Versekeeper':['rally','rites'],
  'Foundry Apprentice':['hide','keen'],'Colossus Pathfinder':['keen','sunder'],'Sealway Negotiator':['scout','blink'],
  'Ashen Quartermaster':['hide','scout'],'Sera, Gate Warden':['rally','hide'],'Vhalra, the Breachwyrm':['dread','dbl'],'Silkroad Courier':['blink','poison'],
- 'Legion Remembrancer':['rites','rally'],'Cinder Nestkeeper':['dread'],'Duskbridge Sentinel':['dread','scout'],
+ 'Legion Remembrancer':['rites','regen'],'Cinder Nestkeeper':['dread'],'Duskbridge Sentinel':['dread','scout'],
  'Archive Pagekeeper':['scout','evasion'],'Tidewatch Diver':['blink'],'Thornwood Healer':['regen','evasion'],
- 'Starless Witness':['dread','mr'],'Dawnward Witness':['smite','rally'],'Mothlight Keeper':['blink','haste'],
+ 'Starless Witness':['dread','mr'],'Dawnward Witness':['smite','lifelink'],'Mothlight Keeper':['haste'],
  'Roadside Herbalist':['heal','evasion'],'Wildsong Player':['rally','evasion'],'Sealflare Technician':['keen','sunder'],
- 'Reefway Diver':['haste','evasion'],'Archive Lamplighter':['scout','wither'],'Groveheart Envoy':['regen','blink'],'Tempest Guide':['smite','mr'],'Briarpath Escort':['smite']
+ 'Reefway Diver':['haste','evasion'],'Archive Lamplighter':['scout','wither'],'Groveheart Envoy':['regen','blink'],'Tempest Guide':['smite','mr'],'Briarpath Escort':['smite'],'Ashen Wall Recruit':['thorns'],'Lantern Archive Scholar':['keen'],'Cairnroad Medic':['ward']
 };
 for(const row of creatures){const kw=newAbilities[row[0]];if(!kw)continue;row[11]=kw[0];row[12]=row[12]||1;row[13]=kw[1]}
+// Commons and uncommons carry one keyword, as in the first set; a second keyword marks a rare or better.
+// Uncommons keep a second keyword only where one keyword would copy another creature's profile.
+const twoKeywords=new Set(['Vigil Shieldbearer','Ruinshield Veteran','Colossus Pathfinder','Breachland Duelist', 'Shrineway Protector', 'Vigil Bell Priest', 'Cloister Shadow', 'Mireglass Smuggler', 'Thornpath Stalker', 'Hollowwood Beastfriend', 'Ridgehorn Stag', 'Cairn Lantern Wraith', 'Versekeeper', 'Veilwing Courier', 'Ashen Quartermaster', 'Silkroad Courier', 'Thornwood Healer', 'Mireglass Ferrier', 'Roadside Herbalist', 'Basilisk Watcher', 'Archive Lamplighter']);
+for(const row of creatures)if(row[9]<2&&!twoKeywords.has(row[0]))row[13]=undefined;
+for(const row of creatures)if(row[0]==='Wildward Tracker')row[2]=2;
 const api={id:'broken-wards',name:'Beyond the Broken Wards',creatures,spells,gear};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversSecondSet=api;
 })(typeof self!=='undefined'?self:globalThis);
