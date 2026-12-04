@@ -5,6 +5,8 @@ Progress is saved in the WebView's `localStorage` (key `delvers2`, with older sa
 
 ## Version 2.2.74
 
+- The header now shows Gold, Arcane Dust and the current event token (rotates and resets with each weekly event).
+
 - New Home screen: Story, weekly Event and Ranked tiles with art, Missions and Season pass panels, and Packs, Deck, Cards and Store shortcuts. The tab strip stays on every screen, with a new Home tab (the old Hub is now Home).
 - Ranked tile shows your rank badge; every rank now has its own emblem, used in the leaderboard, match intro and Profile. The Ranked screen shows progress to the next rank.
 - Deck Auto build now follows your active filters and tops up to 20 cards if too few match.
