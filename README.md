@@ -5,7 +5,7 @@ Progress is saved in the WebView's `localStorage` (key `delvers2`, with older sa
 
 ## Version 2.2.63
 
-- **Consistent ability wording.** Spells say "gains Regeneration" or "gains Healing", and gear lists the ability by name (Regeneration, Lifelink, Keen) instead of explaining it each time. Not device-tested.
+- **Consistent ability wording.** Spells say "gains Regeneration" or "gains Healing", and gear lists the ability by name (Regeneration, Lifelink, Keen) instead of explaining it each time. Spell text uses one wording for shared effects (damage, healing, refresh, push). Not device-tested.
 
 ## Version 2.2.62
 

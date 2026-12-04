@@ -63,7 +63,13 @@ SP.push(...SECOND.spells.map(a=>({t:'s',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg
 IT.push(...SECOND.gear.map(a=>({t:'i',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:'allyC',kind:'gear',d:a[4],txt:GT(a[4]),sub:CL[a[1]][0],slot:a[1],set:SECOND.id})));
 const EV=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
 const PROMOS=new Set(Object.values(EV.rotation).flatMap(r=>r.flatMap(e=>e.cards)));
-const ALL=[...CR,...SP,...IT],BN={};ALL.forEach(c=>{if(BN[c.name])throw new Error('Duplicate card: '+c.name);BN[c.name]=c;if(PROMOS.has(c.name))c.promo=true});
+// One wording for shared effects, so spell text reads the same in every set.
+const TIDY=[[/\bdmg\b/g,'damage'],[/Heal (\d+) to your hero and all your creatures/g,'Heal your hero and all your creatures for $1'],
+ [/(?:Refresh an allied creature so it can move and attack again|The creature refreshes: it may move and attack again this turn)/g,'An allied creature may move and attack again'],
+ [/A failed Save also pushes it one tile toward its own side if empty; a successful Save halves damage/g,'Failed Save: pushed back 1 tile if empty. Save halves damage'],
+ [/one tile toward its own side if empty/g,'back 1 tile if empty'],[/, then it leaps to/g,', then leaps to']];
+const tidy=s=>TIDY.reduce((x,[r,v])=>x.replace(r,v),s);
+const ALL=[...CR,...SP,...IT],BN={};ALL.forEach(c=>{if(c.t==='s'&&c.txt)c.txt=tidy(c.txt);if(BN[c.name])throw new Error('Duplicate card: '+c.name);BN[c.name]=c;if(PROMOS.has(c.name))c.promo=true});
 // Starter decks: 30 cards, Common and Uncommon only, at most 3 copies each. Choosing one after the tutorial adds these cards to your collection.
 const STARTERS=[
 {id:'iron',name:'Ironwall Vanguard',icon:'🛡️',tag:'Tough fighters and armour. Easy to learn.',cards:{'Squire':3,'Town Guard':3,'Pikeman':3,'Tusk Raider':2,'Bladedancer':2,'Dwarf Fighter':2,'Emberguard Knight':2,'Ogre':1,'Gargoyle':1,'Shield':2,'Leather Armor':1,'Long Sword':2,'Chain Mail':1,'Spear':1,'Tower Shield':1,'Potion of Healing':2,'Bless':1}},
