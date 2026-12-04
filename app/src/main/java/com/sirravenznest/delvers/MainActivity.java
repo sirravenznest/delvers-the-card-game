@@ -45,6 +45,9 @@ public final class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         // The layout is sized in fixed pixels; system font scaling makes stat labels overlap their numbers.
         settings.setTextZoom(100);
+        // Android WebView raises text below 8px by default, which crowds the 6-7px battle stat labels.
+        settings.setMinimumFontSize(6);
+        settings.setMinimumLogicalFontSize(6);
         // The page is bundled local content; it must reach Firebase over REST from a file:// origin.
         settings.setAllowUniversalAccessFromFileURLs(true);
         // If the renderer dies (for example low memory), reload the game instead of crashing the app.
