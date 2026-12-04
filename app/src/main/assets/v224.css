@@ -785,3 +785,6 @@ body.hubbg .welcome{background:#2a2118e6}
 .cosmeticPick small{font-size:10px;line-height:1.1;text-align:center}
 .cosmeticPick.selected{border-color:#e8bd70;box-shadow:0 0 0 1px #e8bd70}
 .cosmeticPick .d20{width:44px;height:48px}
+body.battle .tile .stat{min-width:0;overflow:hidden}
+body.battle .tile .stat strong{flex:none}
+body.battle .tile .stat b{flex:0 1 auto;min-width:0;overflow:hidden}
