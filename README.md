@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.65
+
+- **Tag plus number.** Stacking effects now read like gear: "It gets +2 Guard", "gets -1 movement next turn", "gets -2 attack for the battle", "+2 attack, +2 health, Keen". Not device-tested.
+
 ## Version 2.2.64
 
 - **Uniform keyword text.** Every keyword now reads "Name: effect" (Healing, Regeneration, Rally, Scout and so on), and Poison, Paralysis and Double attack use the same phrasing. Spells and gear reuse the keyword names, so "Keen aim" is now just Keen. Not device-tested.

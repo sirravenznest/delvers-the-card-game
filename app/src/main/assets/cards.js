@@ -67,7 +67,9 @@ const PROMOS=new Set(Object.values(EV.rotation).flatMap(r=>r.flatMap(e=>e.cards)
 const TIDY=[[/\bdmg\b/g,'damage'],[/Heal (\d+) to your hero and all your creatures/g,'Heal your hero and all your creatures for $1'],
  [/(?:Refresh an allied creature so it can move and attack again|The creature refreshes: it may move and attack again this turn)/g,'An allied creature may move and attack again'],
  [/A failed Save also pushes it one tile toward its own side if empty; a successful Save halves damage/g,'Failed Save: pushed back 1 tile if empty. Save halves damage'],
- [/one tile toward its own side if empty/g,'back 1 tile if empty'],[/, then it leaps to/g,', then leaps to'],[/Keen aim/g,'Keen'],[/The creature's Guard improves by (\d+)/g,'Its Guard improves by $1']];
+ [/one tile toward its own side if empty/g,'back 1 tile if empty'],[/, then it leaps to/g,', then leaps to'],[/Keen aim/g,'Keen'],[/Its Guard improves by (\d+)/g,'It gets +$1 Guard'],[/loses (\d+) movement on its next turn/g,'gets -$1 movement next turn'],
+ [/loses (\d+) attack for the battle, to a minimum of \d+/g,'gets -$1 attack for the battle'],[/\+(\d+) attack and \+(\d+) health and gains Keen/g,'+$1 attack, +$2 health, Keen'],
+ [/\+(\d+) attack and \+(\d+) health/g,'+$1 attack, +$2 health'],[/The creature's Guard improves by (\d+)/g,'It gets +$1 Guard']];
 const tidy=s=>TIDY.reduce((x,[r,v])=>x.replace(r,v),s);
 const ALL=[...CR,...SP,...IT],BN={};ALL.forEach(c=>{if(c.t==='s'&&c.txt)c.txt=tidy(c.txt);if(BN[c.name])throw new Error('Duplicate card: '+c.name);BN[c.name]=c;if(PROMOS.has(c.name))c.promo=true});
 // Starter decks: 30 cards, Common and Uncommon only, at most 3 copies each. Choosing one after the tutorial adds these cards to your collection.
