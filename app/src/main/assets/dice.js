@@ -68,7 +68,7 @@ function buy(save,id){
  if(item.id!==id||!item.price)throw new Error('That die is not available to buy.');
  if(save.cosmetics.dice.includes(id))throw new Error('That die is already unlocked.');
  if(save.gold<item.price)throw new Error('You need more gold for that die.');
- save.gold-=item.price;save.cosmetics.dice.push(id);save.cosmetics.die=id;
+ save.gold-=item.price;save.cosmetics.dice.push(id);
  return item;
 }
 function equip(save,id){

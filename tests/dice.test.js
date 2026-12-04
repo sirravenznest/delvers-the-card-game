@@ -11,7 +11,7 @@ assert.equal(D.valid('__proto__'),'classic');
 for(const d of D.CATALOG.filter(d=>d.price)){
  const s={gold:d.price,cosmetics:D.clean(null)};
  assert.throws(()=>D.equip(s,d.id),/Unlock/);
- D.buy(s,d.id);assert.equal(s.gold,0);assert.equal(s.cosmetics.die,d.id);
+ D.buy(s,d.id);assert.equal(s.gold,0);assert.notEqual(s.cosmetics.die,d.id);
  assert.deepEqual(D.clean(JSON.parse(JSON.stringify(s.cosmetics))),s.cosmetics);
  const before=JSON.stringify(s);
  assert.throws(()=>D.buy(s,d.id),/already/);assert.equal(JSON.stringify(s),before);
