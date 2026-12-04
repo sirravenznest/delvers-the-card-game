@@ -160,7 +160,7 @@ button{cursor:pointer}button:disabled{cursor:default}
 .welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none;padding:7px 10px;margin:0}
 .welcome>div:first-child{min-width:0}.welcome small{display:block;font-size:11px;margin-top:3px}
 .welcome .bar{flex:none;flex-wrap:nowrap;margin:0;gap:5px}.welcome .btn{font-size:12px;padding:5px 8px;min-height:32px}
-body[data-view="hub"] .navbar+.sw{display:none}
+
 .hubGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .hubTile{display:flex;flex-direction:column;gap:4px;padding:12px;background:#171e30c4;border:2px solid #8a9ab8;color:#fff;text-align:left;min-height:76px;border-radius:4px}
 .hubTile strong{font-size:17px}.hubTile small{font-size:12px;color:#c5d3e6}.hubTile:first-child{border-color:#f3ca69}
@@ -788,3 +788,68 @@ body.hubbg .welcome{background:#2a2118e6}
 body.battle .tile .stat{min-width:0;overflow:hidden}
 body.battle .tile .stat strong{flex:none}
 body.battle .tile .stat b{flex:0 1 auto;min-width:0;overflow:hidden}
+.homeHero{display:grid;grid-template-columns:minmax(150px,.55fr) minmax(0,.35fr) minmax(0,1.5fr);height:clamp(200px,calc(100dvh - 150px),330px);margin-top:8px;gap:10px}
+.homeLeft{grid-column:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.homeRight{grid-column:3;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.homePanel{display:flex;flex-direction:column;justify-content:center;gap:2px;flex:0 1 74px;padding:8px 10px;text-align:left;color:#fff;border:2px solid #8fb4e8;border-radius:8px;background:linear-gradient(90deg,#0b2a4ae6,#0b2a4a99)}
+.homePanel.pass{border-color:#f3ca69;background:linear-gradient(90deg,#4a2f0be6,#4a2f0b99)}
+.homePanel strong{font-size:15px}.homePanel small{font-size:11px;color:#dce8f8}
+.homeTile{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px 10px;text-align:left;color:#fff;border:2px solid #8fb4e8;border-radius:8px;background:#101828;min-height:0;box-shadow:0 2px 10px #0008}
+.homeStory{flex:1.3;border-color:#f3ca69;background:var(--scene) center/cover no-repeat}
+.homeModes{flex:1.1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
+.homeModes .homeTile{min-width:0}.homeRanked{background:radial-gradient(circle at 50% 35%,#c9812a,#3a1020 70%)}
+.homeArt{position:absolute;inset:0}.homeArt svg{width:100%;height:100%;display:block}
+.homeLabel{position:relative;z-index:3;display:flex;flex-direction:column;gap:1px;min-width:0;width:calc(100% + 20px);margin:0 -10px -8px;padding:4px 10px 5px;background:linear-gradient(90deg,#0b0f1ae6,#0b0f1a99 70%,#0b0f1a55);text-shadow:0 1px 4px #000}
+.homeLabel strong{font-size:clamp(16px,2.4vw,20px);line-height:1.05;letter-spacing:.02em}.homeLabel small{font-size:11px;color:#eaf1fb;overflow-wrap:anywhere}
+.homeStory .homeLabel strong{font-size:clamp(22px,3.6vw,30px)}.homeStory .homeSprite{width:clamp(56px,10vw,84px);height:clamp(56px,10vw,84px);right:12px;top:6px}
+.homeSprite{position:absolute;z-index:2;top:4px;width:clamp(34px,6vw,46px);height:clamp(34px,6vw,46px);pointer-events:none}.homeSprite svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px #000)}
+.homeSprite.r{right:6px}.homeSprite.l{left:6px}.homeSprite.l svg{transform:scaleX(-1)}
+.homeVs{position:absolute;inset:0}.homeVs .homeSprite.l{left:8px}.homeVs .homeSprite.r{right:8px}
+.homeUtils{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:none}
+.homeUtil{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:4px 6px;color:#1b2a44;font-weight:700;font-size:13px;background:linear-gradient(#f6fbff,#cfe0f3);border:2px solid #fff;border-radius:6px;box-shadow:0 2px 6px #0007}
+.homeIcon{display:inline-flex;width:22px;height:30px;align-items:center;justify-content:center;flex:none}.homePackArt svg,.homeBack .cardBack{width:22px;height:30px;display:block}.homeGlyph{font-size:20px}
+@media(max-height:420px){.homeHero{margin-top:4px}}
+@media(max-width:600px){.homeHero{grid-template-columns:minmax(0,.7fr) 0 minmax(0,1.4fr)}}
+.hubBrand{display:flex;align-items:center;gap:8px;min-width:0}
+.brandEmblem{flex:none;width:34px;height:34px;filter:drop-shadow(0 0 6px #f3ca69aa)}.brandEmblem svg{width:100%;height:100%;display:block}
+.hubBrand h1{display:flex;flex-direction:column;gap:0;margin:0}
+.hubBrand h1 span{font:900 clamp(20px,3.4vw,28px)/1 Georgia,serif;letter-spacing:.14em;background:linear-gradient(#fff6cf,#f3ca69 55%,#d9822b);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.6px #5a3414;filter:drop-shadow(0 2px 0 #4a2a12) drop-shadow(0 0 8px #f29e4577)}
+.hubBrand h1 em{font:700 10px/1.2 Arial,sans-serif;font-style:normal;letter-spacing:.42em;text-transform:uppercase;color:#bcd2ee;margin-top:2px}
+.hubBrand small{display:none}
+
+.homeStory{box-shadow:inset 0 0 0 2px #f3ca69,inset 0 0 40px #000a,0 0 14px #f3ca6966}
+.homeStory::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 35% 45%,#ffd98a33,transparent 60%),linear-gradient(0deg,#0b0f1acc,transparent 55%);z-index:1}
+.homeBook{position:absolute;z-index:2;left:10px;top:8px;width:clamp(70px,12vw,110px);filter:drop-shadow(0 3px 5px #000)}
+.homeRanked{box-shadow:inset 0 0 0 2px #f3ca69,inset 0 0 30px #000a}
+.homeSwords{position:absolute;left:50%;top:6px;width:clamp(42px,7vw,60px);transform:translateX(-50%);filter:drop-shadow(0 2px 4px #000)}
+.homeRankCorner{position:absolute;right:6px;bottom:6px;z-index:4}
+@media (prefers-reduced-motion:no-preference){.homeStory .homeBook{animation:homeBookGlow 3s ease-in-out infinite}@keyframes homeBookGlow{50%{filter:drop-shadow(0 0 10px #ffd98a)}}}
+.homeStory .homeSprite.d{right:clamp(70px,13vw,110px);top:2px;width:clamp(64px,11vw,96px);height:clamp(64px,11vw,96px)}.homeStory .homeSprite.d svg{transform:scaleX(-1)}
+.homeStory{background:linear-gradient(#2a0f3a55,#120818aa),var(--scene) center/cover no-repeat}
+.homeStory{background:#1b0b3a}.homeStory::before{display:none}
+.homeStoryArt{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.homeStory .homeSprite{z-index:2}.homeStory .homeSprite svg{filter:drop-shadow(0 0 6px #ffd98a) drop-shadow(0 2px 3px #000)}
+.homeBook{z-index:3}
+.homeStory .homeLabel{background:none;width:auto;margin:0;position:absolute;left:12px;bottom:6px;text-shadow:0 2px 6px #000,0 0 12px #000}
+.homeStory .homeLabel strong{font-size:clamp(24px,4vw,34px);letter-spacing:.06em;text-transform:uppercase;color:#ffe9a8}
+.homeBook{width:clamp(48px,8vw,72px);top:6px}
+.homeStory .homeSprite.d{right:auto;left:42%;top:4px}
+
+.rankEmblem{display:block}.rankBadge .rankEmblem.inline{width:18px;height:16px;flex:none}
+.homeRankCorner{display:flex;flex-direction:column;align-items:center;gap:0;right:8px;bottom:4px;top:auto}.homeRankCorner .big{width:clamp(36px,6vw,54px);height:clamp(36px,6vw,54px);filter:drop-shadow(0 2px 4px #000)}.homeRankCorner small{font-size:10px;font-weight:800;color:#fff3d4;text-shadow:0 1px 3px #000}
+.homeRanked .homeLabel{width:calc(100% - 70px);margin-right:0;background:none;position:absolute;left:10px;bottom:6px}
+.homeRanked .homeVs .homeSprite{top:8px}
+.homeEvent .homeLabel{width:100%}
+.rankHero{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:8px;border:1px solid var(--rank);border-radius:10px;background:radial-gradient(circle at 12% 50%,color-mix(in srgb,var(--rank) 35%,transparent),#100d18 70%)}
+.rankHero .hero{width:72px;height:72px;filter:drop-shadow(0 0 8px var(--rank))}.rankHeroTxt{display:flex;flex-direction:column}.rankHeroTxt strong{font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:var(--rank)}.rankProg{font-size:12px;color:#eaf1fb}
+.homeRanked .homeVs .homeSprite{width:38px;height:38px;top:3px}.homeRanked .homeVs .homeSprite.l{left:6px}.homeRanked .homeVs .homeSprite.r{right:auto;left:calc(50% + 40px)}
+.homeStory .homeSprite.d{left:34%;top:2px;width:clamp(76px,13vw,110px);height:clamp(76px,13vw,110px)}
+.homeStory .homeSprite.r{right:clamp(60px,15vw,120px);top:6px;width:clamp(70px,12vw,100px);height:clamp(70px,12vw,100px)}
+.homeRanked .homeVs .homeSprite{width:46px;height:46px}.homeRanked .homeVs .homeSprite.l{left:calc(50% - 80px)}.homeRanked .homeVs .homeSprite.r{left:calc(50% + 36px)}
+.homeRanked .homeSwords{left:40%}.homeRanked .homeVs .homeSprite.l{left:calc(40% - 78px)}.homeRanked .homeVs .homeSprite.r{left:calc(40% + 22px)}
+.homeRanked .homeSwords{left:50%;width:clamp(40px,6vw,52px)}.homeRanked .homeVs .homeSprite{width:36px;height:36px;top:4px}.homeRanked .homeVs .homeSprite.l{left:calc(50% - 64px)}.homeRanked .homeVs .homeSprite.r{left:calc(50% + 28px)}
+.homeRankCorner{right:6px;top:3px;bottom:auto}.homeRankCorner .big{width:34px;height:34px}
+.homeStory .homeSprite.d{left:40%}.homeStory .homeSprite.r{right:auto;left:calc(40% + clamp(60px,10vw,84px))}
+.homeRanked .homeVs .homeSprite.l{left:calc(50% - 52px)}.homeRanked .homeVs .homeSprite.r{left:calc(50% + 18px)}
+.homeRanked .homeVs .homeSprite.l{left:calc(50% - 42px)}.homeRanked .homeVs .homeSprite.r{left:calc(50% + 6px)}.homeRanked .homeSwords{z-index:3}
+.deckWorkspace .dkbar .autoMsg{grid-column:1/-1;font-size:10px;line-height:1.2;color:#b9e7a6}

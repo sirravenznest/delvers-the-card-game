@@ -8,7 +8,7 @@ let browser;
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{localStorage.delvers_mute='1';localStorage.delvers_consent='2026-11-09'});
  await page.goto(url);await page.locator('.titleActions .pri').click();await page.click('[data-a="tutskipmenu"]');
- await page.locator('[data-a="nav"][data-v="events"]:visible').click();
+ await page.locator('[data-a="nav"][data-v="events"]:visible').first().click();
  assert(await page.locator('.eventPage').isVisible(),'event page renders');
  assert.match(await page.locator('.eventPage').innerText(),/Ends in/,'event page shows expiry timer');
  assert.equal(await page.locator('.eventHeroArt svg').count(),2);

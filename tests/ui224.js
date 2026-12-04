@@ -22,7 +22,7 @@ async function run(){
  await firstRun.addInitScript(()=>{if(localStorage.getItem('delvers_mute')===null)localStorage.setItem('delvers_mute','1')});
  const intro=await firstRun.newPage();await intro.goto(URL);
  assert.equal(await intro.locator('.titleScreen').count(),1,'new players see the branded title screen');
- assert.equal(await intro.locator('.hubTile').count(),0,'new players do not skip the title screen');
+ assert.equal(await intro.locator('.homeHero').count(),0,'new players do not skip the title screen');
  assert(await intro.evaluate(()=>{const r=document.querySelector('.titlePanel').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}),'title screen fits a short landscape viewport');
  await intro.click('[data-a="snd"]');
  assert.equal(await intro.evaluate(()=>MUS.mode),'title','title music starts after a user gesture');
@@ -35,11 +35,11 @@ async function run(){
  assert(await intro.evaluate(()=>agreed()),'online consent is recorded');
  await intro.click('[data-a="titleoffline"]');
  assert.equal(await intro.locator('#welcomeName').count(),1,'new players get the tutorial choice after the title');
- assert.equal(await intro.locator('.hubTile').count(),0,'welcome comes before the full hub');
+ assert.equal(await intro.locator('.homeHero').count(),0,'welcome comes before the full hub');
  await intro.click('[data-a="tutstart"]');
  assert(await intro.evaluate(()=>G.tut&&G.lesson.step===0),'Learn to play starts the first guided lesson');
  await intro.click('[data-a="tutskip"]');
- assert.equal(await intro.locator('.hubTile').count(),13,'skipping the lesson enters the hub without an account');
+ assert.equal(await intro.locator('.homeHero').count(),1,'skipping the lesson enters the hub without an account');
  assert.equal(await intro.evaluate(()=>S.sp),'none','skip is saved for future launches');
  const returning=await intro.evaluate(()=>{S.gold=731;S.prog=4;sv();return S});
  await intro.evaluate(()=>{localStorage.setItem('delvers_mute','1');localStorage.setItem('delvers_mus','1');localStorage.setItem('delvers_title_seen','1')});
@@ -50,8 +50,8 @@ async function run(){
  assert(await intro.evaluate(()=>agreed()&&mute&&musOff&&MUS.mode===null),'consent and muted audio preferences survive launch');
  assert.equal(await intro.locator('[data-a="agree"]').count(),0,'returning players are not forced to repeat consent');
  await intro.click('[data-a="titlecontinue"]');
- assert.equal(await intro.locator('.hubTile').count(),13,'Continue immediately enters the hub without waiting for animation');
- await intro.locator('.hubTile[data-v="deck"]').click();
+ assert.equal(await intro.locator('.homeHero').count(),1,'Continue immediately enters the hub without waiting for animation');
+ await intro.locator('.homeHero [data-v="deck"]').click();
  assert.equal(await intro.locator('.titleScreen').count(),0,'normal menu navigation does not replay the title');
  await intro.evaluate(()=>{S.sp='done';sv()});await intro.reload();await intro.click('[data-a="titlecontinue"]');
  assert.equal(await intro.locator('#welcomeName').count(),0,'completed tutorials are not prompted again');
@@ -61,7 +61,7 @@ async function run(){
  for(const [w,h] of sizes){
   const {page:p,context,errors}=await pageFor(w,h);
   assert.equal(await p.evaluate(()=>V.saveMsg),'','new save has no false storage warning');
-  assert.equal(await p.locator('.hubTile').count(),13);
+  assert.equal(await p.locator('.homeHero').count(),1);
   assert.equal(await p.locator('.hubHeader').count(),1,'one combined hub header');
   assert.equal(await p.locator('[data-a="tutstart"]').count(),1,'no duplicate tutorial prompts');
   for(const tab of tabs){
@@ -199,7 +199,7 @@ async function run(){
    G.b=Array.from({length:NT},(_,i)=>{const u=mk(creatures[i%creatures.length]);u.o=i%2?'e':'p';u.sP=1;u.sA=1;u.sI=1;u.k2='tough thorns lifelink';return u});
    G.p.hand=Array.from({length:7},(_,i)=>mk(creatures[i]));render();
    const bad=[];
-   if(document.querySelector('.nav,.hubGrid'))bad.push('menu navigation leaked into battle');
+   if(document.querySelector('.nav,.homeHero'))bad.push('menu navigation leaked into battle');
    for(const tile of document.querySelectorAll('.tile.u')){
     const r=tile.getBoundingClientRect();
     const mine=G.b[+tile.dataset.i].o=='p',style=getComputedStyle(tile);
