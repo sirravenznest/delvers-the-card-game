@@ -25,7 +25,7 @@ async function run(){
   await p.click('[data-a="tutskipmenu"]');
   assert.equal(await p.locator('[data-v="emotes"]').count(),0,'no separate emote menu destination');
   assert.equal(await p.evaluate(()=>S.cosmetics.emotes.length),6,'new players start with all six text phrases');
-  await p.click('.hubTile[data-v="store"]');
+  await p.click('.homeHero [data-v="store"]');
   assert.equal(await p.locator('.emoteProduct').count(),0,'Store shows only the selected category');
   assert.equal(await p.locator('#storeContent [data-a="buy"]').count(),1);
   await p.click('[data-a="storecategory"][data-k="starters"]');
@@ -60,11 +60,11 @@ async function run(){
   await p.evaluate(()=>{S.cosmetics.emotes=['hello','goodgame','ember'];sv()});
   await p.reload();await p.click('[data-a="titlecontinue"]');
   assert.deepEqual(await p.evaluate(()=>({gold:S.gold,owned:S.cosmetics.emotes.includes('ember'),text:DelversEmotes.defaults.every(id=>S.cosmetics.emotes.includes(id))})),{gold:50,owned:true,text:true},'existing saves retain graphics and gain all text emotes without spending gold');
-  await p.click('.hubTile[data-v="profile"]');
+  await p.click('.nav [data-v="profile"]');
   assert.equal(await p.locator('.emoteProduct,[data-a="emotemute"],[data-v="emotes"]').count(),0,'Profile has no redundant emote section');
   await p.evaluate(()=>{V.v='store';V.storeTab='emotes';render()});
   assert((await p.locator('[data-emote="ember"]').innerText()).includes('Owned'));
-  await p.evaluate(()=>{newGame(0,1);V.intro=null;render()});
+  await p.evaluate(()=>{S.cosmetics.emoteEq=[...eqEmotes().slice(0,5),'ember'];sv();newGame(0,1);V.intro=null;render()});
   await p.click('[data-a="emotetoggle"]');
   await fits(p,'#emoteDialog');
   assert((await p.locator('[data-a="emotesend"][data-k="thanks"]').innerText()).includes('You have my thanks.'));

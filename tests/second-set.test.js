@@ -160,7 +160,7 @@ test('secondary effects resolve for either player without modifying base cards',
   assert.equal(C.BN.Squire.k2,undefined);
  }
 });
-test('new support grants Haste to a fresh ally and mass Warded only to allies',()=>{
+test('new support grants Haste to a fresh ally and mass Ward only to allies',()=>{
  for(const side of ['p','e']){
   const enemy=E.opp(side),g=state();
   const fresh={...E.mk(C.BN.Hunter),o:side,fresh:1,ready:false,mv:0};

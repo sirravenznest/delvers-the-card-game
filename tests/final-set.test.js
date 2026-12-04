@@ -31,7 +31,7 @@ test('eight class-based additions keep all cards, rarities, starter decks and ac
  assert(C.STARTERS.every(s=>s.list.every(n=>!cases.some(([name])=>name===n))),'no automatic starter unlocks');
  for(const c of cards)assert(C.packSlots(1).some(w=>w[c.rar]>0),'all eight can be obtained from ordinary packs');
 });
-test('Warded applies once after saves to every damaging spell, for both seats and resistant targets',()=>{
+test('Ward applies once after saves to every damaging spell, for both seats and resistant targets',()=>{
  const damage=C.SP.filter(c=>['dmg','aoe','turn',...Object.keys(E.AREA)].includes(c.kind));
  for(const side of ['p','e'])for(const mr of [false,true])for(const spell of damage)for(let seed=1;seed<=100;seed++){
   const normal=state(seed,side,false,mr),target={side:side==='p'?'e':'p',c:normal.b[4]};
@@ -41,10 +41,10 @@ test('Warded applies once after saves to every damaging spell, for both seats an
    const before=100-normal.b[i].hp,after=100-warded.b[i].hp;
    assert.equal(after,before>1?Math.max(1,before-2):before,spell.name+' seed '+seed+' seat '+side);
   }
-  assert.equal(warded.rs,normal.rs,'Warded introduces no extra randomness');
+  assert.equal(warded.rs,normal.rs,'Ward introduces no extra randomness');
  }
 });
-test('Warded does not alter physical damage, sleep, healing, heroes or zero damage',()=>{
+test('Ward does not alter physical damage, sleep, healing, heroes or zero damage',()=>{
  const g=state(9,'p',true),u=g.b[4];
  E.dmg('e',u,4);assert.equal(u.hp,96,'combat and nonspell damage unchanged');
  E.heal('e',u,2);assert.equal(u.hp,98);

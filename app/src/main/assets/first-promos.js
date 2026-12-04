@@ -2,7 +2,7 @@
 'use strict';
 // Set 1 promos: 78 cards earned only from the 26 Set 1 events (a creature, a spell and a piece of gear per event).
 // They use Set 1 keywords only, never appear in packs, and each event's cards match its story.
-const kwText={ward:'Warded',thorns:'Thorns',tough:'Tough',keen:'Keen',back:'Backstab',heal:'Healing',haste:'Haste',regen:'Regeneration',mr:'Magic Resistance'};
+const kwText={ward:'Ward',thorns:'Thorns',tough:'Tough',keen:'Keen',back:'Backstab',heal:'Healing',haste:'Haste',regen:'Regeneration',mr:'Magic Resistance'};
 // id: creature row, spell row, gear row.
 // creature: name,class,cost,attack,health,keyword,second keyword,reach
 // spell: name,class,cost,target,kind,amount,text,secondary,bonus
@@ -94,7 +94,7 @@ const defs={
   ['Beacon Lantern','I',3,{atk:1,hp:1,kw:'ward'}]],
  'thornwreath-arch':[
   ['Archway Briar-Tender','N',4,2,4,'regen','thorns',1],
-  ['Briar Boon','N',3,'allyC','bless',1,'An allied creature gets +1 attack and +1 health. The creature gains Warded.',,{targetKw:'ward'}],
+  ['Briar Boon','N',3,'allyC','bless',1,'An allied creature gets +1 attack and +1 health. The creature gains Ward.',,{targetKw:'ward'}],
   ['Thornhedge Gauntlets','A',3,{ac:-1,init:1,kw:'thorns'}]],
  'hollow-oak-hearth':[
   ['Hollow-Oak Hearthkeeper','N',5,3,5,'regen','heal',1],

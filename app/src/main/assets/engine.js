@@ -30,7 +30,7 @@ function heal(s,c,n){ev({k:'heal',i:ix(c),s,n});const before=c?c.hp:G[s].hp;if(c
 const WARD=2;
 const spellDamage=(c,n)=>c&&has(c,'ward')&&n>1?Math.max(1,n-WARD):n;
 const half=(x,n)=>saves(x)?(has(x,'evasion')?0:n>>1):n;
-function spellDmg(s,c,n){if(n<=0){if(c)log(`${c.name} evades the spell.`,'status',s);return}const amount=spellDamage(c,n);if(amount<n)log(`${c.name}'s Warded reduces spell damage by ${n-amount}.`,'status',s);dmg(s,c,amount)}
+function spellDmg(s,c,n){if(n<=0){if(c)log(`${c.name} evades the spell.`,'status',s);return}const amount=spellDamage(c,n);if(amount<n)log(`${c.name}'s Ward reduces spell damage by ${n-amount}.`,'status',s);dmg(s,c,amount)}
 function saves(c){if(!c)return 0;const r=d20(),k=r>=c.save;ev({k:'roll',s:c.o,n:r,text:`${c.name} Save · needs ${c.save}+`});log(`${c.name} Save: rolls ${r} (needs ${c.save}+): ${k?'resisted':'failed'}.`,'roll',c.o);return k}
 function roll(a,ac){const need=Math.min(20,Math.max(2,a.thac0-ac-(has(a,'keen')?1:0))),r=d20(),hit=r==20||(r>1&&r>=need);ev({k:'roll',s:a.o,n:r,text:`${a.name} attack · needs ${need}+`});log(`${a.name} rolls ${r} (needs ${need}+): ${r==20?'CRIT!':hit?'hit':'miss'}`,'roll',a.o);return hit?(r==20?2:1):0}
 function move(s,from,to){const u=G.b[from];G.b[to]=u;G.b[from]=null;u.mv-=dist(from,to);u.moved=1;ev({k:'mov',i:to,s});log(`${u.name} moves R${row(from)+1} C${from%COLS+1} to R${row(to)+1} C${to%COLS+1} (${u.mv}/${u.init} movement left).`,'move',s)}

@@ -99,7 +99,7 @@ const spells=[
  ['Sap of Renewal','N',2,0,'ally','heal',5,'Heal 5. Heal your hero for 1.',undefined,{heroHeal:1}],
  ['Groveheart Growth','N',4,1,'allyC','bless',2,'An allied creature gets +2 attack and +2 health. The creature gains Thorns.',undefined,{targetKw:'thorns'}],
  ['Rootbound Surge','N',5,2,'any','splash',4,'4 damage to a creature and 2 to each touching enemy. Save halves. Heal your hero for 1.',2,{heroHeal:1}],
- ['Rain on the Ruins','N',7,2,'none','mheal',3,'Heal 3 to your hero and all your creatures. Your creatures gain Warded.',undefined,{allKw:'ward'}],
+ ['Rain on the Ruins','N',7,2,'none','mheal',3,'Heal 3 to your hero and all your creatures. Your creatures gain Ward.',undefined,{allKw:'ward'}],
  ['Song of the Far Road','J',3,0,'none','draw',1,'Draw 1 card. Heal your hero for 1 and gain 1 Mana this turn.',undefined,{heroHeal:1,mana:1}],
  ['Courage in Chorus','J',4,1,'allyC','bless',1,'An allied creature gets +1 attack and +1 health and gains Keen aim.',undefined,{targetKw:'keen'}],
  ['Ballad of Awakening','J',3,1,'allyC','haste',0,'Refresh an allied creature so it can move and attack again. Heal your hero for 1.',undefined,{heroHeal:1}],
@@ -353,7 +353,7 @@ if(EventCatalog){
   if(bonus.mana)text+=` Gain ${bonus.mana} Mana this turn.`;
   if(bonus.draw)text+=` Draw ${bonus.draw} card${bonus.draw===1?'':'s'}.`;
   if(bonus.guard)text+=` The creature's Guard improves by ${bonus.guard}.`;
-  if(bonus.targetKw)text+=` An allied creature gains ${({ward:'Warded',thorns:'Thorns',tough:'Tough',keen:'Keen',back:'Backstab',heal:'Healing',haste:'Haste',regen:'Regeneration',mr:'Magic Resistance',lifelink:'Lifelink',cleave:'Cleave',evasion:'Evasion',dread:'Dread',blink:'Blink',charge:'Charge',sunder:'Sunder',wither:'Wither',hide:'Stonehide',rites:'Last Rites',smite:'Smite'})[bonus.targetKw]}.`;
+  if(bonus.targetKw)text+=` An allied creature gains ${({ward:'Ward',thorns:'Thorns',tough:'Tough',keen:'Keen',back:'Backstab',heal:'Healing',haste:'Haste',regen:'Regeneration',mr:'Magic Resistance',lifelink:'Lifelink',cleave:'Cleave',evasion:'Evasion',dread:'Dread',blink:'Blink',charge:'Charge',sunder:'Sunder',wither:'Wither',hide:'Stonehide',rites:'Last Rites',smite:'Smite'})[bonus.targetKw]}.`;
   spells.push([spellName,cls,spellCost,supportRarity(tier,spellCost),target,kind,amount,text,secondary,bonus]);
   gear.push([gearName,slot,gearCost,supportRarity(tier,gearCost),effects]);
  });

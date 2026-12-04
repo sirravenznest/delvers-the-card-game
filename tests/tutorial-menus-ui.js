@@ -149,7 +149,7 @@ async function restoreStorage(page){await page.evaluate(()=>{Storage.prototype.s
  assert.equal(migrated.tutorialMenus.stage,'pack','cloud/save sanitizer retains the reward marker');
  const z=await player(migrated);
  assert.equal(await z.page.evaluate(()=>S.packs.std),migrated.packs.std,'restoring to another device does not grant again');
- await y.page.click('.hubTile[data-v="deck"]');
+ await y.page.click('.homeHero [data-v="deck"]');
  assert.equal(await y.page.locator('#tutorialMenus').count(),0,'normal Deck has no tutorial instructions');
  await y.page.click('[data-a="nav"][data-v="packs"]');
  assert.equal(await y.page.locator('#tutorialMenus').count(),0,'normal Packs has no tutorial instructions');
@@ -167,7 +167,7 @@ async function restoreStorage(page){await page.evaluate(()=>{Storage.prototype.s
  await y.page.click('[data-a="packextrasask"]');
  assert(await y.page.evaluate(ids=>V.packQuote.cards.every(c=>ids.includes(c.id)),receipts.tutorial),'tutorial breakdown never targets the later normal pack');
  await y.page.click('[data-a="packextrascancel"]');await y.page.click('[data-a="packreviewclose"]');
- await y.page.click('[data-a="tutorialleave"]');await y.page.click('.hubTile[data-v="deck"]');
+ await y.page.click('[data-a="tutorialleave"]');await y.page.click('.homeHero [data-v="deck"]');
  assert.equal(await y.page.locator('#tutorialMenus').count(),0,'leaving tutorial removes guidance from normal Deck');
  assert.deepEqual([...x.errors,...y.errors,...z.errors,...failed.errors],[]);
  await x.context.close();await y.context.close();await z.context.close();await failed.context.close();
