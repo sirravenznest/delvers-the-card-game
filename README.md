@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.63
+
+- **Consistent ability wording.** Spells say "gains Regeneration" or "gains Healing", and gear lists the ability by name (Regeneration, Lifelink, Keen) instead of explaining it each time. Not device-tested.
+
 ## Version 2.2.62
 
 - **Set 2 balance.** Commons and most uncommons now carry one keyword, like Set 1. A second keyword stays on rares and above, and on a few uncommons that would otherwise copy another creature. Legendary event creatures lose 1 attack, and the Sera lookalikes (Accord Guardian, Legion Remembrancer, Dawnward Witness) now have their own abilities.
