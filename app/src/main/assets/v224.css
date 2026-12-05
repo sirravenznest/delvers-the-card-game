@@ -855,3 +855,30 @@ body.battle .tile .stat b{flex:0 1 auto;min-width:0;overflow:hidden}
 .wallet .dust{border-color:#b98cff;color:#ead9ff}.wallet .tok{border-color:#75c8ff}
 .wallet .wlIcon{width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:12px;line-height:1}.wallet .wlIcon svg{width:100%;height:100%;display:block}
 .navbar .gold.wallet{padding:0;background:none;border:0;border-radius:0}
+.homeFanWrap{display:inline-flex;align-items:center;justify-content:center}.homeFan{width:24px;height:28px;display:block}
+
+/* Collection as a card album binder */
+.collectionWorkspace.binder{gap:0;border-radius:12px;overflow:hidden;border:2px solid #f3ca69;background:#4a1a18;box-shadow:0 4px 14px #000a}
+.binder .binderCover{background:linear-gradient(135deg,#7a2f2a,#4a1a18);border-right:6px solid #2e100f;box-shadow:inset -3px 0 6px #0008;padding:8px;border-radius:0}
+.binder .binderCover .dkt{display:flex;flex-direction:column;gap:2px;align-items:flex-start;color:#f3ca69;text-transform:uppercase;letter-spacing:.12em;font-size:13px;text-shadow:0 1px 0 #000}
+.binder .binderCover .dkt span{font-size:11px;letter-spacing:.04em;color:#ffe9a8}
+.binder .binderMeter{height:6px;border-radius:4px;background:#2e100f;border:1px solid #f3ca6988;overflow:hidden;flex:none}.binder .binderMeter i{display:block;height:100%;background:linear-gradient(90deg,#f3ca69,#ffe9a8)}
+.binder .binderCover small{color:#f2d9b8}
+.binder .binderPages{background:#f0e2bd;background-image:linear-gradient(90deg,#0000 calc(50% - 2px),#b9985a55 calc(50% - 1px),#0000 calc(50% + 4px));padding:10px;border-radius:0}
+.binder .binderPages .grid{gap:12px 10px}
+.binder .binderPages .cc{padding:6px 5px 5px;border-radius:8px;background:linear-gradient(160deg,#ffffff66,#ffffff1a);border:1px solid #b9985a88;box-shadow:inset 0 0 0 2px #ffffff40,0 1px 2px #0003;position:relative}
+.binder .binderPages .cc:has(.card.dim){background:#d8c79c;border-style:dashed;box-shadow:inset 0 2px 5px #0003}
+.binder .binderPages .stp.info,.binder .binderPages .stp{background:#4a1a18;color:#ffe9a8;border-radius:6px}
+.binder .binderPages .copyButton{font-size:11px}
+.binder .binderPages .z0{background:#f0e2bd;color:#4a1a18}
+@media(max-width:700px){.binder .binderCover .dkt{flex-direction:row;align-items:center;justify-content:space-between;width:100%}}
+
+.binder .binderSets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.binder .binderSets li{position:relative;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:3px 6px 6px;border-radius:5px;background:#2e100f;color:#ffe9a8;font-size:11px;overflow:hidden}
+.binder .binderSets .bsName{display:flex;align-items:center;gap:4px;min-width:0;line-height:1.15}.binder .binderSets .setEmblem{width:14px;height:14px;flex:none}.binder .binderSets .promoMark{color:#f3ca69;width:14px;text-align:center;flex:none}
+.binder .binderSets b{flex:none;font-variant-numeric:tabular-nums}
+.binder .binderSets i{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#f3ca69,#ffe9a8)}
+
+.binder button.binderTab{all:unset;box-sizing:border-box;position:relative;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 6px 7px;border-radius:5px;background:#2e100f;color:#ffe9a8;font-size:11px;overflow:hidden;cursor:pointer}
+.binder button.binderTab.on{background:#f0e2bd;color:#4a1a18;font-weight:700;box-shadow:0 0 0 2px #f3ca69}
+.binder button.binderTab.on i{background:#7a2f2a}.binder button.binderTab:focus-visible{outline:2px solid #fff}
