@@ -13,9 +13,9 @@ let browser;
  const shown=()=>page.locator('.collectionWorkspace .main .card[data-z]').evaluateAll(cards=>cards.map(c=>c.dataset.z));
  let total=0;
  for(const [id,names,count] of [
-  ['first',['Squire'],128],
-  ['broken-wards',['Wardroad Sentinel'],208],
-  ['promo',['Vhalra, the Breachwyrm','Red Dragon'],160]
+  ['first',['Squire','Red Dragon'],130],
+  ['broken-wards',['Wardroad Sentinel','Vhalra, the Breachwyrm'],210],
+  ['promo',[],156]
  ]){
   await page.click(`[data-a="bsec"][data-k="${id}"]`);
   const found=await shown();
@@ -31,7 +31,7 @@ let browser;
  await page.evaluate(()=>{V.v='deck';render()});
  assert.equal(await page.locator('[data-a="fopen"]').getAttribute('aria-expanded'),'true');
  await page.click('[data-a="ftog"][data-g="set"][data-k="broken-wards"]');
- assert.match(await page.locator('.deckHint').textContent(),/288 of 496 cards/);
+ assert.match(await page.locator('.deckHint').textContent(),/210 of 496 cards/);
  const filtered=await page.locator('.deckCardGrid .card[data-z]').evaluateAll(cards=>cards.map(c=>c.dataset.z));
  assert(filtered.length>0&&await page.evaluate(names=>names.every(name=>DelversCards.BN[name].set==='broken-wards'),filtered));
  await page.click('[data-a="fclr"]');

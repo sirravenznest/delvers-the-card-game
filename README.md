@@ -3,6 +3,11 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.76
+
+- Set counts in Collection and Deck are fixed: First Adventures 130, Beyond the Broken Wards 210 and Promos 156. Season-pass alt-art cards are regular cards, not promos.
+- Collection shows blank slots for unowned cards, and Set and Promos filter chips show cards owned.
+
 ## Version 2.2.75
 
 - Collection is now a card album binder with three sections: First Adventures, Beyond the Broken Wards and Promos, each showing cards collected.
