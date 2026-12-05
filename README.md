@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.79
+
+- Story mode now shows a clear warning with an Open Deck button when your active deck has fewer than 20 cards, instead of silently ignoring clicks on an encounter.
+
 ## Version 2.2.78
 
 - Picking a filter in the filter pop-up no longer jumps the list back to the top.
