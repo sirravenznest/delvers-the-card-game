@@ -895,13 +895,8 @@ body.battle .tile .stat b{flex:0 1 auto;min-width:0;overflow:hidden}
 .dlg .dlgBody.dlgFilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:start;gap:8px 14px}
 .dlg .fg{min-width:0}.dlg .fg>b{display:block;font-size:11px;color:#f3ca69;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
 .dlg .chips{display:flex;flex-wrap:wrap;gap:4px}.dlg .chip small{opacity:.8;margin-left:2px}
-.dlg .bld{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:#0006;border:1px solid #ffffff22}
-.dlg .bld.cur{border-color:#6fd08a;background:#1d3a2a66}
-.dlg .bnm{min-width:0;display:flex;flex-direction:column}.dlg .bnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlg .bnm small{color:#c5d3e6;font-size:11px}
-.dlg .bact{display:flex;gap:4px;flex:none}.dlg .bact .btn{min-height:30px;padding:3px 8px}
-.dlg .buildSave{display:flex;gap:6px;width:100%}.dlg .buildSave input{flex:1;min-width:0;padding:6px 8px}
 .dlg footer small{flex:1 1 100%}
-@media(max-height:400px){.dlg header,.dlg footer{padding:5px 10px}.dlg .dlgBody{padding:6px 10px}.dlg .bld{padding:4px 6px}}
+@media(max-height:400px){.dlg header,.dlg footer{padding:5px 10px}.dlg .dlgBody{padding:6px 10px}}
 
 .dlg header{background:linear-gradient(135deg,#7a2f2a,#4a1a18);border-radius:10px 10px 0 0;border-bottom:2px solid #f3ca69}
 .dlg h2{text-transform:uppercase;letter-spacing:.1em;font-size:14px;text-shadow:0 1px 0 #000}
