@@ -3,6 +3,11 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.75
+
+- Collection is now a card album binder with three sections: First Adventures, Beyond the Broken Wards and Promos, each showing cards collected.
+- Home tile renamed to Collection with a binder icon.
+
 ## Version 2.2.74
 
 - The header now shows Gold, Arcane Dust and the current event token (rotates and resets with each weekly event).
