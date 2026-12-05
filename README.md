@@ -3,6 +3,12 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.77
+
+- New deck screen: the Deck tab shows all your decks with a New deck tile. Each deck has box art, card counts, a cost curve, rename, delete, and sleeve and d20 pickers, plus Edit deck.
+- Choose any card in a deck as its deck box art.
+- Deck builder filters and saved builds are now clean pop-up dialogs, so the deck list no longer gets pushed down. Filtered Auto build is unchanged.
+
 ## Version 2.2.76
 
 - Set counts in Collection and Deck are fixed: First Adventures 130, Beyond the Broken Wards 210 and Promos 156. Season-pass alt-art cards are regular cards, not promos.
