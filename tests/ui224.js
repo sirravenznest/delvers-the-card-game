@@ -119,9 +119,9 @@ async function run(){
       return bad;
      });
      assert.deepEqual(issues,[],`${w}x${h}: no overlap with filters=${filters}, saved builds=${builds}`);
-     if(filters){
-      await p.locator('.deckFilterPanel [data-a="fdk"]').evaluate(e=>e.scrollIntoView({block:'nearest'}));
-      assert(await p.locator('.deckFilterPanel [data-a="fdk"]').evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}),'last filter remains reachable without covering other controls');
+     if(filters&&!builds){
+      await p.locator('.dlgFilters [data-a="fdk"]').evaluate(e=>e.scrollIntoView({block:'nearest'}));
+      assert(await p.locator('.dlgFilters [data-a="fdk"]').evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}),'last filter remains reachable without covering other controls');
      }
     }
     await p.evaluate(builds=>{S.builds=builds;V.fo=false;V.bo=false;V.fs={};V.fd=false;render()},savedBuilds);
@@ -133,7 +133,7 @@ async function run(){
    }
   }
   await p.evaluate(()=>{V.v='cards';render()});
-  const collectionCard=p.locator('.main .card').first(),name=await collectionCard.getAttribute('data-z');
+  const collectionCard=p.locator('.main .card[data-z]').first(),name=await collectionCard.getAttribute('data-z');
   await collectionCard.dispatchEvent('pointerdown',{pointerType:'touch',clientX:220,clientY:100});
   await p.waitForSelector('#zm[role="dialog"][aria-modal="true"]');
   assert((await p.locator('#zm').innerText()).includes(name),'touch hold opens card details');
@@ -385,24 +385,27 @@ async function run(){
  assert.equal((await deckPage.locator('.hand .card .effect').textContent()).trim(),deckSpell.trim(),'deck and battle show identical spell rules');
  await deckPage.evaluate(()=>{G=null;V.v='deck';V.q='Squire';render()});
  await deckPage.click('[data-a="fopen"]');
- assert(await deckPage.locator('.deckFilterPanel').isVisible(),'deck filter panel opens');
+ assert(await deckPage.locator('.dlg .dlgFilters').isVisible(),'deck filter dialog opens');
  await deckPage.click('[data-a="ftog"][data-g="t"][data-k="c"]');
  assert(await deckPage.locator('.deckCardGrid .cardName').count()>0,'deck type filter retains matching cards');
  assert(await deckPage.locator('.deckCardGrid .cardName').evaluateAll(es=>es.every(e=>ALL.some(c=>c.name==e.textContent&&c.t=='c'))),'deck type filter excludes other card types');
- await deckPage.click('[data-a="fclr"]');
+ await deckPage.click('.dlg [data-a="fclr"]');
+ await deckPage.click('.dlg footer [data-a="fopen"]');
  await deckPage.fill('#fq','Squire');
  await deckPage.locator('.deckCardGrid .stp [data-a="dp"]').click();
  assert.deepEqual(await deckPage.evaluate(()=>S.deck),['Squire'],'deck card add control adds a card');
  await deckPage.locator('.dlist [data-a="dm"]').click();
  assert.deepEqual(await deckPage.evaluate(()=>S.deck),[],'deck list remove control removes a card');
  await deckPage.locator('.deckCardGrid .stp [data-a="dp"]').click();
- await deckPage.click('.rules summary');
+ await deckPage.click('.dkbar [data-a="bopen"]');
  await deckPage.fill('#bn','UI test build');
  await deckPage.click('[data-a="bsave"]');
  assert.deepEqual(await deckPage.evaluate(()=>S.builds.map(b=>b.name)),['UI test build'],'saved-build control saves the current deck');
+ await deckPage.click('.dlg header [data-a="bopen"]');
  await deckPage.click('[data-a="clear"]');
  assert.deepEqual(await deckPage.evaluate(()=>S.deck),[],'clear deck control clears the current deck');
- await deckPage.click('.rules [data-a="bload"]');
+ await deckPage.click('.dkbar [data-a="bopen"]');
+ await deckPage.click('.dlg [data-a="bload"]');
  assert.deepEqual(await deckPage.evaluate(()=>S.deck),['Squire'],'saved build restores the deck');
  await deckContext.close();
  const {page:p,context,errors}=await pageFor(844,390);

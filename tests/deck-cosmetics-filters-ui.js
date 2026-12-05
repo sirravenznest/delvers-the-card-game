@@ -51,19 +51,19 @@ let browser;
  for(const [width,height] of [[568,320],[640,360],[740,360],[844,390],[915,412],[1024,600],[1280,720]]){
   await p.setViewportSize({width,height});
   const layout=await p.evaluate(()=>{
-   const tools=document.querySelector('.collectionWorkspace .deckTools'),panel=tools.querySelector('.collectionFilterPanel');
-   return {arrows:tools.querySelectorAll('.sar').length,nestedScroll:getComputedStyle(panel).overflowY,toolsHorizontal:tools.scrollWidth>tools.clientWidth+1,panelHorizontal:panel.scrollWidth>panel.clientWidth+1,
+   const dlg=document.querySelector('.dlg'),panel=dlg.querySelector('.dlgFilters'),r=dlg.getBoundingClientRect();
+   return {fits:r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth,panelHorizontal:panel.scrollWidth>panel.clientWidth+1,
     overlaps:[...panel.querySelectorAll('.chips')].some(group=>{const children=[...group.children].map(e=>e.getBoundingClientRect());return children.some((a,i)=>children.slice(i+1).some(b=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1))})};
   });
-  assert.deepEqual(layout,{arrows:0,nestedScroll:'visible',toolsHorizontal:false,panelHorizontal:false,overlaps:false},'collection filters fit without overlapping controls '+width+'x'+height);
+  assert.deepEqual(layout,{fits:true,panelHorizontal:false,overlaps:false},'collection filters fit without overlapping controls '+width+'x'+height);
  }
- await p.locator('.collectionFilterPanel [data-a="ftog"][data-g="r"][data-k="0"]').click();
- assert.equal(await p.locator('.collectionFilterPanel [data-a="ftog"][data-g="r"][data-k="0"]').getAttribute('aria-pressed'),'true');
+ await p.locator('.dlgFilters [data-a="ftog"][data-g="r"][data-k="0"]').click();
+ assert.equal(await p.locator('.dlgFilters [data-a="ftog"][data-g="r"][data-k="0"]').getAttribute('aria-pressed'),'true');
  assert(await p.evaluate(()=>[...document.querySelectorAll('.collectionWorkspace .grid .card:not(.dim)')].every(e=>BN[e.dataset.z]?.rar===0)),'rarity filter affects displayed cards');
- await p.locator('.collectionFilterPanel [data-a="ftog"][data-g="a"]').last().scrollIntoViewIfNeeded();
- await p.locator('.collectionFilterPanel [data-a="ftog"][data-g="a"]').last().click();
- assert.equal(await p.locator('.collectionFilterPanel [data-a="ftog"][data-g="a"]').last().getAttribute('aria-pressed'),'true','lower filters remain usable after scrolling');
- await p.locator('[data-a="fclr"]').click();
+ await p.locator('.dlgFilters [data-a="ftog"][data-g="a"]').last().scrollIntoViewIfNeeded();
+ await p.locator('.dlgFilters [data-a="ftog"][data-g="a"]').last().click();
+ assert.equal(await p.locator('.dlgFilters [data-a="ftog"][data-g="a"]').last().getAttribute('aria-pressed'),'true','lower filters remain usable after scrolling');
+ await p.locator('.dlg [data-a="fclr"]').click();
  assert.equal(await p.evaluate(()=>Object.values(V.fs).flat().length),0,'clear all resets filters');
  assert.deepEqual(errors,[]);
  console.log('PASS grouped deck cosmetics, swap and saved copies; collection filter layout and controls at seven sizes');
