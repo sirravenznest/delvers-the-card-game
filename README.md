@@ -3,6 +3,11 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.78
+
+- Picking a filter in the filter pop-up no longer jumps the list back to the top.
+- Removed the Builds button and pop-up from the deck builder. Saving, renaming, deleting and box art all live on the deck screen, and Edit deck saves back to the deck when you return to it.
+
 ## Version 2.2.77
 
 - New deck screen: the Deck tab shows all your decks with a New deck tile. Each deck has box art, card counts, a cost curve, rename, delete, and sleeve and d20 pickers, plus Edit deck.

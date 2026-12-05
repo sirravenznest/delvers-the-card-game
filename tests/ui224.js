@@ -93,13 +93,13 @@ async function run(){
     const listControlOverlap=await p.locator('.dlist .dlr').evaluateAll(rows=>rows.some(row=>{const name=row.querySelector('.dl').getBoundingClientRect(),controls=row.querySelector('.dlc').getBoundingClientRect();return name.left<controls.right-1&&name.right>controls.left+1&&name.top<controls.bottom-1&&name.bottom>controls.top+1}));
     assert(!listControlOverlap,`${w}x${h}: deck-list text does not overlap copy controls`);
     const savedBuilds=await p.evaluate(()=>S.builds);
-    for(const filters of [false,true])for(const builds of [false,true]){
-     await p.evaluate(({filters,builds})=>{
-      V.fo=filters;V.bo=builds;
+    for(const filters of [false,true]){
+     await p.evaluate(({filters})=>{
+      V.fo=filters;
       V.fs=filters?{t:['c','s','i'],r:['0','1','2','3'],c:['0','1','2','3']}:{};V.fd=filters;
       S.builds=Array.from({length:10},(_,i)=>({name:`Saved build number ${i}`,deck:[...S.deck]}));
       render();
-     },{filters,builds});
+     },{filters});
      const issues=await p.evaluate(()=>{
       const bad=[],rect=e=>e.getBoundingClientRect(),overlap=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;
       const siblings=(root,selector)=>{const es=[...root.querySelectorAll(selector)].filter(e=>rect(e).width&&rect(e).height);for(let i=0;i<es.length;i++)for(let j=i+1;j<es.length;j++)if(overlap(rect(es[i]),rect(es[j])))bad.push(`${es[i].className} overlaps ${es[j].className}`)};
@@ -118,13 +118,13 @@ async function run(){
       if(document.getElementById('app').scrollHeight>document.getElementById('app').clientHeight+1)bad.push('page overflow');
       return bad;
      });
-     assert.deepEqual(issues,[],`${w}x${h}: no overlap with filters=${filters}, saved builds=${builds}`);
-     if(filters&&!builds){
+     assert.deepEqual(issues,[],`${w}x${h}: no overlap with filters=${filters}`);
+     if(filters){
       await p.locator('.dlgFilters [data-a="fdk"]').evaluate(e=>e.scrollIntoView({block:'nearest'}));
       assert(await p.locator('.dlgFilters [data-a="fdk"]').evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}),'last filter remains reachable without covering other controls');
      }
     }
-    await p.evaluate(builds=>{S.builds=builds;V.fo=false;V.bo=false;V.fs={};V.fd=false;render()},savedBuilds);
+    await p.evaluate(builds=>{S.builds=builds;V.fo=false;V.fs={};V.fd=false;render()},savedBuilds);
    }
    if(tab=='duel'){
     assert.equal(await p.locator('.storyBook').count(),2,'story library contains both books');
@@ -322,7 +322,7 @@ async function run(){
   await context.close();
  }
  const {page:deckPage,context:deckContext}=await pageFor(844,390);
- await deckPage.evaluate(()=>{V.v='deck';V.q='';V.fs={};V.fo=false;V.fd=false;V.un=false;V.bo=false;S.deck=[];S.builds=[];render()});
+ await deckPage.evaluate(()=>{V.v='deck';V.q='';V.fs={};V.fo=false;V.fd=false;V.un=false;S.deck=[];S.builds=[];render()});
  await deckPage.fill('#fq','Squire');
  assert.deepEqual(await deckPage.locator('.deckCardGrid .cardName').allTextContents(),['Squire'],'deck search narrows the card gallery');
  const deckSquire=await deckPage.locator('.deckCardGrid .card').evaluate(e=>({name:e.querySelector('.cardName').textContent,abilities:e.querySelector('.abilities').textContent.replace(/\s+/g,' ').trim(),stats:[...e.querySelectorAll('.stat')].map(x=>[x.querySelector('b').textContent,x.querySelector('strong').textContent])}));
@@ -397,16 +397,10 @@ async function run(){
  await deckPage.locator('.dlist [data-a="dm"]').click();
  assert.deepEqual(await deckPage.evaluate(()=>S.deck),[],'deck list remove control removes a card');
  await deckPage.locator('.deckCardGrid .stp [data-a="dp"]').click();
- await deckPage.click('.dkbar [data-a="bopen"]');
- await deckPage.fill('#bn','UI test build');
- await deckPage.click('[data-a="bsave"]');
- assert.deepEqual(await deckPage.evaluate(()=>S.builds.map(b=>b.name)),['UI test build'],'saved-build control saves the current deck');
- await deckPage.click('.dlg header [data-a="bopen"]');
  await deckPage.click('[data-a="clear"]');
  assert.deepEqual(await deckPage.evaluate(()=>S.deck),[],'clear deck control clears the current deck');
- await deckPage.click('.dkbar [data-a="bopen"]');
- await deckPage.click('.dlg [data-a="bload"]');
- assert.deepEqual(await deckPage.evaluate(()=>S.deck),['Squire'],'saved build restores the deck');
+ await deckPage.locator('.deckCardGrid .stp [data-a="dp"]').click();
+ assert.equal(await deckPage.locator('.dkbar [data-a="bopen"]').count(),0,'saved builds now live on the deck screen only');
  await deckContext.close();
  const {page:p,context,errors}=await pageFor(844,390);
  await p.evaluate(()=>startTut());
