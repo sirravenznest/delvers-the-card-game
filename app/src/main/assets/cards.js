@@ -32,7 +32,7 @@ const CR=[
 ['Emberheart Confessor','C',4,2,5,18,5,1,9,2,'LG','mr'],
 ['Vaultstep Infiltrator','T',3,2,3,18,7,2,14,1,'CN','back'],
 ['Embertrail Archer','R',3,2,3,17,7,2,13,0,'NG','',2]
-].map(a=>({t:'c',name:a[0],cls:a[1],ct:CTYPE[a[1]],cost:a[2],atk:a[3],hp:a[4],thac0:a[5],ac:a[6],init:a[7],save:a[8],rar:a[9],al:a[10],kw:a[11]||'',rch:a[12]||1,...(a[13]?{k2:a[13]}:{})}));
+].map(a=>({t:'c',name:a[0],cls:a[1],ct:CTYPE[a[1]],cost:a[2],atk:a[3],hp:a[4],thac0:a[5],ac:a[6],init:a[7],save:a[8],rar:a[9],al:a[10],kw:a[11]||'',rch:a[12]||1,...(a[13]?{k2:a[13]}:{}),...(a[14]?{st:a[14]}:{})}));
 // name,class,cost,rarity,target,kind,amount,text
 const SP=[
 ['Magic Missile','W',1,0,'any','dmg',3,'3 dmg, no attack roll. Save halves.'],['Burning Hands','W',2,0,'any','splash',3,'3 dmg to a creature and 2 to each creature touching it. Save halves.',2],['Lightning Bolt','W',3,1,'any','col',4,'4 dmg to a creature and every enemy behind or in front of it in the same column. Save halves.'],
@@ -55,10 +55,10 @@ const IT=[
 ,['Deep Anvil Charm','I',2,1,{hp:1,save:-2,kw:'ward'}]
 ].map(a=>({t:'i',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:'allyC',kind:'gear',d:a[4],txt:GT(a[4]),sub:CL[a[1]][0],slot:a[1]}));
 for(const c of [...CR,...SP,...IT])c.set='first';
-CR.push(...PROMO.creatures.map(a=>({t:'c',name:a[0],cls:a[1],ct:CTYPE[a[1]],cost:a[2],atk:a[3],hp:a[4],thac0:a[5],ac:a[6],init:a[7],save:a[8],rar:a[9],al:a[10],kw:a[11]||'',rch:a[12]||1,...(a[13]?{k2:a[13]}:{}),set:'first'})));
+CR.push(...PROMO.creatures.map(a=>({t:'c',name:a[0],cls:a[1],ct:CTYPE[a[1]],cost:a[2],atk:a[3],hp:a[4],thac0:a[5],ac:a[6],init:a[7],save:a[8],rar:a[9],al:a[10],kw:a[11]||'',rch:a[12]||1,...(a[13]?{k2:a[13]}:{}),...(a[14]?{st:a[14]}:{}),set:'first'})));
 SP.push(...PROMO.spells.map(a=>({t:'s',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:a[4],kind:a[5],n:a[6],txt:a[7],n2:a[8],...(a[9]&&Object.keys(a[9]).length?{bonus:a[9]}:{}),sub:a[1]==='I'?'Magic Item':'Spell',set:'first'})));
 IT.push(...PROMO.gear.map(a=>({t:'i',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:'allyC',kind:'gear',d:a[4],txt:GT(a[4]),sub:CL[a[1]][0],slot:a[1],set:'first'})));
-CR.push(...SECOND.creatures.map(a=>({t:'c',name:a[0],cls:a[1],ct:CTYPE[a[1]],cost:a[2],atk:a[3],hp:a[4],thac0:a[5],ac:a[6],init:a[7],save:a[8],rar:a[9],al:a[10],kw:a[11]||'',rch:a[12]||1,...(a[13]?{k2:a[13]}:{}),set:SECOND.id})));
+CR.push(...SECOND.creatures.map(a=>({t:'c',name:a[0],cls:a[1],ct:CTYPE[a[1]],cost:a[2],atk:a[3],hp:a[4],thac0:a[5],ac:a[6],init:a[7],save:a[8],rar:a[9],al:a[10],kw:a[11]||'',rch:a[12]||1,...(a[13]?{k2:a[13]}:{}),...(a[14]?{st:a[14]}:{}),set:SECOND.id})));
 SP.push(...SECOND.spells.map(a=>({t:'s',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:a[4],kind:a[5],n:a[6],txt:a[7],n2:a[8],...(a[9]?{bonus:a[9]}:{}),sub:a[1]==='I'?'Magic Item':'Spell',set:SECOND.id})));
 IT.push(...SECOND.gear.map(a=>({t:'i',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:'allyC',kind:'gear',d:a[4],txt:GT(a[4]),sub:CL[a[1]][0],slot:a[1],set:SECOND.id})));
 const EV=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
@@ -71,7 +71,28 @@ const TIDY=[[/\bdmg\b/g,'damage'],[/Heal (\d+) to your hero and all your creatur
  [/loses (\d+) attack for the battle, to a minimum of \d+/g,'gets -$1 attack for the battle'],[/\+(\d+) attack and \+(\d+) health and gains Keen/g,'+$1 attack, +$2 health, Keen'],
  [/\+(\d+) attack and \+(\d+) health/g,'+$1 attack, +$2 health'],[/The creature's Guard improves by (\d+)/g,'It gets +$1 Guard']];
 const tidy=s=>TIDY.reduce((x,[r,v])=>x.replace(r,v),s);
-const ALL=[...CR,...SP,...IT],BN={};ALL.forEach(c=>{if(c.t==='s'&&c.txt)c.txt=tidy(c.txt);if(BN[c.name])throw new Error('Duplicate card: '+c.name);BN[c.name]=c;if(PROMOS.has(c.name))c.promo=true});
+// Creature subtypes: new sets can set one as the optional 15th creature field; otherwise this map applies. A race for Humanoids (Human unless listed), a kind for other creature types (generic names only).
+const SUBTYPE={};
+const subs=(t,names)=>names.split('|').forEach(n=>SUBTYPE[n]=t);
+subs('Dwarf','Dwarf Fighter|Anvil Oathkeeper|Ruinshield Veteran|Pitgate Liberator|Ironmaw Peacemaker|Furnace Mechanic');
+subs('Elf','Elven Ranger|Gloamwood Lookout|Embertrail Archer|Wildward Tracker|Thornpath Stalker|Archway Briar-Tender|Hollow-Oak Hearthkeeper|Thorncircle Tender|Ilyra, Voice of the Grove|Wildsong Player|Mothfire Arcanist|Mothlight Keeper|Bladedancer');
+subs('Halfling','Nim, Gatemarket Guide|Cutpurse|Reformed Pickpocket|Roadside Herbalist|Tamsin, Keeper of Keys|Mireglass Smuggler|Hearthsong Wanderer|Silkroad Courier|Bellroad Messenger|Cat Burglar');
+subs('Orc','Tusk Raider|Breachwall Pikewarden|Gatehold Captain|Wardline Commander|Ironmaw Peacemaker|Drumtrail Scout');
+subs('Goblin','Goblin Skulker|Rustfang Runner|Gloomthread Cutter|Breachway Cutthroat|Vaultstep Infiltrator|Hushed Contractor|Cloister Shadow');
+subs('Gnome','Lanternbound Adept|Foundry Apprentice|Sealflare Technician|Glyphbreak Apprentice|Ledger Conservator|Hollow Seal Scribe');
+subs('Rodent','Giant Rat|Ropegnaw Packrat');subs('Bird','Harpy|Griffon');subs('Wolf','Dire Wolf|Hollowfang Wolf');
+subs('Spider','Giant Spider|Webhush Lullaby-Weaver');subs('Bear','Owlbear');subs('Boar','Bramblehide Boar');subs('Reptile','Mireback Crocodile');subs('Deer','Ridgehorn Stag');subs('Insect','Gloomwing Moth');
+subs('Skeleton','Skeleton|Cryptjaw Bonecaller');subs('Zombie','Zombie|Larder Gnawer');subs('Spirit','Shadow|Bedside Shade|Hearthbound Wraith|Cairn Lantern Wraith|Wraith|Gravebound Watcher');
+subs('Vampire','Vampire Spawn|Pale Court Postmaster');subs('Ghoul','Ghoul');subs('Wight','Wight|Hourglass Wight|Hollow Oath Revenant');subs('Lich','Lich');
+subs('Ogre','Ogre|Stumpbound Woodcutter');subs('Hill Giant','Hill Giant|Cairn Giant');subs('Troll','Troll');subs('Treant','Ancient Treant');subs('Cyclops','Cyclops');
+subs('Drake','Pseudodragon|Beacon Pseudodragon|Wyvern|Postroad Wyvern|Riftwing Drake');subs('Dragon','Red Dragon|Vhalra, the Breachwyrm');
+subs('Fire','Fire Elemental|Orrery Ember-Sprite');subs('Air','Air Elemental|Kiteflight Sylph');subs('Earth','Earth Elemental|Mossback Boulderling');subs('Water','Mirewater Elemental');subs('Plant','Briar Elemental');subs('Storm','Stormglass Elemental');
+subs('Gargoyle','Gargoyle|Perchwarden Gargoyle');subs('Ooze','Gelatinous Cube');subs('Golem','Clay Golem|Lightning-Rod Golem|Riftstone Colossus|Runeshell Guardian|Accord Guardian');subs('Automaton','Breachseal Automaton');
+subs('Reptile','Shardclaw Basilisk|Mirecoil Serpent');subs('Burrower','Gravelmaw Burrower');subs('Chimera','Cairnback Manticore');subs('Hydra','Blackfen Hydra');subs('Lurker','Gloamreef Lurker');
+subs('Sprite','Dustveil Wisp|Veilwing Courier|Veilwing Herald');subs('Courtier','Briar Court Envoy|Groveheart Envoy|Elder of the Green Court');subs('Trickster','Thorncrown Trickster');
+subs('Imp','Ashrift Imp');subs('Fiend','Veilbound Demon|Cinderveil Temptress');
+const STFALL={Humanoid:'Human'};
+const ALL=[...CR,...SP,...IT],BN={};ALL.forEach(c=>{if(c.t==='s'&&c.txt)c.txt=tidy(c.txt);if(BN[c.name])throw new Error('Duplicate card: '+c.name);BN[c.name]=c;if(PROMOS.has(c.name))c.promo=true;if(c.t==='c')c.st=c.st||SUBTYPE[c.name]||STFALL[c.ct]||c.ct});
 // Starter decks: 30 cards, Common and Uncommon only, at most 3 copies each. Choosing one after the tutorial adds these cards to your collection.
 const STARTERS=[
 {id:'iron',name:'Ironwall Vanguard',icon:'🛡️',tag:'Tough fighters and armour. Easy to learn.',cards:{'Squire':3,'Town Guard':3,'Pikeman':3,'Tusk Raider':2,'Bladedancer':2,'Dwarf Fighter':2,'Emberguard Knight':2,'Ogre':1,'Gargoyle':1,'Shield':2,'Leather Armor':1,'Long Sword':2,'Chain Mail':1,'Spear':1,'Tower Shield':1,'Potion of Healing':2,'Bless':1}},
@@ -88,6 +109,8 @@ function campaignGold(base,first,tier=1){return Math.round((first?Math.max(30,ba
 function lossGold(base){return Math.max(2,Math.round(base*.05))}
 function packSlots(t){const w=PACK_W[t]||PACK_W[1],m=PACK_MIN[t]||1,last=w.slice();for(let k=0;k<m;k++){last[m]+=last[k];last[k]=0}
  return Array.from({length:PACK_SIZE},(_,i)=>i==PACK_SIZE-1?last:w)}
-const api={PACK_W,PACK_MIN,PACK_SIZE,PACK_PRICE,SELL,packSlots,campaignGold,lossGold,MISSION_GOLD,STARTERS,STARTER_PRICE,COLS,ROWS,NT,BACK,FOEB,KW,imm,CL,CLASS,CTYPE,RN,RC,CR,SP,IT,GT,ALL,BN};
+const hasSubtype=(c,t)=>!!c&&c.t==='c'&&c.st===t;
+const SUBTYPES=[...new Set(ALL.filter(c=>c.t==='c').map(c=>c.st))].sort();
+const api={hasSubtype,SUBTYPES,PACK_W,PACK_MIN,PACK_SIZE,PACK_PRICE,SELL,packSlots,campaignGold,lossGold,MISSION_GOLD,STARTERS,STARTER_PRICE,COLS,ROWS,NT,BACK,FOEB,KW,imm,CL,CLASS,CTYPE,RN,RC,CR,SP,IT,GT,ALL,BN};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversCards=api;
 })(typeof self!=='undefined'?self:globalThis);

@@ -3,6 +3,13 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.80
+
+- New Use deck button on the deck screen sets your active deck. Edit deck no longer changes it, so your active deck is remembered after restarting and Story mode can start. If the game closes mid-edit, nothing is lost.
+- Every creature now has a subtype, part of its card data for future rules: Humanoids are Human, Elf, Dwarf, Halfling, Orc, Goblin or Gnome, and other creature types have kinds such as Wolf, Skeleton, Ogre, Drake and Golem. It shows on the card and card zoom, can be searched, and has its own filter. New sets can set one as the optional 15th creature field.
+- Auto build always includes spells and gear, even when a filter only matches creatures, and keeps at least 10 creatures.
+- The story book now has a Home button.
+
 ## Version 2.2.79
 
 - Story mode now shows a clear warning with an Open Deck button when your active deck has fewer than 20 cards, instead of silently ignoring clicks on an encounter.
