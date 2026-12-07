@@ -628,13 +628,13 @@ function diceStoreHTML(){
 function monsterPreviewHTML(){return `<div class="sec"><button class="btn" data-a="storeback">← Back to Store</button><h2>Beyond the Broken Wards</h2><span class="badge">Second set</span><p>138 set cards and 150 exclusive event cards (promos) about the people, beasts and strange societies living beyond ancient protective boundaries.</p><div class="op" style="display:block"><b>Included</b><ul><li>Separate First Adventures and Broken Wards packs.</li><li>Druid and Bard classes, with creatures including Fey, Beasts and Monstrosities.</li><li>Original abilities: Rally strengthens adjacent allies on summon; Scout draws a card on summon.</li><li>150 exclusive event support cards, 50 playable rotations and permanent event rewards.</li><li>Four ranked bot deck themes use cards from the set.</li></ul></div><small>The set includes two storybooks, season-pass rewards, event battles and 150 exclusive support cards.</small></div>`}
 const own=n=>S.col[n]||0,sh=a=>a.sort(()=>Math.random()-.5),pick=a=>a[Math.floor(Math.random()*a.length)];
 // Auto deck: up to 18 creatures (cheaper ones first), then spells and items, up to 30 cards.
-function auto(save=S,pass){const d=[],add=(c,lim)=>{for(let i=0;i<Math.min(3,save.col[c.name]||0)&&d.length<lim;i++)d.push(c.name)},
- all=[...ALL].sort((a,b)=>(a.cost>5)-(b.cost>5)||b.rar-a.rar||a.cost-b.cost),srt=pass?all.filter(pass):all;
- srt.filter(c=>c.t=='c').forEach(c=>add(c,18));
- if(pass){const nc=()=>d.filter(n=>BN[n].t=='c').length,have=new Set(d);all.filter(c=>c.t=='c'&&!have.has(c.name)).forEach(c=>{if(nc()<10)add(c,18)})}
- // Spells and gear are always included, filter matches first, so a creature-only filter still gets a balanced deck.
- srt.filter(c=>c.t!='c').forEach(c=>add(c,30));if(pass)all.filter(c=>c.t!='c'&&!pass(c)).forEach(c=>add(c,30));srt.forEach(c=>add(c,30));
- if(pass&&d.length<20){const have=new Set(d);all.filter(c=>!have.has(c.name)).forEach(c=>add(c,20))}return d}
+function auto(save=S,pass){const d=[],add=(c,lim)=>{let k=d.filter(x=>x==c.name).length;while(k<Math.min(3,save.col[c.name]||0)&&d.length<lim){d.push(c.name);k++}},
+ all=[...ALL].sort((a,b)=>(a.cost>5)-(b.cost>5)||b.rar-a.rar||a.cost-b.cost),hit=pass?all.filter(pass):all,miss=pass?all.filter(c=>!pass(c)):[],
+ n=t=>d.filter(x=>BN[x].t==t).length,fill=(t,min,lim)=>{for(const c of [...hit,...miss])if(c.t==t&&n(t)<min)add(c,lim)};
+ // Matching creatures lead; spells and gear are always guaranteed a share, matching ones first, so a filter never starves them.
+ hit.filter(c=>c.t=='c').forEach(c=>{if(n('c')<16)add(c,16)});fill('c',10,16);fill('s',7,30);fill('i',5,30);
+ hit.forEach(c=>add(c,30));
+ if(d.length<20)miss.forEach(c=>add(c,20));return d}
 S=loadSave();
 const newSave=!S;
 function freshSave(){const save={saveEpoch:SAVE_EPOCH,gold:150,col:Object.fromEntries(ALL.map(c=>[c.name,ST[c.name]||0])),deck:[],prog:0,ver:2,stars:{},storyLast:{},builds:[],packs:{std:0,t2:0,t3:0,wards:0,wards2:0,wards3:0},avatar:'vanguard',cosmetics:cleanCosmetics(null),emotesMuted:false,lastOnlineMatch:'',sp:'tut',sd:[],ms:cleanM(null),progression:DP.clean(null),ts:0,tutorialMenus:cleanTutorialMenus(null,'tut'),event:EP?EP.clean(null,eventWeek()):null};save.deck=auto(save);return CF.normalize(save)}
@@ -1931,7 +1931,7 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
  else if(a=='begin'){const b=V.brief,t=Math.min(V.tier||1,star(b)+1,3);V.brief=null;newGame(b,t);return}
  else if(a=='tier'){V.tier=Math.max(1,Math.min(i,star(V.brief)+1,3))}
  else if(a=='back')V.brief=null;
- else if(a=='auto'){const on=cardFilterOn(),pass=on?cardFilter():null;S.deck=auto(S,pass);S.deckCopies=[];V.autoMsg=on?(()=>{const m=S.deck.filter(x=>pass(BN[x])).length,o=S.deck.length-m;return `Built from your filters: ${m} matching card${m==1?'':'s'}${o?`, plus ${o} other card${o==1?'':'s'} (spells and gear are always included, and cards are added if too few match)`:''}.`})():''}else if(a=='clear'){S.deck=[];S.deckCopies=[]}
+ else if(a=='auto'){const on=cardFilterOn(),pass=on?cardFilter():null;S.deck=auto(S,pass);S.deckCopies=[];V.autoMsg=on?(()=>{const m=S.deck.filter(x=>pass(BN[x])).length,o=S.deck.length-m;return `Built from your filters: ${m} matching card${m==1?'':'s'}${o?`, plus ${o} other card${o==1?'':'s'} (a deck always gets some spells, gear and at least 10 creatures)`:''}.`})():''}else if(a=='clear'){S.deck=[];S.deckCopies=[]}
  else if(a=='ftog'){const g=b.dataset.g,m=V.fs=V.fs||{},r=m[g]=m[g]||[],j=r.indexOf(k);if(j>=0)r.splice(j,1);else r.push(k)}else if(a=='fopen')V.fo=!V.fo;else if(a=='bcov')V.cv=V.cv===i?null:i;else if(a=='duse'){const b2=S.builds[+k];if(b2&&b2.deck.length>=20){S.deck=[...b2.deck];S.deckCopies=[...b2.copyIds];V.dk=+k;V.msg=''}else V.msg='A deck needs at least 20 cards to be used.'}else if(a=='dsel'){V.dk=k;V.dd=null;V.msg=''}else if(a=='dcos')V.dc=k||null;else if(a=='dhub'){endEdit();V.dh=true;V.fo=false;V.msg=''}
  else if(a=='dedit'){if(k==='a')V.eb=null;else if(S.builds[+k]){if(!stashActive())return render();beginEdit(+k)}V.dh=false;V.msg=''}
  else if(a=='dnew'){if(S.builds.length>=MAXB)V.msg='Deck slots full: delete one first.';else if(stashActive()&&S.builds.length<MAXB){let n=S.builds.length+1;while(S.builds.some(x=>x.name.toLowerCase()=='deck '+n))n++;S.builds.push({name:'Deck '+n,deck:[],copyIds:[],cover:''});beginEdit(S.builds.length-1);V.dh=false;V.msg=''}else V.msg='Deck slots full: delete one first.'}
