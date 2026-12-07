@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.83
+
+- Spell and gear text now shows granted abilities as hoverable ability tags (e.g. "The creature gains [Ward]", "+1 attack, [Poison]"). The wording is unchanged; the tag shows what the ability does. Zooming a card also lists the granted abilities' descriptions for touch play.
+
 ## Version 2.2.82
 
 - Card frames are now only under Collection → Copies & cosmetics; the Store no longer has a frames tab.
