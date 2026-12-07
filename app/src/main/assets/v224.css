@@ -942,3 +942,5 @@ body.battle .tile .stat b{flex:0 1 auto;min-width:0;overflow:hidden}
 .dDetail>*{flex:0 0 auto}.dDetail .dHead{order:-3}.dDetail .dMain{order:-2}
 .dCurve i{height:calc((100% - 11px)*var(--h))}.dCurve{overflow:hidden}
 .storyDeckWarn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;border:1px solid #e4a24a;border-radius:8px;background:#4a2f1166;font:11px Arial,sans-serif;color:#ffe3b0}.storyDeckWarn .btn{min-height:28px;padding:2px 10px;flex:none}
+
+.abilityTag.inline{display:inline;padding:0 3px;font:inherit;font-weight:700;cursor:help;white-space:nowrap}

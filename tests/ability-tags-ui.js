@@ -1,0 +1,10 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');const assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage({viewport:{width:900,height:500}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/app/src/main/assets/index.html');await p.waitForTimeout(800);
+const r=await p.evaluate(()=>{const h=n=>{const d=document.createElement('div');d.innerHTML=card(ALL.find(x=>x.name==n));return d};
+ const spell=h('Briar Boon'),gear=h('Poisoned Dagger'),heal=h('Cure Light Wounds');
+ return{spell:spell.querySelector('.effect').textContent,tag:spell.querySelector('.effect .abilityTag')?.title,gear:gear.querySelector('.effect .abilityTag')?.dataset.ability,healTags:heal.querySelectorAll('.abilityTag').length,all:ALL.filter(c=>c.t!='c').every(c=>fxText(c).replace(/<[^>]+>/g,'').replace(/&#39;/g,"'")===c.txt)}});
+assert.match(r.spell,/The creature gains Ward\./);assert.match(r.tag,/^Ward: spells deal 2 less/);
+assert.equal(r.gear,'poison');assert.equal(r.healTags,0);assert.ok(r.all,'tag rendering never changes the wording');
+assert.deepEqual(errs,[]);await b.close();console.log('ability-tags-ui ok')})().catch(e=>{console.error(e);process.exit(1)});
