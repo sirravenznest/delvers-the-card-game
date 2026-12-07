@@ -6,9 +6,6 @@ Progress is saved in the WebView's `localStorage` (key `delvers2`, with older sa
 ## Version 2.2.83
 
 - Spell and gear text now shows granted abilities as hoverable ability tags (e.g. "The creature gains [Ward]", "+1 attack, [Poison]"). The wording is unchanged; the tag shows what the ability does. Zooming a card also lists the granted abilities' descriptions for touch play.
-
-## Version 2.2.82
-
 - Card frames are now only under Collection → Copies & cosmetics; the Store no longer has a frames tab.
 - Subtypes are limited to Humanoids (Human, Elf, Dwarf, Halfling, Orc, Goblin, Gnome). Other creature types no longer have subtypes, so the Subtype filter only lists these races.
 - New art for Skeleton, Zombie, Shadow, Vampire Spawn, Ghoul, Wight and Wraith. Lich art is unchanged.
