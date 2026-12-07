@@ -3,6 +3,13 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.82
+
+- Card frames are now only under Collection → Copies & cosmetics; the Store no longer has a frames tab.
+- Subtypes are limited to Humanoids (Human, Elf, Dwarf, Halfling, Orc, Goblin, Gnome). Other creature types no longer have subtypes, so the Subtype filter only lists these races.
+- New art for Skeleton, Zombie, Shadow, Vampire Spawn, Ghoul, Wight and Wraith. Lich art is unchanged.
+- Story profile pictures: human opponents now have distinct hairstyles, headwear, facial hair and skin tones instead of one shared face.
+
 ## Version 2.2.81
 
 - Auto build now guarantees spells and gear (at least 7 spells and 5 gear when you own them), even when your filter doesn't match them, and never adds more than 3 copies of a card.
