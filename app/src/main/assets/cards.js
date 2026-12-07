@@ -71,28 +71,16 @@ const TIDY=[[/\bdmg\b/g,'damage'],[/Heal (\d+) to your hero and all your creatur
  [/loses (\d+) attack for the battle, to a minimum of \d+/g,'gets -$1 attack for the battle'],[/\+(\d+) attack and \+(\d+) health and gains Keen/g,'+$1 attack, +$2 health, Keen'],
  [/\+(\d+) attack and \+(\d+) health/g,'+$1 attack, +$2 health'],[/The creature's Guard improves by (\d+)/g,'It gets +$1 Guard']];
 const tidy=s=>TIDY.reduce((x,[r,v])=>x.replace(r,v),s);
-// Creature subtypes: new sets can set one as the optional 15th creature field; otherwise this map applies. A race for Humanoids (Human unless listed), a kind for other creature types (generic names only).
+// Subtypes exist for Humanoids only (races; Human unless listed). New sets can set one as the optional 15th creature field; each creature has at most one.
 const SUBTYPE={};
 const subs=(t,names)=>names.split('|').forEach(n=>SUBTYPE[n]=t);
-subs('Dwarf','Dwarf Fighter|Anvil Oathkeeper|Ruinshield Veteran|Pitgate Liberator|Ironmaw Peacemaker|Furnace Mechanic');
+subs('Dwarf','Dwarf Fighter|Anvil Oathkeeper|Ruinshield Veteran|Pitgate Liberator|Furnace Mechanic');
 subs('Elf','Elven Ranger|Gloamwood Lookout|Embertrail Archer|Wildward Tracker|Thornpath Stalker|Archway Briar-Tender|Hollow-Oak Hearthkeeper|Thorncircle Tender|Ilyra, Voice of the Grove|Wildsong Player|Mothfire Arcanist|Mothlight Keeper|Bladedancer');
 subs('Halfling','Nim, Gatemarket Guide|Cutpurse|Reformed Pickpocket|Roadside Herbalist|Tamsin, Keeper of Keys|Mireglass Smuggler|Hearthsong Wanderer|Silkroad Courier|Bellroad Messenger|Cat Burglar');
 subs('Orc','Tusk Raider|Breachwall Pikewarden|Gatehold Captain|Wardline Commander|Ironmaw Peacemaker|Drumtrail Scout');
 subs('Goblin','Goblin Skulker|Rustfang Runner|Gloomthread Cutter|Breachway Cutthroat|Vaultstep Infiltrator|Hushed Contractor|Cloister Shadow');
 subs('Gnome','Lanternbound Adept|Foundry Apprentice|Sealflare Technician|Glyphbreak Apprentice|Ledger Conservator|Hollow Seal Scribe');
-subs('Rodent','Giant Rat|Ropegnaw Packrat');subs('Bird','Harpy|Griffon');subs('Wolf','Dire Wolf|Hollowfang Wolf');
-subs('Spider','Giant Spider|Webhush Lullaby-Weaver');subs('Bear','Owlbear');subs('Boar','Bramblehide Boar');subs('Reptile','Mireback Crocodile');subs('Deer','Ridgehorn Stag');subs('Insect','Gloomwing Moth');
-subs('Skeleton','Skeleton|Cryptjaw Bonecaller');subs('Zombie','Zombie|Larder Gnawer');subs('Spirit','Shadow|Bedside Shade|Hearthbound Wraith|Cairn Lantern Wraith|Wraith|Gravebound Watcher');
-subs('Vampire','Vampire Spawn|Pale Court Postmaster');subs('Ghoul','Ghoul');subs('Wight','Wight|Hourglass Wight|Hollow Oath Revenant');subs('Lich','Lich');
-subs('Ogre','Ogre|Stumpbound Woodcutter');subs('Hill Giant','Hill Giant|Cairn Giant');subs('Troll','Troll');subs('Treant','Ancient Treant');subs('Cyclops','Cyclops');
-subs('Drake','Pseudodragon|Beacon Pseudodragon|Wyvern|Postroad Wyvern|Riftwing Drake');subs('Dragon','Red Dragon|Vhalra, the Breachwyrm');
-subs('Fire','Fire Elemental|Orrery Ember-Sprite');subs('Air','Air Elemental|Kiteflight Sylph');subs('Earth','Earth Elemental|Mossback Boulderling');subs('Water','Mirewater Elemental');subs('Plant','Briar Elemental');subs('Storm','Stormglass Elemental');
-subs('Gargoyle','Gargoyle|Perchwarden Gargoyle');subs('Ooze','Gelatinous Cube');subs('Golem','Clay Golem|Lightning-Rod Golem|Riftstone Colossus|Runeshell Guardian|Accord Guardian');subs('Automaton','Breachseal Automaton');
-subs('Reptile','Shardclaw Basilisk|Mirecoil Serpent');subs('Burrower','Gravelmaw Burrower');subs('Chimera','Cairnback Manticore');subs('Hydra','Blackfen Hydra');subs('Lurker','Gloamreef Lurker');
-subs('Sprite','Dustveil Wisp|Veilwing Courier|Veilwing Herald');subs('Courtier','Briar Court Envoy|Groveheart Envoy|Elder of the Green Court');subs('Trickster','Thorncrown Trickster');
-subs('Imp','Ashrift Imp');subs('Fiend','Veilbound Demon|Cinderveil Temptress');
-const STFALL={Humanoid:'Human'};
-const ALL=[...CR,...SP,...IT],BN={};ALL.forEach(c=>{if(c.t==='s'&&c.txt)c.txt=tidy(c.txt);if(BN[c.name])throw new Error('Duplicate card: '+c.name);BN[c.name]=c;if(PROMOS.has(c.name))c.promo=true;if(c.t==='c')c.st=c.st||SUBTYPE[c.name]||STFALL[c.ct]||c.ct});
+const ALL=[...CR,...SP,...IT],BN={};ALL.forEach(c=>{if(c.t==='s'&&c.txt)c.txt=tidy(c.txt);if(BN[c.name])throw new Error('Duplicate card: '+c.name);BN[c.name]=c;if(PROMOS.has(c.name))c.promo=true;if(c.t==='c')if(c.ct==='Humanoid')c.st=c.st||SUBTYPE[c.name]||'Human';else delete c.st});
 // Starter decks: 30 cards, Common and Uncommon only, at most 3 copies each. Choosing one after the tutorial adds these cards to your collection.
 const STARTERS=[
 {id:'iron',name:'Ironwall Vanguard',icon:'🛡️',tag:'Tough fighters and armour. Easy to learn.',cards:{'Squire':3,'Town Guard':3,'Pikeman':3,'Tusk Raider':2,'Bladedancer':2,'Dwarf Fighter':2,'Emberguard Knight':2,'Ogre':1,'Gargoyle':1,'Shield':2,'Leather Armor':1,'Long Sword':2,'Chain Mail':1,'Spear':1,'Tower Shield':1,'Potion of Healing':2,'Bless':1}},
@@ -110,7 +98,7 @@ function lossGold(base){return Math.max(2,Math.round(base*.05))}
 function packSlots(t){const w=PACK_W[t]||PACK_W[1],m=PACK_MIN[t]||1,last=w.slice();for(let k=0;k<m;k++){last[m]+=last[k];last[k]=0}
  return Array.from({length:PACK_SIZE},(_,i)=>i==PACK_SIZE-1?last:w)}
 const hasSubtype=(c,t)=>!!c&&c.t==='c'&&c.st===t;
-const SUBTYPES=[...new Set(ALL.filter(c=>c.t==='c').map(c=>c.st))].sort();
+const SUBTYPES=[...new Set(ALL.filter(c=>c.t==='c'&&c.st).map(c=>c.st))].sort();
 const api={hasSubtype,SUBTYPES,PACK_W,PACK_MIN,PACK_SIZE,PACK_PRICE,SELL,packSlots,campaignGold,lossGold,MISSION_GOLD,STARTERS,STARTER_PRICE,COLS,ROWS,NT,BACK,FOEB,KW,imm,CL,CLASS,CTYPE,RN,RC,CR,SP,IT,GT,ALL,BN};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversCards=api;
 })(typeof self!=='undefined'?self:globalThis);

@@ -36,13 +36,13 @@ function substitute(deck, old, name, count = 1) {
   return result;
 }
 
-test('every creature has a subtype; humanoids have races', () => {
+test('humanoids have one race subtype; other creatures have none', () => {
   const cr = C.ALL.filter(c => c.t == 'c');
-  assert.ok(cr.every(c => c.st));
+  assert.ok(cr.every(c => (c.ct == 'Humanoid') == !!c.st), 'only humanoids have subtypes');
   assert.deepEqual(['Dwarf','Elf','Goblin','Halfling','Human','Orc'].filter(r => !cr.some(c => c.ct == 'Humanoid' && c.st == r)), []);
-  assert.equal(hash(cr.map(c => c.name + ':' + c.st)), '1a841f021e04b1b95593530416e199cf2e0ce7a057143fb4c44562cc356dfdde');
+  assert.equal(hash(cr.filter(c => c.st).map(c => c.name + ':' + c.st)), '36b5df79556683f3e27733d800750ab2804a8ff76c9f802548fee22ee7ffde6c');
   assert.ok(C.hasSubtype(C.BN['Elven Ranger'], 'Elf') && !C.hasSubtype(C.BN['Elven Ranger'], 'Human'));
-  assert.ok(C.SUBTYPES.includes('Skeleton') && C.SUBTYPES.includes('Golem'));
+  assert.deepEqual(C.SUBTYPES, ['Dwarf','Elf','Gnome','Goblin','Halfling','Human','Orc']);
 });
 
 test('130 unique cards; all 114 original mechanical definitions and starters unchanged', () => {
