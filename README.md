@@ -3,6 +3,13 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.85
+
+- Dice and card sleeves can no longer be equipped from the Store. Owned items show an Unlocked/Equipped badge; equip them on the Deck screen or Profile.
+- Each saved deck can now have its own sleeve, d20 and battlefield background (Deck screen).
+- New Profile checkbox "Use deck settings instead of profile settings" decides which set is used in battle. Profile and deck choices are stored separately and never overwrite each other; decks fall back to the profile for anything unset.
+- Store, Help and purchase text updated to match. Avatar and emotes stay profile-only.
+
 ## Version 2.2.84
 
 - Creature subtypes (Humanoids only) now show on hand cards in battle and in the card zoom header, not only the card face.
