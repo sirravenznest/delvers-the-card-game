@@ -36,13 +36,22 @@ function substitute(deck, old, name, count = 1) {
   return result;
 }
 
+test('every creature has a subtype; humanoids have races', () => {
+  const cr = C.ALL.filter(c => c.t == 'c');
+  assert.ok(cr.every(c => c.st));
+  assert.deepEqual(['Dwarf','Elf','Goblin','Halfling','Human','Orc'].filter(r => !cr.some(c => c.ct == 'Humanoid' && c.st == r)), []);
+  assert.equal(hash(cr.map(c => c.name + ':' + c.st)), '1a841f021e04b1b95593530416e199cf2e0ce7a057143fb4c44562cc356dfdde');
+  assert.ok(C.hasSubtype(C.BN['Elven Ranger'], 'Elf') && !C.hasSubtype(C.BN['Elven Ranger'], 'Human'));
+  assert.ok(C.SUBTYPES.includes('Skeleton') && C.SUBTYPES.includes('Golem'));
+});
+
 test('130 unique cards; all 114 original mechanical definitions and starters unchanged', () => {
   const first = C.ALL.filter(c => c.set === 'first' && !c.promo);
   assert.equal(first.length, 130);
   assert.equal(new Set(C.ALL.map(c => c.name)).size, C.ALL.length);
   const original = first.filter(c => ![...names,...finalNames].includes(c.name));
   assert.equal(original.length, 114);
-  assert.equal(hash(original.map(({txt,set,...rules})=>rules)), '56c7510513368a88e84ed62c688db2068d735d08855f5d35894d5c40810160d7');
+  assert.equal(hash(original.map(({txt,set,st,...rules})=>rules)), '56c7510513368a88e84ed62c688db2068d735d08855f5d35894d5c40810160d7');
   assert.equal(hash(C.STARTERS), 'c7157046c97998ce636d1999f6ad1ef96610bc349b8b4c3186a388e317432b2a');
   const added = names.map(n => C.BN[n]);
   assert.deepEqual(['c','s','i'].map(t => added.filter(c => c.t == t).length), [6,1,1]);

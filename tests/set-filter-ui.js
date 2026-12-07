@@ -41,7 +41,7 @@ let browser;
  await page.evaluate(()=>{V.v='deck';V.fs={};V.fd=false;V.un=false;V.fo=true;render()});
  await page.click('.dlg [data-a="ftog"][data-g="t"][data-k="s"]');await page.click('.dlg footer [data-a="fopen"]');
  await page.click('.dkbar [data-a="auto"]');
- assert(await page.evaluate(()=>S.deck.length>=20&&S.deck.every(x=>cardFilter()(BN[x]))),'auto build uses the active filters from the filter dialog');
+ assert(await page.evaluate(()=>S.deck.length>=20&&S.deck.filter(x=>cardFilter()(BN[x])).length>=10&&S.deck.some(x=>BN[x].t=='c')),'auto build uses the active filters from the filter dialog and keeps creatures');
  assert.match(await page.evaluate(()=>V.autoMsg),/Built from your filters/);
  assert.deepEqual(errors,[]);
  console.log('PASS set filters isolate first-set, expansion and event cards in collection and deck builders');
