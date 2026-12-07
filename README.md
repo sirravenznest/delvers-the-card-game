@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.81
+
+- Auto build now guarantees spells and gear (at least 7 spells and 5 gear when you own them), even when your filter doesn't match them, and never adds more than 3 copies of a card.
+
 ## Version 2.2.80
 
 - New Use deck button on the deck screen sets your active deck. Edit deck no longer changes it, so your active deck is remembered after restarting and Story mode can start. If the game closes mid-edit, nothing is lost.
