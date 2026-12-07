@@ -707,7 +707,8 @@ body.battle .tileFooter .tileGear>span{font:9px/1 Arial,sans-serif}
 }
 @media(max-height:360px){
  body.battle #app{--battle-card-height:82px}
- body.battle .hand .card{gap:1px}
+ body.battle .hand .card{gap:1px;padding:2px}
+ body.battle .hand .card .cardHead{min-height:18px}
  body.battle .hand .card .stat{padding:0}
  body.battle .tile.u .stats{row-gap:.5px}
  body.battle .tile.u .stat strong{font-size:6px}
@@ -944,3 +945,4 @@ body.battle .tile .stat b{flex:0 1 auto;min-width:0;overflow:hidden}
 .storyDeckWarn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;border:1px solid #e4a24a;border-radius:8px;background:#4a2f1166;font:11px Arial,sans-serif;color:#ffe3b0}.storyDeckWarn .btn{min-height:28px;padding:2px 10px;flex:none}
 
 .abilityTag.inline{display:inline;padding:0 3px;font:inherit;font-weight:700;cursor:help;white-space:nowrap}
+body.battle .hand .card .identity small{display:inline;margin-left:4px;font-size:9px;color:#fff}

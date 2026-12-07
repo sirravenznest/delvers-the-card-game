@@ -3,6 +3,12 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.84
+
+- Creature subtypes (Humanoids only) now show on hand cards in battle and in the card zoom header, not only the card face.
+- Fixed hand card stats touching the card border on small landscape phones (568x320).
+- Updated three stale UI tests (equip after buying a die, set text, hand card text).
+
 ## Version 2.2.83
 
 - Spell and gear text now shows granted abilities as hoverable ability tags (e.g. "The creature gains [Ward]", "+1 attack, [Poison]"). The wording is unchanged; the tag shows what the ability does. Zooming a card also lists the granted abilities' descriptions for touch play.
