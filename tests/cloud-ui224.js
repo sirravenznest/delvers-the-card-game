@@ -80,7 +80,7 @@ async function run(){
   S.dust=1000;CF.unlock(S,S.deckCopies[0],'foil','foil');CF.unlock(S,S.deckCopies[0],'frame','gold');
   const [id]=CF.add(S,'Squire');CF.grantPack(S,id,1,()=>0);S.lastPack={ids:[id]};
   S.builds.push({name:'Finished deck',deck:S.deck.slice(),copyIds:S.deckCopies.slice()});
-  DelversDice.buy(S,'emberheart');
+  DelversDice.buy(S,'emberheart');DelversDice.equip(S,'emberheart');
   S.packs.wards2=2;S.packs.wards3=1;
   sv();await cloudPush();
  });

@@ -67,7 +67,7 @@ async function run(){
   for(const tab of tabs){
    await p.evaluate(tab=>{V.v=tab;V.fo=false;render()},tab);
    assert(await p.locator(`[data-v="${tab}"].on`).count(),`${w} ${tab} selected`);
-   assert.equal(await p.locator('small.set').count(),['cards','deck','packs'].includes(tab)?1:0,`${tab}: set text is limited to card-related screens`);
+   assert.equal(await p.locator('small.set').count(),0,`${tab}: no stray set text`);
    const dims=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,app:document.getElementById('app').getBoundingClientRect().right>innerWidth+1}));
    assert(!dims.overflow&&!dims.app,`${w}x${h}: ${tab} fits horizontally`);
    if(tab=='cards')assert(await p.locator('.main .card').first().evaluate(e=>e.getBoundingClientRect().top<innerHeight-60),'cards immediately visible beside tools');
