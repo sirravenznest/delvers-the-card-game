@@ -948,3 +948,4 @@ body.battle .tile .stat b{flex:0 1 auto;min-width:0;overflow:hidden}
 body.battle .hand .card .identity small{display:inline;margin-left:4px;font-size:9px;color:#fff}
 .cosToggle{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}.cosToggle input{width:20px;height:20px;flex:none}
 .dCos .btn{min-width:0;flex-direction:column;gap:2px;font-size:11px}.dCos .btn small{font-size:10px}.dCos .sceneThumb{display:block;width:100%;max-width:44px;height:26px;background-size:cover;background-position:center;border:1px solid var(--ln)}
+.binderNote{display:block;font-size:11px;color:#b9b2d6;margin:2px 0 4px}

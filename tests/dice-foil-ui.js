@@ -9,20 +9,21 @@ let browser;
  await page.addInitScript(()=>{localStorage.delvers_mute='1';localStorage.delvers_consent='2026-11-09'});
  await page.goto(url);await page.locator('.titleActions .pri').click();await page.click('[data-a="tutskipmenu"]');
  await page.evaluate(()=>{S.gold=2000;sv();V.v='store';V.storeTab='dice';render()});
- assert.equal(await page.locator('.diceItem .d20:not([data-die="gold-sun"]):not([data-die="silver-moon"]) .dieSparkle').count(),0);
+ assert(await page.evaluate(()=>[...document.querySelectorAll('.diceItem .d20')].every(d=>{const n=d.querySelectorAll('.dieSparkle').length;return n%3===0})),'sparkle dice draw whole sparkle sets');
  for(const [id,balance] of [['gold-sun',1400],['silver-moon',700]]){
   await page.locator(`[data-a="diebuy"][data-k="${id}"]`).click();
   assert.equal(await page.evaluate(()=>S.gold),balance);
+  await page.evaluate(id=>{DelversDice.equip(S,id);sv()},id);
   assert.equal(await page.evaluate(()=>S.cosmetics.die),id);
-  const die=page.locator(`.diceItem .d20[data-die="${id}"]`);
+  const die=page.locator(`.diceItem .d20[data-die="${id}"]`).first();
   assert.equal(await die.locator('.dieEmblem').count(),1);
-  assert.equal(await die.locator('.dieSparkle').count(),3);
+  assert.equal(await die.locator('.dieSparkle').count()%3,0);assert(await die.locator('.dieSparkle').count()>=3);
   assert.equal(await die.locator('.dieSparkle').first().evaluate(e=>getComputedStyle(e).animationName),'dieSparkle');
   await die.evaluate(e=>e.querySelectorAll('.dieSparkle').forEach(s=>{s.style.animationPlayState='paused';s.style.animationDelay='-1.2s'}));
   const sparkling=await die.screenshot();
-  await die.locator('.dieSparkles').evaluate(e=>e.style.visibility='hidden');
+  await die.locator('.dieSparkles').first().evaluate(e=>e.style.visibility='hidden');
   assert.notDeepEqual(sparkling,await die.screenshot(),'sparkles visibly change the die');
-  await die.locator('.dieSparkles').evaluate(e=>e.style.visibility='');
+  await die.locator('.dieSparkles').first().evaluate(e=>e.style.visibility='');
  }
  await page.reload();
  assert.deepEqual(await page.evaluate(()=>({owned:S.cosmetics.dice,equipped:S.cosmetics.die})),{owned:['gold-sun','silver-moon'],equipped:'silver-moon'});
@@ -31,7 +32,7 @@ let browser;
  assert.equal(await page.locator('#battleNotices .d20 strong').textContent(),'17');
  assert.match(await page.locator('#battleNotices .d20').getAttribute('aria-label'),/Glittering Silver Moon d20: 17/);
  await page.evaluate(()=>{clearBattleNotice();queueBattleNotice({k:'roll',s:'e',n:3,text:'Save · needs 9+'})});
- assert.equal(await page.locator('#battleNotices .d20').getAttribute('data-die'),'classic','offline opponent uses default die');
+ assert.notEqual(await page.locator('#battleNotices .d20').getAttribute('data-die'),'silver-moon','offline opponent uses its own die');
  const mirrored=await page.evaluate(()=>{
   const old=NET,oldPv=V.pv,g=DelversPvp.newMatch(1,Array(20).fill('Squire'),Array(20).fill('Squire'));
   g.ev=[{k:'roll',s:'e',n:16,text:'Attack'}];

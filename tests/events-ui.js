@@ -69,7 +69,7 @@ let browser;
    if(!BN[name]||BN[name].set!=='broken-wards')problems.push('missing support card '+name);
    if(packPool('broken-wards').some(c=>c.name===name))problems.push('event card appears in a pack '+name);
   }
-  if(packPool('broken-wards').length!==210)problems.push('incorrect expansion pack pool');
+  if(packPool('broken-wards').length!==138)problems.push('incorrect expansion pack pool');
   S.deck=STARTERS[0].list.slice();
   CF.normalize(S);
   const event=DelversEventCatalog.byId[S.event.id],before=EP?EP.balance(S.event):-1;

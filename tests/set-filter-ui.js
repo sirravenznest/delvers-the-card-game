@@ -13,8 +13,8 @@ let browser;
  let total=0;
  for(const [id,names,count] of [
   ['first',['Squire','Red Dragon'],130],
-  ['broken-wards',['Wardroad Sentinel','Vhalra, the Breachwyrm'],210],
-  ['promo',[],156]
+  ['broken-wards',['Wardroad Sentinel','Vhalra, the Breachwyrm'],138],
+  ['promo',[],228]
  ]){
   await page.click(`[data-a="bsec"][data-k="${id}"]`);
   const found=await shown();
@@ -33,7 +33,7 @@ let browser;
  await page.click('[data-a="fopen"]');
  assert.equal(await page.locator('.dlgFilters').count(),1,'deck filters open in a dialog');
  await page.click('[data-a="ftog"][data-g="set"][data-k="broken-wards"]');
- assert.match(await page.locator('.deckHint').textContent(),/210 of 496 cards/);
+ assert.match(await page.locator('.deckHint').textContent(),/138 of 496 cards/);
  const filtered=await page.locator('.deckCardGrid .card[data-z]').evaluateAll(cards=>cards.map(c=>c.dataset.z));
  assert(filtered.length>0&&await page.evaluate(names=>names.every(name=>DelversCards.BN[name].set==='broken-wards'),filtered));
  await page.click('.dlg [data-a="fclr"]');

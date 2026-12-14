@@ -3,6 +3,14 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.86
+
+- Set counts fixed: Beyond the Broken Wards is 138 cards. All 150 of its event cards (including retired events) are now Event promos, no longer counted as set cards or found in packs. Collection and Deck show set cards and Event promos separately; alternate arts are cosmetic and never counted.
+- Deck copy cosmetics now save: choosing which copy sits in each slot is written to the saved deck and survives switching decks.
+- Copies & cosmetics dialog redesigned: copy chips, deck slots and a Look section.
+- Modern look across every menu and the top tab bar (new `ui-modern.css`); battle visuals are unchanged.
+- Friendly duels: a "Leave match" button on the opening screen lets you back out when your friend is offline or never joins.
+
 ## Version 2.2.85
 
 - Dice and card sleeves can no longer be equipped from the Store. Owned items show an Unlocked/Equipped badge; equip them on the Deck screen or Profile.
@@ -52,7 +60,7 @@ Progress is saved in the WebView's `localStorage` (key `delvers2`, with older sa
 
 ## Version 2.2.76
 
-- Set counts in Collection and Deck are fixed: First Adventures 130, Beyond the Broken Wards 210 and Promos 156. Season-pass alt-art cards are regular cards, not promos.
+- Set counts in Collection and Deck are fixed: First Adventures 130, Beyond the Broken Wards 138 and Event promos 228 (78 + 150). Season-pass alt-art cards are regular cards, not promos.
 - Collection shows blank slots for unowned cards, and Set and Promos filter chips show cards owned.
 
 ## Version 2.2.75

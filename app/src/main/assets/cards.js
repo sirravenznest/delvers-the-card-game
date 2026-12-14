@@ -62,7 +62,8 @@ CR.push(...SECOND.creatures.map(a=>({t:'c',name:a[0],cls:a[1],ct:CTYPE[a[1]],cos
 SP.push(...SECOND.spells.map(a=>({t:'s',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:a[4],kind:a[5],n:a[6],txt:a[7],n2:a[8],...(a[9]?{bonus:a[9]}:{}),sub:a[1]==='I'?'Magic Item':'Spell',set:SECOND.id})));
 IT.push(...SECOND.gear.map(a=>({t:'i',name:a[0],cls:a[1],cost:a[2],rar:a[3],tg:'allyC',kind:'gear',d:a[4],txt:GT(a[4]),sub:CL[a[1]][0],slot:a[1],set:SECOND.id})));
 const EV=typeof require!=='undefined'?require('./event-catalog.js'):root.DelversEventCatalog;
-const PROMOS=new Set(Object.values(EV.rotation).flatMap(r=>r.flatMap(e=>e.cards)));
+// Every Set 2 event card is event-category, including retired events; Set 1 retired events only reuse base cards.
+const PROMOS=new Set([...Object.values(EV.rotation).flatMap(r=>r.flatMap(e=>e.cards)),...EV.bySet['broken-wards'].flatMap(e=>e.cards)]);
 // One wording for shared effects, so spell text reads the same in every set.
 const TIDY=[[/\bdmg\b/g,'damage'],[/Heal (\d+) to your hero and all your creatures/g,'Heal your hero and all your creatures for $1'],
  [/(?:Refresh an allied creature so it can move and attack again|The creature refreshes: it may move and attack again this turn)/g,'An allied creature may move and attack again'],

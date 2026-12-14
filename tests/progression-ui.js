@@ -175,7 +175,7 @@ let browser;
   assert.equal(await page.evaluate(name=>CF.styled(S,name).look.art,name),'beyond');
   await page.click('[data-a="copyclose"]');
  }
- await page.evaluate(()=>{V.v='store';V.storeTab='dice';render()});
+ await page.evaluate(()=>{V.v='profile';render()});
  await page.click('[data-a="dieequip"][data-k="riftlight"]');
  assert.equal(await page.evaluate(()=>S.cosmetics.die),'riftlight');
  await page.evaluate(()=>{V.storeTab='sleeves';render()});
