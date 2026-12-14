@@ -1,0 +1,100 @@
+/* Modern menu look shared by every tab. Battle screens (body.battle) are left untouched. */
+body:not(.battle){
+ --m-panel:linear-gradient(180deg,#1a2038f2,#11162a);
+ --m-panel-solid:#141a30;
+ --m-line:#3b4a78;
+ --m-line-soft:#2a3558;
+ --m-gold:#f3ca69;
+ --m-text:#eef2fb;
+ --m-muted:#aebbd6;
+ --m-accent:linear-gradient(180deg,#ffb35c,#e0782f);
+ --m-radius:14px;
+}
+
+/* Top header and wallet */
+body:not(.battle) .navbar{align-items:center}
+body:not(.battle) .navbar .homeLink{min-height:34px;padding:4px 12px;border-radius:999px;background:#10162b;border:1px solid var(--m-line);color:var(--m-text);font-weight:700;letter-spacing:.02em}
+body:not(.battle) .navtools .mute{width:38px;height:34px;border-radius:12px;border:1px solid var(--m-line);background:#10162b;box-shadow:inset 0 1px 0 #ffffff12}
+body:not(.battle) .wallet .wl{background:#0e1428;border-color:#f3ca6980;box-shadow:inset 0 1px 0 #ffffff14}
+
+/* Top tab bar: one glass capsule, the active tab is the only filled pill */
+body:not(.battle) .sw.x{border-radius:16px}
+body:not(.battle) .nav{gap:2px;padding:4px;border-radius:16px;background:#0c1225d9;border:1px solid var(--m-line-soft);box-shadow:inset 0 1px 0 #ffffff0d,0 2px 8px #0006;align-items:center}
+body:not(.battle) .nav button{position:relative;padding:7px 13px;border:0;border-radius:12px;background:transparent;color:var(--m-muted);font:700 13px Arial,sans-serif;letter-spacing:.01em;transition:background .15s,color .15s,transform .1s}
+body:not(.battle) .nav button:hover{background:#ffffff10;color:var(--m-text)}
+body:not(.battle) .nav button:active{transform:scale(.97)}
+body:not(.battle) .nav .on,body:not(.battle) .nav button[aria-selected="true"]{background:var(--m-accent);color:#fff;box-shadow:0 2px 8px #e0782f66,inset 0 1px 0 #ffffff55;text-shadow:0 1px 0 #7a3a0f}
+body:not(.battle) .nav .dot{color:#ffd86b}
+body:not(.battle) .sw.x .sar{background:#0c1225;border:1px solid var(--m-line);border-radius:12px;color:var(--m-text)}
+
+/* Buttons */
+body:not(.battle) .btn{border:1px solid var(--m-line);border-radius:12px;background:linear-gradient(180deg,#232c4d,#171d38);color:var(--m-text);font-family:Arial,sans-serif;font-weight:700;box-shadow:inset 0 1px 0 #ffffff14,0 1px 3px #0005;transition:transform .1s,border-color .15s,background .15s}
+body:not(.battle) .btn:not(:disabled):hover{border-color:#6f86c8}
+body:not(.battle) .btn:not(:disabled):active{transform:translateY(1px) scale(.99)}
+body:not(.battle) .btn:disabled{opacity:.45}
+body:not(.battle) .btn.pri,body:not(.battle) .pri{background:var(--m-accent);border-color:#ffd9a8;color:#fff;text-shadow:0 1px 0 #7a3a0f;box-shadow:0 2px 10px #e0782f55,inset 0 1px 0 #ffffff55}
+body:not(.battle) .btn[aria-pressed="true"]{border-color:var(--m-gold);color:#fff3d4;background:linear-gradient(180deg,#34406e,#222a4d);box-shadow:0 0 0 1px #f3ca6955,inset 0 1px 0 #ffffff22}
+
+/* Sub-tabs (Store, Packs, Missions) become a segmented row */
+body:not(.battle) .missionTabs,body:not(.battle) .storeSections{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0;padding:0}
+body:not(.battle) .storeSections .btn,body:not(.battle) .missionTabs .btn{border-radius:999px;padding:7px 14px;min-height:34px}
+body:not(.battle) .storeSections .btn[aria-pressed="true"],body:not(.battle) .storeSections .btn[aria-selected="true"],body:not(.battle) .storeSections .on,body:not(.battle) .missionTabs .btn[aria-pressed="true"]{border-color:var(--m-gold)}
+
+/* Panels */
+body:not(.battle) .sec,body:not(.battle) .op:not(.bookPages .op){background:var(--m-panel);border:1px solid var(--m-line);border-radius:var(--m-radius);box-shadow:inset 0 1px 0 #ffffff10,0 3px 10px #0005}
+body:not(.battle) .sec h4{font:800 15px Arial,sans-serif;letter-spacing:.02em;color:var(--m-text)}
+body:not(.battle) .sec .hint,body:not(.battle) .op small{color:var(--m-muted);opacity:1}
+body:not(.battle) .mid{border:1px solid var(--m-line-soft);border-radius:10px;background:#0b1124d9;color:var(--m-muted)}
+body:not(.battle) .op b{color:var(--m-text)}
+
+/* Progress bars */
+body:not(.battle) .pb{display:block;height:6px;border-radius:999px;background:#0a0f1f;border:1px solid var(--m-line-soft);overflow:hidden}
+body:not(.battle) .pb>*,body:not(.battle) .bar>i{background:linear-gradient(90deg,#f3ca69,#e0782f)}
+
+/* Cosmetic pickers and avatar choices */
+body:not(.battle) .cosmeticPick,body:not(.battle) .avatarChoice{border:1px solid var(--m-line);border-radius:12px;background:linear-gradient(180deg,#1d2543,#131933);color:var(--m-text);transition:border-color .15s,transform .1s}
+body:not(.battle) .cosmeticPick.selected,body:not(.battle) .avatarChoice.selected,body:not(.battle) .avatarChoice[aria-pressed="true"]{border-color:var(--m-gold);box-shadow:0 0 0 1px #f3ca6966,0 0 12px #f3ca6933}
+body:not(.battle) .cosToggle{border:1px solid var(--m-line);border-radius:12px;background:#0e1428}
+
+/* Inputs */
+body:not(.battle) input[type=text],body:not(.battle) input:not([type]),body:not(.battle) select{background:#0c1225;color:var(--m-text);border:1px solid var(--m-line);border-radius:10px;font-family:Arial,sans-serif}
+body:not(.battle) input:focus,body:not(.battle) select:focus,body:not(.battle) .btn:focus-visible,body:not(.battle) .nav button:focus-visible{outline:2px solid #8fb4ff;outline-offset:1px}
+
+@media(max-height:360px){
+ body:not(.battle) .nav button{padding:5px 10px;font-size:12px}
+ body:not(.battle) .storeSections .btn,body:not(.battle) .missionTabs .btn{padding:4px 10px;min-height:28px}
+}
+
+/* Copies & cosmetics dialog */
+body:not(.battle) .copyShade{background:#050914e6;backdrop-filter:blur(3px)}
+body:not(.battle) #copyManager{background:linear-gradient(180deg,#171d36,#0f1427);border:1px solid #5a6aa0;border-radius:18px;box-shadow:0 12px 40px #000c,inset 0 1px 0 #ffffff14;padding:10px 12px;gap:8px}
+#copyManager header{gap:10px;padding-bottom:8px;border-bottom:1px solid var(--m-line-soft)}
+.copyTitleBox{flex:1;min-width:0}.copyTitleBox h2{margin:0;font:800 18px/1.15 Georgia,serif;color:#fff3d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.copyTitleBox small{font:700 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--m-muted)}
+#copyManager .copyCurrency{display:flex;gap:6px;flex-wrap:wrap}#copyManager .copyCurrency .wl{padding:3px 9px;border-radius:999px;background:#0b1124;border:1px solid #f3ca6980;font:700 12px Arial,sans-serif;color:#fff3d4}#copyManager .copyCurrency .dust{border-color:#b98cff;color:#ead9ff}
+#copyManager .copyBody{grid-template-columns:minmax(150px,.8fr) minmax(0,2fr);gap:14px}
+#copyManager .copyPreview{padding:8px;border-radius:14px;background:radial-gradient(circle at 50% 30%,#2a3566,#0d1226 75%);border:1px solid var(--m-line-soft)}
+#copyManager .copyPreview>small{color:var(--m-muted);text-align:center}
+#copyManager .copyControls{display:flex;flex-direction:column;gap:10px;padding:2px 4px 2px 0}
+.copySec,#copyManager .copyControls fieldset{margin:0;padding:10px;border:1px solid var(--m-line-soft);border-radius:14px;background:#0e1429b0}
+.copySec>h4{margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:800 13px Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#cdd8ee}
+.copySec>h4 small{font:600 11px Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--m-muted)}
+.copySec>small{display:block;margin-bottom:6px;color:var(--m-muted)}
+#copyManager legend{padding:0 6px;font:800 12px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cdd8ee}
+.copyChips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.copyChip{flex:0 0 118px;display:flex;flex-direction:column;gap:2px;text-align:left;padding:7px 9px;border:1px solid var(--m-line);border-radius:12px;background:linear-gradient(180deg,#1d2543,#131933);color:var(--m-text);cursor:pointer;transition:border-color .15s,transform .1s}
+.copyChip b{font:800 13px Arial,sans-serif}.copyChip small{font:11px/1.25 Arial,sans-serif;color:var(--m-muted);min-height:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copyChip.on{border-color:var(--m-gold);box-shadow:0 0 0 1px #f3ca6966,0 0 14px #f3ca6933;background:linear-gradient(180deg,#34406e,#222a4d)}
+.chipTags{display:flex;gap:4px;flex-wrap:wrap;min-height:15px}.chipTags i{font:700 9px Arial,sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:999px;background:#2f8f5b;color:#fff}.chipTags i.alt{background:#6a56b8}
+.copyDeckChoices{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.copyDeckChoices .btn{display:flex;flex-direction:column;gap:2px;text-align:left;padding:7px 9px}.copyDeckChoices .btn small{color:var(--m-muted)}
+.copyDeckChoices .btn[aria-pressed="true"]{border-color:#69d79a;background:linear-gradient(180deg,#1f4a3a,#15302a);color:#e5fff0}
+.copyNote{margin:0;padding:8px 10px;border-radius:10px;background:#0b1124;border:1px solid var(--m-line-soft);color:var(--m-muted);font:12px/1.4 Arial,sans-serif}
+.copyNote[role="alert"]{border-color:#c0525a;color:#ffc8cc}
+#copyManager .cosmeticChoices .btn small{color:var(--m-muted)}
+#copyManager .cosmeticOption.pending{flex:1 1 100%}
+#copyManager .cosmeticConfirm{border:1px solid var(--m-gold);border-radius:12px;background:#17142a}
+.copyButton{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px}.copyButton small{font-size:10px;padding:0 6px;border-radius:999px;background:#6a56b8;color:#fff}
+@media(max-height:360px){
+ #copyManager{padding:6px 8px}#copyManager .copyBody{gap:8px;grid-template-columns:minmax(110px,.6fr) minmax(0,2fr)}
+ .copyChip{flex-basis:100px;padding:5px 7px}.copySec,#copyManager .copyControls fieldset{padding:6px}.copyTitleBox h2{font-size:15px}
+}

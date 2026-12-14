@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict');
+const C=require('../app/src/main/assets/cards.js');
+const N=require('../app/src/main/assets/net.js');
+const P=require('../app/src/main/assets/pvp.js');
+const SO=require('../app/src/main/assets/social.js');
+const {makeDb,clk}=require('./fakedb');
+const deck=C.STARTERS[0].list;
+const client=(db,uid,die='classic',avatar='vanguard')=>N.create({db:'https://x',fetch:db.fetch,now:clk.now,auth:()=>({uid,tok:uid,name:uid}),die:()=>die,avatar:()=>avatar});
+const tick=async(...clients)=>{for(const t of clients)await t.tick()};
+(async()=>{
+ clk.t+=100000;const db=makeDb(),a=client(db,'uA'),b=client(db,'uB');
+ const social=uid=>SO.create({db:'https://x',fetch:db.fetch,auth:()=>({uid,tok:uid,name:uid})});
+ const sa=social('uA'),sb=social('uB');await sa.ensureProfile();const code=await sb.ensureProfile();
+ await sa.addByCode(code);await sb.refresh(clk.t);await sb.accept('uA');
+ await a.invite('uB','uB',deck);await b.acceptInvite('uA',deck);
+ assert.equal(b.st,'match');
+ assert.equal(await b.abandon(),true,'accepting guest can leave before the host joins');
+ assert.equal(b.st,'over');
+ await sb.refresh(clk.t);assert.equal(sb.invites.length,0,'the stale invite is cleared');
+ await a.tick();assert.equal(a.st,'idle','host is not stuck waiting');
+ assert.equal(await b.abandon(),false,'nothing to leave twice');
+ console.log('PASS leaving a friend game the host never joined');
+})().catch(err=>{console.error(err);process.exitCode=1});

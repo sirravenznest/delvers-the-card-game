@@ -374,8 +374,14 @@ function create(o){
   const mid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
   await rq('PUT',`matches/${mid}/meta`,meta);
   await rq('PUT',`invites/${me}/${from}/m`,mid);
-  T.deck=deck;await begin(mid)};
+  T.inviteFrom=from;T.deck=deck;await begin(mid)};
 
+ // Backs out of an unranked friend game before the opening rolls finish, e.g. when the host never joins.
+ T.abandon=async()=>{
+  if(T.st!='match'||T.ranked||T.openingStarted)return false;
+  const from=T.inviteFrom;T.inviteFrom=null;T.resign();
+  if(from)try{await rq('DELETE',`invites/${uid()}/${from}`)}catch(e){}
+  return true};
  T.timeLeft=()=>T.st=='match'?Math.max(0,(T.tl||TURN_MS)-(srv()-T.lastT)):0;
  return T}
 

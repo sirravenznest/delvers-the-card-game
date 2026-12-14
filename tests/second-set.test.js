@@ -25,11 +25,12 @@ test('event spell targeting and descriptions match their effects',()=>{
   if(card.bonus.heroHeal)assert.match(card.txt,new RegExp(`Heal your hero for ${card.bonus.heroHeal}\\.`),event.id);
  }
 });
-test('second set keeps 150 event-built cards; the 26 rotating events hold 78 of them out of packs',()=>{
- const names=new Set(Events.rotation['broken-wards'].flatMap(event=>event.cards));
- assert.equal(names.size,78);
- assert.equal(C.ALL.filter(c=>c.set==='broken-wards'&&!names.has(c.name)).length,210);
- assert.equal(C.ALL.filter(c=>c.set==='broken-wards'&&names.has(c.name)).length,78);
+test('second set has 138 pack cards; all 150 event-built cards are promos outside packs',()=>{
+ const names=new Set(Events.bySet['broken-wards'].flatMap(event=>event.cards));
+ assert.equal(names.size,150);
+ assert.equal(C.ALL.filter(c=>c.set==='broken-wards'&&!c.promo).length,138);
+ assert.equal(C.ALL.filter(c=>c.set==='broken-wards'&&c.promo).length,150);
+ assert.ok([...names].every(n=>C.BN[n].promo));
 });
 test('first set has 78 promos from its 26 events, outside packs, with matching spell text',()=>{
  const names=new Set(Events.rotation.first.flatMap(event=>event.cards));
