@@ -959,3 +959,9 @@ body.battle .hand .card .identity small{display:inline;margin-left:4px;font-size
 .dieVortex{transform-origin:50px 55px;animation:dieOrbit 9s linear infinite}.dieVortex circle:nth-child(2){transform-origin:50px 55px;animation:dieOrbit 6s linear infinite reverse}
 .finish-fire strong,.finish-lightning strong,.finish-celestial strong{text-shadow:0 0 4px #000,0 1px 2px #000}
 @media(prefers-reduced-motion:reduce){.dieBolt,.dieFlame,.dieVortex,.dieVortex circle{animation:none}}
+.dieRays{transform-origin:50px 52px;animation:dieOrbit 24s linear infinite}
+@media(prefers-reduced-motion:reduce){.dieRays{animation:none}}
+.dieGlitter circle{animation:dieGlint 1.6s ease-in-out infinite}
+@keyframes dieGlint{0%,100%{opacity:.1;transform:scale(.4)}50%{opacity:1;transform:scale(1.5)}}
+.dieGlitter circle{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.dieGlitter circle{animation:none;opacity:.7}}
