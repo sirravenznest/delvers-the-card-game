@@ -4,6 +4,7 @@ const req=typeof require==='function'&&typeof module!=='undefined';
 const Catalog=req?require('./event-catalog.js'):root.DelversEventCatalog;
 const EventArt=req?require('./event-art.js'):root.DelversEventArt;
 const FirstSet=req?require('./first-set-events.js'):root.DelversFirstSetEvents;
+const Epic=req?require('./epic-art.js'):root.DelversEpicArt;
 const Story=req?require('./story-cosmetics.js'):root.DelversStoryCosmetics;
 // id, character face/prop, boss face/prop. Faces and props come from the story art library.
 const rows={
@@ -83,13 +84,14 @@ function figure(id,boss){
  return Story.compose(boss?bk:ck,boss?bd:cd,p.skin,p.accent,p.dark);
 }
 const motes=(id,color,count,w,h)=>Array.from({length:count},(_,i)=>{const g=hash(id+':m'+i);return `<rect x="${g%w}" y="${(g>>>10)%h}" width="${i%3?1.5:2.5}" height="${i%3?1.5:2.5}" fill="${color}" opacity="${i%2?.5:.85}"/>`}).join('');
+const vista=(id,boss,x,y,w,h,vb)=>Epic&&Epic.landscape?`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice">${Epic.landscape(id+(boss?'@boss':'@av'),palette(id,boss),palette(id,true))}</svg>`:'';
 function avatar(id){
  const p=palette(id,false),h=hash(id),pattern=Array.from({length:5},(_,i)=>`<path d="M${(h>>>i)%48} 0l${10+i*3} 52" stroke="${p.accent}" stroke-width="1" opacity=".12"/>`).join('');
- return `<svg viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="48" height="52" fill="${p.dark}"/>${pattern}<path d="M0 0h48v24L24 36 0 24Z" fill="${p.color}" opacity=".3"/><circle cx="24" cy="25" r="21" fill="${p.accent}" opacity=".13"/>${figure(id,false)}${motes(id,p.accent,6,46,20)}<path d="M2 2h44v48H2Z" fill="none" stroke="${p.accent}" stroke-opacity=".8"/><path d="M2 46h44v4H2Z" fill="${p.color}" opacity=".85"/></svg>`;
+ return `<svg viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="48" height="52" fill="${p.dark}"/>${vista(id,false,0,0,48,52,"50 0 140 120")||pattern}<circle cx="24" cy="25" r="21" fill="${p.accent}" opacity=".16"/><rect y="34" width="48" height="18" fill="${p.dark}" opacity=".35"/>${figure(id,false)}${motes(id,p.accent,6,46,20)}<path d="M2 2h44v48H2Z" fill="none" stroke="${p.accent}" stroke-opacity=".8"/><path d="M2 46h44v4H2Z" fill="${p.color}" opacity=".85"/></svg>`;
 }
 function boss(id){
  const p=palette(id,true);
- return `<svg class="eventBossPortrait" viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="48" height="52" fill="${p.dark}"/><path d="M0 52 24 20 48 52Z" fill="${p.color}" opacity=".28"/><circle cx="24" cy="24" r="22" fill="#000" opacity=".25"/>${figure(id,true)}${motes(id,p.accent,5,46,18)}<path d="M2 2h44v48H2Z" fill="none" stroke="${p.accent}" stroke-opacity=".55" stroke-dasharray="4 2"/></svg>`;
+ return `<svg class="eventBossPortrait" viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="48" height="52" fill="${p.dark}"/>${vista(id,true,0,0,48,52,"50 0 140 120")}<rect width="48" height="52" fill="#120006" opacity=".3"/><circle cx="24" cy="24" r="22" fill="#000" opacity=".25"/>${figure(id,true)}${motes(id,p.accent,5,46,18)}<path d="M2 2h44v48H2Z" fill="none" stroke="${p.accent}" stroke-opacity=".55" stroke-dasharray="4 2"/></svg>`;
 }
 function emote(id,encore){
  const p=palette(id,!!encore),h=hash(id+(encore?'e':'p'));
@@ -108,6 +110,7 @@ function sleeve(id,spec){
  return `<svg viewBox="0 0 50 70" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true"><rect width="50" height="70" fill="${p.dark}"/>${lattice}${burst(p.accent,25,35,14,60,.11)}${halo(p.accent,25,35,30)}<rect x="2.5" y="2.5" width="45" height="65" fill="none" stroke="${p.accent}" stroke-width="1.5"/><rect x="5" y="5" width="40" height="60" fill="none" stroke="${p.color}" stroke-width="1"/>${pips}${corners(50,70,gold)}<circle cx="25" cy="35" r="17" fill="${p.dark}" stroke="${p.accent}" stroke-width="1.5"/><circle cx="25" cy="35" r="14" fill="${p.color}" opacity=".55"/><svg x="10" y="21" width="30" height="28" viewBox="64 20 112 100"><path d="${s[1]}" fill="${p.dark}" stroke="${p.accent}" stroke-width="5" stroke-linejoin="round" fill-rule="evenodd"/><path d="${s[2]}" fill="none" stroke="${p.accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><path d="M13 62h24" stroke="${p.accent}" stroke-width="1" opacity=".7"/>${sheen}<rect x="1" y="1" width="48" height="68" fill="none" stroke="${gold}" stroke-width=".8"/></svg>`;
 }
 function background(id){
+ if(Epic&&Epic.landscape)return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${Epic.landscape(id,palette(id,false),palette(id,true))}</svg>`;
  const p=palette(id,false),b=palette(id,true),s=scene(id),h=hash(id),horizon=58+h%12,flip=h%2?1:-1;
  const ridge=Array.from({length:9},(_,i)=>`${i*30} ${horizon-8-(hash(id+'r'+i)%22)}`).join('L');
  const lines=Array.from({length:9},(_,i)=>`<path d="M120 ${horizon}L${-80+i*50} 120" stroke="${p.accent}" stroke-width=".7" opacity=".22"/>`).join('');
@@ -115,7 +118,7 @@ function background(id){
 }
 const emblem=id=>{
  const p=palette(id,false),s=scene(id);
- return `<g transform="translate(30 6) scale(.13)" fill="none" stroke="${p.accent}" stroke-width="9" stroke-linejoin="round"><path d="${s[1]}"/><path d="${s[2]}"/></g><g transform="translate(17 66) scale(.55)">${figure(id,false)}</g>`;
+ return `<svg x="26" y="4" width="50" height="26" viewBox="30 0 180 100" preserveAspectRatio="xMidYMid slice">${Epic&&Epic.landscape?Epic.landscape(id+'@die',p,palette(id,true)):''}</svg><rect x="26" y="4" width="50" height="26" fill="none" stroke="${p.accent}" stroke-width="1" opacity=".8"/><g transform="translate(40 8) scale(.1)" fill="none" stroke="${p.accent}" stroke-width="9" stroke-linejoin="round"><path d="${s[1]}"/><path d="${s[2]}"/></g><g transform="translate(17 66) scale(.55)">${figure(id,false)}</g>`;
 };
 function die(id){const p=palette(id,false),idx=ids.indexOf(id);return{body:Story.hsl((idx*137.508+rgbHue(scene(id)[0])*.15)%360,.4,.15+(idx%4)*.02),edge:p.accent,ink:'#ffffff',emblem:emblem(id)}}
 const ids=Catalog.EVENTS.map(e=>e.id);
