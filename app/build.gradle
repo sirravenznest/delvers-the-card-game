@@ -22,8 +22,8 @@ android {
         applicationId "com.sirravenznest.delvers"
         minSdk 23
         targetSdk 34
-        versionCode 105
-        versionName "2.2.91"
+        versionCode 106
+        versionName "2.2.92"
     }
 
     if (hasReleaseSigning) {

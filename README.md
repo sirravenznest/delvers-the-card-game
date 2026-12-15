@@ -3,6 +3,11 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.92
+
+- All 39 legendary cards (both sets, promos included) get a dedicated legendary stage: lore landscape, radiant burst, four halo styles, pedestal glow and gold frame. Lich and Red Dragon keep their hand-drawn sprites.
+- All 100 event alternate arts use the same stage, recoloured with each event's palette and landmark.
+
 ## Version 2.2.91
 
 - Season pass sleeves show their lore scene more clearly.
