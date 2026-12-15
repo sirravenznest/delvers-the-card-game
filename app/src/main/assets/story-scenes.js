@@ -1,5 +1,6 @@
 (function(root){
 'use strict';
+const Epic=typeof module!=='undefined'&&module.exports?require('./epic-art.js'):root.DelversEpicArt;
 // Locations follow the story's forty opponents, not their card decks.
 const P={
  gate:`<path d="M296 292V125q0-110 184-110t184 110v167h-30V125q0-80-154-80t-154 80v167Z" fill="#22252c" stroke="#92816c" stroke-width="8"/><path d="M360 292V137q0-65 120-65t120 65v155" fill="#111923" stroke="#c5a577" stroke-width="4"/><path d="M480 74v218m-80-154h160" stroke="#9e8d70" stroke-width="5"/>`,
@@ -88,6 +89,8 @@ function scene(index,stage){
  const distance=interior
   ? `<path d="M0 245V50q80-45 160 0v195m640 0V50q80-45 160 0v195M240 245V85q55-55 110 0v160m260 0V85q55-55 110 0v160" fill="${s.sky}" opacity=".36" stroke="${s.light}" stroke-width="5"/>`
   : `<path d="M0 250Q100 205 190 227T390 200t190 26 180-25 200 30v90H0Z" fill="${s.sky}" opacity=".3"/><path d="M0 267q150-80 250-25t230-10 250 0 230-18v100H0Z" fill="${s.ground}" opacity=".32"/>`;
+ const slug=s.name.toLowerCase().replace(/[^a-z]+/g,'-'),kind=Epic.kindFor(slug);
+ const vista=`<svg width="960" height="404" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" opacity="${interior?.5:1}">${Epic.landscape('sp'+index+'s'+stage,{dark:s.sky,color:s.horizon,accent:s.light},{dark:s.ground},kind)}</svg>`;
  const lights=Array.from({length:18},(_,i)=>{
   const x=(i*167+index*61+stage*19)%960,y=36+(i*79+index*37)%220,r=i%4===0?3:1.5;
   return `<circle cx="${x}" cy="${y}" r="${r}" fill="${s.light}" opacity="${i%3===0?'.65':'.32'}"/>`;
@@ -106,7 +109,7 @@ function scene(index,stage){
  <radialGradient id="glow"><stop stop-color="${s.light}" stop-opacity=".48"/><stop offset="1" stop-color="${s.light}" stop-opacity="0"/></radialGradient>
  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="${s.ground}"/><stop offset="1" stop-color="${s.sky}"/></linearGradient>
  <radialGradient id="vignette"><stop offset=".35" stop-color="#080c12" stop-opacity="0"/><stop offset="1" stop-color="#080c12" stop-opacity=".55"/></radialGradient></defs>
- <path fill="url(#sky)" d="M0 0h960v404H0z"/><ellipse cx="${420+stage*60}" cy="150" rx="270" ry="200" fill="url(#glow)"/>
+ <path fill="url(#sky)" d="M0 0h960v404H0z"/>${vista}<ellipse cx="${420+stage*60}" cy="150" rx="270" ry="200" fill="url(#glow)"/>
  ${distance}
  ${lights}<path d="M0 284q120-45 240-12t240-6 240 8 240-14v144H0Z" fill="url(#floor)"/>
  ${features}<path d="M0 323q160-35 320-12t320-3 320 12v84H0Z" fill="${s.ground}" opacity=".65"/>
