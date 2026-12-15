@@ -3,6 +3,11 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.94
+
+- Celestial die and lettering get a holy look: radiant rays and twinkling glitter on the die, a brighter white-gold glittering shimmer on card names.
+- Copies dialog now says "lettering effect" instead of the internal slot name.
+
 ## Version 2.2.93
 
 - Dice no longer use scene images. All 155 dice use material finishes: chrome, silver, gold edging, galaxy, swirled marble, iridescent, void vortex, lightning, fire, ice and celestial.

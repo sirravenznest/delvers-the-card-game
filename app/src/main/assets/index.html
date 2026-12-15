@@ -898,13 +898,14 @@ const tierHTML=i=>{const m=star(i);if(m<1)return'';const t=V.tier||1,h=[1,2,3].m
 function briefHTML(){const o=CAMP[V.brief],s=STORY[V.brief];return `<section class="storyBriefLayout"><div class="op storyBrief"><small>${o[8]} · Encounter ${V.brief+1} / ${CAMP.length}</small><h3>${o[12]?'👑 ':''}${o[0]}</h3><small><b>${o[7]}</b> · ❤ ${campaignHealth(o,V.tier||1)} · 🪙 ${rew(o,V.brief,V.tier||1)}${firstClear(V.brief,V.tier||1)?' (first clear)':' (replay)'}<br>Fields: ${o[6].map(c=>CL[c][0]).join(' / ')}</small><p>${o[9]}</p><blockquote><b>${s.speaker}</b><br>${s.line}</blockquote></div><div class="briefControls">${tierHTML(V.brief)}<div class="bar"><button class="btn pri" data-a="begin">Begin encounter</button><button class="btn" data-a="back">Back to Story</button></div></div></section>`}
 const SELL=DelversCards.SELL,KEEP=3,xtra=c=>Math.min(Math.max(0,own(c.name)-KEEP),S.copies[c.name].filter(c=>!CF.cosmeticCopy(c)&&!CF.protectedCopy(c)).length),xtraAll=()=>{const q=CF.quote(S,CF.extras(S));return[q.cards.length,q.gold,q.dust]};
 const costBand=n=>n<=1?'0':n<=3?'1':n<=5?'2':'3';
-function copyLabel(c){if(!c)return'Plain';const look=CF.cleanLook(c.look),text=Object.entries(look).map(([slot,id])=>slot==='art'?'Alternate art':CF.option(slot,id).name+' '+slot).join(', ');return text||'Default appearance'}
+const slotName=slot=>slot==='letterfx'?'lettering effect':slot;
+function copyLabel(c){if(!c)return'Plain';const look=CF.cleanLook(c.look),text=Object.entries(look).map(([slot,id])=>slot==='art'?'Alternate art':CF.option(slot,id).name+' '+slotName(slot)).join(', ');return text||'Default appearance'}
 function copyManagerHTML(){
  if(G||!V.copyName)return'';
  const list=S.copies[V.copyName]||[],c=list.find(c=>c.id===V.copyId);
  if(!c)return'';
  const styled=CF.styled(S,V.copyName,c.id),preview={...styled,look:{...(V.lookDraft||c.look),...(styled.look.art?{art:styled.look.art}:{})}},purchase=V.lookPurchase;
- const confirmation=purchase?`<div class="cosmeticConfirm" role="group" aria-label="Confirm cosmetic purchase"><b>Unlock ${CF.option(purchase.slot,purchase.id).name} ${purchase.slot} for ${CF.option(purchase.slot,purchase.id).cost} Arcane Dust?</b><p>This copy will permanently become protected from breakdown.</p><button class="btn pri" data-a="lookbuy" ${S.dust<CF.option(purchase.slot,purchase.id).cost?'disabled':''}>Confirm purchase</button><button class="btn" data-a="lookcancel">Cancel preview</button></div>`:'';
+ const confirmation=purchase?`<div class="cosmeticConfirm" role="group" aria-label="Confirm cosmetic purchase"><b>Unlock ${CF.option(purchase.slot,purchase.id).name} ${slotName(purchase.slot)} for ${CF.option(purchase.slot,purchase.id).cost} Arcane Dust?</b><p>This copy will permanently become protected from breakdown.</p><button class="btn pri" data-a="lookbuy" ${S.dust<CF.option(purchase.slot,purchase.id).cost?'disabled':''}>Confirm purchase</button><button class="btn" data-a="lookcancel">Cancel preview</button></div>`:'';
  const slots=[['Frame',['frame']],['Lettering',['lettering']],['Lettering effect',['letterfx']],['Finishes',['background','foil','sparkle']]].map(([label,group])=>`<fieldset><legend>${label}</legend><div class="cosmeticChoices ${label==='Finishes'?'finishChoices':''}" role="group" aria-label="${label}"><button class="btn" data-a="lookdefault" data-slot="${label==='Finishes'?'finishes':group[0]}" aria-pressed="${group.every(slot=>!preview.look[slot])}">${label==='Finishes'?'No finishes':'Default'}</button>${group.map(slot=>CF.CATALOG[slot].map(x=>{
   const owned=c.unlocked[slot].includes(x.id);
   const pending=purchase?.slot===slot&&purchase.id===x.id;
@@ -1781,7 +1782,7 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
     const found=CF.find(S,V.copyId);if(!found||!CF.option(slot,k))throw new Error('That copy or treatment is unavailable.');
     if(found.copy.unlocked[slot].includes(k)){const off=['background','foil','sparkle','letterfx'].includes(slot)&&found.copy.look[slot]===k&&!V.lookPurchase;CF.equip(S,V.copyId,slot,off?'':k);changed=true;V.lookDraft=null;V.lookPurchase=null;V.copyMessage=off?'Finish removed. Unlocks remain on this copy.':'Appearance applied.'}
     else{V.lookDraft={...found.copy.look,[slot]:k};V.lookPurchase={slot,id:k};V.copyMessage='Preview only. Confirm purchase to unlock and apply.'}
-   }else if(a==='lookdefault'){for(const s of slot==='finishes'?['background','foil','sparkle']:[slot])CF.equip(S,V.copyId,s,'');changed=true;V.lookDraft=null;V.lookPurchase=null;V.copyMessage='Default '+slot+' applied. Unlocks remain on this copy.'}
+   }else if(a==='lookdefault'){for(const s of slot==='finishes'?['background','foil','sparkle']:[slot])CF.equip(S,V.copyId,s,'');changed=true;V.lookDraft=null;V.lookPurchase=null;V.copyMessage='Default '+slotName(slot)+' applied. Unlocks remain on this copy.'}
    else if(a==='lookbuy'){
     const p=V.lookPurchase;if(!p)throw new Error('Choose a treatment to preview first.');
     CF.unlock(S,V.copyId,p.slot,p.id);changed=true;V.lookDraft=null;V.lookPurchase=null;V.copyMessage='Unlocked permanently on this copy.';

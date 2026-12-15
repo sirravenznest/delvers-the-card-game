@@ -121,7 +121,10 @@ body.battle .tile.u .cardSparkles i{width:5px;height:5px}
 .cc-letterfx-lightning .cardName,.cc-letterfx-lightning .tileName{background-image:linear-gradient(90deg,#8fd8ff,#fff 30%,#6fb4ff 55%,#fff 75%,#8fd8ff)!important;background-size:240% 100%!important;filter:drop-shadow(0 0 3px #5ab8ff)!important;animation:cfBolt 1.6s steps(6,end) infinite!important}
 .cc-letterfx-ice .cardName,.cc-letterfx-ice .tileName{background-image:linear-gradient(180deg,#fff,#a8e4ff 50%,#4fa6e0)!important;filter:drop-shadow(0 0 2px #bfefff)!important}
 .cc-letterfx-void .cardName,.cc-letterfx-void .tileName{background-image:linear-gradient(180deg,#e0c8ff,#8a4fe0 50%,#2a0e5c)!important;filter:drop-shadow(0 0 3px #b68cff)!important}
-.cc-letterfx-celestial .cardName,.cc-letterfx-celestial .tileName{background-image:linear-gradient(100deg,#fff4c4,#ffd86a 30%,#c4b0ff 60%,#fff4c4)!important;background-size:240% 100%!important;filter:drop-shadow(0 0 3px #ffe9a0)!important;animation:cfBolt 4s linear infinite alternate!important}
+.cc-letterfx-celestial .cardName,.cc-letterfx-celestial .tileName{background-image:linear-gradient(100deg,#fff,#ffe9a0 25%,#fff 50%,#ffd86a 75%,#fff)!important;background-size:240% 100%!important;filter:drop-shadow(0 0 4px #fff3b8) drop-shadow(0 0 8px #ffd86a88)!important;animation:cfBolt 4s linear infinite alternate!important}
 @keyframes cfLetter{to{background-position:0 100%}}
 @keyframes cfBolt{to{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){.card[class*="cc-letterfx-"] .cardName,body.battle .tile.u[class*="cc-letterfx-"] .tileName{animation:none!important}}
+@keyframes cfGlitter{0%,100%{filter:drop-shadow(0 0 2px #fff3b8)}25%{filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 3px #ffd86a)}60%{filter:drop-shadow(0 0 3px #ffd86a)}80%{filter:drop-shadow(0 0 9px #fff) drop-shadow(0 0 4px #ffe9a0)}}
+.cc-letterfx-celestial .cardName,.cc-letterfx-celestial .tileName{animation:cfBolt 4s linear infinite alternate,cfGlitter 1.3s steps(1,end) infinite!important}
+@media(prefers-reduced-motion:reduce){.cc-letterfx-celestial .cardName,.cc-letterfx-celestial .tileName{animation:none!important}}
