@@ -245,7 +245,7 @@ table.rates{width:100%;border-collapse:collapse;margin:4px 0;font-size:13.5px}ta
 .sar:active{transform:scale(.94);filter:brightness(1.2)}
 </style><link rel="stylesheet" href="v224.css"><link rel="stylesheet" href="card-cosmetics.css"><link rel="stylesheet" href="pack-opening.css"><link rel="stylesheet" href="ui-modern.css"></head>
 <body><div class="rotateHint" role="status"><strong>Turn your device sideways</strong>Delvers uses landscape for readable cards and battles.</div><div id="app"></div>
-<script src="first-set-events.js"></script><script src="event-catalog.js"></script><script src="event-art.js"></script><script src="reward-art.js"></script><script src="pack-art.js"></script><script src="first-promos.js"></script><script src="second-set.js"></script><script src="cards.js"></script><script src="progression.js"></script><script src="card-cosmetics.js"></script><script src="story-cosmetics.js"></script><script src="card-backs.js"></script><script src="event-cosmetics.js"></script><script src="dice.js"></script><script src="first-promo-art.js"></script><script src="pixel-art.js"></script><script src="story-scenes.js"></script><script src="battle-music.js"></script><script src="menu-music.js"></script><script src="story.js"></script><script src="emotes.js"></script><script src="engine.js"></script><script src="pvp.js"></script><script src="ranked-bots.js"></script><script src="campaign-decks.js"></script><script src="event-battles.js"></script><script src="event-progress.js"></script><script src="event-stories.js"></script><script src="net.js"></script><script src="social.js"></script>
+<script src="first-set-events.js"></script><script src="event-catalog.js"></script><script src="event-art.js"></script><script src="epic-art.js"></script><script src="reward-art.js"></script><script src="pack-art.js"></script><script src="first-promos.js"></script><script src="second-set.js"></script><script src="cards.js"></script><script src="progression.js"></script><script src="card-cosmetics.js"></script><script src="story-cosmetics.js"></script><script src="card-backs.js"></script><script src="event-cosmetics.js"></script><script src="dice.js"></script><script src="first-promo-art.js"></script><script src="pixel-art.js"></script><script src="story-scenes.js"></script><script src="battle-music.js"></script><script src="menu-music.js"></script><script src="story.js"></script><script src="emotes.js"></script><script src="engine.js"></script><script src="pvp.js"></script><script src="ranked-bots.js"></script><script src="campaign-decks.js"></script><script src="event-battles.js"></script><script src="event-progress.js"></script><script src="event-stories.js"></script><script src="net.js"></script><script src="social.js"></script>
 <script>
 const PACK_SETS=[{id:'first',name:'First Adventures'},{id:'broken-wards',name:'Beyond the Broken Wards'}];
 const packKey=(set,tier)=>set==='first'?(tier===1?'std':'t'+tier):(tier===1?'wards':'wards'+tier);
@@ -1128,6 +1128,12 @@ function recurringMissionsHTML(){const M=msnSync(),sec=(w,t,l,note)=>{const X=M[
  const p=Math.min(m[2],X.p[m[0]]||0),d=p>=m[2],c=X.c[m[0]];return `<div class="op"><div style="flex:1"><b>${m[1]}</b><br><small>${p}/${m[2]} · ${rewTxt(m[3])}</small><i class="pb"><s style="width:${100*p/m[2]}%"></s></i></div><button class="btn ${d&&!c?'pri':''}" data-a="mclaim" data-w="${w}" data-id="${m[0]}" ${d&&!c?'':'disabled'}>${c?'Claimed':d?'Claim':'Locked'}</button></div>`}).join('')};
  return `<small>Battles in every mode count; practice fights do not.</small>`+sec('d','Daily missions',MD,'Resets at midnight, your local time.')+sec('w','Weekly missions',MW,'Resets every Monday.')}
 
+function rewardReveal(html,name,label){
+ if(!html||navigator.webdriver||document.getElementById('rewardReveal'))return;
+ const d=document.createElement('div');d.id='rewardReveal';d.setAttribute('role','dialog');d.setAttribute('aria-label','Reward unlocked');
+ d.innerHTML=`<div class="rrRays"></div><div class="rrBody"><small>${esc(label||'Reward unlocked')}</small><div class="rrArt">${html}</div><b>${esc(name)}</b><span>Tap to continue</span></div>`;
+ d.onclick=()=>d.remove();document.body.appendChild(d);
+}
 function progressionAction(action){
  if(AU&&agreed()&&cloudOn()&&(!V.cloud.ready||V.cloud.conf)){V.progressMsg='Sync your cloud save before changing progression or claiming rewards.';return false}
  const before=JSON.stringify(S);
@@ -1837,6 +1843,7 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
     else if(reward.kind==='emote')S.cosmetics.emotes=[...new Set([...(S.cosmetics.emotes||[]),reward.id])];
     if(!sv()){S=JSON.parse(before);throw new Error(V.saveMsg)}
     V.progressMsg=reward.name+' redeemed.';
+    if(['altart','back','die','avatar','background'].includes(reward.kind))setTimeout(()=>rewardReveal(eventRewardPreview(reward),reward.name,'Event reward unlocked'),30);
    }catch(e){S=JSON.parse(before);V.progressMsg=e.message}
    render();return;
   }
@@ -1850,7 +1857,7 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
    else if(a==='starterclaim')DP.claimStarter(S,k);
    
    else if(a==='seasonmission')DP.claimMission(S,b.dataset.pass,k);
-   else if(a==='seasonclaim')DP.claimTier(S,b.dataset.pass,Number(k));
+   else if(a==='seasonclaim'){const r=DP.claimTier(S,b.dataset.pass,Number(k));if(r&&['art','back','die','avatar'].includes(r.kind))setTimeout(()=>rewardReveal(seasonRewardPreview(r),r.name||'New reward','Season reward unlocked'),30)}
   });
   render();if(a==='passpage'||a==='passview'){const track=$app.querySelector('.seasonTrack');if(track)track.scrollLeft=0}return;
  }
