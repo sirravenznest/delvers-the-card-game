@@ -160,6 +160,29 @@ function landscape(id,p,b,forced){
  for(let i=0;i<22;i++)o+=C(r()*240,r()*110,.7+r()*.8,i%3?g:'#fff',.35+r()*.5);
  return o+`<rect width="240" height="120" fill="none" stroke="${g}" stroke-width="1.2" opacity=".35"/>`;
 }
-const api={landscape,kindFor,THEMES,themeFor,scene,frame,hero,cardScene,eventScene,rays,sparkle,mix,rng,hash};
+
+// Legendary cards: lore landscape, radiant burst, one of four halo styles and a pedestal glow behind a larger hero.
+function legend(name,figure,type,opts){
+ const ev=opts&&opts.event,es=ev&&EventArt&&EventArt.scenes[ev];
+ const th=themeFor(name),p=THEMES[th].slice(),key=ev?name+'@'+ev:name,h=hash(key),r=rng(key+'lg'),id='lg-'+h.toString(36);
+ if(es){p[0]=mix(p[0],es[0],.22);p[1]=mix(p[1],es[0],.9);p[2]=mix(es[0],'#fff1c4',.3);p[3]=mix(p[3],es[0],.35);p[4]=mix(p[4],es[0],.2)}
+ const slug=String(ev||name).toLowerCase().replace(/[^a-z]+/g,'-'),glow=es?p[2]:mix(p[2],'#fff1c4',.5),gold='#f2d27a',hz=es?.55:1;
+ let o=`<svg width="64" height="40" viewBox="0 8 240 112" preserveAspectRatio="xMidYMid slice">${landscape(id,{dark:p[0],color:p[1],accent:p[2]},{dark:p[5]},kindFor(slug))}</svg>`;
+ if(es)o+=`<g transform="translate(32 21) scale(.34) translate(-120 -62)" opacity=".5"><path d="${es[1]}" fill="${mix(es[0],'#ffffff',.2)}" opacity=".35"/><path d="${es[2]}" fill="none" stroke="${glow}" stroke-width="3"/></g>`;
+ const n=[12,16,20][h%3];
+ for(let i=0;i<n;i++){const a=i*2*Math.PI/n+(h%7)*.1,w=.07+(i%2)*.05;o+=P(`M32 21L${(32+Math.cos(a-w)*60).toFixed(1)} ${(21+Math.sin(a-w)*60).toFixed(1)}L${(32+Math.cos(a+w)*60).toFixed(1)} ${(21+Math.sin(a+w)*60).toFixed(1)}Z`,glow,(i%2?.16:.1)*hz)}
+ const ring=(rad,w,op,d)=>`<circle cx="32" cy="21" r="${rad}" fill="none" stroke="${gold}" stroke-width="${w}" opacity="${op}"${d?` stroke-dasharray="${d}"`:''}/>`;
+ const style=(h>>3)%4;
+ if(style===0)o+=ring(17,.7,.85)+ring(20,.35,.6)+ring(14,.3,.4,'1 1.4');
+ else if(style===1){o+=C(32,21,16,glow,.22)+C(32,21,11,glow,.2);for(let i=0;i<16;i++){const a=i*Math.PI/8;o+=`<path d="M${(32+Math.cos(a)*17).toFixed(1)} ${(21+Math.sin(a)*17).toFixed(1)}L${(32+Math.cos(a)*(i%2?20:23)).toFixed(1)} ${(21+Math.sin(a)*(i%2?20:23)).toFixed(1)}" stroke="${gold}" stroke-width=".7" opacity=".8"/>`}}
+ else if(style===2)o+=`<path d="M32 30C20 30 9 24 5 10c9 3 17 6 27 12Z" fill="${gold}" opacity=".5"/><path d="M32 30c12 0 23-6 27-20-9 3-17 6-27 12Z" fill="${gold}" opacity=".5"/><path d="M32 28C23 27 14 22 9 14c8 2 15 5 23 9Z" fill="${glow}" opacity=".4"/><path d="M32 28c9-1 18-6 23-14-8 2-15 5-23 9Z" fill="${glow}" opacity=".4"/>`+ring(15,.5,.6);
+ else{o+=ring(18,.9,.7,'2.2 1.4')+ring(13,.4,.5);for(let i=0;i<8;i++){const a=i*Math.PI/4,x=32+Math.cos(a)*18,y=21+Math.sin(a)*18;o+=P(`M${x.toFixed(1)} ${(y-1.6).toFixed(1)}l1.2 1.6-1.2 1.6-1.2-1.6Z`,gold,.95)}}
+ o+=`<ellipse cx="32" cy="35.5" rx="21" ry="3.2" fill="${glow}" opacity=".45"/><ellipse cx="32" cy="35.5" rx="13" ry="1.6" fill="#fff" opacity=".4"/>`;
+ o+=hero(figure,glow,type==='c'?{scale:.96,cy:37,aura:.55,ar:18}:{scale:type==='s'?1.1:1.05,cy:24,aura:.55,ar:18});
+ for(let i=0;i<22;i++){const x=Math.floor(r()*64),y=Math.floor(r()*36);o+=R(x,y,1,1,i%3?gold:'#ffffff',.4+r()*.5)}
+ o+=`<defs><radialGradient id="${id}v"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><rect width="64" height="40" fill="url(#${id}v)"/>`;
+ return o+frame(glow,3)+sparkle(8,8,2.6,'#fff6cf')+sparkle(56,32,2.2,'#fff6cf');
+}
+const api={legend,landscape,kindFor,THEMES,themeFor,scene,frame,hero,cardScene,eventScene,rays,sparkle,mix,rng,hash};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversEpicArt=api;
 })(typeof self!=='undefined'?self:globalThis);
