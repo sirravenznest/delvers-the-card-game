@@ -32,6 +32,7 @@ const makeRewards=(special,packIds,emotes)=>Array.from({length:TIERS},(_,i)=>{
 const wardsSpecial={
  20:{kind:'back',id:'broken-wards',name:'Broken Wards sleeve'},
  40:{kind:'die',id:'riftlight',name:'Riftlight d20'},
+ 45:{kind:'background',id:'riftlight-marsh',name:'Riftlight Marsh background'},
  60:{kind:'avatar',id:'riftwarden',name:'Riftwarden portrait'},
  80:{kind:'art',id:'Vhalra, the Breachwyrm',style:'beyond',name:'Breachwyrm alternate art'},
  100:{kind:'art',id:'Sera, Gate Warden',style:'beyond',name:'Last Gate alternate art'}
@@ -125,8 +126,9 @@ function claimTier(s,id,number){
  if(reward.kind==='gold'||reward.kind==='dust')s[reward.kind]+=reward.amount;
  else if(reward.kind==='pack')s.packs[reward.id]+=reward.amount;
  else if(reward.kind!=='art'){
-  const key={back:'backs',die:'dice',avatar:'avatars'}[reward.kind];
-  if(!s.cosmetics[key].includes(reward.id))s.cosmetics[key].push(reward.id);
+  const key={back:'backs',die:'dice',avatar:'avatars',background:'backgrounds'}[reward.kind];
+  const list=s.cosmetics[key]||(s.cosmetics[key]=[]);
+  if(!list.includes(reward.id))list.push(reward.id);
  }
  track.tiers.push(number);return reward;
 }
@@ -147,6 +149,13 @@ function seasonReady(s){
 }
 const levelReady=s=>{const player=state(s).player;return Array.from({length:playerLevel(player)-1},(_,i)=>i+2).some(n=>!player.claimed.includes(n))};
 const ready=s=>starterReady(s)||seasonReady(s)||levelReady(s);
-const api={XP_PER_TIER,TIERS,CURRENT,LEVEL_XP,MAX_LEVEL,LEVEL_GOLD,STARTER,PASSES,pass,tier,playerLevel,clean,record,select,claimStarter,claimLevel,autoClaimLevels,claimMission,claimTier,ownsArt,ownsEmote,artStyle,equipArt,starterReady,seasonReady,levelReady,ready};
+// Grants cosmetic rewards for tiers claimed before the reward existed (e.g. the tier 45 background).
+function grantOwned(s){
+ const t=s.progression?.passes;if(!t||!s.cosmetics)return;
+ const keys={back:'backs',die:'dice',avatar:'avatars',background:'backgrounds'};
+ for(const def of PASSES)for(const r of def.rewards){const k=keys[r.kind];
+  if(k&&t[def.id]?.tiers.includes(r.tier)){const l=s.cosmetics[k]||(s.cosmetics[k]=[]);if(!l.includes(r.id))l.push(r.id)}}
+}
+const api={grantOwned,XP_PER_TIER,TIERS,CURRENT,LEVEL_XP,MAX_LEVEL,LEVEL_GOLD,STARTER,PASSES,pass,tier,playerLevel,clean,record,select,claimStarter,claimLevel,autoClaimLevels,claimMission,claimTier,ownsArt,ownsEmote,artStyle,equipArt,starterReady,seasonReady,levelReady,ready};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DelversProgression=api;
 })(typeof self!=='undefined'?self:globalThis);

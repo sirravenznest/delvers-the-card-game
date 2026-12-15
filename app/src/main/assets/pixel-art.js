@@ -1186,7 +1186,7 @@ function art(c,cls='art'){
  let body=sprite(c,unit);
  if(!unit&&E){
   if(/^event:/.test(la)){const sc=E.eventScene(la.slice(6));if(sc)body=sc.back+E.hero(sprite(c,true),sc.glow,{scale:1.08,cy:30,aura:.45,ar:14})+E.frame(sc.glow,3)}
-  else if(c.set==='broken-wards'&&la!=='beyond'){const sc=E.cardScene(c.name,c.rar||0);body=sc.back+E.hero(sprite(c,true),sc.glow,{scale:1.12,cy:34,aura:.2+.08*(c.rar||0)})+E.frame(sc.glow,c.rar||0)}
+  else if(c.set==='broken-wards'&&la!=='beyond'){const sc=E.cardScene(c.name,c.rar||0);body=sc.back+E.hero(sprite(c,true),sc.glow,c.t==='s'?{scale:1.4,cy:22,aura:.35,ar:16}:{scale:1.12,cy:34,aura:.2+.08*(c.rar||0)})+E.frame(sc.glow,c.rar||0)}
  }
  return `<svg class="${cls}" viewBox="${unit?'8 0 48 38':'0 0 64 40'}" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${c.name.replace(/["&<>]/g,'')} fantasy illustration">${body}</svg>`}
 function scene(seed,colors){
