@@ -3,6 +3,10 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.91
+
+- Season pass sleeves show their lore scene more clearly.
+
 ## Version 2.2.90
 
 - Set 2 spell cards get larger art.

@@ -185,3 +185,11 @@ test('levels are paid automatically exactly once',()=>{
  s.progression.player.xp=P.LEVEL_XP*99;
  assert.equal(P.autoClaimLevels(s).levels,95);assert.equal(s.progression.player.claimed.length,99);
 });
+test('Season Pass 2 tier 45 grants the Riftlight Marsh background, including to earlier claims',()=>{
+ const s=fresh();const pass=P.PASSES.find(p=>p.id==='broken-wards');
+ const r=pass.rewards.find(x=>x.tier===45);
+ assert.deepEqual([r.kind,r.id],['background','riftlight-marsh']);
+ const old=fresh();old.progression.passes['broken-wards']={tiers:[45]};
+ P.grantOwned(old);assert(old.cosmetics.backgrounds.includes('riftlight-marsh'));
+ P.grantOwned(old);assert.equal(old.cosmetics.backgrounds.filter(x=>x==='riftlight-marsh').length,1);
+});
