@@ -3,6 +3,12 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.90
+
+- Set 2 spell cards get larger art.
+- Season pass, event and story sleeves now sit on lore scenes; pass and story d20s carry a lore vista.
+- Season Pass 2 adds a Riftlight Marsh background at tier 45; players who already claimed tier 45 receive it automatically.
+
 ## Version 2.2.89
 
 - All 14 store backgrounds (including Beyond the Broken Wards and Riftlight Marsh) redrawn as lore scenes with distinct landmarks, weather and depth.

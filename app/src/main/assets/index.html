@@ -508,7 +508,7 @@ function loadSave(){
  }catch(e){V.saveMsg='Saved progress could not be loaded. A new game was started.';return null}
 }
 let lastSig='';const sig=()=>JSON.stringify({...S,ts:0});
-const sv=keepLoadWarning=>{const previousTs=S.ts;try{CF.normalize(S);S.progression=DP.clean(S.progression,S.cosmetics?.eventArt);const lv=DP.autoClaimLevels(S);if(lv.levels)V.levelMsg=`Level up! +${lv.gold} gold`;const sg=sig(),ch=sg!==lastSig;if(ch)S.ts=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));lastSig=sg;if(ch)cloudQueue();if(!keepLoadWarning)V.saveMsg='';return true}catch(e){S.ts=previousTs;V.saveMsg='Progress could not be saved. Check device storage and try again. '+e.message;return false}};
+const sv=keepLoadWarning=>{const previousTs=S.ts;try{CF.normalize(S);S.progression=DP.clean(S.progression,S.cosmetics?.eventArt);DP.grantOwned(S);const lv=DP.autoClaimLevels(S);if(lv.levels)V.levelMsg=`Level up! +${lv.gold} gold`;const sg=sig(),ch=sg!==lastSig;if(ch)S.ts=Date.now();localStorage.setItem(SAVE_KEY,JSON.stringify(S));lastSig=sg;if(ch)cloudQueue();if(!keepLoadWarning)V.saveMsg='';return true}catch(e){S.ts=previousTs;V.saveMsg='Progress could not be saved. Check device storage and try again. '+e.message;return false}};
 // ===== Cloud save: Google sign-in (native Android) -> Firebase Auth + Firestore over REST =====
 // Fill these three public identifiers from your Firebase project (see CLOUD_SETUP.md). Empty = cloud save off.
 const CLOUD={apiKey:'AIzaSyAG1SVkMdRVLsqTHTiLfL8TT80GKGgmsEU',projectId:'delvers-3f05b',webClientId:'394076237098-i6b01fpbjcq30946ahkf1dapp6r11bhs.apps.googleusercontent.com',dbUrl:'https://delvers-3f05b-default-rtdb.firebaseio.com'};
@@ -606,13 +606,18 @@ function cosmeticStoreHTML(){const av=AVATARS.filter(x=>x.price),ownedA=new Set(
  return `
  <div class="sec"><h4>Profile pictures</h4><span class="hint">Unlock new portraits with gold; select them on your Profile page.</span>${av.filter(x=>!x.book).map(avatar).join('')}${groups('avatar',av,avatar)}</div>
  <div class="sec"><h4>Battlefield backgrounds</h4><span class="hint">Unlock themes with gold, then select them on the Deck screen or your Profile. Story scenes remain free when following the story.</span>${BG_SKINS.filter(x=>!x.event&&!x.book).map(background).join('')}${groups('background',BG_SKINS,background)}</div>${V.shopMsg?`<div class="mid" role="status">${esc(V.shopMsg)}</div>`:''}`}
+function dieVista(d){
+ const kind=d.storyIndex!=null?DelversEventCosmetics.storyKind(d.storyIndex):d.id==='riftlight'?'rift':d.id==='ember-oath'?'forge':'';
+ if(!kind)return '';const E=DelversEpicArt,p={dark:E.mix(d.body,'#000000',.4),color:E.mix(d.body,d.edge,.45),accent:d.edge};
+ return DelversEventCosmetics.tile('dv-'+d.id,p,kind,26,3,50,28,'30 0 180 100')+`<rect x="26" y="3" width="50" height="28" fill="none" stroke="${d.edge}" stroke-width="1" opacity=".8"/>`;
+}
 function dieHTML(id,value,rolled=false){
  const d=DelversDice.byId[DelversDice.valid(id)];
  const scene=d.event&&DelversEventCosmetics.die(d.id.slice(6));
  const emblem=scene?scene.emblem:d.storyIndex!=null?DelversStoryCosmetics.emblem(d.storyIndex):d.id==='gold-sun'?'<g class="dieEmblem"><circle cx="50" cy="18" r="5"/><path d="M50 8v3m0 14v3M40 18h3m14 0h3m-17-7 2 2m10 10 2 2m0-14-2 2m-10 10-2 2"/></g>':d.id==='silver-moon'?'<g class="dieEmblem"><path d="M47 10a8 8 0 1 0 9 12 7 7 0 0 1-9-12Z"/><path d="M63 11v5m-2.5-2.5h5M36 19v4m-2-2h4"/></g>':d.id==='veilglass'?'<g class="dieEmblem"><path d="M50 8 60 18 50 30 40 18Z M40 18h20 M50 8l-4 10 4 12 4-12Z"/></g>':d.id==='ember-oath'?'<g class="dieEmblem"><path d="M43 25l-2-8 5 3 4-11 5 10 4-3-3 9Z"/></g>':d.id==='riftlight'?'<g class="dieEmblem"><path d="M50 8l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2Z"/><path d="M50 15v14m-7-7h14"/></g>':'';
  const sparkles=d.id==='gold-sun'||d.id==='silver-moon'?'<g class="dieSparkles"><path class="dieSparkle" d="M19 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path class="dieSparkle" d="M81 63l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path class="dieSparkle" d="M50 88l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z"/></g>':'';
  const fin=DelversDice.layers(d);
- return `<span class="d20 ${fin.classes} ${rolled?'d20Rolling':''}" data-die="${d.id}" style="--die-body:${d.body};--die-edge:${d.edge};--die-ink:${d.ink}" role="img" aria-label="${d.name} d20${Number.isInteger(value)?': '+value:''}"><svg viewBox="0 0 100 110" aria-hidden="true"><path class="dieBody" d="M50 3 94 28 94 80 50 107 6 80 6 28Z"/><path class="dieFacet" d="m50 3 24 72H26Zm-44 25 20 47-20 5m88-52L74 75l20 5M6 28h88M26 75l24 32 24-32H26"/><path class="dieShade" d="m50 3 44 25H6Zm24 72 20 5-44 27Z"/>${fin.svg}${emblem}${sparkles}</svg><strong>${value==null?'?':value}</strong></span>`;
+ return `<span class="d20 ${fin.classes} ${rolled?'d20Rolling':''}" data-die="${d.id}" style="--die-body:${d.body};--die-edge:${d.edge};--die-ink:${d.ink}" role="img" aria-label="${d.name} d20${Number.isInteger(value)?': '+value:''}"><svg viewBox="0 0 100 110" aria-hidden="true"><path class="dieBody" d="M50 3 94 28 94 80 50 107 6 80 6 28Z"/><path class="dieFacet" d="m50 3 24 72H26Zm-44 25 20 47-20 5m88-52L74 75l20 5M6 28h88M26 75l24 32 24-32H26"/><path class="dieShade" d="m50 3 44 25H6Zm24 72 20 5-44 27Z"/>${fin.svg}${dieVista(d)}${emblem}${sparkles}</svg><strong>${value==null?'?':value}</strong></span>`;
 }
 function cardBackHTML(id){id=DelversCardBacks.valid(id);const item=DelversCardBacks.byId[id];return `<span class="cardBack back-${id}${item.event||item.book||DelversEventCosmetics.passSleeve(id)?' eventBack':''}" role="img" aria-label="${item.name} card back"><span aria-hidden="true">${item.event?DelversEventCosmetics.sleeve(id.slice(6)):item.book?DelversEventCosmetics.storySleeve(item.storyIndex):DelversEventCosmetics.passSleeve(id)||({classic:'◆',dragon:'🐉',moon:'☾',anvil:'⚒','green-court':'❧','ember-oath':'♜','broken-wards':'✧'}[id])}</span></span>`}
 function diceStoreHTML(){
@@ -1173,6 +1178,7 @@ function seasonRewardText(r){
 function seasonRewardPreview(r){
  if(r.kind==='back')return cardBackHTML(r.id);
  if(r.kind==='die')return dieHTML(r.id,20);
+ if(r.kind==='background'){const b=BG_SKINS.find(x=>x.id===r.id);return b?`<span class="seasonArt" style="display:block;width:100%;aspect-ratio:2/1;background:${b.url} center/cover;border-radius:6px"></span>`:''}
  if(r.kind==='avatar')return portrait(r.id);
  if(r.kind==='art')return `<span class="seasonArt">${DelversArt.art({...BN[r.id],look:{art:r.style||'fearsome'}},'unitSprite')}</span>`;
  if(r.kind==='gold')return DelversRewardArt.gold(r.amount);
@@ -1861,7 +1867,7 @@ $app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
    else if(a==='starterclaim')DP.claimStarter(S,k);
    
    else if(a==='seasonmission')DP.claimMission(S,b.dataset.pass,k);
-   else if(a==='seasonclaim'){const r=DP.claimTier(S,b.dataset.pass,Number(k));if(r&&['art','back','die','avatar'].includes(r.kind))setTimeout(()=>rewardReveal(seasonRewardPreview(r),r.name||'New reward','Season reward unlocked'),30)}
+   else if(a==='seasonclaim'){const r=DP.claimTier(S,b.dataset.pass,Number(k));if(r&&['art','back','die','avatar','background'].includes(r.kind))setTimeout(()=>rewardReveal(seasonRewardPreview(r),r.name||'New reward','Season reward unlocked'),30)}
   });
   render();if(a==='passpage'||a==='passview'){const track=$app.querySelector('.seasonTrack');if(track)track.scrollLeft=0}return;
  }
