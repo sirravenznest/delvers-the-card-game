@@ -134,8 +134,8 @@ const LM={
  hall:(x,p,g,r)=>{let o=R(x-84,18,168,94,p.d)+P(`M${x-84} 18Q${x} -10 ${x+84} 18Z`,p.d);for(const d of[-70,-46,46,70])o+=R(x+d-3,18,6,94,p.m)+R(x+d-5,18,10,4,p.m)+R(x+d-5,108,10,4,p.m);
   o+=poly([[x-22,112],[x-18,86],[x+18,86],[x+22,112]],p.m)+poly([[x-12,86],[x-12,56],[x-8,50],[x+8,50],[x+12,56],[x+12,86]],p.d2)+R(x-3,44,6,10,g)+poly([[x-10,50],[x,34],[x+10,50]],g,.9)+C(x,56,26,g,.14)+`<path d="M${x-22} 0L${x-40} 112M${x+22} 0L${x+40} 112" stroke="${g}" stroke-width="5" opacity=".08"/>`;return o}
 };
-function landscape(id,p,b){
- const r=rng(id+'L'),kind=kindFor(id),h=hash(id),x=[78,120,162][h%3],dark=b.dark;
+function landscape(id,p,b,forced){
+ const r=rng(id+'L'),kind=forced||kindFor(id),h=hash(id),x=[78,120,162][h%3],dark=b.dark;
  const q={d:mix(p.dark,'#000000',.35),d2:mix(p.dark,'#000000',.1),m:mix(p.dark,p.color,.45)},g=p.accent;
  const sunx=x>120?60:x<120?180:(h%2?70:170),night=/night|moon|star|shadow|gloom|bed|mirror|mask|silence|ancient|glass|sleepless|midnight|lullaby|cold|unlit|empty|hollow/.test(id);
  let o=`<defs><linearGradient id="ls-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(p.dark,'#000000',.45)}"/><stop offset=".55" stop-color="${mix(p.dark,p.color,.7)}"/><stop offset="1" stop-color="${mix(p.color,p.accent,.35)}"/></linearGradient><filter id="lf-${id}"><feGaussianBlur stdDeviation="2.2"/></filter></defs><rect width="240" height="120" fill="url(#ls-${id})"/>`;

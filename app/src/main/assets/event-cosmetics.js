@@ -131,7 +131,7 @@ const passes={
 function passSleeve(id){const p=passes[id];return p&&p.scene?sleeve(id,p):''}
 function passAvatar(id){
  const p=passes[id];if(!p||!p.face)return '';
- return `<svg viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="48" height="52" fill="${p.dark}"/><path d="M0 0h48v24L24 36 0 24Z" fill="${p.color}" opacity=".35"/><circle cx="24" cy="25" r="21" fill="${p.accent}" opacity=".14"/>${Story.compose(p.face[0],p.face[1],p.skin,p.accent,p.dark)}${motes(id,p.accent,7,46,20)}<path d="M2 2h44v48H2Z" fill="none" stroke="${p.accent}" stroke-opacity=".85"/><path d="M2 46h44v4H2Z" fill="${p.color}"/></svg>`;
+ return `<svg viewBox="0 0 48 52" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="48" height="52" fill="${p.dark}"/>${Epic&&Epic.landscape?`<svg x="0" y="0" width="48" height="52" viewBox="50 0 140 120" preserveAspectRatio="xMidYMid slice">${Epic.landscape("pass-"+id,p,{dark:p.dark},id.includes("ember")||id==="oathkeeper"?"forge":"rift")}</svg>`:""}<circle cx="24" cy="25" r="21" fill="${p.accent}" opacity=".16"/>${Story.compose(p.face[0],p.face[1],p.skin,p.accent,p.dark)}${motes(id,p.accent,7,46,20)}<path d="M2 2h44v48H2Z" fill="none" stroke="${p.accent}" stroke-opacity=".85"/><path d="M2 46h44v4H2Z" fill="${p.color}"/></svg>`;
 }
 function storySleeve(index){
  const o=Story.opponents[index];if(!o)return '';
