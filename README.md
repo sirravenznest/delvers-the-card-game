@@ -3,6 +3,13 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.87
+
+- Epic art pass: all 100 event alternate arts and all 288 Set 2 cards now have themed, glowing scenes with gold frames and rarity rays (new `epic-art.js`).
+- Season Pass 2 alternate arts Vhalra and Sera redrawn in the Lich/Red Dragon style.
+- Sleeves (pass, event, story) gain sunburst glow, gold filigree corners and foil sheen; event and pass backgrounds get glowing horizons and layered ridges.
+- Claiming a season or event cosmetic/art reward now plays a full-screen reveal.
+
 ## Version 2.2.86
 
 - Set counts fixed: Beyond the Broken Wards is 138 cards. All 150 of its event cards (including retired events) are now Event promos, no longer counted as set cards or found in packs. Collection and Deck show set cards and Event promos separately; alternate arts are cosmetic and never counted.

@@ -34,7 +34,7 @@ test('renamed cards retain their original artwork',()=>{
  for(const [name,style,expected] of [
   ['Neris, Sealkeeper',null,'b11f22f198264618bd9fa562a1c1204b3d81c2c7fac35cd2c13eb19a49c042f5'],
   ['Sera, Gate Warden',null,'549f658cf554366a0d23258d7145f681542adcc19f8dc4693986d915db4baa3d'],
-  ['Sera, Gate Warden','beyond','52d0f8263e506f513a054441416fcc6ae138c7764550a5d4d1d327d3fab13923']
+  ['Sera, Gate Warden','beyond','cbd8a47050db32c7ae8eb85752c4f9a4e6c8fd05c36c5688c5b116431c8e075a']
  ]){
   const c={...C.BN[name],...(style?{look:{art:style}}:{})};
   assert.equal(createHash('sha256').update(foreground(A.art(c,'unitSprite'))).digest('hex'),expected,name);

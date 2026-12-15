@@ -92,26 +92,52 @@ function sprite(c,transparent=false){
  }
  const promoArt=root.DelversFirstPromoArt||(typeof require==='function'?require('./first-promo-art.js'):null);
  if(promoArt&&promoArt.handles(c.name))return a+promoArt.draw(c);
- if(c.look?.art==='beyond'&&c.name==='Vhalra, the Breachwyrm'){
-  path('M29 19 5 3l5 18-7 6 22 2Zm6 0L59 3l-5 18 7 6-22 2Z','#304d3e');
-  path('M29 18 13 9l8 13 7 5Zm6 0 16-9-8 13-7 5Z','#8eb07a');
-  path('M26 21l3-12 3 6 3-12 4 12 4-6 2 12-5 12-7 4-7-4Z','#8f5548');
-  path('M27 18l5-3 7 1 4 5-7 5-8-2Z','#c78f6c');
-  r(29,18,2,2,p.gold);r(36,18,2,2,p.gold);
-  path('M31 25l3-2 4 3-4 3Z',p.light);
-  path('M37 29l8 2 9-5 2 3-10 7-9-2Z','#8f5548');
-  path('M26 29l-6 5-7-2 5 6 11-2Z','#8f5548');
+if(c.look?.art==='beyond'&&c.name==='Vhalra, the Breachwyrm'){
+  if(!transparent){
+   r(0,0,64,40,'#06141a');r(0,8,64,10,'#0b2a30');r(0,18,64,12,'#123c40');r(0,30,64,10,'#0a1d20');
+   for(const[rad,o]of[[19,.12],[14,.2],[9,.35]])a+=`<circle cx="32" cy="18" r="${rad}" fill="#9be8cf" opacity="${o}"/>`;
+   path('M31 0h2l3 9-3 7 3 8-3 9h-2l-3-9 3-8-3-7Z','#d9fff0');
+   for(let i=0;i<10;i++)r((h+i*13)%64,(h+i*7)%20,1,1,i%2?'#9be8cf':p.white);
+   r(0,34,64,6,'#0a1d20');r(0,34,64,1,'#4fb89a');
+  }
+  path('M27 21 2 2l6 12-5 4 6 3-4 5 12 1 7-1Zm10 0L62 2l-6 12 5 4-6 3 4 5-12 1-7-1Z','#0f3a3a');
+  path('M27 20 6 5l5 12-6 5 8 1-3 5 9 0 8-3Zm10 0L58 5l-5 12 6 5-8 1 3 5-9 0-8-3Z','#2f7f72');
+  path('M27 20 11 9M27 22 8 14M37 20 53 9M37 22 56 14','none');
+  a+='<path d="M27 20 10 8M27 22 7 16M37 20 54 8M37 22 57 16" stroke="#9be8cf" stroke-width=".8" fill="none"/>';
+  path('M23 14 17 3l10 7 5-9 5 9 10-7-6 11 4 12-8 10H27l-8-10Z','#3f8a78');
+  path('M20 9l-6-7 11 4Zm24 0 6-7-11 4Z','#efe4c8');
+  path('M24 14l8-4 8 4 2 9-6 5H28l-6-5Z','#56b59a');
+  path('M32 10l8 4 2 9-6-3-4 2-4-2-6 3 2-9Z','#8fe0c0');
+  path('M30 7l2-6 2 6-2 4Z','#c6e4a6');path('M31 7l1-3 1 3-1 2Z','#ffffff');
+  path('M25 15l6 2-2 4-5-1Zm14 0-6 2 2 4 5-1Z',p.ink);r(26,16,4,3,p.gold);r(34,16,4,3,p.gold);r(28,16,1,3,p.ink);r(36,16,1,3,p.ink);
+  path('M27 24l5-2 5 2-1 7-4 3-4-3Z','#10262a');
+  for(const x of [27,30,33,36])path(`M${x} 24h2.2l-1.1 4.5Z`,p.white);
+  path('M29 31l3-4 3 4-3 3Z','#c6e4a6');
+  path('M23 27l-8 4-1 5 6-1 5-2Zm18 0 8 4 1 5-6-1-5-2Z','#2f7f72');
+  for(const x of[14,17,20])path(`M${x} 36l1 3 1-3Z`,p.white);
+  for(const x of[43,46,49])path(`M${x} 36l1 3 1-3Z`,p.white);
   return a;
  }
  if(c.look?.art==='beyond'&&c.name==='Sera, Gate Warden'){
-  path('M23 18 13 4l13 7 6-9 5 10 14-7-10 15Z','#496d58');
-  path('M23 18h18l3 13-12 5-12-5Z','#c0a27d');
-  path('M24 22h5v3h-5Zm11 0h5v3h-5Z',p.dark);
-  path('M26 28h10l-5 4Z','#77504a');
-  path('M20 29 13 24l-2 10 10 2 7-6Zm24 0 7-5 2 10-10 2-7-6Z','#456a50');
-  path('M14 28l7 3-2 5-5-2Zm36 0-7 3 2 5 5-2Z','#b9dfa0');
-  path('M29 31h7v5h-7Z',p.gold);
-  path('M32 9l8 7-2 9h-5l-1-8-2 8h-5l-2-9Z','#d4e4b7');
+  if(!transparent){
+   r(0,0,64,40,'#08181a');r(0,10,64,12,'#10302e');r(0,22,64,18,'#0a1f20');
+   a+='<path d="M8 40V16Q8 0 32 0T56 16V40h-5V17Q51 6 32 6T13 17V40Z" fill="#c6e4a6" opacity=".35"/><path d="M13 40V17Q13 6 32 6T51 17V40Z" fill="#9be8cf" opacity=".18"/>';
+   a+='<path d="M8 40V16Q8 0 32 0T56 16" fill="none" stroke="#e8c871" stroke-width="1"/>';
+   for(const[rad,o]of[[16,.12],[11,.2],[7,.3]])a+=`<circle cx="32" cy="17" r="${rad}" fill="#e6ffc8" opacity="${o}"/>`;
+   for(let i=0;i<9;i++)r((h+i*11)%64,(h+i*5)%22,1,1,i%2?'#c6e4a6':p.white);
+   r(0,35,64,5,'#081416');r(0,35,64,1,'#c6e4a6');
+  }
+  path('M12 36 18 18 25 24 24 36Zm40 0L46 18l-7 6 1 12Z','#1d4f43');
+  path('M14 33 19 20l4 5-1 8Zm36 0L45 20l-4 5 1 8Z','#3f8a78');
+  path('M20 24 15 9l9 7 8-10 8 10 9-7-5 15-3 12H23Z','#6e8f7a');
+  path('M22 12 32 4l10 8-3 6H25Z','#a9c4b0');
+  path('M32 2l3 4-3 4-3-4Z','#e8c871');path('M30 5h4v2h-4Z','#fff6cf');
+  path('M24 14 32 4l8 10-3 3H27Z','#dbe8d6');
+  r(26,15,12,5,'#10262a');r(27,16,4,3,'#9be8cf');r(33,16,4,3,'#9be8cf');r(28,16,2,1,p.white);r(34,16,2,1,p.white);
+  path('M27 20h10l-1 6-4 3-4-3Z','#d6b18d');
+  path('M26 28h12l3 8H23Z','#3f8a78');path('M28 29h8l1 6h-10Z','#e8c871');path('M31 29h2v6h-2Z','#fff6cf');
+  path('M20 26l-3 8 7 2 3-8Zm24 0 3 8-7 2-3-8Z','#a9c4b0');
+  path('M52 6l2 3-1 25h-2L50 9Z','#e6f2ea');path('M50 33h6v2h-6Zm2 2h2v4h-2Z','#e8c871');
   return a;
  }
  if(c.look?.art==='fearsome'&&c.name==='Red Dragon'){
@@ -1155,7 +1181,14 @@ function eventBackdrop(id){
  if(!s)return '';
  return `<rect width="64" height="40" fill="#10141c"/><ellipse cx="32" cy="26" rx="30" ry="18" fill="${s[0]}" opacity=".4"/><g transform="translate(2 1) scale(.25)"><path d="${s[1]}" fill="${s[0]}" opacity=".6"/><path d="${s[2]}" fill="none" stroke="#f3e5bd" stroke-width="2.4" opacity=".8"/></g>`;
 }
-function art(c,cls='art'){const unit=cls==='unitSprite';const ev=!unit&&/^event:/.test(c.look?.art||'')?eventBackdrop(c.look.art.slice(6)):'';return `<svg class="${cls}" viewBox="${unit?'8 0 48 38':'0 0 64 40'}" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${c.name.replace(/["&<>]/g,'')} fantasy illustration">${ev?ev+sprite(c,true):sprite(c,unit)}</svg>`}
+function art(c,cls='art'){
+ const unit=cls==='unitSprite',E=root.DelversEpicArt||(typeof require==='function'?require('./epic-art.js'):null),la=c.look?.art||'';
+ let body=sprite(c,unit);
+ if(!unit&&E){
+  if(/^event:/.test(la)){const sc=E.eventScene(la.slice(6));if(sc)body=sc.back+E.hero(sprite(c,true),sc.glow,{scale:1.08,cy:30,aura:.45,ar:14})+E.frame(sc.glow,3)}
+  else if(c.set==='broken-wards'&&la!=='beyond'){const sc=E.cardScene(c.name,c.rar||0);body=sc.back+E.hero(sprite(c,true),sc.glow,{scale:1.12,cy:34,aura:.2+.08*(c.rar||0)})+E.frame(sc.glow,c.rar||0)}
+ }
+ return `<svg class="${cls}" viewBox="${unit?'8 0 48 38':'0 0 64 40'}" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${c.name.replace(/["&<>]/g,'')} fantasy illustration">${body}</svg>`}
 function scene(seed,colors){
  const h=hash(String(seed)),p=palette,a=colors||[p.ink,p.dark,p.stone];let s=rect(0,0,128,64,a[0])+rect(0,28,128,36,a[1]);
  for(let i=0;i<20;i++)s+=rect((h+i*23)%128,(h+i*7)%26,1,1,p.light);
