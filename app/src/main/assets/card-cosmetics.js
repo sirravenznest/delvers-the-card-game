@@ -2,13 +2,14 @@
 'use strict';
 const C=typeof require!=='undefined'?require('./cards.js'):root.DelversCards;
 const P=typeof require!=='undefined'?require('./progression.js'):root.DelversProgression;
-const DUST=[5,15,50,150],SLOTS=['frame','lettering','background','foil','sparkle'];
+const DUST=[5,15,50,150],SLOTS=['frame','lettering','letterfx','background','foil','sparkle'];
 const colors=[['silver','Silver',25],['red','Red',25],['blue','Blue',25],['gold','Gold',75],['purple','Purple',25]];
 const options=rows=>rows.map(([id,name,cost])=>({id,name,cost}));
 const CATALOG={
  frame:options([...colors,['green','Green',25],['ember','Ember',150],['obsidian','Obsidian',150]]),lettering:options([...colors,['green','Green',25]]),
  background:options([['holographic','Holographic',600],['gold-holographic','Gold holographic',1200],['cosmos','Cosmos holographic',900],['diamond','Diamond holographic',1800]]),
  foil:options([['foil','Foil shine',300],['silver','Silver foil',300],['etched','Etched foil',450],['enchanted','Enchanted foil',700]]),
+ letterfx:options([['fire','Fire',150],['lightning','Lightning',150],['ice','Ice',150],['void','Void',150],['celestial','Celestial',150]]),
  sparkle:options([['sparkle','Sparkle',600]])
 };
 const PACK_CHANCE=[0,.0025,.0075,.015];
@@ -43,7 +44,7 @@ function normalize(s){
   s.col[name]=count;copies[name]=list;
  }
  s.copies=copies;
- if(Object.values(copies).some(list=>list.some(c=>c.unlocked.frame.includes('purple')||c.unlocked.lettering.includes('purple')||c.unlocked.sparkle.length)))s.cardCosmeticsVersion=2;
+ if(Object.values(copies).some(list=>list.some(c=>c.unlocked.frame.includes('purple')||c.unlocked.lettering.includes('purple')||c.unlocked.sparkle.length||c.unlocked.letterfx.length)))s.cardCosmeticsVersion=2;
  s.deckCopies=resolve(s,s.deck,s.deckCopies);
  for(const b of s.builds||[])b.copyIds=resolve(s,b.deck,b.copyIds);
  const receipt=s.lastPack;
@@ -78,7 +79,7 @@ function unlock(s,id,slot,treatment){
  if(c.unlocked[slot].includes(treatment))throw new Error('That treatment is already unlocked on this copy.');
  if(s.dust<item.cost)throw new Error('Not enough Arcane Dust.');
  s.dust-=item.cost;c.unlocked[slot].push(treatment);c.look[slot]=treatment;c.purchased=true;
- if(treatment==='purple'||slot==='sparkle')s.cardCosmeticsVersion=2;
+ if(treatment==='purple'||slot==='sparkle'||slot==='letterfx')s.cardCosmeticsVersion=2;
  return item;
 }
 function equip(s,id,slot,treatment){
@@ -126,7 +127,7 @@ function packTreatments(rarity,tier){
   if(slot==='foil')weight=[10,30,35,50][rarity]*tier;
   if(item.id==='holographic')weight=[0,0,5,11][rarity]*tier;
   if(item.id==='gold-holographic')weight=rarity===3?tier:0;
-  const rare={ember:[0,0,4,8],obsidian:[0,0,4,8],cosmos:[0,0,2,6],etched:[0,3,10,20],enchanted:[0,0,6,14]}[item.id];
+  const rare={ember:[0,0,4,8],obsidian:[0,0,4,8],fire:[0,0,3,6],lightning:[0,0,3,6],ice:[0,0,3,6],void:[0,0,3,6],celestial:[0,0,3,6],cosmos:[0,0,2,6],etched:[0,3,10,20],enchanted:[0,0,6,14]}[item.id];
   if(rare)weight=rare[rarity]*tier;
   if(item.id==='diamond')weight=rarity===3?tier:0;
   if(weight)result.push({slot,...item,weight});

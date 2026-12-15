@@ -46,10 +46,7 @@ let browser;
  await page.evaluate(()=>{V.storeTab='dice';render()});
  for(const [book,id] of [['first','01'],['wards','21']]){
   const group=page.locator(`[data-a="shopstorytoggle"][data-k="die-${book}"]`);await group.click();
-  assert(await group.locator('..').locator('.d20').evaluateAll(elements=>elements.every(e=>{
-   const emblem=e.querySelector('.storyDieEmblem').getBoundingClientRect(),number=e.querySelector('strong').getBoundingClientRect();
-   return emblem.bottom<=number.top+1;
-  })),'die emblems leave rolled numbers unobscured');
+  assert(await group.locator('..').locator('.d20 .storyDieEmblem,.d20 .eventDieEmblem').count()===0,'dice use material finishes, not images');
   const button=page.locator(`[data-a="diebuy"][data-k="story-die-${id}"]`);
   assert.match(await button.innerText(),/450/);await button.click();
   assert(await group.locator('..').evaluate(e=>e.open));
