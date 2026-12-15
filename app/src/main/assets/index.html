@@ -762,7 +762,11 @@ const SCENE_ART=[
  ['Gloamwood','#09150f','#31563c','#10231a','<g fill="#0b1a12"><path d="M20 800V360l-55 110 70-210 65 210-55-110v440Zm165 0V290l-75 135 90-265 88 265-75-135v510Zm170 0V370l-55 100 70-215 65 215-55-100v430Z"/></g><path d="M0 710Q100 650 200 720t200-15v95H0Z" fill="#07110c"/>'],
  ['Starless Throne','#090b19','#363252','#171524','<path d="M0 620L60 530l48 90 55-190 50 190 63-275 74 275 50-100v280H0Z" fill="#171726"/><path d="M120 800V430h35V320h30V220l25 85 25-85v110h34v470Z" fill="#090a15"/><circle cx="200" cy="165" r="48" fill="none" stroke="#c5a45e" stroke-width="3" opacity=".42"/>']
 ].map(([act,a,b,c,shape])=>({act,url:DelversArt.illustratedScene(act,[a,b,c],shape)}));
-const BG_SKINS=BG_SKIN_DEFS.map(x=>({...x,url:x.event?`url('data:image/svg+xml,${encodeURIComponent(DelversEventCosmetics.background(x.id.slice(6))).replace(/'/g,'%27')}')`:x.storyIndex!=null?DelversStoryScenes.scene(x.storyIndex,1):DelversArt.illustratedScene(x.name,x.colors,x.shape)}));
+const STORE_KIND={'crystal-cavern':'reef','storm-coast':'tower','moonlit-grove':'grove','starfall-court':'hall','ashen-road':'road','goblin-warrens':'cairn','ironmaw-host':'gate','deep-anvil':'forge','cogwright-foundry':'hall','hollow-seal':'gate','ember-vault':'archive','marrow-pits':'wyrm','broken-wards':'rift','riftlight-marsh':'reef'};
+function storeScene(x){const E=window.DelversEpicArt,k=STORE_KIND[x.id];if(!E||!k)return DelversArt.illustratedScene(x.name,x.colors,x.shape);
+ const c=x.colors,E2=E.mix,p={dark:c[0],color:c[1],accent:E2(c[1],'#fff3c4',.55)},svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice">${E.landscape('store-'+x.id,p,{dark:c[2]},k)}</svg>`;
+ return `url('data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g,'%27')}')`}
+const BG_SKINS=BG_SKIN_DEFS.map(x=>({...x,url:x.event?`url('data:image/svg+xml,${encodeURIComponent(DelversEventCosmetics.background(x.id.slice(6))).replace(/'/g,'%27')}')`:x.storyIndex!=null?DelversStoryScenes.scene(x.storyIndex,1):storeScene(x)}));
 if(DelversStoryScenes.scenes.length!==OP.length||CAMP.length!==OP.length*3)throw new Error('Story artwork does not match the campaign.');
 const STORY_SCENES=[];
 const skinUrl=id=>(BG_SKINS.find(x=>x.id==id)||{}).url;

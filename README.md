@@ -3,6 +3,11 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.89
+
+- All 14 store backgrounds (including Beyond the Broken Wards and Riftlight Marsh) redrawn as lore scenes with distinct landmarks, weather and depth.
+- Season pass avatars (Riftwarden, Oathkeeper) now sit on lore scenes.
+
 ## Version 2.2.88
 
 - Event backgrounds rebuilt as lore scenes: 11 landmark types (bell tower, gate, grove, cairn, archive, rift, wyrm, forge, road, reef, hall) with a second distant landmark, weather and layered depth, so no two events share a template.
