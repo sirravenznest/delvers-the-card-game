@@ -3,6 +3,11 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.88
+
+- Event backgrounds rebuilt as lore scenes: 11 landmark types (bell tower, gate, grove, cairn, archive, rift, wyrm, forge, road, reef, hall) with a second distant landmark, weather and layered depth, so no two events share a template.
+- Event avatars, boss portraits and event d20s now use the same scene as their event background.
+
 ## Version 2.2.87
 
 - Epic art pass: all 100 event alternate arts and all 288 Set 2 cards now have themed, glowing scenes with gold frames and rarity rays (new `epic-art.js`).
