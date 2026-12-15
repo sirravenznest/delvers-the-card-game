@@ -3,6 +3,13 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.93
+
+- Dice no longer use scene images. All 155 dice use material finishes: chrome, silver, gold edging, galaxy, swirled marble, iridescent, void vortex, lightning, fire, ice and celestial.
+- Materials match how each die is earned: story finales get gold, celestial, galaxy or lightning; event dice take a finish from their landmark theme; pass dice get molten and galaxy.
+- New store dice: Hollow Void, Stormcaller, Wildfire, Glacier and Celestial.
+- New Lettering effect slot for card copies (separate from lettering colour): Fire, Lightning, Ice, Void and Celestial, sold for Arcane Dust and found in higher-rarity packs.
+
 ## Version 2.2.92
 
 - All 39 legendary cards (both sets, promos included) get a dedicated legendary stage: lore landscape, radiant burst, four halo styles, pedestal glow and gold frame. Lich and Red Dragon keep their hand-drawn sprites.

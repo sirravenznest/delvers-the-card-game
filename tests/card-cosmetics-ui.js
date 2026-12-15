@@ -24,7 +24,7 @@ let browser;
  await p.click('[data-a="copies"][data-k="Squire"]');
  await p.click(`.copyChip[data-copy="${id}"]`);
  assert.equal(await p.locator('.copyChip.on').getAttribute('data-copy'),id);
- assert.deepEqual(await p.locator('.copyControls fieldset legend').allTextContents(),['Frame','Lettering','Finishes']);
+ assert.deepEqual(await p.locator('.copyControls fieldset legend').allTextContents(),['Frame','Lettering','Lettering effect','Finishes']);
  const finishes=p.locator('.copyControls fieldset').filter({has:p.locator('legend', {hasText:'Finishes'})});
  assert.equal(await finishes.locator('.cosmeticChoices').count(),1,'foil and holographic options share one visual group');
  assert.equal(await finishes.locator('[data-a="lookpreview"]').count(),9,'all finishes share one section');

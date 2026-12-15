@@ -116,3 +116,12 @@ body.battle .tile.u .cardSparkles i{width:5px;height:5px}
 @media(max-height:360px){#copyManager{padding:5px}.copyBody{gap:5px}.copyPreview .card.zoom{height:234px;min-height:234px}.copyControls p{margin:6px 0}}
 @media(prefers-reduced-motion:reduce){.card[class*="cc-"],.tile[class*="cc-"],.card[class*="cc-foil-"]::before,.tile[class*="cc-foil-"]::before,.finishSurface,.cardSparkles i{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.packAura{animation:none!important}.packReveal .pkface{animation:none!important}}
+.card[class*="cc-letterfx-"] .cardName,.card.zoom[class*="cc-letterfx-"] .cardName,body.battle .hand .card[class*="cc-letterfx-"] .cardName,body.battle .tile.u[class*="cc-letterfx-"] .tileName{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none!important;background-size:100% 220%;animation:cfLetter 2.6s ease-in-out infinite alternate}
+.cc-letterfx-fire .cardName,.cc-letterfx-fire .tileName{background-image:linear-gradient(0deg,#ffd24a,#ff6a12 55%,#c21c00)!important;filter:drop-shadow(0 0 3px #ff7a1a)!important}
+.cc-letterfx-lightning .cardName,.cc-letterfx-lightning .tileName{background-image:linear-gradient(90deg,#8fd8ff,#fff 30%,#6fb4ff 55%,#fff 75%,#8fd8ff)!important;background-size:240% 100%!important;filter:drop-shadow(0 0 3px #5ab8ff)!important;animation:cfBolt 1.6s steps(6,end) infinite!important}
+.cc-letterfx-ice .cardName,.cc-letterfx-ice .tileName{background-image:linear-gradient(180deg,#fff,#a8e4ff 50%,#4fa6e0)!important;filter:drop-shadow(0 0 2px #bfefff)!important}
+.cc-letterfx-void .cardName,.cc-letterfx-void .tileName{background-image:linear-gradient(180deg,#e0c8ff,#8a4fe0 50%,#2a0e5c)!important;filter:drop-shadow(0 0 3px #b68cff)!important}
+.cc-letterfx-celestial .cardName,.cc-letterfx-celestial .tileName{background-image:linear-gradient(100deg,#fff4c4,#ffd86a 30%,#c4b0ff 60%,#fff4c4)!important;background-size:240% 100%!important;filter:drop-shadow(0 0 3px #ffe9a0)!important;animation:cfBolt 4s linear infinite alternate!important}
+@keyframes cfLetter{to{background-position:0 100%}}
+@keyframes cfBolt{to{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.card[class*="cc-letterfx-"] .cardName,body.battle .tile.u[class*="cc-letterfx-"] .tileName{animation:none!important}}
