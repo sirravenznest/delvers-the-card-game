@@ -965,3 +965,7 @@ body.battle .hand .card .identity small{display:inline;margin-left:4px;font-size
 @keyframes dieGlint{0%,100%{opacity:.1;transform:scale(.4)}50%{opacity:1;transform:scale(1.5)}}
 .dieGlitter circle{transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:reduce){.dieGlitter circle{animation:none;opacity:.7}}
+.rollNotice>b{font-size:12px;color:#fff}
+.rollNotice>span{font-weight:700}
+.rollNotice[data-outcome=good]>span{color:#9dffb4}
+.rollNotice[data-outcome=bad]>span{color:#ff9d9d}
