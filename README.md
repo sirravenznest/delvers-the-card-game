@@ -3,6 +3,11 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.95
+
+- Battle die rolls now say what they are for: who attacks whom (or counter-attacks, saves, magic resistance), what was rolled, what was needed, and the outcome (HIT, MISS, RESISTED, etc.).
+- Foe and bot attacks now wait for their roll notice to finish, so rolls no longer pile up behind the board.
+
 ## Version 2.2.94
 
 - Celestial die and lettering get a holy look: radiant rays and twinkling glitter on the die, a brighter white-gold glittering shimmer on card names.

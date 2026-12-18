@@ -31,8 +31,8 @@ const WARD=2;
 const spellDamage=(c,n)=>c&&has(c,'ward')&&n>1?Math.max(1,n-WARD):n;
 const half=(x,n)=>saves(x)?(has(x,'evasion')?0:n>>1):n;
 function spellDmg(s,c,n){if(n<=0){if(c)log(`${c.name} evades the spell.`,'status',s);return}const amount=spellDamage(c,n);if(amount<n)log(`${c.name}'s Ward reduces spell damage by ${n-amount}.`,'status',s);dmg(s,c,amount)}
-function saves(c){if(!c)return 0;const r=d20(),k=r>=c.save;ev({k:'roll',s:c.o,n:r,text:`${c.name} Save · needs ${c.save}+`});log(`${c.name} Save: rolls ${r} (needs ${c.save}+): ${k?'resisted':'failed'}.`,'roll',c.o);return k}
-function roll(a,ac){const need=Math.min(20,Math.max(2,a.thac0-ac-(has(a,'keen')?1:0))),r=d20(),hit=r==20||(r>1&&r>=need);ev({k:'roll',s:a.o,n:r,text:`${a.name} attack · needs ${need}+`});log(`${a.name} rolls ${r} (needs ${need}+): ${r==20?'CRIT!':hit?'hit':'miss'}`,'roll',a.o);return hit?(r==20?2:1):0}
+function saves(c){if(!c)return 0;const r=d20(),k=r>=c.save;ev({k:'roll',s:c.o,n:r,text:`${c.name} Save · needs ${c.save}+`,why:'save',who:c.name,need:c.save,ok:k});log(`${c.name} Save: rolls ${r} (needs ${c.save}+): ${k?'resisted':'failed'}.`,'roll',c.o);return k}
+function roll(a,ac,tn,why){const need=Math.min(20,Math.max(2,a.thac0-ac-(has(a,'keen')?1:0))),r=d20(),hit=r==20||(r>1&&r>=need);ev({k:'roll',s:a.o,n:r,text:`${a.name} attack · needs ${need}+`,why:why||'attack',who:a.name,tgt:tn,need,ok:hit,crit:r==20});log(`${a.name} rolls ${r} (needs ${need}+): ${r==20?'CRIT!':hit?'hit':'miss'}`,'roll',a.o);return hit?(r==20?2:1):0}
 function move(s,from,to){const u=G.b[from];G.b[to]=u;G.b[from]=null;u.mv-=dist(from,to);u.moved=1;ev({k:'mov',i:to,s});log(`${u.name} moves R${row(from)+1} C${from%COLS+1} to R${row(to)+1} C${to%COLS+1} (${u.mv}/${u.init} movement left).`,'move',s)}
 function pushDestination(g,s,u){const from=g.b.indexOf(u),to=from+(s==='p'?-COLS:COLS);return from>=0&&u.o!==s&&to>=0&&to<NT&&!g.b[to]?to:-1}
 function push(s,u){const from=ix(u),to=pushDestination(G,s,u);if(to<0)return false;G.b[to]=u;G.b[from]=null;ev({k:'mov',i:to,s:u.o});log(`${u.name} is pushed back one tile.`,'move',u.o);return true}
@@ -53,7 +53,7 @@ function refreshValue(g,s,u){
  return attackGain+movementGain;
 }
 // A creature may strike any foe within its reach. The foe only strikes back if the attacker is within the foe's own reach.
-function attack(s,a,t){const o=opp(s),tc=t.c,d=tc?dist(G.b.indexOf(a),G.b.indexOf(tc)):0;log(`${a.name} attacks ${tc?tc.name:'the opposing hero'}.`,'attack',s);ev({k:'atk',f:ix(a),i:ix(tc),s:o});let aim=tc?tc.ac:10;if(tc&&has(tc,'blink')&&!tc.blinked){tc.blinked=1;aim-=3;log(`${tc.name} blinks out of the way.`,'status',o)}const m=roll(a,aim);
+function attack(s,a,t){const o=opp(s),tc=t.c,d=tc?dist(G.b.indexOf(a),G.b.indexOf(tc)):0;log(`${a.name} attacks ${tc?tc.name:'the opposing hero'}.`,'attack',s);ev({k:'atk',f:ix(a),i:ix(tc),s:o});let aim=tc?tc.ac:10;if(tc&&has(tc,'blink')&&!tc.blinked){tc.blinked=1;aim-=3;log(`${tc.name} blinks out of the way.`,'status',o)}const m=roll(a,aim,tc?tc.name:'the opposing hero');
  if(!m)ev({k:'miss',i:ix(tc),s:o});
  if(m){G.hit=1;const bs=has(a,'back')&&tc&&tc.hp==tc.mhp,mult=m+(bs?1:0);if(bs)log('Backstab!','attack',s);const bonus=(has(a,'charge')&&a.moved?1:0)+(has(a,'smite')&&tc&&(tc.cls=='U'||tc.cls=='Q')?2:0);dmg(o,tc,a.atk*mult+bonus,m==2);G.hit=0;if(has(a,'lifelink'))heal(s,null,1);if(tc&&has(tc,'thorns')&&a.hp>0){log(tc.name+' reflects 1 Thorns damage.','status',o);dmg(s,a,1)}
   if(tc&&tc.hp>0&&!imm(tc)){
@@ -63,9 +63,9 @@ function attack(s,a,t){const o=opp(s),tc=t.c,d=tc?dist(G.b.indexOf(a),G.b.indexO
   if(tc&&tc.hp>0&&has(a,'wither')&&tc.mhp>1){tc.mhp--;tc.hp=Math.min(tc.hp,tc.mhp);log(tc.name+' withers (max health '+tc.mhp+').','status',o)}
   if(tc&&tc.hp>0&&has(a,'drain')&&tc.atk>0){tc.atk--;log(tc.name+' loses 1 attack.','status',o)}}
  const killed=tc&&tc.hp<=0;if(has(a,'dbl')&&!a.u2){a.u2=1;a.ready=true}else if(killed&&a.hp>0&&has(a,'cleave')&&!a.cl){a.cl=1;a.ready=true;log(a.name+' cleaves onward.','attack',s)}else a.ready=false;
- if(tc&&tc.hp>0&&a.hp>0&&!G.over){if(d<=tc.rch){log(`${tc.name} counters ${a.name}.`,'attack',o);const m2=roll(tc,a.ac);if(m2){G.hit=1;dmg(s,a,tc.atk*m2);G.hit=0}}else log(`${tc.name} cannot reach ${a.name}.`,'status',o)}}
+ if(tc&&tc.hp>0&&a.hp>0&&!G.over){if(d<=tc.rch){log(`${tc.name} counters ${a.name}.`,'attack',o);const m2=roll(tc,a.ac,a.name,'counter');if(m2){G.hit=1;dmg(s,a,tc.atk*m2);G.hit=0}}else log(`${tc.name} cannot reach ${a.name}.`,'status',o)}}
 function ok(tg,s,t,c){const en=t.side!=s;if(tg=='allyC'&&c&&c.slot&&t.c&&t.c['s'+c.slot])return false;return tg=='any'?en:tg=='enemyC'?en&&!!t.c:tg=='ally'?!en:tg=='allyC'?!en&&!!t.c:false}
-function mres(x,s){if(has(x,'mr')&&x.o!=s){const r=d20();ev({k:'roll',s:x.o,n:r,text:`${x.name} magic resistance · needs 16+`});log(`${x.name} magic resistance: rolls ${r} (needs 16+): ${r>=16?'spell blocked':'spell passes'}.`,'roll',x.o);return r>=16}return false}
+function mres(x,s){if(has(x,'mr')&&x.o!=s){const r=d20();ev({k:'roll',s:x.o,n:r,text:`${x.name} magic resistance · needs 16+`,why:'mr',who:x.name,need:16,ok:r>=16});log(`${x.name} magic resistance: rolls ${r} (needs 16+): ${r>=16?'spell blocked':'spell passes'}.`,'roll',x.o);return r>=16}return false}
 const AREA={splash:1,blast:1,col:1,rowl:1,chain:1},col=i=>i%COLS;
 // Who a spell hits when aimed at creature tc: [creature, damage] pairs. Used by the rules, the AI and the UI hint.
 function hits(s,c,tc){const o=opp(s),E=units(o),i=ix(tc),k=c.kind,n2=c.n2==null?c.n:c.n2,rest=E.filter(x=>x!==tc);let r=[[tc,c.n]];

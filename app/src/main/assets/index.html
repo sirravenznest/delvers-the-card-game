@@ -697,10 +697,11 @@ function aiT(c,s){s=s||'e';const o=opp(s),X=G[s],P=units(o),E=units(s),big=l=>l.
  if(c.kind=='heal'){if(c.tg!=='allyC'&&X.hp<=X.mx-5)return{side:s,c:null};const h=E.find(x=>x.hp<x.mhp-2);return h?{side:s,c:h}:null}
  if(c.kind=='gear'){const f=E.filter(x=>!c.slot||!x['s'+c.slot]);return f.length?{side:s,c:big(f)}:null}
  return E.length?{side:s,c:big(E)}:null}
+async function noticeIdle(){for(let i=0;i<50&&G&&(battleNoticeQueue.length||battleNoticeTimer);i++)await sl(150)}
 async function aiUnit(u,L,s){s=s||'e';const o=opp(s),home=q=>s=='e'?ROWS-1-row(q):row(q),stop=()=>!G||s=='p'&&!G.auto;for(let k=0;k<2&&G&&!G.over;k++){if(u.hp<=0||stop())return;const p=G.b.indexOf(u);
-  if(u.ready&&home(p)<u.rch){attack(s,u,{side:o,c:null});render();await sl(750);if(u.ready&&u.hp>0)continue;return}
+  if(u.ready&&home(p)<u.rch){attack(s,u,{side:o,c:null});render();await sl(750);await noticeIdle();if(u.ready&&u.hp>0)continue;return}
   const inr=units(o).filter(x=>dist(p,G.b.indexOf(x))<=u.rch);
-  if(u.ready&&inr.length){const t=L?inr.sort((a,b)=>a.hp-b.hp)[0]:pick(inr);attack(s,u,{side:o,c:t});render();await sl(750);if(u.ready&&u.hp>0)continue;return}
+  if(u.ready&&inr.length){const t=L?inr.sort((a,b)=>a.hp-b.hp)[0]:pick(inr);attack(s,u,{side:o,c:t});render();await sl(750);await noticeIdle();if(u.ready&&u.hp>0)continue;return}
   if(u.mv<=0)return;
   const cells=[...Array(NT).keys()].filter(q=>!G.b[q]&&dist(p,q)<=u.mv);if(!cells.length)return;
   const en=units(o),sc=q=>(en.length?Math.max(1,Math.min(...en.map(x=>dist(q,G.b.indexOf(x))))-u.rch+1):0)+(L>=2||!en.length?Math.max(0,home(q)-u.rch+1)*.6:0);
@@ -1696,7 +1697,13 @@ function rollNotice(x){
  if(!tray){tray=document.createElement('div');tray.id='battleNotices';tray.setAttribute('role','status');tray.setAttribute('aria-live','polite');document.body.appendChild(tray)}
  const notice=document.createElement('div');notice.className='battleNotice rollNotice';
  const heading=document.createElement('b'),face=document.createElement('div'),detail=document.createElement('span');
- heading.textContent=x.s==='p'?'You roll':'Foe rolls';face.className='rollFace';face.innerHTML=dieHTML(G.dice?.[x.s]||(x.s==='p'?cosFor().die:'classic'),x.n);detail.textContent=x.text;
+ const mine=x.s==='p',own=mine?'Your ':'Foe’s ';
+ if(x.why==='attack'||x.why==='counter'){heading.textContent=`${own}${x.who} ${x.why==='counter'?'counter-attacks':'attacks'} ${x.tgt}`}
+ else if(x.why==='save')heading.textContent=`${own}${x.who} saving throw`;
+ else if(x.why==='mr')heading.textContent=`${own}${x.who} magic resistance`;
+ else heading.textContent=mine?'You roll':'Foe rolls';
+ face.className='rollFace';face.innerHTML=dieHTML(G.dice?.[x.s]||(mine?cosFor().die:'classic'),x.n);
+ if(x.need!=null){const res=x.why==='attack'||x.why==='counter'?(x.crit?'CRITICAL HIT':x.ok?'HIT':'MISS'):x.why==='save'?(x.ok?'RESISTED':'FAILED'):(x.ok?'SPELL BLOCKED':'SPELL PASSES');detail.textContent=`Rolled ${x.n}, needed ${x.need}+ → ${res}`;notice.dataset.outcome=x.ok?'good':'bad'}else detail.textContent=x.text;
  notice.append(heading,face,detail);tray.replaceChildren(notice);layoutBattleNotice();snd('dice');
 }
 function queueBattleNotice(x){
