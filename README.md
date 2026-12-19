@@ -3,6 +3,12 @@
 Delvers: The Card Game is an Android WebView app with its game assets in `app/src/main/assets/`.
 Progress is saved in the WebView's `localStorage` (key `delvers2`, with older saves migrated).
 
+## Version 2.2.96
+
+- Battlefield now uses the modern UI look (panels, pills, orange accent) with a clear turn block: YOUR TURN / FOE’S TURN, a Start · Main · Combat phase strip, and a turn-change banner.
+- Enemy moves are now announced (“Foe’s X moves R1 C2 → R2 C3”) with the start and end tiles highlighted.
+- Die-roll notices stay up longer (3.2s) and bot actions wait for them.
+
 ## Version 2.2.95
 
 - Battle die rolls now say what they are for: who attacks whom (or counter-attacks, saves, magic resistance), what was rolled, what was needed, and the outcome (HIT, MISS, RESISTED, etc.).
