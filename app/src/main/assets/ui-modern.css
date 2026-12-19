@@ -1,4 +1,4 @@
-/* Modern menu look shared by every tab. Battle screens (body.battle) are left untouched. */
+/* Modern look shared by every tab; the battlefield section at the end applies the same tokens to body.battle. */
 body:not(.battle){
  --m-panel:linear-gradient(180deg,#1a2038f2,#11162a);
  --m-panel-solid:#141a30;
@@ -107,3 +107,36 @@ body:not(.battle) #copyManager{background:linear-gradient(180deg,#171d36,#0f1427
 #rewardReveal .rrArt svg{max-width:100%;max-height:42vh;width:100%;height:auto}
 @keyframes rrFade{from{opacity:0}}@keyframes rrSpin{to{transform:rotate(360deg)}}@keyframes rrPop{from{transform:scale(.4);opacity:0}}
 @media(prefers-reduced-motion:reduce){#rewardReveal,#rewardReveal .rrRays,#rewardReveal .rrBody{animation:none}}
+
+
+/* Battlefield: same tokens, panels, capsules and accent as the menus */
+body.battle{
+ --m-panel:linear-gradient(180deg,#1a2038f2,#11162a);
+ --m-line:#3b4a78;--m-line-soft:#2a3558;--m-gold:#f3ca69;--m-text:#eef2fb;--m-muted:#aebbd6;
+ --m-accent:linear-gradient(180deg,#ffb35c,#e0782f);--m-radius:14px;--m-foe:#ef7a7a;
+}
+body.battle .turn{background:var(--m-panel);border:1px solid var(--m-line);border-radius:var(--m-radius);box-shadow:inset 0 1px 0 #ffffff10,0 3px 10px #0006}
+body.battle .turn.you{border-color:#ffb347;box-shadow:inset 0 1px 0 #ffffff10,0 0 0 1px #ffb34766,0 3px 12px #e0782f44}
+body.battle .turn.foe{border-color:var(--m-foe);box-shadow:inset 0 1px 0 #ffffff10,0 0 0 1px #ef7a7a66,0 3px 12px #ef7a7a33}
+body.battle .turn .battleIdentity{background:#0c1225d9;border:1px solid var(--m-line-soft);border-radius:10px}
+body.battle .turnState{font-weight:800;color:var(--m-text)}
+body.battle .turn.you .turnState{color:#ffd28a;text-shadow:0 0 10px #ffb34788}
+body.battle .turn.foe .turnState{color:#ffb0b0}
+.phases{padding:2px;border-radius:999px;background:#0c1225d9;border:1px solid var(--m-line-soft);box-shadow:inset 0 1px 0 #ffffff0d}
+.phases li{border:0;border-radius:999px;background:transparent;color:var(--m-muted)}
+.phases li.on{background:var(--m-accent);color:#fff;text-shadow:0 1px 0 #7a3a0f;box-shadow:0 2px 8px #e0782f66,inset 0 1px 0 #ffffff55}
+.phases.foe li.on{background:linear-gradient(180deg,#f08a8a,#c04848);box-shadow:0 2px 8px #c0484866,inset 0 1px 0 #ffffff44;text-shadow:0 1px 0 #5a1414}
+body.battle .board{border-radius:var(--m-radius);background:linear-gradient(180deg,#2a1a2c,#141b30 46%,#141b30 54%,#12273f);box-shadow:0 0 0 1px var(--m-line),0 3px 10px #0006}
+body.battle .foeturn .board{opacity:1;box-shadow:0 0 0 1px var(--m-foe),0 0 16px #ef7a7a44}
+body.battle .tile{border-radius:9px}
+body.battle .tile:not(.u){background:#ffffff08;border:1px solid #ffffff14}
+body.battle .tile.foeHome{background:#ef7a7a14;border:1px dashed #ef7a7a88;color:#ffd7ce}
+body.battle .tile.yourHome{background:#72c6ff14;border:1px solid #72c6ff66;color:#c4e7ff}
+body.battle .tile.u{box-shadow:0 2px 6px #0008,inset 0 1px 0 #ffffff14}
+body.battle .tile.u.ready:not(.e){box-shadow:0 2px 6px #0008,inset 0 -3px #8ee4b0}
+body.battle .mid{background:#0b1124d9;border:1px solid var(--m-line-soft);border-radius:10px;color:var(--m-muted)}
+body.battle .combatActions .btn,body.battle .battleRail .btn{border:1px solid var(--m-line);border-radius:12px;background:linear-gradient(180deg,#232c4d,#171d38);color:var(--m-text);font-weight:700;box-shadow:inset 0 1px 0 #ffffff14,0 1px 3px #0005;transition:transform .1s,border-color .15s}
+body.battle .combatActions .btn:not(:disabled):active,body.battle .battleRail .btn:not(:disabled):active{transform:translateY(1px) scale(.99)}
+body.battle .combatActions .btn:disabled,body.battle .battleRail .btn:disabled{opacity:.45}
+body.battle .combatActions [data-a="end"],body.battle .battleRail [data-a="end"]:not(:disabled){background:var(--m-accent);border-color:#ffd9a8;color:#fff;text-shadow:0 1px 0 #7a3a0f;box-shadow:0 2px 10px #e0782f55,inset 0 1px 0 #ffffff55}
+body.battle .combatActions [data-a="end"]:disabled{background:linear-gradient(180deg,#232c4d,#171d38);border-color:var(--m-line);text-shadow:none;box-shadow:none}
