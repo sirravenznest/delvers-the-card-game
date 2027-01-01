@@ -10,6 +10,10 @@ Progress is saved in the WebView's `localStorage` (key `delvers2`, with older sa
 - Die-roll notices stay up longer (3.2s) and bot actions wait for them.
 - Tutorial, Guide and Glossary now explain the Start, Main and Combat phases and the new battle turn, movement and roll indicators.
 
+## Version 2.2.97
+
+- Removed the top horizontal-scrolling menu while keeping all 14 destinations available in a responsive layout that retains the existing Home design and navigation styling.
+
 ## Version 2.2.95
 
 - Battle die rolls now say what they are for: who attacks whom (or counter-attacks, saves, magic resistance), what was rolled, what was needed, and the outcome (HIT, MISS, RESISTED, etc.).
