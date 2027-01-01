@@ -9,6 +9,14 @@ let browser;
  p.on('pageerror',e=>errors.push(e.message));
  await p.addInitScript(()=>{localStorage.delvers_mute='1';localStorage.delvers_consent='2026-11-09'});
  await p.goto(url);await p.locator('.titleActions .pri').click();await p.click('[data-a="tutskipmenu"]');
+ const phaseLesson=await p.evaluate(()=>{
+  setupLesson(1);
+  return {title:LESSONS[1][0],phase:G.phase,strip:[...document.querySelectorAll('.phases li')].map(x=>x.textContent),active:document.querySelector('.phases li.on')?.textContent};
+ });
+ assert.equal(phaseLesson.title,'Turns, phases & readiness');
+ assert.equal(phaseLesson.phase,'main');
+ assert.deepEqual(phaseLesson.strip,['Start','Main','Combat']);
+ assert.equal(phaseLesson.active,'Main');
  for(const [width,height] of [[568,320],[640,360],[844,390],[1280,720]])for(const column of [0,1,2,3]){
   await p.setViewportSize({width,height});
   const saved=await p.evaluate(()=>{const s=JSON.stringify(S);V.tutPrompt=true;setupLesson(6);G.rs=7;return s});

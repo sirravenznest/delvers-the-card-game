@@ -50,6 +50,7 @@ let browser;
  await p.evaluate(()=>{G=null;V.v='guide';render()});
  assert.equal(await p.locator('.rules').first().locator('summary').textContent(),'Glossary of game terms','glossary is the first guide section');
  assert.match(await p.locator('.glossary').textContent(),/Ward \(keyword\).*Deep Anvil Charm/);
+ assert.match(await p.locator('.glossary').textContent(),/Phase.*START.*MAIN.*COMBAT/,'glossary documents the phase strip');
  assert.match(await p.locator('#app').textContent(),/including ranged attackers/,'guide and glossary describe actual Thorns behaviour');
  assert.deepEqual(errors,[]);
  console.log('PASS exact dynamic pull guide, all 130 real drops, unchanged odds, searchable abilities and new-card campaign AI wiring');

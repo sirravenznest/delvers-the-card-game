@@ -8,6 +8,8 @@ Progress is saved in the WebView's `localStorage` (key `delvers2`, with older sa
 - Battlefield now uses the modern UI look (panels, pills, orange accent) with a clear turn block: YOUR TURN / FOE’S TURN, a Start · Main · Combat phase strip, and a turn-change banner.
 - Enemy moves are now announced (“Foe’s X moves R1 C2 → R2 C3”) with the start and end tiles highlighted.
 - Die-roll notices stay up longer (3.2s) and bot actions wait for them.
+- The main menu no longer uses a horizontal scrolling tab bar. All 14 destinations remain available in a responsive grid.
+- Tutorial, Guide and Glossary now explain the Start, Main and Combat phases and the new battle turn, movement and roll indicators.
 
 ## Version 2.2.95
 
