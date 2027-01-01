@@ -17,10 +17,10 @@ let browser;
   for(const name of new Set([...CAMP.map(c=>c[0]),...DelversEventCatalog.EVENTS.map(e=>e.boss)])){
    G.opp.n=name;render();
    for(const hero of document.querySelectorAll('.battleIdentity')){
-    const r=hero.getBoundingClientRect(),profile=hero.querySelector('.battleProfile'),label=hero.querySelector('.battlePlayerName');
+    const r=hero.getBoundingClientRect(),profile=hero.querySelector('.battleProfile'),label=hero.querySelector('.battlePlayerName'),p=profile.getBoundingClientRect();
     const parts=[hero.querySelector('.portrait'),profile,hero.querySelector('.heroResources')].map(e=>e.getBoundingClientRect());
-    const range=document.createRange();range.selectNodeContents(label);
-    if([...range.getClientRects()].some(x=>x.left<r.left-.6||x.right>r.right+.6||x.top<r.top-.6||x.bottom>r.bottom+.6)||
+    if(p.left<r.left-.6||p.right>r.right+.6||p.top<r.top-.6||p.bottom>r.bottom+.6||
+       label.scrollWidth>label.clientWidth+1&&getComputedStyle(label).textOverflow!=='ellipsis'||
        parts.some((a,i)=>parts.slice(i+1).some(b=>a.left<b.right-.6&&a.right>b.left+.6&&a.top<b.bottom-.6&&a.bottom>b.top+.6)))bad.push(label.textContent);
    }
   }

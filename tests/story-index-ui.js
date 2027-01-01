@@ -31,6 +31,11 @@ async function assertStablePage(p){
  assert(await p.locator('[data-a="openbook"][data-k="wards"]').isDisabled(),'second book requires the first story');
  await p.click('[data-a="openbook"][data-k="first"]');
  await assertStablePage(p);
+ const bookContrast=await p.evaluate(()=>{
+  const paper=[239,222,180],linear=c=>{const x=c/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4},luminance=rgb=>{const m=rgb.match(/\d+/g).map(Number);return .2126*linear(m[0])+.7152*linear(m[1])+.0722*linear(m[2])},back=luminance(`rgb(${paper.join(',')})`);
+  return ['.bookChapter h2','.bookChapter p','.bookPages h3','.bookPages .op b','.bookPages .op small','.bookPages .pageFolio span'].map(selector=>{const e=document.querySelector(selector),color=getComputedStyle(e).color,L=luminance(color);return{selector,color,contrast:(Math.max(back,L)+.05)/(Math.min(back,L)+.05)}});
+ });
+ assert(bookContrast.every(x=>x.contrast>=4.5),`story text has readable contrast on parchment: ${JSON.stringify(bookContrast)}`);
  const chapters=await p.evaluate(()=>storyChapters(selectedStoryBook()));
  for(const [width,height] of [[568,320],[640,360],[740,360],[844,390],[915,412],[1024,600],[1280,720]]){
   await p.setViewportSize({width,height});await p.click('[data-a="bookindex"]');

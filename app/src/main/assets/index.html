@@ -846,7 +846,7 @@ function gameHTML(){const P=G.p,E=G.e,sel=G.sel,sp=sel&&sel.m=='spell'?sel.c:nul
   return card(c,`data-a="hand" data-i="${i}" data-play-state="${esc(state)}" aria-label="${esc(c.name+'. '+RN[c.rar]+'. '+state)}" aria-disabled="${!playable}"`,(selected?'sel ':'')+(playable?'can ':'dim ')+(c.cost>P.mp?'no':''),null,true)}).join('');
  const idle=mine&&!G.busy&&!P.hand.some(canPlay)&&!units('p').some(u=>u.ready);
  const playerName=UN()||'Delver',foeName=G.opp.n;
- const identity=(side,name,avatar,X)=>`<button class="battleIdentity ${side} ${hl(side=='you'?'p':'e',null)||(side=='foe'&&hh?'tgt':'')}" data-a="${side=='you'?'p':'e'}hero" aria-label="${side=='you'?'Your':'Opponent'} hero: ${esc(name)}. Health ${X.hp} of ${X.mx}. Mana ${X.mp} of ${X.max}.">${portrait(avatar,'portraitSm')}<span class="battleProfile"><small>${side=='you'?'YOU':G.pvp&&G.opp.bot?'FOE · BOT':'FOE'}</small><strong class="battlePlayerName">${esc(name)}</strong></span><span class="heroResources"><span class="heroHp"><small>HP</small><b>${X.hp}</b></span><span class="heroMana"><small>MANA</small><b>${X.mp}/${X.max}</b></span></span></button>`;
+ const identity=(side,name,avatar,X)=>`<button class="battleIdentity ${side} ${hl(side=='you'?'p':'e',null)||(side=='foe'&&hh?'tgt':'')}" data-a="${side=='you'?'p':'e'}hero" aria-label="${side=='you'?'Your':'Opponent'} hero: ${esc(name)}. Health ${X.hp} of ${X.mx}. Mana ${X.mp} of ${X.max}.">${portrait(avatar,'portraitSm')}<span class="battleProfile"><small>${side=='foe'&&hh?'ATTACK HERO':side=='you'?'YOU':G.pvp&&G.opp.bot?'FOE · BOT':'FOE'}</small><strong class="battlePlayerName">${esc(name)}</strong></span><span class="heroResources"><span class="heroHp"><small>HP</small><b>${X.hp}/${X.mx}</b></span><span class="heroMana"><small>MANA</small><b>${X.mp}/${X.max}</b></span></span></button>`;
  const tb=`<div class="turn ${G.over?'over':mine?'you':'foe'}">${identity('you',playerName,S.avatar||'vanguard',P)}<div class="turnCenter"><strong class="turnState" role="status" aria-live="polite" aria-atomic="true">${G.over?'BATTLE OVER':mine?'YOUR TURN':'FOE’S TURN'}</strong>${G.over?'':phaseStrip(mine)}${G.pvp?`<span class="turnClock ${G.opp.seconds<=15?'urgent':''}" aria-label="${G.opp.seconds} seconds remaining">${G.opp.seconds}s left</span>`:''}${hh?`<small>Hero hit ${need(un,10)}+</small>`:''}</div>${identity('foe',foeName,G.opp.avatar||'undead',E)}</div>`;
  const backs=G.backs||{p:cosFor().back,e:'classic'},recent=(G.history&&G.history.length?G.history.slice(-5).reverse().map(entry=>entry.text):G.log||[]).map(line=>`<div>${esc(line)}</div>`).join('');
  const piles=`<div class="battlePiles"><div class="deckPile" data-pile="p" aria-label="Your deck: ${P.deck.length} cards">${cardBackHTML(backs.p)}<small>You<br>${P.deck.length}</small></div><div class="deckPile" data-pile="e" aria-label="Foe deck: ${E.deck.length} cards">${cardBackHTML(backs.e)}<small>Foe<br>${E.deck.length}</small></div><div class="foeHand" role="group" aria-label="Opponent hand: ${E.hand.length} cards">${Array.from({length:E.hand.length},()=>cardBackHTML(backs.e)).join('')}<small>${E.hand.length}</small></div></div>`;
@@ -1709,15 +1709,6 @@ const PHASE_TEXT={p:{start:'Mana refilled, card drawn',main:'Play cards and move
 function phaseStrip(mine){const cur=G.phase||'start',side=mine?'p':'e',say=PHASE_TEXT[side][cur]||'';
  return `<ol class="phases ${mine?'you':'foe'}" aria-label="Turn phase: ${PHASES.find(x=>x[0]===cur)[1]}. ${say}" title="${say}">${PHASES.map(([k,n])=>`<li class="${k===cur?'on':''}"${k===cur?' aria-current="step"':''}>${n}</li>`).join('')}</ol>`}
 let lastTurnShown=null;
-function turnBanner(x){
- if(!G)return;
- let tray=document.getElementById('battleNotices');
- if(!tray){tray=document.createElement('div');tray.id='battleNotices';tray.setAttribute('role','status');tray.setAttribute('aria-live','polite');document.body.appendChild(tray)}
- const notice=document.createElement('div');notice.className='battleNotice turnNotice '+(x.s==='p'?'you':'foe');
- const heading=document.createElement('b'),detail=document.createElement('span');
- heading.textContent=x.s==='p'?'YOUR TURN':'FOE’S TURN';detail.textContent=`Turn ${x.n} · start: +mana, draw a card`+(x.s==='p'?'':' · wait for the foe to finish');
- notice.append(heading,detail);tray.replaceChildren(notice);layoutBattleNotice();
-}
 function moveNotice(x){
  if(!G)return;
  let tray=document.getElementById('battleNotices');
@@ -1731,8 +1722,8 @@ function moveNotice(x){
 function queueBattleNotice(x){
  battleNoticeQueue.push(x);if(battleNoticeTimer)return;
  const next=()=>{const item=battleNoticeQueue.shift();if(!item){battleNoticeTimer=null;document.getElementById('battleNotices')?.remove();return}
-  if(item.k==='roll')rollNotice(item);else if(item.k==='mov')moveNotice(item);else if(item.k==='turn')turnBanner(item);else spellNotice(item);
-  const ms=item.k==='roll'?3200:item.k==='mov'?2200:item.k==='turn'?1800:2000;document.querySelector('#battleNotices .battleNotice')?.style.setProperty('animation-duration',ms+'ms');
+  if(item.k==='roll')rollNotice(item);else if(item.k==='mov')moveNotice(item);else spellNotice(item);
+  const ms=item.k==='roll'?3200:item.k==='mov'?2200:2000;document.querySelector('#battleNotices .battleNotice')?.style.setProperty('animation-duration',ms+'ms');
   battleNoticeTimer=setTimeout(next,ms)};
  next();
 }
@@ -1747,7 +1738,7 @@ function fxOne(x){const el=x.i>=0?tileEl(x.i):heroEl(x.s);
  else if(x.k=='roll')queueBattleNotice(x);
  else if(x.k=='spell'){const t=x.i>=0?tileEl(x.i):x.all?$app.querySelector('.board'):heroEl(x.s);cls(t,x.kind==='gear'?'fx-equip':'fx-spell',700);queueBattleNotice(x);snd(x.kind=='gear'?'gear':'spell')}}
 let fxBattle=null;
-function fxRun(){if(G&&!G.over&&G.turnNo&&G.activeTurn&&!G.tut&&lastTurnShown!==G.turnNo+G.activeTurn){const first=lastTurnShown===null;lastTurnShown=G.turnNo+G.activeTurn;if(!first)queueBattleNotice({k:'turn',s:G.activeTurn,n:G.turnNo})}else if(!G)lastTurnShown=null;const battle=G?(G.pvp?V.pv?.mid:G.p):null;if(battle!==fxBattle||G?.over&&!fxOver){clearBattleNotice();fxBattle=battle}if(!G){fxOver=false;return}
+function fxRun(){if(G&&!G.over&&G.turnNo&&G.activeTurn&&!G.tut&&lastTurnShown!==G.turnNo+G.activeTurn)lastTurnShown=G.turnNo+G.activeTurn;else if(!G)lastTurnShown=null;const battle=G?(G.pvp?V.pv?.mid:G.p):null;if(battle!==fxBattle||G?.over&&!fxOver){clearBattleNotice();fxBattle=battle}if(!G){fxOver=false;return}
  if(G.over&&!fxOver){fxOver=true;snd(G.over=='p'?'win':'lose')}else if(!G.over)fxOver=false;
  const e=G.ev;if(!e||!e.length)return;G.ev=[];const game=G,mid=G.pvp&&V.pv?.mid;e.forEach((x,n)=>setTimeout(()=>{if(G&&(G===game||mid&&G.pvp&&V.pv?.mid===mid))fxOne(x)},n*230))}
 function animateOpeningHand(){

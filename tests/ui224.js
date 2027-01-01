@@ -180,6 +180,28 @@ async function run(){
   });
   assert.deepEqual(clipping,[],`${w}x${h}: all cards visible`);
   await p.evaluate(()=>{V.v='duel';newGame(0,1,true);V.intro=null;G.p.hand=['Squire','Archmage','Goblin Skulker','Dagger'].map(n=>mk(BN[n]));render()});
+  const turnPopup=await p.evaluate(()=>{
+   G.turn='e';G.turnNo=1;G.activeTurn='e';lastTurnShown=null;fxRun();render();
+   const state={bar:document.querySelector('.turnState').textContent,popup:document.querySelector('.turnNotice')};
+   G.turn='p';G.activeTurn='p';render();return state;
+  });
+  assert.equal(turnPopup.bar,'FOE’S TURN','the turn bar identifies the active player');
+  assert.equal(turnPopup.popup,null,'turn changes do not add a redundant popup over the turn bar');
+  const hud=await p.evaluate(()=>{
+   G.p.hp=13;G.e.hp=17;G.e.mx=20;G.p.mp=8;G.p.max=10;G.e.mp=10;G.e.max=10;G.opp.n='A Very Long Opponent Name That Must Not Cover Their Health';render();
+   const hero=document.querySelector('.battleIdentity.foe'),name=hero.querySelector('.battlePlayerName'),r=hero.getBoundingClientRect(),n=name.getBoundingClientRect();
+   return{hp:[...document.querySelectorAll('.heroHp b')].map(e=>e.textContent),mana:[...document.querySelectorAll('.heroMana b')].map(e=>e.textContent),nameFits:n.left>=r.left&&n.right<=r.right+1&&n.top>=r.top&&n.bottom<=r.bottom+1,clippedName:getComputedStyle(name).textOverflow};
+  });
+  assert.deepEqual(hud.hp,['13/20','17/20'],'both heroes show current and maximum health');
+  assert.deepEqual(hud.mana,['8/10','10/10'],'mana remains clearly labelled with current and maximum');
+  assert(hud.nameFits&&hud.clippedName==='ellipsis','long player names truncate cleanly instead of colliding with the turn bar');
+  const targetCue=await p.evaluate(()=>{
+   const u=mk(BN.Squire);u.o='p';u.ready=true;G.b=Array(NT).fill(null);G.b[0]=u;G.sel={m:'unit',c:u};G.turn='p';render();
+   const foe=document.querySelector('.battleIdentity.foe');
+   return{label:foe.querySelector('.battleProfile small').textContent,target:foe.classList.contains('tgt'),border:getComputedStyle(foe).borderTopColor};
+  });
+  assert.deepEqual(targetCue,{label:'ATTACK HERO',target:true,border:'rgb(255, 226, 140)'},'an attackable enemy hero is clearly called out as the target');
+  await p.evaluate(()=>{G.b=Array(NT).fill(null);G.sel=null;render()});
   const turnBanner=await p.locator('.turn').evaluate(e=>{
    const r=e.getBoundingClientRect(),board=document.querySelector('.board').getBoundingClientRect(),rail=document.querySelector('.battleRail').getBoundingClientRect();
    return{text:e.querySelector('.turnState').textContent,left:r.left,right:r.right,bottom:r.bottom,boardRight:board.right,railRight:rail.right,pilesTop:document.querySelector('.battlePiles').getBoundingClientRect().top,font:parseFloat(getComputedStyle(e.querySelector('.turnState')).fontSize),highlight:document.body.classList.contains('turnHighlight')};
