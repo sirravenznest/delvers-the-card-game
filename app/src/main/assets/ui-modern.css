@@ -48,6 +48,8 @@ body:not(.battle) .sec h4{font:800 15px Arial,sans-serif;letter-spacing:.02em;co
 body:not(.battle) .sec .hint,body:not(.battle) .op small{color:var(--m-muted);opacity:1}
 body:not(.battle) .mid{border:1px solid var(--m-line-soft);border-radius:10px;background:#0b1124d9;color:var(--m-muted)}
 body:not(.battle) .op b{color:var(--m-text)}
+body:not(.battle) .bookChapter,body:not(.battle) .bookPages{color:#3b2b1d}
+body:not(.battle) .bookChapter h2,body:not(.battle) .bookChapter p,body:not(.battle) .bookChapter blockquote,body:not(.battle) .bookChapter small,body:not(.battle) .bookPages h2,body:not(.battle) .bookPages h3,body:not(.battle) .bookPages .op b,body:not(.battle) .bookPages .op small,body:not(.battle) .bookPages .bookHint,body:not(.battle) .bookPages .indexEntry{color:#3b2b1d;opacity:1}
 
 /* Progress bars */
 body:not(.battle) .pb{display:block;height:6px;border-radius:999px;background:#0a0f1f;border:1px solid var(--m-line-soft);overflow:hidden}
