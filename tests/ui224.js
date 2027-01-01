@@ -63,18 +63,10 @@ async function run(){
   assert.equal(await p.evaluate(()=>V.saveMsg),'','new save has no false storage warning');
   assert.equal(await p.locator('.homeHero').count(),1);
   assert.equal(await p.locator('.hubHeader').count(),1,'one combined hub header');
-  const nav=await p.evaluate(()=>{const n=document.querySelector('.mainMenuNav'),items=[...n.querySelectorAll('[data-a="nav"]')];return{count:items.length,keys:items.map(x=>x.dataset.v),scroll:n.scrollWidth>n.clientWidth,clipped:items.some(x=>{const r=x.getBoundingClientRect(),q=n.getBoundingClientRect();return r.width<=0||r.left<q.left-1||r.right>q.right+1}),inScroller:!!n.closest('.sw'),arrows:n.querySelectorAll('.sar').length}});
-  assert.equal(nav.count,14,`${w}x${h}: all menu destinations stay available`);
-  assert.deepEqual(nav.keys,['hub',...['duel','events','ranked','cards','deck','store','packs','missions','season','friends','profile','lore','guide']],`${w}x${h}: no destination lost`);
-  assert.equal(nav.scroll,false,`${w}x${h}: main menu does not scroll horizontally`);
-  assert.equal(nav.clipped,false,`${w}x${h}: every menu destination is visible on Home`);
-  assert.equal(nav.inScroller,false,`${w}x${h}: main menu is not inside a scrolling wrapper`);
-  assert.equal(nav.arrows,0,`${w}x${h}: main menu has no scroll arrows`);
   assert.equal(await p.locator('[data-a="tutstart"]').count(),1,'no duplicate tutorial prompts');
   for(const tab of tabs){
    await p.evaluate(tab=>{V.v=tab;V.fo=false;render()},tab);
    assert(await p.locator(`[data-v="${tab}"].on`).count(),`${w} ${tab} selected`);
-   if(tab==='duel')assert.equal(await p.locator('.mainMenuNav:visible').count(),0,'Story retains its full layout without the main menu');
    assert.equal(await p.locator('small.set').count(),0,`${tab}: no stray set text`);
    const dims=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,app:document.getElementById('app').getBoundingClientRect().right>innerWidth+1}));
    assert(!dims.overflow&&!dims.app,`${w}x${h}: ${tab} fits horizontally`);

@@ -483,7 +483,7 @@ body.battle .hand .card.dim{border:2px dashed #7e899c;background:#171c28}
 .chapterControls{display:flex;align-items:center;gap:5px;font-size:12px}.chapterControls .btn{padding:3px 6px;min-height:30px;font-size:10px;white-space:nowrap}.chapterControls b{white-space:nowrap}
 .storyProgress{display:flex;align-items:center;gap:8px;min-height:15px;font:10px Arial,sans-serif;color:#d9c9a7}.storyProgress>span:first-child{flex:none}.storyProgressTrack{display:block;flex:1;height:6px;overflow:hidden;border:1px solid #6a5638;border-radius:4px;background:#111625}.storyProgressTrack i{display:block;height:100%;background:#e0884a}
 body[data-view="duel"] #app{gap:5px}
-body[data-view="duel"] #app>.navbar,body[data-view="duel"] #app>.navbar+.sw,body[data-view="duel"] #app>.mainMenuNav{display:none}
+body[data-view="duel"] #app>.navbar,body[data-view="duel"] #app>.navbar+.sw{display:none}
 .book{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) minmax(0,1fr);flex:1;min-height:178px;margin:6px 3px 9px;border:8px solid #55301e;border-bottom-width:12px;border-radius:12px 12px 17px 17px;outline:1px solid #bc9559;background:#e8d4a9;box-shadow:0 2px 0 #ad8b59,0 5px 0 #e7ce9e,0 7px 0 #68503c,0 9px 0 #d9c092,0 13px 0 #352018,0 17px 22px #000b}
 .book:after{content:"";position:absolute;z-index:2;pointer-events:none;left:calc(50% - 13px);top:0;bottom:0;width:26px;background:linear-gradient(90deg,transparent,#61422e33 30%,#3b26194d 49%,#fff5cd55 54%,transparent)}
 .storyLibrary{padding:8px;max-width:760px;margin:auto}.storyLibrary h2{margin:2px 0}.storyLibrary p{margin:4px 0 8px}
