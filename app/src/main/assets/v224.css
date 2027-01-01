@@ -969,3 +969,24 @@ body.battle .hand .card .identity small{display:inline;margin-left:4px;font-size
 .rollNotice>span{font-weight:700}
 .rollNotice[data-outcome=good]>span{color:#9dffb4}
 .rollNotice[data-outcome=bad]>span{color:#ff9d9d}
+.fx-from{outline:3px dashed #ffb347;outline-offset:-3px;animation:fromFade 2.2s ease-out both}
+.fx-to{outline:3px solid #ffb347;outline-offset:-3px;animation:toPulse 1.1s ease-in-out 2 both}
+.moveNotice>b{color:#ffd9a0}
+@keyframes fromFade{0%,60%{opacity:1}100%{opacity:.4}}
+@keyframes toPulse{50%{box-shadow:0 0 14px 4px #ffb347}}
+@media(prefers-reduced-motion:reduce){.fx-from,.fx-to{animation:none}}
+.phases{display:flex;gap:2px;margin:0;padding:0;list-style:none;font:700 9px/1 Arial,sans-serif;text-transform:uppercase}
+.phases li{padding:2px 5px;border-radius:3px;background:#1b2236;color:#7f8ba8}
+.phases li.on{background:#ffb347;color:#1a1204}
+.phases.foe li.on{background:#e86a6a;color:#fff}
+.turnNotice>b{font-size:18px}
+.turnNotice.you>b{color:#ffe297}
+.turnNotice.foe>b{color:#ff9d9d}
+/* modern battlefield */
+body.battle .turnCenter{flex-direction:column!important;gap:2px;justify-content:center}
+body.battle .turnState{white-space:nowrap;letter-spacing:.04em;font-size:14px}
+.phases{width:100%;max-width:200px;justify-content:stretch}
+.phases li{flex:1;text-align:center;border:1px solid #2c3550;letter-spacing:.06em}
+.phases.foe{opacity:.85}
+body.battle .turn{grid-template-rows:24px 24px 28px}
+body.battle .turnCenter{align-self:stretch;overflow:hidden}

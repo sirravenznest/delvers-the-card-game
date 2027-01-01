@@ -72,6 +72,9 @@ assert(promoPool.length > 30);
 playSeeds(101, 140, promoPool);
 
 const G = P.newMatch(1, randDeck(lcg(1)), randDeck(lcg(2)));
+assert.equal(G.phase,'start','new match begins at the Start phase');
+assert(P.act(G,G.turn,{a:'end'}).ok);
+assert.equal(G.phase,'main','passing the turn places the new active turn in Main');
 assert(!P.act(G, G.turn==='p'?'e':'p', { a: 'end' }).ok, 'out-of-turn must fail');
 assert(!P.act(G, G.turn, { a: 'summon', h: 0, pos: P.HOME[G.turn==='p'?'e':'p'][0] }).ok, 'summon on foe row must fail');
 assert(!P.act(G, 'p', null).ok);

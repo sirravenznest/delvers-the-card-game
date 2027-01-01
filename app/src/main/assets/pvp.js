@@ -52,7 +52,7 @@ function act(G,s,a){
   if(!t||(t.side!='p'&&t.side!='e'))return null;
   if(t.i==null)return{side:t.side,c:null};
   if(!isIdx(t.i))return null;const u=G.b[t.i];if(!u||u.o!=t.side)return null;return{side:t.side,c:u}};
- if(a.a=='end'){G.turn=o;startTurn(o);if(G.coin&&o==G.second){G[o].mp+=G.coin;G.coin=0}G.n++;return{ok:true}}
+ if(a.a=='end'){G.turn=o;startTurn(o);G.phase='main';if(G.coin&&o==G.second){G[o].mp+=G.coin;G.coin=0}G.n++;return{ok:true}}
  if(a.a=='summon'||a.a=='cast'){
   const c=X.hand[a.h];if(!Number.isInteger(a.h)||!c)return no('No such card.');
   if(c.cost>X.mp)return no('Not enough mana.');
